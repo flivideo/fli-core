@@ -59,7 +59,104 @@ export const CapabilityName = z
  * Human-only by input: the capability is open to agents, except when the input asks for the part only a person may
  * do (`project.migrate-layout` is a dry run for anyone; `{ apply: true }` is a person's). `note` says which, for docs.
  */
-export type HumanOnlyWhen<I> = { when(input: I): boolean; note: string };
+export type HumanOnlyWhen<I> = {
+  when(input: I): boolean;
+  note: string;
+  /** What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`). */
+  state?: 'human' | 'agent-on-word';
+};
+
+/**
+ * THE THREE STATES (David, 22 Nov 2026: "agents refused, agents allowed, agents with the human in the loop").
+ *  - `human`          — refused for agents and the CLI (the old `humanOnly: true`).
+ *  - `agent`          — open (the old `humanOnly: false`).
+ *  - `agent-on-word`  — an agent may call it only carrying `onWord`: David's own words that asked for this change.
+ *
+ * HONESTLY: the door cannot hear David. `agent-on-word` is an audited promise, not proof. It makes the agent say whose
+ * words it acts on, quote them, name the channel and the turn, and it makes the stamp visible and undoable. An agent
+ * that invents a quote passes the door. The stronger variant, `agent-confirm` (the agent stages the change, David
+ * accepts with one tap), is designed but not built.
+ */
+export const PermissionState = z.enum(['human', 'agent', 'agent-on-word']);
+export type PermissionState = z.infer<typeof PermissionState>;
+
+/** A contract's declared policy: the old booleans still read (`true` = human, `false` = agent), migrating on read. */
+export type HumanOnlyPolicy<I> = boolean | 'agent-on-word' | HumanOnlyWhen<I>;
+
+const wordCount = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length;
+/** The fewest words a quote may have: a name or a bare "yes" is not David's instruction. */
+export const ON_WORD_MIN_WORDS = 3;
+
+/**
+ * The block an agent carries on an `agent-on-word` call. A verb that takes it declares `onWord: OnWord.optional()` in
+ * its input (spread `onWordInput`), because `authorize` reads it from the parsed input.
+ */
+export const OnWord = z.object({
+  quote: z
+    .string()
+    .max(1000)
+    .refine((q) => wordCount(q) >= ON_WORD_MIN_WORDS, {
+      message: `quote: David's own words, verbatim, at least ${ON_WORD_MIN_WORDS} words`,
+    })
+    .describe("David's own words that asked for this change, verbatim, not paraphrased."),
+  channel: z
+    .string()
+    .regex(
+      /^(phone|[a-z][\w-]*:[\w.@-]+)$/,
+      'phone, or <kind>:<name> such as codex:zoe or claude:<session>',
+    )
+    .describe('Where David said it: phone, codex:zoe, claude:<session>, …'),
+  turn: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .describe(
+      'A reference to the conversation turn the quote came from (a message id, timestamp or line).',
+    ),
+});
+export type OnWord = z.infer<typeof OnWord>;
+
+/** Spread into the input of an `agent-on-word` verb: `z.object({ …, ...onWordInput })`. */
+export const onWordInput = {
+  onWord: OnWord.optional().describe(
+    'Required from an agent: David’s own words that asked for this change. A person at the screen needs none.',
+  ),
+};
+
+/** What a change made on David's word carries, kept in its history. `by` is the principal, `onWordOf` is fixed. */
+export const OnWordStamp = z.object({
+  by: z.string(),
+  onWordOf: z.literal('david'),
+  quote: z.string(),
+  channel: z.string(),
+  turn: z.string(),
+  at: z.string(),
+});
+export type OnWordStamp = z.infer<typeof OnWordStamp>;
+
+/** Build the stamp for a change. Pass the principal `authorize` accepted and the `onWord` it returned. */
+export function onWordStamp(
+  principal: string,
+  onWord: OnWord,
+  at: string = new Date().toISOString(),
+): OnWordStamp {
+  return {
+    by: principal,
+    onWordOf: 'david',
+    quote: onWord.quote,
+    channel: onWord.channel,
+    turn: onWord.turn,
+    at,
+  };
+}
+
+/** The valid `onWord` block in an input, or null. */
+export function onWordOf(input: unknown): OnWord | null {
+  if (typeof input !== 'object' || input === null) return null;
+  const parsed = OnWord.safeParse((input as { onWord?: unknown }).onWord);
+  return parsed.success ? parsed.data : null;
+}
 
 /** A file a capability reads or writes (RPC Map step 3). `path` may hold `<placeholders>`; optional on every contract. */
 export const CapabilityDataFile = z.object({
@@ -90,8 +187,11 @@ export type CapabilityContract<I extends z.ZodType = z.ZodType, O extends z.ZodT
   failureModes: readonly string[];
   /** Who may call it. A human-only capability allows `human` alone. */
   principals: readonly PrincipalKind[];
-  /** ★ `true`: never an agent or the CLI. An object: only for the inputs `when` picks out. */
-  humanOnly: boolean | HumanOnlyWhen<z.infer<I>>;
+  /**
+   * ★ The permission policy. `true` (human) or `false` (agent) as ever; `'agent-on-word'` (an agent needs `onWord`);
+   * an object: only for the inputs `when` picks out, `state` saying whether those are human or agent-on-word.
+   */
+  humanOnly: HumanOnlyPolicy<z.infer<I>>;
   /** Files it reads / writes, for the global map. Documentation only; absent = not established. */
   dataFiles?: readonly CapabilityDataFile[];
   /** Events it causes, for the global map. Documentation only. */
@@ -133,15 +233,31 @@ export function defineCapabilities<S extends Record<string, CapabilityContract>>
   return set;
 }
 
-/** Whether a call with this input is human-only. */
-export function isHumanOnly(contract: CapabilityContract, input?: unknown): boolean {
+/** The state a call with this input is in: the old booleans migrate (`true` → human, `false` → agent). */
+export function permissionOf(contract: CapabilityContract, input?: unknown): PermissionState {
   const { humanOnly } = contract;
-  if (typeof humanOnly === 'boolean') return humanOnly;
-  return input !== undefined && humanOnly.when(input);
+  if (humanOnly === true) return 'human';
+  if (humanOnly === false) return 'agent';
+  if (humanOnly === 'agent-on-word') return 'agent-on-word';
+  if (input === undefined || !humanOnly.when(input)) return 'agent';
+  return humanOnly.state ?? 'human';
+}
+
+/** The state a contract declares, before any input: `by-input` when it depends on the fields sent. */
+export function permissionSummary(contract: CapabilityContract): PermissionState | 'by-input' {
+  const { humanOnly } = contract;
+  return typeof humanOnly === 'object' ? 'by-input' : permissionOf(contract);
+}
+
+/** Whether a call with this input is human-only (an agent is refused outright). */
+export function isHumanOnly(contract: CapabilityContract, input?: unknown): boolean {
+  return permissionOf(contract, input) === 'human';
 }
 
 /** The result of `authorize`: the caller's kind, or a `forbidden` refusal with typed details. */
-export type Authorization = { ok: true; kind: PrincipalKind } | { ok: false; refusal: Refusal };
+export type Authorization =
+  | { ok: true; kind: PrincipalKind; permission: PermissionState; onWord?: OnWord }
+  | { ok: false; refusal: Refusal };
 
 /**
  * The fence. Call it in the seam every door shares, after parsing the input (an input-dependent fence needs it).
@@ -154,12 +270,15 @@ export function authorize(
   input?: unknown,
 ): Authorization {
   const kind = principalKind(principal);
-  const humanOnly = isHumanOnly(contract, input);
-  const details = (): ForbiddenDetails => ({
+  const permission = permissionOf(contract, input);
+  const humanOnly = permission === 'human';
+  const details = (onWord?: 'missing' | 'invalid'): ForbiddenDetails => ({
     capability: name,
     principal,
     allowed: humanOnly ? ['human'] : [...contract.principals],
     humanOnly,
+    permission,
+    ...(onWord ? { onWord } : {}),
   });
   if (kind === null) {
     return {
@@ -192,7 +311,27 @@ export function authorize(
       },
     };
   }
-  return { ok: true, kind };
+  if (permission === 'agent-on-word' && kind !== 'human') {
+    const onWord = onWordOf(input);
+    if (!onWord) {
+      const sent =
+        typeof input === 'object' &&
+        input !== null &&
+        (input as { onWord?: unknown }).onWord !== undefined;
+      return {
+        ok: false,
+        refusal: {
+          failureMode: 'forbidden',
+          message: sent
+            ? `${name} is agent-on-word: onWord is not valid (quote at least ${ON_WORD_MIN_WORDS} words of David's own, channel, turn).`
+            : `${name} is agent-on-word: ${principal} may call it only with onWord (David's own words that asked for it).`,
+          details: details(sent ? 'invalid' : 'missing'),
+        },
+      };
+    }
+    return { ok: true, kind, permission, onWord };
+  }
+  return { ok: true, kind, permission };
 }
 
 /** The fields an input object requires (each one missing can become a picker, or a `missing` refusal). */
@@ -217,8 +356,13 @@ export const CapabilityMeta = z.object({
   expectedDuration: ExpectedDuration,
   failureModes: z.array(z.string()),
   principals: z.array(PrincipalKind),
-  /** `true`, `false`, or the note saying which inputs are human-only. */
-  humanOnly: z.union([z.boolean(), z.object({ when: z.string() })]),
+  /** `true`, `false`, or the note saying which inputs are human-only (`state` says if they are agent-on-word instead). */
+  humanOnly: z.union([
+    z.boolean(),
+    z.object({ when: z.string(), state: PermissionState.optional() }),
+  ]),
+  /** The three states: human · agent · agent-on-word, or `by-input` when it depends on the fields sent. */
+  permission: z.union([PermissionState, z.literal('by-input')]),
   required: z.array(z.string()),
   dataFiles: z.array(CapabilityDataFile).optional(),
   events: z.array(CapabilityEvent).optional(),
@@ -245,7 +389,17 @@ export function describeCapabilities(set: Record<string, CapabilityContract>): C
         expectedDuration: c.expectedDuration,
         failureModes: [...c.failureModes],
         principals: [...c.principals],
-        humanOnly: typeof c.humanOnly === 'boolean' ? c.humanOnly : { when: c.humanOnly.note },
+        // An agent-on-word verb is not human-only: agents are not refused, they are asked for the quote.
+        humanOnly:
+          typeof c.humanOnly === 'boolean'
+            ? c.humanOnly
+            : c.humanOnly === 'agent-on-word'
+              ? false
+              : {
+                  when: c.humanOnly.note,
+                  ...(c.humanOnly.state ? { state: c.humanOnly.state } : {}),
+                },
+        permission: permissionSummary(c),
         required: requiredFields(c),
         ...(c.dataFiles && c.dataFiles.length > 0
           ? { dataFiles: c.dataFiles.map((d) => ({ ...d })) }

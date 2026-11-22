@@ -1,6 +1,12 @@
 import { z } from 'zod';
-import type { CapabilityMeta} from './capability.js';
-import { CapabilityDataFile, CapabilityEvent, describeCapabilities, type CapabilityContract } from './capability.js';
+import type { CapabilityMeta } from './capability.js';
+import {
+  CapabilityDataFile,
+  CapabilityEvent,
+  PermissionState,
+  describeCapabilities,
+  type CapabilityContract,
+} from './capability.js';
 
 /**
  * "Describe yourself" (RPC Map milestone 1): the ONE document every Fli app can answer with — who it is, what it is for,
@@ -42,7 +48,12 @@ export const DescribedCommand = z.object({
   summary: z.string(),
   access: CommandAccess,
   /** `true`, `false`, or the note saying which inputs only a person may send. */
-  humanOnly: z.union([z.boolean(), z.object({ when: z.string() })]),
+  humanOnly: z.union([
+    z.boolean(),
+    z.object({ when: z.string(), state: PermissionState.optional() }),
+  ]),
+  /** human · agent · agent-on-word, or by-input. Absent in a document from before v0.45: read it as the boolean. */
+  permission: z.union([PermissionState, z.literal('by-input')]).optional(),
   kind: z.string(),
   sideEffects: z.string(),
   inputs: z.array(CommandInput),
@@ -143,6 +154,8 @@ export const DescribeDocument = z.object({
     write: z.number().int(),
     longJob: z.number().int(),
     humanOnly: z.number().int(),
+    /** Verbs (or inputs) an agent may call only with David's word. Absent before v0.45. */
+    agentOnWord: z.number().int().optional(),
     /** Only when telemetry is on. */
     used: z.number().int().optional(),
     unused: z.number().int().optional(),
@@ -256,6 +269,7 @@ export function commandOf(
     summary: meta.description,
     access: accessOf(contract),
     humanOnly: meta.humanOnly,
+    permission: meta.permission,
     kind: meta.kind,
     sideEffects: meta.sideEffects,
     inputs: inputsOf(meta.input),
@@ -365,7 +379,16 @@ export function describeApp(options: DescribeAppOptions): DescribeDocument {
       read: all.filter((c) => c.access === 'read').length,
       write: all.filter((c) => c.access === 'write').length,
       longJob: all.filter((c) => c.access === 'long-job').length,
-      humanOnly: all.filter((c) => c.humanOnly !== false).length,
+      humanOnly: all.filter(
+        (c) =>
+          c.humanOnly === true ||
+          (typeof c.humanOnly === 'object' && c.humanOnly.state !== 'agent-on-word'),
+      ).length,
+      agentOnWord: all.filter(
+        (c) =>
+          c.permission === 'agent-on-word' ||
+          (typeof c.humanOnly === 'object' && c.humanOnly.state === 'agent-on-word'),
+      ).length,
       ...(used !== undefined ? { used, unused: all.length - used } : {}),
     },
     ...(options.usage ? { usageSince: options.usageSince ?? null } : {}),

@@ -193,6 +193,7 @@ describe('authorize — the ★ fence', () => {
       principal: 'agent:claude',
       allowed: ['human'],
       humanOnly: true,
+      permission: 'human',
     });
     expect(authorize('project.empty-trash', SET['project.empty-trash'], 'cli').ok).toBe(false);
     expect(authorize('project.empty-trash', SET['project.empty-trash'], 'human:ui').ok).toBe(true);

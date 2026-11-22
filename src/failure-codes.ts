@@ -142,6 +142,10 @@ export const ForbiddenDetails = z.object({
   principal: z.string(),
   allowed: z.array(z.enum(['human', 'agent', 'cli'])),
   humanOnly: z.boolean(),
+  /** human · agent · agent-on-word: which of the three states this call is in. */
+  permission: z.enum(['human', 'agent', 'agent-on-word']).optional(),
+  /** On an agent-on-word call: `missing` (no onWord) or `invalid` (a quote too short, a bad channel…). */
+  onWord: z.enum(['missing', 'invalid']).optional(),
 });
 export type ForbiddenDetails = z.infer<typeof ForbiddenDetails>;
 

@@ -2,6 +2,31 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.45.0 — 2026-11-22
+
+A third permission state: `agent-on-word` (David, 22 Nov 2026: "unlock the angle and outline so that agents can do it but only on my spoken word").
+
+### Added
+
+- `PermissionState` = `human` (refused for agents; the old `humanOnly: true`), `agent` (open; the old `false`) and
+  `agent-on-word` (an agent may call it only carrying David's instruction). `humanOnly` now also accepts
+  `'agent-on-word'`, and the per-input object takes `state: 'agent-on-word'` (default `human`). `true`/`false` read
+  exactly as before (migrated on read).
+- `OnWord` (`quote`: David's own words, at least 3; `channel`: `phone` or `<kind>:<name>`; `turn`: a reference to
+  the conversation turn), `onWordInput` to spread into a verb's input, `onWordOf(input)`, `OnWordStamp` and
+  `onWordStamp(principal, onWord)` for the history entry (`by`, `onWordOf: 'david'`, quote, channel, turn, `at`).
+- `permissionOf(contract, input?)` and `permissionSummary(contract)`. `authorize` refuses an agent or CLI on an
+  agent-on-word call without a valid `onWord` (`forbidden`, `details.onWord: 'missing' | 'invalid'`) and returns the
+  validated `onWord` (and `permission`) when it passes. A person at the screen needs none.
+- `describe`, OpenRPC (`x-permission`, an `agent-on-word` tag) and the map page carry the state per verb and per
+  input (`permission`, `humanOnly.state`, `totals.agentOnWord`), with a third glyph (☆) beside ★.
+
+### Honest limit
+
+The door cannot hear David. `agent-on-word` is an audited promise, not proof: an agent that invents a quote passes.
+It makes the claim explicit, quoted, attributable and undoable. `agent-confirm` (stage, then David taps accept) is the
+stronger variant and is not built.
+
 ## v0.44.0 — 2026-11-21
 
 ### Fixed

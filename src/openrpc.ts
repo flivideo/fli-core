@@ -114,7 +114,11 @@ export function toOpenRpc(options: OpenRpcOptions): OpenRpcDocument {
     return {
       name: meta.name,
       summary: meta.description,
-      tags: [{ name: meta.family }, ...(meta.humanOnly === true ? [{ name: 'human-only' }] : [])],
+      tags: [
+        { name: meta.family },
+        ...(meta.humanOnly === true ? [{ name: 'human-only' }] : []),
+        ...(meta.permission === 'agent-on-word' ? [{ name: 'agent-on-word' }] : []),
+      ],
       paramStructure: 'by-name',
       params: paramsOf(meta),
       result: { ...ENVELOPE, schema: { ...ENVELOPE.schema, 'x-value': meta.output } },
@@ -133,6 +137,7 @@ export function toOpenRpc(options: OpenRpcOptions): OpenRpcDocument {
       'x-family': meta.family,
       'x-principals': meta.principals,
       'x-human-only': meta.humanOnly,
+      'x-permission': meta.permission,
       'x-side-effects': meta.sideEffects,
       'x-idempotent': meta.idempotent,
       'x-confirmation-required': meta.confirmationRequired,

@@ -188,7 +188,11 @@ a { color:var(--link); }
     s.appendChild(dot);
     s.appendChild(el('span', 'cname', c.name));
     s.appendChild(el('span', 'csum', c.summary));
-    if (c.humanOnly !== false) {
+    if (c.permission === 'agent-on-word' || (c.humanOnly && c.humanOnly.state === 'agent-on-word')) {
+      var word = el('span', 'tag star', '\\u2606 on David\\u2019s word');
+      word.title = c.permission === 'agent-on-word' ? 'An agent may call this only with David\\u2019s own words (onWord).' : 'An agent may send this only with David\\u2019s own words (onWord): ' + c.humanOnly.when;
+      s.appendChild(word);
+    } else if (c.humanOnly !== false) {
       var star = el('span', 'tag star', '\\u2605 person only');
       star.title = c.humanOnly === true ? 'Only a person may call this.' : 'Only a person may send: ' + c.humanOnly.when;
       s.appendChild(star);
@@ -275,6 +279,7 @@ a { color:var(--link); }
     tt.appendChild(chip('parts', t.parts)); tt.appendChild(chip('commands', t.commands));
     tt.appendChild(chip('read', t.read)); tt.appendChild(chip('write', t.write)); tt.appendChild(chip('long jobs', t.longJob));
     tt.appendChild(chip('person-only', t.humanOnly));
+    if (t.agentOnWord) tt.appendChild(chip('on David\\u2019s word', t.agentOnWord));
     if (t.used !== undefined) { tt.appendChild(chip('used', t.used)); tt.appendChild(chip('unused', t.unused)); }
     $('since').textContent = doc.usageSince ? 'counting since ' + doc.usageSince.slice(0, 10) : '';
     var main = $('map'); var partOpen = {};
