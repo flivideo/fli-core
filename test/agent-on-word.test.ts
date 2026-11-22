@@ -66,6 +66,13 @@ describe('agent-on-word', () => {
     }
   });
 
+  it('lets the whole-verb fence (no input yet) pass; the onWord is read once the input is parsed', () => {
+    expect(authorize('story.angle.set', onWordVerb, 'agent:zoe')).toMatchObject({
+      ok: true,
+      permission: 'agent-on-word',
+    });
+  });
+
   it('accepts an agent with a valid onWord and hands it back', () => {
     const a = authorize('story.angle.set', onWordVerb, 'agent:zoe', { angle: 'x', onWord: good });
     expect(a).toMatchObject({ ok: true, kind: 'agent', permission: 'agent-on-word', onWord: good });

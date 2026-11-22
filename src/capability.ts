@@ -311,7 +311,8 @@ export function authorize(
       },
     };
   }
-  if (permission === 'agent-on-word' && kind !== 'human') {
+  // The whole-verb fence runs before the input is parsed (no input): there is no onWord to read yet, so it waits.
+  if (permission === 'agent-on-word' && kind !== 'human' && input !== undefined) {
     const onWord = onWordOf(input);
     if (!onWord) {
       const sent =
