@@ -74,6 +74,27 @@ export const ColourFrameMeasure = z.strictObject({
 });
 export type ColourFrameMeasure = z.infer<typeof ColourFrameMeasure>;
 
+export const ClippedShare = z.strictObject({
+  pct: z.number(),
+  ungradedPct: z.number(),
+  /** What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`. */
+  against: z.enum(['reference', 'ungraded']),
+  baselinePct: z.number(),
+  risePoints: z.number(),
+});
+export type ClippedShare = z.infer<typeof ClippedShare>;
+
+/** The clipped block of a report: against the reference's share when there is one, else against the clip ungraded. */
+export function clippedShare(
+  pct: number,
+  ungradedPct: number,
+  referencePct: number | null,
+): ClippedShare {
+  const against = referencePct === null ? 'ungraded' : 'reference';
+  const baselinePct = referencePct ?? ungradedPct;
+  return { pct, ungradedPct, against, baselinePct, risePoints: pct - baselinePct };
+}
+
 export const ColourMeasureReport = z.strictObject({
   version: z.literal(1),
   kind: z.literal('colour-measure'),
@@ -98,7 +119,12 @@ export const ColourMeasureReport = z.strictObject({
     background: ColourRegionValue.nullable(),
     neutral: ColourRegionValue.nullable(),
   }),
-  clipped: z.strictObject({ pct: z.number(), ungradedPct: z.number(), risePoints: z.number() }),
+  /**
+   * Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when
+   * there is a reference, else against the same clip ungraded: a lifted copy that restores the reference's highlights is
+   * not a failure.
+   */
+  clipped: ClippedShare,
   luma: z.strictObject({ p1: z.number(), p50: z.number(), p99: z.number() }),
   items: z.array(ColourItem),
   /** pass: every item passed. fail: one failed. not-measured: none failed but something was not measured. */

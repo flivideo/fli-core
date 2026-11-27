@@ -6,6 +6,7 @@ import { proposeColour } from '../src/colour/loop.js';
 import { IDENTITY_GRADE, type ColourRecipe, type TechnicalGrade } from '../src/colour/recipe.js';
 import {
   ColourMeasureReport,
+  clippedShare,
   judgeColour,
   regionValue,
   type ColourValues,
@@ -79,7 +80,13 @@ function measure(o: Make = {}): ColourMeasureReport {
       },
     ],
     values,
-    clipped: { pct: 0, ungradedPct: 0, risePoints: o.rise ?? 0 },
+    clipped: {
+      pct: 0,
+      ungradedPct: 0,
+      against: 'ungraded',
+      baselinePct: 0,
+      risePoints: o.rise ?? 0,
+    },
     luma: { p1: 0, p50: 50, p99: 90 },
     flags: [],
     ...judged,
@@ -226,5 +233,23 @@ describe('the loop', () => {
     const report = measure({ reference, face: false, without: ['background'] });
     const blank = { ...report, items: [{ ...report.items[0]!, status: 'fail' as const }] };
     expect(proposeColour({ report: blank, reference: null }).reason).toMatch(/nothing to measure/);
+  });
+});
+
+describe('the clipped limit', () => {
+  it("is measured from the reference's clipped share when there is one, else from the clip ungraded", () => {
+    // A dark copy (0.5 % clipped) lifted to the reference's 3.3 %: restoring highlights is not a rise.
+    expect(clippedShare(3.4, 0.5, 3.3)).toEqual({
+      pct: 3.4,
+      ungradedPct: 0.5,
+      against: 'reference',
+      baselinePct: 3.3,
+      risePoints: expect.closeTo(0.1, 10) as number,
+    });
+    // Lifted past the reference: still a rise.
+    expect(clippedShare(5, 0.5, 3.3).risePoints).toBeCloseTo(1.7, 10);
+    // No reference: as before, against the same clip ungraded.
+    expect(clippedShare(3.4, 0.5, null)).toMatchObject({ against: 'ungraded', baselinePct: 0.5 });
+    expect(clippedShare(3.4, 0.5, null).risePoints).toBeCloseTo(2.9, 10);
   });
 });

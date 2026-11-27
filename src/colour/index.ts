@@ -65,6 +65,7 @@ export {
 } from './regions.js';
 export {
   COLOUR_LIMITS,
+  ClippedShare,
   ColourFrameMeasure,
   ColourItem,
   ColourMeasureReport,
@@ -72,6 +73,7 @@ export {
   ColourRegionSource,
   ColourRegionValue,
   ColourVerdict,
+  clippedShare,
   judgeColour,
   regionValue,
   type ColourValues,
