@@ -2,6 +2,22 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.46.0 — 2026-11-27
+
+Colour measure-and-fix, shared part (`src/colour/`, browser-safe, both entries).
+
+### Added
+
+- Spaces: RGB ↔ XYZ ↔ CIELAB under one measuring convention (converted BT.709 picture, BT.1886 display light, D65) and
+  CIEDE2000, tested against the 34 pairs of Sharma, Wu & Dalal.
+- The technical grade: exposure and white balance on linear light (`gradeOperator`), Bradford or von Kries from a stored
+  source white, with clamps (±1 stop, gains 0.8–1.25).
+- `ColourRecipe` v1 (`proposed` | `approved`, and `approved` must say who, when and on which sheet). `match` and `look`
+  are reserved and must be null.
+- Region maths (masks, median Lab, percentiles, clipping, skin colour range, background patch choice),
+  `ColourMeasureReport` v1, `judgeColour` against `COLOUR_LIMITS` (starting values, uncalibrated) and the loop
+  (`proposeColour`, `STOP_RULE`). Something expected and not measured never passes.
+
 ## v0.45.0 — 2026-11-22
 
 A third permission state: `agent-on-word` (David, 22 Nov 2026: "unlock the angle and outline so that agents can do it but only on my spoken word").

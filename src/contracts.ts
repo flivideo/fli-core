@@ -234,3 +234,6 @@ export {
   type ParsedGuide,
   type ParseGuideOptions,
 } from './guide-doc.js';
+
+// Colour measure-and-fix (browser-safe).
+export * from './colour/index.js';
