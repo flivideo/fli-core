@@ -181,6 +181,15 @@ describe('the loop', () => {
     expect(next.reason).toMatch(/started failing \(clipped\)/);
     expect(next.recipe.technical).toEqual(first.recipe.rounds[0]!.technical);
   });
+  it('stays stopped when the stopped recipe is measured again', () => {
+    const { next } = run({ reference, damage: [0.2, 0.2, 0.2] });
+    const report = measure({ reference, damage: [0.2, 0.2, 0.2], recipe: next.recipe });
+    const again = proposeColour({ report, reference });
+    expect(again.decision).toBe('needs-person');
+    expect(again.reason).toMatch(/had stopped: the correction reaches/);
+    const third = proposeColour({ report: { ...report, recipe: again.recipe }, reference });
+    expect(third.reason).toBe(again.reason);
+  });
   it('stops after four rounds', () => {
     const report = measure({ reference, damage });
     const round = (n: number) => ({

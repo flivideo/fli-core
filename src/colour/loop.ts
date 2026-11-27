@@ -186,6 +186,16 @@ export function proposeColour(options: ProposeColourOptions): ColourProposal {
   });
 
   if (report.verdict === 'pass') return answer('pass', 'every item is inside its limit', current);
+  // A stop stays a stop: measuring the same recipe again does not restart the loop.
+  if (report.recipe?.decision === 'needs-person') {
+    return answer(
+      'needs-person',
+      report.recipe.reason?.startsWith('the loop had stopped')
+        ? report.recipe.reason
+        : `the loop had stopped: ${report.recipe.reason ?? 'a person is needed'}`,
+      current,
+    );
+  }
   if (previous) {
     const broke = report.items.filter(
       (i) => i.status !== 'pass' && previous.passing.includes(i.id),
