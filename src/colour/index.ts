@@ -1,4 +1,4 @@
-/** Colour measure-and-fix: shared maths and the recipe and report schemas. Pure; browser-safe. */
+/** Colour measure-and-fix (shared maths, recipe and report schemas) and the colour fallback. Pure; browser-safe. */
 export {
   BT1886_GAMMA,
   ColourPrimaries,
@@ -88,3 +88,26 @@ export {
   type ColourProposal,
   type ProposeColourOptions,
 } from './loop.js';
+export {
+  COLOUR_CHECK_FAILED,
+  COLOUR_FALLBACK,
+  COLOUR_METHOD,
+  SDR709_ENCODE_ARGS,
+  SDR709_FROM_RGB_FILTER,
+  SDR709_TAG_FILTER,
+  checkColourOutput,
+  colourChains,
+  colourFallbackWarning,
+  colourLut,
+  colourProbeArgs,
+  colourTintFilter,
+  convertToSdr709,
+  describeColourStream,
+  parseColourProbe,
+  type ColourChains,
+  type ColourCheck,
+  type ColourLut,
+  type ColourOutputKind,
+  type FallbackSourceColour,
+  type ProbedColourStream,
+} from './fallback.js';

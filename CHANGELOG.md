@@ -2,6 +2,27 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.47.0 — 2026-11-28
+
+One colour fallback for FliStudio, FliCut, FliEdit and FliCast: the chain each app carried a copy of, used when
+FliTools cannot be asked.
+
+### Added
+
+- Both entries (pure, browser-safe, `src/colour/fallback.ts`): `describeColourStream`, `colourLut`, `colourChains`,
+  `checkColourOutput`, `convertToSdr709`, `colourTintFilter`, `colourProbeArgs`, `parseColourProbe`,
+  `colourFallbackWarning`, `COLOUR_FALLBACK`, `COLOUR_CHECK_FAILED`, `COLOUR_METHOD`, `SDR709_TAG_FILTER`,
+  `SDR709_FROM_RGB_FILTER`, `SDR709_ENCODE_ARGS`.
+- Main entry only (`src/colour-probe.ts`): `writeColourPlan` (writes the LUT), `probeColourStream`,
+  `probeSourceColour`, `verifyColourFile`, each reading through the app's own ffprobe (`ColourProbeRunner`).
+
+### The same as the copies, except
+
+- An RGB still (a PNG, `color_space: gbr`) passes the check when it says BT.709 transfer and primaries, and fails
+  otherwise. That is FliEdit's and FliCast's rule (and FliTools'); FliStudio's and FliCut's copies refused every RGB
+  still.
+- `colourChains` throws when a source needs a LUT and is given no path.
+
 ## v0.46.0 — 2026-11-27
 
 Colour measure-and-fix, shared part (`src/colour/`, browser-safe, both entries).

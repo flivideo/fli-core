@@ -775,3 +775,10 @@ export {
 
 // Colour measure-and-fix (browser-safe).
 export * from './colour/index.js';
+export {
+  probeColourStream,
+  probeSourceColour,
+  verifyColourFile,
+  writeColourPlan,
+  type ColourProbeRunner,
+} from './colour-probe.js';

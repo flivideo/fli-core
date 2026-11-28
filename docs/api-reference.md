@@ -292,6 +292,23 @@ the real `a video-projects folder`, `~/.config/appydave` or `~/.fli`.
 
 MIT
 
+## Colour fallback (v0.47.0)
+
+FliTools owns the colour rule (`video.colourplan`, `video.verify`). This is what an app runs when FliTools cannot be
+asked: everything made is SDR BT.709 and tagged so. The app carries a `colour-fallback` warning and gates the output
+(`colour-check-failed`).
+
+| Export | What it does |
+| --- | --- |
+| `describeColourStream(stream)` | ffprobe's stream → `{ kind: hlg\|pq\|wide\|sdr, matrix, transfer, primaries, range, pixFmt }`, missing tags filled as players fill them |
+| `writeColourPlan(source, dir)` (main entry) | `{ toVideo, toRgb }` filter chains; writes the `.cube` into `dir` when one is needed |
+| `colourLut(source)`, `colourChains(source, lutPath)` | The same, pure: the table's file name and text, and the chains for a written table |
+| `checkColourOutput(source, stream, name, video\|still)` | `{ ok, mismatches }` for a probed output |
+| `probeColourStream`, `probeSourceColour`, `verifyColourFile` (main entry) | Take a `ColourProbeRunner` `(args) => Promise<{ code, stdout }>`: the app's own ffprobe |
+| `colourFallbackWarning(app, why)`, `COLOUR_FALLBACK`, `COLOUR_CHECK_FAILED` | The warning sentence, its prefix and the refusal code |
+| `SDR709_TAG_FILTER`, `SDR709_FROM_RGB_FILTER`, `SDR709_ENCODE_ARGS`, `colourTintFilter(hex, opacity)` | Tagging, sRGB pictures into video, the encoder's flags, a BT.709 tint |
+| `colourProbeArgs`, `parseColourProbe`, `convertToSdr709`, `COLOUR_METHOD` | The pieces: probe arguments and answer, one LUT point, the method's version (for cache keys) |
+
 ## YouTube mirror (read side)
 
 A local copy of a brand's channel, playlists with members and public videos, at `<mirrorRoot>/<brandKey>/` (`channel.json`,
