@@ -7,7 +7,10 @@ import { ColourPrimaries, chromaOf, deltaE00, hueDifference, hueOf, type Triple 
 import { ColourProfile, ColourRecipe } from './recipe.js';
 import { ColourRect, FrameStats, median } from './regions.js';
 
-/** Pass limits: starting values, not yet calibrated on footage. */
+/**
+ * Pass limits. Starting values, not calibrated on footage, except `steadySpread`: measured on AppyDave recordings,
+ * 29 Nov 2026 (FliTools docs/colour-measure.md, "The steadiness limit").
+ */
 export const COLOUR_LIMITS = {
   backgroundDeltaE: 2,
   skinDeltaE: 3,
@@ -16,8 +19,11 @@ export const COLOUR_LIMITS = {
   neutralDeltaE: 2,
   neutralChroma: 2,
   clippedRisePoints: 0.5,
-  /** Frames of one clip should agree this closely before its numbers are trusted. */
-  steadySpread: 1,
+  /**
+   * Frames of one clip should agree this closely (largest ΔE00 between any two) before its numbers are trusted; over it
+   * is a flag, not a failure. `neutral` has no footage evidence and keeps the lab-chart value.
+   */
+  steadySpread: { skin: 5, background: 4, neutral: 1 },
 } as const;
 
 export const ColourRegionName = z.enum(['skin', 'background', 'neutral']);
