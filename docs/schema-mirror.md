@@ -3,13 +3,13 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `da1fd5f8c4bc` · **generated** 2026-11-29T02:09:00+00:00
+- **commit** `137d8aa8ef61` · **generated** 2026-11-29T02:21:19+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 53 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
 | shapes | declared sets | derived sets | gaps | declared but not read | findings |
 |---|---|---|---|---|---|
-| 477 | 144 | 9 | 11 | 73 | 9 |
+| 479 | 144 | 10 | 11 | 73 | 10 |
 
 > **Read the gaps, the census and the never-read list before trusting the shape.** Derived sets have no declaring symbol and will drift silently. Gaps are things this mirror could not reach — they are not absences in the code.
 
@@ -17,7 +17,7 @@
 
 Top-level entries by file, with the line each is declared on. Search the page for the name.
 
-- `src/announce.ts` — `AnnounceOptions` :13
+- `src/announce.ts` — `AnnounceOptions` :15
 - `src/api-page.ts` — `ApiPageOptions` :16
 - `src/app-file.ts` — `AppName` :15 · `AppSubject` :19 · `AppFile` :26
 - `src/brand-folders.ts` — `BrandSettingsFolder` :19 · `BrandPackCandidate` :61
@@ -54,13 +54,13 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/map-page.ts` — `MapPageOptions` :14
 - `src/note-record.ts` — `NoteKind` (set) :30 · `NoteChannel` (set) :34 · `NoteStatus` (set) :38 · `LifeState` (set) :45 · `NoteScope` (set) :49 · `Name` :52 · `NoteTarget` :58 · `NoteWhere` :88 · `NoteProducer` :98 · `NoteLinks` :106 · `NoteForm` (set) :129 · `NoteExcerpt` :133 · `NoteRecord` :147 · `NoteInput` :194 · `ChangeInput` :211 · `SettleInput` :234 · `ResolveAskInput` :270 · `SnapshotOptions` :318 · `ChangeSnapshot` :325 · `NoteState` :411 · `NoteRefusal` (set) :484 · `NoteFilter` :488
 - `src/notes.ts` — `AddNoteResult` :44 · `AddNoteOptions` :57 · `NoteLineProblem` :292 · `NotesRead` :295 · `ScannedNote` :356 · `NotesScan` :365 · `ScanNotesOptions` :376
-- `src/observer.ts` — `ObserverOptions` :16 · `CallObserver` :27
+- `src/observer.ts` — `ObserverOptions` :18 · `CallObserver` :29
 - `src/open-args.ts` — `OpenContext` :11 · `OpenArgs` :27 · `OpenArgName` (set) :36 · `RawOpenArgs` :40 · `ParseOpenArgsOptions` :53 · `ParsedOpenArgs` :58
 - `src/open-context.ts` — `OpenContextResult` :16 · `ResolveOpenContextOptions` :33
 - `src/openrpc.ts` — `OpenRpcServer` :19 · `OpenRpcDocument` :30 · `OpenRpcOptions` :53 · `JsonRpcRequest` :182 · `CallAnswer` :191 · `JsonRpcOptions` :193
 - `src/project-folder.ts` — `ProjectCode` :5 · `KebabSlug` :11 · `ProjectFolder` :15
 - `src/publish.ts` — `PublishPiece` (set) :44 · `PublishState` (set) :64 · `PUBLISH_RULES` (set) :78 · `EditApp` (set) :91 · `Iso` :94 · `PublishExport` :97 · `PublishEdit` :122 · `PublishLaunch` :126 · `PublishFacts` :138 · `PublishRow` :149 · `PublishReadiness` :170 · `LIVE` (set) :216 · `PUBLISH_PLATFORMS` (set) :702 · `PublishedVideo` :705
-- `src/publisher.ts` — `PublisherOptions` :23 · `PublisherStats` :41 · `Publisher` :50 · `Outcome` (set) :83 · `NOT_THERE` (set) :86
+- `src/publisher.ts` — `PublisherOptions` :23 · `PublisherStats` :43 · `Publisher` :52 · `LOOPBACK_HOSTS` (set) :62 · `Outcome` (set) :96 · `NOT_THERE` (set) :99
 - `src/recipe-paths.ts` — `RecipePathProblem` (set) :15 · `RecipePathWarning` :18 · `SKIP` (set) :77
 - `src/recording-sets.ts` — `SetRole` (set) :28 · `SetId` :31 · `SetEntry` :36 · `SetsFile` :44 · `ProjectSet` :47 · `MediaLocation` :227
 - `src/recording.ts` — `RecordingTag` :14 · `Recording` :18
@@ -72,7 +72,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/serve.ts` — `ServeCaller` :100
 - `src/stamp.ts` — `Stamp` :9
 - `src/tell.ts` — `Name` :22 · `TellOpen` :25 · `TellPosition` :33 · `TellMoment` :40 · `TellSaid` :54 · `TellTo` :61 · `TellMessage` :68 · `TellOutcome` (set) :100 · `TellDelivery` :103 · `TellNoteOptions` :112 · `TellLineOptions` :164
-- `src/testing.ts` — `EventRecorder` :19 · `KitOptions` :33 · `KitReport` :42 · `TroubleMode` (set) :163 · `TroubledService` :165 · `TroubleOptions` :184
+- `src/testing.ts` — `EventRecorder` :21 · `KitOptions` :35 · `KitReport` :47 · `DoorOptions` :115 · `DoorReport` :128 · `TroubleMode` (set) :217 · `TroubledService` :219 · `TroubleOptions` :238
 - `src/transport.ts` — `ShuttleState` :15 · `JklKey` (set) :27 · `ShuttleAction` (set) :45 · `SpeedWindow` :78
 - `src/ui/SpeedControl.tsx` — `SpeedControlProps` :12
 - `src/ui/remembered-speed.ts` — `RememberedSpeedOptions` :6 · `RememberedSpeed` :13
@@ -102,10 +102,10 @@ These constructs are outside what this extractor reads **on every run, in every 
 
 ## Coverage census
 
-**737** top-level declarations counted = **638** mirrored + **26** listed as gaps + **73** declared but not read.
+**739** top-level declarations counted = **640** mirrored + **26** listed as gaps + **73** declared but not read.
 
 Counted: every top-level interface, enum, class and type alias (exported or not) and every exported constant, in the files in scope.
-Not counted, as not schema-bearing: 18 functions, 5 function types, 74 literal constants.
+Not counted, as not schema-bearing: 18 functions, 5 function types, 77 literal constants.
 
 | file | declared | mirrored | gaps | not read |
 |---|---|---|---|---|
@@ -1360,15 +1360,15 @@ The apps with an edit document (`fli.<cut|edit|cast>.<video>.json`): FliCut writ
 | `skool` | `src/publish.ts:702` |
 | `other` | `src/publish.ts:702` |
 
-### `src/publisher.Outcome` — `src/publisher.ts:83`
+### `src/publisher.Outcome` — `src/publisher.ts:96`
 
 *literal union type alias `Outcome` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `sent` | `src/publisher.ts:83` |
-| `refused` | `src/publisher.ts:83` |
-| `unreachable` | `src/publisher.ts:83` |
+| `sent` | `src/publisher.ts:96` |
+| `refused` | `src/publisher.ts:96` |
+| `unreachable` | `src/publisher.ts:96` |
 
 ### `src/recipe-paths.RecipePathProblem` — `src/recipe-paths.ts:15`
 
@@ -1600,15 +1600,15 @@ How candidates of a kind are chosen: `one` — at most one `chosen` per video; `
 | `note` | `src/tell.ts:114` |
 | `ask` | `src/tell.ts:114` |
 
-### `src/testing.TroubleMode` — `src/testing.ts:163`
+### `src/testing.TroubleMode` — `src/testing.ts:217`
 
 *literal union type alias `TroubleMode` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `down` | `src/testing.ts:163` |
-| `slow` | `src/testing.ts:163` |
-| `error` | `src/testing.ts:163` |
+| `down` | `src/testing.ts:217` |
+| `slow` | `src/testing.ts:217` |
+| `error` | `src/testing.ts:217` |
 
 ### `src/transport.JklKey` — `src/transport.ts:27`
 
@@ -1916,17 +1916,29 @@ Each set below was read out of the real authority — control flow, membership t
 
 > **REFACTOR (minor): `LIVE` at src/publish.ts:216 names the set but does not type it. A z.enum or `as const` + `typeof LIVE[number]` would make a wrong value a static error rather than a runtime miss.**
 
-### `src/publisher.NOT_THERE` — `src/publisher.ts:86`
+### `src/publisher.LOOPBACK_HOSTS` — `src/publisher.ts:62`
+
+*module constant `LOOPBACK_HOSTS` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it*
+
+| value | read from |
+|---|---|
+| `127.0.0.1` | `src/publisher.ts:62` |
+| `[::1]` | `src/publisher.ts:62` |
+| `localhost` | `src/publisher.ts:62` |
+
+> **REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:62 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.**
+
+### `src/publisher.NOT_THERE` — `src/publisher.ts:99`
 
 *module constant `NOT_THERE` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it*
 
 | value | read from |
 |---|---|
-| `404` | `src/publisher.ts:86` |
-| `408` | `src/publisher.ts:86` |
-| `429` | `src/publisher.ts:86` |
+| `404` | `src/publisher.ts:99` |
+| `408` | `src/publisher.ts:99` |
+| `429` | `src/publisher.ts:99` |
 
-> **REFACTOR (minor): `NOT_THERE` at src/publisher.ts:86 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.**
+> **REFACTOR (minor): `NOT_THERE` at src/publisher.ts:99 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.**
 
 ### `src/recipe-paths.SKIP` — `src/recipe-paths.ts:77`
 
@@ -1957,13 +1969,16 @@ Each set below was read out of the real authority — control flow, membership t
 
 ## Shapes
 
-### `src/announce.AnnounceOptions` — interface — `src/announce.ts:13-18`
+### `src/announce.AnnounceOptions` — interface — `src/announce.ts:15-26`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `url` | `?: string` | — | `src/announce.ts:15` | Tool Trail's base address. Default `FLI_TOOLTRAIL_URL`, else port 7186 on this Mac. |
-| `timeoutMs` | `?: number` | — | `src/announce.ts:16` |  |
-| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/announce.ts:17` |  |
+| `url` | `?: string` | — | `src/announce.ts:17` | Tool Trail's base address. Default `FLI_TOOLTRAIL_URL`, else port 7186 on this Mac. |
+| `allowRemote` | `?: boolean` | — | `src/announce.ts:19` | Accept an address that is not on this Mac. For tests only. |
+| `timeoutMs` | `?: number` | — | `src/announce.ts:20` |  |
+| `intervalMs` | `?: number` | — | `src/announce.ts:22` | Time between repeats. Default 60 s; 0 announces once. |
+| `signal` | `?: AbortSignal → AbortSignal (@types/node)` | — | `src/announce.ts:24` | Abort it when the door closes: the repeats stop. |
+| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/announce.ts:25` |  |
 
 ### `src/api-page.ApiPageOptions` — interface — `src/api-page.ts:16-55`
 
@@ -4814,22 +4829,22 @@ Which records to answer with. Every field is optional and they all have to match
 |---|---|---|---|---|
 | `maxDepth` | `?: number` | — | `src/notes.ts:378` | How many folder levels below each root to look (default 4: estate → brand → archived → bucket → project). |
 
-### `src/observer.ObserverOptions` — interface — `src/observer.ts:16-25`
+### `src/observer.ObserverOptions` — interface — `src/observer.ts:18-27`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `owner` | `string \| ((tool: string) => string)` | — | `src/observer.ts:18` | The app's id in Tool Trail (`flicut`), or, per verb, the owner of it (a FliStudio extension's key). |
-| `manifest` | `ObserverManifest → src/manifest-index.ObserverManifest` | — | `src/observer.ts:19` |  |
-| `publish` | `?: (event: ToolEvent) => void → src/event-schema.ToolEvent` | — | `src/observer.ts:21` | Where events go. Default: the process's shared publisher, to this Mac's event service. |
-| `aliases` | `?: Readonly<Record<string, string>>` | — | `src/observer.ts:23` | Old name → the manifest's name, for an app that still answers old names. |
-| `now` | `?: () => Date` | — | `src/observer.ts:24` |  |
+| `owner` | `string \| ((tool: string) => string)` | — | `src/observer.ts:20` | The app's id in Tool Trail (`flicut`), or, per verb, the owner of it (a FliStudio extension's key). |
+| `manifest` | `ObserverManifest → src/manifest-index.ObserverManifest` | — | `src/observer.ts:21` |  |
+| `publish` | `?: (event: ToolEvent) => void → src/event-schema.ToolEvent` | — | `src/observer.ts:23` | Where events go. Default: the process's shared publisher, to this Mac's event service. |
+| `aliases` | `?: Readonly<Record<string, string>>` | — | `src/observer.ts:25` | Old name → the manifest's name, for an app that still answers old names. |
+| `now` | `?: () => Date` | — | `src/observer.ts:26` |  |
 
-### `src/observer.CallObserver` — type — `src/observer.ts:27-40`
+### `src/observer.CallObserver` — type — `src/observer.ts:29-42`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `called` | `(name: string, input: unknown, principal: string, ids?: ToolEventIds): ToolEventIds & { trace: string }` | — | `src/observer.ts:32` | Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not |
-| `flush` | `(ms?: number): Promise<boolean>` | — | `src/observer.ts:39` | Before a short-lived process exits: send what the shared publisher holds (≤ 500 ms). |
+| `called` | `(name: string, input: unknown, principal: string, ids?: ToolEventIds): ToolEventIds & { trace: string }` | — | `src/observer.ts:34` | Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not |
+| `flush` | `(ms?: number): Promise<boolean>` | — | `src/observer.ts:41` | Before a short-lived process exits: send what the shared publisher holds (≤ 500 ms). |
 
 ### `src/open-args.OpenContext` — zod-object — `src/open-args.ts:11-23`
 
@@ -5263,37 +5278,38 @@ What YLO's `launch.json` (the workshop) offers, reduced to what the rules need.
 | `publishedAt` | `Iso → src/publish.Iso` | — | `src/publish.ts:713` |  |
 | `by` | `z.string()` | — | `src/publish.ts:714` |  |
 
-### `src/publisher.PublisherOptions` — interface — `src/publisher.ts:23-39`
+### `src/publisher.PublisherOptions` — interface — `src/publisher.ts:23-41`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
 | `url` | `?: string` | — | `src/publisher.ts:25` | The service's base address, or its full `/events` address. Overrides `FLI_EVENTS_URL` and discovery. |
-| `controlFile` | `?: string` | — | `src/publisher.ts:27` | FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. |
-| `home` | `?: string` | — | `src/publisher.ts:28` |  |
-| `queueLimit` | `?: number` | — | `src/publisher.ts:29` |  |
-| `timeoutMs` | `?: number` | — | `src/publisher.ts:31` | How long one request may take. Default 1 s. |
-| `backoffMs` | `?: number` | — | `src/publisher.ts:33` | First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles. |
-| `maxBackoffMs` | `?: number` | — | `src/publisher.ts:34` |  |
-| `log` | `?: (line: string) => void` | — | `src/publisher.ts:36` | Where the lines about lost events and an unreachable service go. Default `console.warn`. |
-| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/publisher.ts:38` | The environment read for `FLI_EVENTS_URL`. Default `process.env`. |
+| `allowRemote` | `?: boolean` | — | `src/publisher.ts:27` | Accept an address that is not on this Mac. For tests only: history is per Mac. |
+| `controlFile` | `?: string` | — | `src/publisher.ts:29` | FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. |
+| `home` | `?: string` | — | `src/publisher.ts:30` |  |
+| `queueLimit` | `?: number` | — | `src/publisher.ts:31` |  |
+| `timeoutMs` | `?: number` | — | `src/publisher.ts:33` | How long one request may take. Default 1 s. |
+| `backoffMs` | `?: number` | — | `src/publisher.ts:35` | First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles. |
+| `maxBackoffMs` | `?: number` | — | `src/publisher.ts:36` |  |
+| `log` | `?: (line: string) => void` | — | `src/publisher.ts:38` | Where the lines about lost events and an unreachable service go. Default `console.warn`. |
+| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/publisher.ts:40` | The environment read for `FLI_EVENTS_URL`. Default `process.env`. |
 
-### `src/publisher.PublisherStats` — type — `src/publisher.ts:41-48`
-
-| field | type | default | at | note |
-|---|---|---|---|---|
-| `queued` | `number` | — | `src/publisher.ts:42` |  |
-| `sent` | `number` | — | `src/publisher.ts:43` |  |
-| `dropped` | `number` | — | `src/publisher.ts:45` | Pushed out of a full queue. |
-| `refused` | `number` | — | `src/publisher.ts:47` | Refused by the service and not retried. |
-
-### `src/publisher.Publisher` — type — `src/publisher.ts:50-58`
+### `src/publisher.PublisherStats` — type — `src/publisher.ts:43-50`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `publish` | `(event: ToolEvent): void` | — | `src/publisher.ts:52` | Queue one event. Synchronous, never throws. |
-| `flush` | `(ms?: number): Promise<boolean>` | — | `src/publisher.ts:54` | Try to send what is queued, for at most `ms` (≤ 500). True when the queue emptied. Never rejects. |
-| `close` | `(ms?: number): Promise<void>` | — | `src/publisher.ts:56` | `flush`, then stop: drop what is left and abort a request in flight. |
-| `stats` | `(): PublisherStats` | — | `src/publisher.ts:57` |  |
+| `queued` | `number` | — | `src/publisher.ts:44` |  |
+| `sent` | `number` | — | `src/publisher.ts:45` |  |
+| `dropped` | `number` | — | `src/publisher.ts:47` | Pushed out of a full queue. |
+| `refused` | `number` | — | `src/publisher.ts:49` | Refused by the service and not retried, or not sent because the address is not on this Mac. |
+
+### `src/publisher.Publisher` — type — `src/publisher.ts:52-60`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `publish` | `(event: ToolEvent): void` | — | `src/publisher.ts:54` | Queue one event. Synchronous, never throws. |
+| `flush` | `(ms?: number): Promise<boolean>` | — | `src/publisher.ts:56` | Try to send what is queued, for at most `ms` (≤ 500). True when the queue emptied. Never rejects. |
+| `close` | `(ms?: number): Promise<void>` | — | `src/publisher.ts:58` | `flush`, then stop: drop what is left and abort a request in flight. |
+| `stats` | `(): PublisherStats` | — | `src/publisher.ts:59` |  |
 
 ### `src/recipe-paths.RecipePathWarning` — zod-object — `src/recipe-paths.ts:18-27`
 
@@ -5936,47 +5952,64 @@ Where it went. For a conversation: `kind: 'conversation'`, `id` the session id, 
 | `maxChars` | `?: number` | — | `src/tell.ts:168` |  |
 | `dropOrder` | `?: readonly string[]` | — | `src/tell.ts:170` | `detail.<app>` keys to drop, first to go first, when the line is over the limit. |
 
-### `src/testing.EventRecorder` — type — `src/testing.ts:19-23`
+### `src/testing.EventRecorder` — type — `src/testing.ts:21-25`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `publish` | `(event: ToolEvent) => void → src/event-schema.ToolEvent` | — | `src/testing.ts:21` | Give this to the app's observer as `publish`. |
-| `events` | `ToolEvent[] → src/event-schema.ToolEvent` | — | `src/testing.ts:22` |  |
+| `publish` | `(event: ToolEvent) => void → src/event-schema.ToolEvent` | — | `src/testing.ts:23` | Give this to the app's observer as `publish`. |
+| `events` | `ToolEvent[] → src/event-schema.ToolEvent` | — | `src/testing.ts:24` |  |
 
-### `src/testing.KitOptions` — interface — `src/testing.ts:33-40`
+### `src/testing.KitOptions` — interface — `src/testing.ts:35-45`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `manifest` | `ObserverManifest → src/manifest-index.ObserverManifest` | — | `src/testing.ts:34` |  |
-| `recorder` | `EventRecorder → src/testing.EventRecorder` | — | `src/testing.ts:35` |  |
-| `callThroughSeam` | `SeamCall → src/testing.SeamCall` | — | `src/testing.ts:36` |  |
-| `principal` | `?: string` | — | `src/testing.ts:37` |  |
-| `timeoutMs` | `?: number` | — | `src/testing.ts:39` | How long to wait for one call before moving on (its event must be there already). Default 2 s. |
+| `manifest` | `ObserverManifest → src/manifest-index.ObserverManifest` | — | `src/testing.ts:36` |  |
+| `recorder` | `EventRecorder → src/testing.EventRecorder` | — | `src/testing.ts:37` |  |
+| `callThroughSeam` | `SeamCall → src/testing.SeamCall` | — | `src/testing.ts:38` |  |
+| `principal` | `?: string` | — | `src/testing.ts:40` | The caller the app refuses. Default `probe!`. |
+| `acceptedPrincipal` | `?: string` | — | `src/testing.ts:42` | A caller the app accepts. Default `human:ui`. |
+| `timeoutMs` | `?: number` | — | `src/testing.ts:44` | How long to wait for one call before moving on (its event must be there already). Default 2 s. |
 
-### `src/testing.KitReport` — type — `src/testing.ts:42`
+### `src/testing.KitReport` — type — `src/testing.ts:47`
 
 | field | type | default | at |
 |---|---|---|---|
-| `verbs` | `number` | — | `src/testing.ts:42` |
-| `events` | `number` | — | `src/testing.ts:42` |
+| `verbs` | `number` | — | `src/testing.ts:47` |
+| `events` | `number` | — | `src/testing.ts:47` |
 
-### `src/testing.TroubledService` — type — `src/testing.ts:165`
-
-| field | type | default | at |
-|---|---|---|---|
-| `url` | `string` | — | `src/testing.ts:165` |
-| `close` | `(): Promise<void>` | — | `src/testing.ts:165` |
-
-### `src/testing.TroubleOptions` — interface — `src/testing.ts:184-194`
+### `src/testing.DoorOptions` — interface — `src/testing.ts:115-126`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `build` | `(publish: (event: ToolEvent) => void) => SeamCall \| Promise<SeamCall> → src/event-schema.ToolEvent, src/testing.SeamCall` | — | `src/testing.ts:186` | Build the app's seam with this publisher, as the app wires it. |
-| `verb` | `string` | — | `src/testing.ts:188` | A harmless verb to call. |
-| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:189` |  |
-| `principal` | `?: string` | — | `src/testing.ts:190` |  |
-| `calls` | `?: number` | — | `src/testing.ts:191` |  |
-| `slackMs` | `?: number` | — | `src/testing.ts:193` | How much longer the whole run may take than with publishing doing nothing. Default 500 ms. |
+| `recorder` | `EventRecorder → src/testing.EventRecorder` | — | `src/testing.ts:116` |  |
+| `doors` | `Readonly<Record<string, (verb: string) => unknown>>` | — | `src/testing.ts:121` | Each way into the app (RPC, REST, CLI, window), as one real call of `verb` through it, in this process so the |
+| `verb` | `string` | — | `src/testing.ts:123` | A harmless verb that every door can call. |
+| `timeoutMs` | `?: number` | — | `src/testing.ts:125` | How long to wait for one call before moving on. Default 2 s. |
+
+### `src/testing.DoorReport` — type — `src/testing.ts:128`
+
+| field | type | default | at |
+|---|---|---|---|
+| `doors` | `number` | — | `src/testing.ts:128` |
+| `events` | `number` | — | `src/testing.ts:128` |
+
+### `src/testing.TroubledService` — type — `src/testing.ts:219`
+
+| field | type | default | at |
+|---|---|---|---|
+| `url` | `string` | — | `src/testing.ts:219` |
+| `close` | `(): Promise<void>` | — | `src/testing.ts:219` |
+
+### `src/testing.TroubleOptions` — interface — `src/testing.ts:238-248`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `build` | `(publish: (event: ToolEvent) => void) => SeamCall \| Promise<SeamCall> → src/event-schema.ToolEvent, src/testing.SeamCall` | — | `src/testing.ts:240` | Build the app's seam with this publisher, as the app wires it. |
+| `verb` | `string` | — | `src/testing.ts:242` | A harmless verb to call. |
+| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:243` |  |
+| `principal` | `?: string` | — | `src/testing.ts:244` |  |
+| `calls` | `?: number` | — | `src/testing.ts:245` |  |
+| `slackMs` | `?: number` | — | `src/testing.ts:247` | How much longer the whole run may take than with publishing doing nothing. Default 500 ms. |
 
 ### `src/transport.ShuttleState` — zod-object — `src/transport.ts:15-18`
 
@@ -6695,7 +6728,7 @@ The census found these top-level declarations and the extractor did not mirror t
 | utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 6 | `src/colour/report.ColourValues` `src/colour/report.ts:156`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
 | generic type alias | 5 | `src/capability.ContractInput` `src/capability.ts:207`<br>`src/capability.HumanOnlyPolicy` `src/capability.ts:85`<br>`src/estate.Scanned` `src/estate.ts:29`<br>`src/results.ReadFileResult` `src/results.ts:22`<br>`src/results.ValidFile` `src/results.ts:16` |
 | tuple / array type | 4 | `src/colour/lab.Matrix` `src/colour/lab.ts:12`<br>`src/colour/lab.Triple` `src/colour/lab.ts:11`<br>`src/colour/lab.Xy` `src/colour/lab.ts:14`<br>`src/colour/regions.FramePoint` `src/colour/regions.ts:22` |
-| union of named or mixed types | 4 | `src/announce.AnnounceOwner` `src/announce.ts:11`<br>`src/gitignore-rules.BlockLocation` `src/gitignore-rules.ts:206`<br>`src/manifest-index.ObserverManifest` `src/manifest-index.ts:11`<br>`src/wire.WireHeaders` `src/wire.ts:17` |
+| union of named or mixed types | 4 | `src/announce.AnnounceOwner` `src/announce.ts:13`<br>`src/gitignore-rules.BlockLocation` `src/gitignore-rules.ts:206`<br>`src/manifest-index.ObserverManifest` `src/manifest-index.ts:11`<br>`src/wire.WireHeaders` `src/wire.ts:18` |
 | alias of another type (`X = Y`) | 2 | `src/colour/regions.Mask` `src/colour/regions.ts:33`<br>`src/event-schema.ToolEvent` `src/event-schema.ts:109` |
 | alias of another value (`X = Y`) | 2 | `src/event-schema.ToolEvent` `src/event-schema.ts:108`<br>`src/guide-doc.GuideDocType` `src/guide-doc.ts:30` |
 | constant (other form) | 1 | `src/colour/regions.CLIP_LEVEL` `src/colour/regions.ts:127` |
@@ -6713,8 +6746,9 @@ These are refactors of the **application**, not of this mirror. Each one convert
 5. `src/describe.ts:217` — REFACTOR: `type` is a closed set enforced only by control flow at src/describe.ts:217. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
 6. `src/fs-utils.ts:44` — REFACTOR (minor): `NO_HARD_LINKS` at src/fs-utils.ts:44 names the set but does not type it. A z.enum or `as const` + `typeof NO_HARD_LINKS[number]` would make a wrong value a static error rather than a runtime miss.
 7. `src/publish.ts:216` — REFACTOR (minor): `LIVE` at src/publish.ts:216 names the set but does not type it. A z.enum or `as const` + `typeof LIVE[number]` would make a wrong value a static error rather than a runtime miss.
-8. `src/publisher.ts:86` — REFACTOR (minor): `NOT_THERE` at src/publisher.ts:86 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.
-9. `src/recipe-paths.ts:77` — REFACTOR (minor): `SKIP` at src/recipe-paths.ts:77 names the set but does not type it. A z.enum or `as const` + `typeof SKIP[number]` would make a wrong value a static error rather than a runtime miss.
+8. `src/publisher.ts:62` — REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:62 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.
+9. `src/publisher.ts:99` — REFACTOR (minor): `NOT_THERE` at src/publisher.ts:99 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.
+10. `src/recipe-paths.ts:77` — REFACTOR (minor): `SKIP` at src/recipe-paths.ts:77 names the set but does not type it. A z.enum or `as const` + `typeof SKIP[number]` would make a wrong value a static error rather than a runtime miss.
 
 ---
 

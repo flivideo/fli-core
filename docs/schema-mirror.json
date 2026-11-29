@@ -1,13 +1,13 @@
 {
   "census": {
-    "declared": 737,
+    "declared": 739,
     "files": {
       "src/announce.ts": {
         "declared": 2,
         "gaps": 0,
         "mirrored": 1,
         "not_read": 1,
-        "not_schema_bearing": 2
+        "not_schema_bearing": 3
       },
       "src/api-page.ts": {
         "declared": 1,
@@ -395,11 +395,11 @@
         "not_schema_bearing": 4
       },
       "src/testing.ts": {
-        "declared": 6,
+        "declared": 8,
         "gaps": 0,
-        "mirrored": 6,
+        "mirrored": 8,
         "not_read": 0,
-        "not_schema_bearing": 3
+        "not_schema_bearing": 4
       },
       "src/transport.ts": {
         "declared": 6,
@@ -455,7 +455,7 @@
         "gaps": 0,
         "mirrored": 0,
         "not_read": 1,
-        "not_schema_bearing": 3
+        "not_schema_bearing": 4
       },
       "src/words.ts": {
         "declared": 31,
@@ -473,13 +473,13 @@
       }
     },
     "gaps": 26,
-    "mirrored": 638,
+    "mirrored": 640,
     "not_read": 73,
-    "not_schema_bearing": 97,
+    "not_schema_bearing": 100,
     "not_schema_bearing_by_family": {
       "function": 18,
       "function type": 5,
-      "literal constant": 74
+      "literal constant": 77
     }
   },
   "closed_sets": [
@@ -4817,7 +4817,40 @@
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 83
+        "line": 62
+      },
+      "authority": "module constant `LOOPBACK_HOSTS` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it",
+      "finding": "REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:62 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.",
+      "grade": "derived",
+      "id": "src/publisher.LOOPBACK_HOSTS",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/publisher.ts",
+            "line": 62
+          },
+          "value": "127.0.0.1"
+        },
+        {
+          "anchor": {
+            "file": "src/publisher.ts",
+            "line": 62
+          },
+          "value": "[::1]"
+        },
+        {
+          "anchor": {
+            "file": "src/publisher.ts",
+            "line": 62
+          },
+          "value": "localhost"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "file": "src/publisher.ts",
+        "line": 96
       },
       "authority": "literal union type alias `Outcome` - a single declaring symbol",
       "grade": "declared",
@@ -4826,21 +4859,21 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 83
+            "line": 96
           },
           "value": "sent"
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 83
+            "line": 96
           },
           "value": "refused"
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 83
+            "line": 96
           },
           "value": "unreachable"
         }
@@ -4849,31 +4882,31 @@
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 86
+        "line": 99
       },
       "authority": "module constant `NOT_THERE` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it",
-      "finding": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:86 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
+      "finding": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:99 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
       "grade": "derived",
       "id": "src/publisher.NOT_THERE",
       "members": [
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 86
+            "line": 99
           },
           "value": 404
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 86
+            "line": 99
           },
           "value": 408
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 86
+            "line": 99
           },
           "value": 429
         }
@@ -5686,7 +5719,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 163
+        "line": 217
       },
       "authority": "literal union type alias `TroubleMode` - a single declaring symbol",
       "grade": "declared",
@@ -5695,21 +5728,21 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 163
+            "line": 217
           },
           "value": "down"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 163
+            "line": 217
           },
           "value": "slow"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 163
+            "line": 217
           },
           "value": "error"
         }
@@ -6509,10 +6542,19 @@
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 86
+        "line": 62
       },
       "kind": "refactor_required",
-      "message": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:86 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
+      "message": "REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:62 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.",
+      "target": "src/publisher.LOOPBACK_HOSTS"
+    },
+    {
+      "anchor": {
+        "file": "src/publisher.ts",
+        "line": 99
+      },
+      "kind": "refactor_required",
+      "message": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:99 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
       "target": "src/publisher.NOT_THERE"
     },
     {
@@ -6525,7 +6567,7 @@
       "target": "src/recipe-paths.SKIP"
     }
   ],
-  "generated": "2026-11-29T02:09:00+00:00",
+  "generated": "2026-11-29T02:21:19+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -6570,9 +6612,9 @@
   "structures": [
     {
       "anchor": {
-        "end_line": 18,
+        "end_line": 26,
         "file": "src/announce.ts",
-        "line": 13
+        "line": 15
       },
       "bases": [],
       "doc": null,
@@ -6581,7 +6623,7 @@
         {
           "anchor": {
             "file": "src/announce.ts",
-            "line": 15
+            "line": 17
           },
           "default": null,
           "doc": "Tool Trail's base address. Default `FLI_TOOLTRAIL_URL`, else port 7186 on this Mac.",
@@ -6591,7 +6633,17 @@
         {
           "anchor": {
             "file": "src/announce.ts",
-            "line": 16
+            "line": 19
+          },
+          "default": null,
+          "doc": "Accept an address that is not on this Mac. For tests only.",
+          "name": "allowRemote",
+          "type": "?: boolean"
+        },
+        {
+          "anchor": {
+            "file": "src/announce.ts",
+            "line": 20
           },
           "default": null,
           "name": "timeoutMs",
@@ -6600,7 +6652,27 @@
         {
           "anchor": {
             "file": "src/announce.ts",
-            "line": 17
+            "line": 22
+          },
+          "default": null,
+          "doc": "Time between repeats. Default 60 s; 0 announces once.",
+          "name": "intervalMs",
+          "type": "?: number"
+        },
+        {
+          "anchor": {
+            "file": "src/announce.ts",
+            "line": 24
+          },
+          "default": null,
+          "doc": "Abort it when the door closes: the repeats stop.",
+          "name": "signal",
+          "type": "?: AbortSignal \u2192 AbortSignal (@types/node)"
+        },
+        {
+          "anchor": {
+            "file": "src/announce.ts",
+            "line": 25
           },
           "default": null,
           "name": "env",
@@ -21785,9 +21857,9 @@
     },
     {
       "anchor": {
-        "end_line": 25,
+        "end_line": 27,
         "file": "src/observer.ts",
-        "line": 16
+        "line": 18
       },
       "bases": [],
       "doc": null,
@@ -21796,7 +21868,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 18
+            "line": 20
           },
           "default": null,
           "doc": "The app's id in Tool Trail (`flicut`), or, per verb, the owner of it (a FliStudio extension's key).",
@@ -21806,7 +21878,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 19
+            "line": 21
           },
           "default": null,
           "name": "manifest",
@@ -21815,7 +21887,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 21
+            "line": 23
           },
           "default": null,
           "doc": "Where events go. Default: the process's shared publisher, to this Mac's event service.",
@@ -21825,7 +21897,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 23
+            "line": 25
           },
           "default": null,
           "doc": "Old name \u2192 the manifest's name, for an app that still answers old names.",
@@ -21835,7 +21907,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 24
+            "line": 26
           },
           "default": null,
           "name": "now",
@@ -21848,9 +21920,9 @@
     },
     {
       "anchor": {
-        "end_line": 40,
+        "end_line": 42,
         "file": "src/observer.ts",
-        "line": 27
+        "line": 29
       },
       "bases": [],
       "doc": null,
@@ -21859,7 +21931,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 32
+            "line": 34
           },
           "default": null,
           "doc": "Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not",
@@ -21869,7 +21941,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 39
+            "line": 41
           },
           "default": null,
           "doc": "Before a short-lived process exits: send what the shared publisher holds (\u2264 500 ms).",
@@ -24073,7 +24145,7 @@
     },
     {
       "anchor": {
-        "end_line": 39,
+        "end_line": 41,
         "file": "src/publisher.ts",
         "line": 23
       },
@@ -24097,6 +24169,16 @@
             "line": 27
           },
           "default": null,
+          "doc": "Accept an address that is not on this Mac. For tests only: history is per Mac.",
+          "name": "allowRemote",
+          "type": "?: boolean"
+        },
+        {
+          "anchor": {
+            "file": "src/publisher.ts",
+            "line": 29
+          },
+          "default": null,
           "doc": "FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`.",
           "name": "controlFile",
           "type": "?: string"
@@ -24104,7 +24186,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 28
+            "line": 30
           },
           "default": null,
           "name": "home",
@@ -24113,7 +24195,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 29
+            "line": 31
           },
           "default": null,
           "name": "queueLimit",
@@ -24122,7 +24204,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 31
+            "line": 33
           },
           "default": null,
           "doc": "How long one request may take. Default 1 s.",
@@ -24132,7 +24214,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 33
+            "line": 35
           },
           "default": null,
           "doc": "First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles.",
@@ -24142,7 +24224,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 34
+            "line": 36
           },
           "default": null,
           "name": "maxBackoffMs",
@@ -24151,7 +24233,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 36
+            "line": 38
           },
           "default": null,
           "doc": "Where the lines about lost events and an unreachable service go. Default `console.warn`.",
@@ -24161,7 +24243,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 38
+            "line": 40
           },
           "default": null,
           "doc": "The environment read for `FLI_EVENTS_URL`. Default `process.env`.",
@@ -24175,9 +24257,9 @@
     },
     {
       "anchor": {
-        "end_line": 48,
+        "end_line": 50,
         "file": "src/publisher.ts",
-        "line": 41
+        "line": 43
       },
       "bases": [],
       "doc": null,
@@ -24186,7 +24268,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 42
+            "line": 44
           },
           "default": null,
           "name": "queued",
@@ -24195,7 +24277,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 43
+            "line": 45
           },
           "default": null,
           "name": "sent",
@@ -24204,7 +24286,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 45
+            "line": 47
           },
           "default": null,
           "doc": "Pushed out of a full queue.",
@@ -24214,10 +24296,10 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 47
+            "line": 49
           },
           "default": null,
-          "doc": "Refused by the service and not retried.",
+          "doc": "Refused by the service and not retried, or not sent because the address is not on this Mac.",
           "name": "refused",
           "type": "number"
         }
@@ -24228,9 +24310,9 @@
     },
     {
       "anchor": {
-        "end_line": 58,
+        "end_line": 60,
         "file": "src/publisher.ts",
-        "line": 50
+        "line": 52
       },
       "bases": [],
       "doc": null,
@@ -24239,7 +24321,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 52
+            "line": 54
           },
           "default": null,
           "doc": "Queue one event. Synchronous, never throws.",
@@ -24249,7 +24331,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 54
+            "line": 56
           },
           "default": null,
           "doc": "Try to send what is queued, for at most `ms` (\u2264 500). True when the queue emptied. Never rejects.",
@@ -24259,7 +24341,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 56
+            "line": 58
           },
           "default": null,
           "doc": "`flush`, then stop: drop what is left and abort a request in flight.",
@@ -24269,7 +24351,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 57
+            "line": 59
           },
           "default": null,
           "name": "stats",
@@ -27545,9 +27627,9 @@
     },
     {
       "anchor": {
-        "end_line": 23,
+        "end_line": 25,
         "file": "src/testing.ts",
-        "line": 19
+        "line": 21
       },
       "bases": [],
       "doc": null,
@@ -27556,7 +27638,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 21
+            "line": 23
           },
           "default": null,
           "doc": "Give this to the app's observer as `publish`.",
@@ -27566,7 +27648,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 22
+            "line": 24
           },
           "default": null,
           "name": "events",
@@ -27579,9 +27661,9 @@
     },
     {
       "anchor": {
-        "end_line": 40,
+        "end_line": 45,
         "file": "src/testing.ts",
-        "line": 33
+        "line": 35
       },
       "bases": [],
       "doc": null,
@@ -27590,7 +27672,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 34
+            "line": 36
           },
           "default": null,
           "name": "manifest",
@@ -27599,7 +27681,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 35
+            "line": 37
           },
           "default": null,
           "name": "recorder",
@@ -27608,7 +27690,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 36
+            "line": 38
           },
           "default": null,
           "name": "callThroughSeam",
@@ -27617,16 +27699,27 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 37
+            "line": 40
           },
           "default": null,
+          "doc": "The caller the app refuses. Default `probe!`.",
           "name": "principal",
           "type": "?: string"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 39
+            "line": 42
+          },
+          "default": null,
+          "doc": "A caller the app accepts. Default `human:ui`.",
+          "name": "acceptedPrincipal",
+          "type": "?: string"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 44
           },
           "default": null,
           "doc": "How long to wait for one call before moving on (its event must be there already). Default 2 s.",
@@ -27641,7 +27734,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 42
+        "line": 47
       },
       "bases": [],
       "doc": null,
@@ -27650,7 +27743,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 42
+            "line": 47
           },
           "default": null,
           "name": "verbs",
@@ -27659,7 +27752,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 42
+            "line": 47
           },
           "default": null,
           "name": "events",
@@ -27672,8 +27765,9 @@
     },
     {
       "anchor": {
+        "end_line": 126,
         "file": "src/testing.ts",
-        "line": 165
+        "line": 115
       },
       "bases": [],
       "doc": null,
@@ -27682,7 +27776,92 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 165
+            "line": 116
+          },
+          "default": null,
+          "name": "recorder",
+          "type": "EventRecorder \u2192 src/testing.EventRecorder"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 121
+          },
+          "default": null,
+          "doc": "Each way into the app (RPC, REST, CLI, window), as one real call of `verb` through it, in this process so the",
+          "name": "doors",
+          "type": "Readonly<Record<string, (verb: string) => unknown>>"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 123
+          },
+          "default": null,
+          "doc": "A harmless verb that every door can call.",
+          "name": "verb",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 125
+          },
+          "default": null,
+          "doc": "How long to wait for one call before moving on. Default 2 s.",
+          "name": "timeoutMs",
+          "type": "?: number"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.DoorOptions",
+      "kind": "interface"
+    },
+    {
+      "anchor": {
+        "file": "src/testing.ts",
+        "line": 128
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 128
+          },
+          "default": null,
+          "name": "doors",
+          "type": "number"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 128
+          },
+          "default": null,
+          "name": "events",
+          "type": "number"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.DoorReport",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/testing.ts",
+        "line": 219
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 219
           },
           "default": null,
           "name": "url",
@@ -27691,7 +27870,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 165
+            "line": 219
           },
           "default": null,
           "name": "close",
@@ -27704,9 +27883,9 @@
     },
     {
       "anchor": {
-        "end_line": 194,
+        "end_line": 248,
         "file": "src/testing.ts",
-        "line": 184
+        "line": 238
       },
       "bases": [],
       "doc": null,
@@ -27715,7 +27894,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 186
+            "line": 240
           },
           "default": null,
           "doc": "Build the app's seam with this publisher, as the app wires it.",
@@ -27725,7 +27904,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 188
+            "line": 242
           },
           "default": null,
           "doc": "A harmless verb to call.",
@@ -27735,7 +27914,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 189
+            "line": 243
           },
           "default": null,
           "name": "input",
@@ -27744,7 +27923,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 190
+            "line": 244
           },
           "default": null,
           "name": "principal",
@@ -27753,7 +27932,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 191
+            "line": 245
           },
           "default": null,
           "name": "calls",
@@ -27762,7 +27941,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 193
+            "line": 247
           },
           "default": null,
           "doc": "How much longer the whole run may take than with publishing doing nothing. Default 500 ms.",
@@ -31422,7 +31601,7 @@
     }
   ],
   "target": {
-    "commit": "da1fd5f8c4bcdc6b55492fb290e4f48a1b5a6897",
+    "commit": "137d8aa8ef615e4a1213a93e5e98baeb73e3c5d1",
     "root": "..",
     "stack": "typescript"
   },
@@ -31431,7 +31610,7 @@
       "census": true,
       "family": "union of named or mixed types",
       "looked_at": [
-        "src/announce.ts:11"
+        "src/announce.ts:13"
       ],
       "reason": "declared but not read: union of named or mixed types. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/announce.AnnounceOwner` - declared but not read"
@@ -32043,7 +32222,7 @@
       "census": true,
       "family": "union of named or mixed types",
       "looked_at": [
-        "src/wire.ts:17"
+        "src/wire.ts:18"
       ],
       "reason": "declared but not read: union of named or mixed types. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/wire.WireHeaders` - declared but not read"
