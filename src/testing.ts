@@ -2,9 +2,11 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { ToolEvent } from './event-schema.js';
 import { inputFields } from './log-safe.js';
+import { MCP_PROTOCOL_VERSION, type McpServer } from './mcp-server.js';
 import { indexManifest, indexTraits, type ObserverManifest } from './manifest-index.js';
 import { createPublisher } from './publisher.js';
 import { flushRollUps } from './rollup.js';
+import { checkSkill, loadSkillProject, problemText } from './skill-source.js';
 
 /**
  * The test kit each app runs in its own suite (`@flivideo/core/testing`), against its REAL seam. It needs no event
@@ -344,5 +346,84 @@ export async function assertTroubleNeverSlowsCalls(options: TroubleOptions): Pro
       await publisher.close(0);
       await service.close();
     }
+  }
+}
+
+/** The app's skill and tool list agree with its manifest: `fli-skill check`, inside the app's own tests. */
+export async function assertOneSource(options: { root: string }): Promise<void> {
+  const problems = checkSkill(loadSkillProject(options.root));
+  if (problems.length > 0) {
+    throw new Error(
+      `assertOneSource: ${problems.length} problem(s)\n${listed(problems.map(problemText))}`,
+    );
+  }
+}
+
+export interface McpDriveOptions {
+  /** The app's adapter, pointed at its real door in this process, so the recorder sees the calls. */
+  server: McpServer;
+  /** A read verb that takes no input. */
+  readVerb: string;
+  /** A call only a person may make. */
+  humanOnlyCall: { tool: string; input: Record<string, unknown> };
+  recorder: EventRecorder;
+}
+
+type McpReply = {
+  result?: {
+    tools?: { name: string }[];
+    content?: { text: string }[];
+    isError?: boolean;
+  };
+  error?: { message: string };
+};
+
+/**
+ * The adapter reaches the app's seam: a read answers and is recorded once under an agent's name, and a person's call is
+ * refused `forbidden` there, not by the adapter.
+ */
+export async function assertMcpDrives(options: McpDriveOptions): Promise<void> {
+  const { server, readVerb, humanOnlyCall, recorder } = options;
+  const fail = (why: string): never => {
+    throw new Error(`assertMcpDrives: ${why}`);
+  };
+  const meta = {
+    'io.modelcontextprotocol/protocolVersion': MCP_PROTOCOL_VERSION,
+    'io.modelcontextprotocol/clientCapabilities': {},
+  };
+  const ask = async (method: string, params: Record<string, unknown> = {}) => {
+    const reply = (await server.handle({
+      jsonrpc: '2.0',
+      id: method,
+      method,
+      params: { ...params, _meta: meta },
+    })) as McpReply;
+    if (!reply.result) fail(`${method}: ${reply.error?.message ?? 'no answer'}`);
+    return reply.result as NonNullable<McpReply['result']>;
+  };
+  await ask('server/discover');
+  const tool = readVerb.replaceAll('.', '_');
+  const names = ((await ask('tools/list')).tools ?? []).map((t) => t.name);
+  for (const wanted of [tool, humanOnlyCall.tool]) {
+    if (!names.includes(wanted)) fail(`no tool ${wanted}`);
+  }
+  const recorded = async (name: string, input: Record<string, unknown>) => {
+    flushRollUps();
+    const before = recorder.events.length;
+    const result = await ask('tools/call', { name, arguments: input });
+    flushRollUps();
+    const events = recorder.events.slice(before);
+    const verb = name === tool ? readVerb : (events[0]?.tool ?? name);
+    const problem = eventProblem(verb, events);
+    if (problem) fail(`${name}: ${problem}`);
+    const who = events[0]?.principal ?? '';
+    if (!who.startsWith('agent:')) fail(`${name}: recorded as ${who}, not as an agent`);
+    return { result, said: result.content?.[0]?.text ?? '' };
+  };
+  const read = await recorded(tool, {});
+  if (read.result.isError) fail(`${tool} failed: ${read.said}`);
+  const refused = await recorded(humanOnlyCall.tool, humanOnlyCall.input);
+  if (!refused.result.isError || !refused.said.startsWith('forbidden:')) {
+    fail(`${humanOnlyCall.tool} was not refused forbidden: ${refused.said}`);
   }
 }

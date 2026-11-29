@@ -1,0 +1,7 @@
+#!/bin/sh
+# fli-core's pre-push hook: a push is refused while the manifest, the tool list or the served skill have drifted.
+# Copy to .githooks/pre-push, make it executable, and run: git config core.hooksPath .githooks
+# `git push --no-verify` skips it, so keep the same check inside the app's own tests (assertOneSource).
+set -e
+npm run --silent api:check
+npm run --silent skill:check

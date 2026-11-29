@@ -1,0 +1,456 @@
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+import type { Readable, Writable } from 'node:stream';
+import { PRINCIPAL_HEADER, principalKind } from './capability.js';
+import { readControlFile, type ControlFile } from './control-file.js';
+import { errorMessage } from './fs-utils.js';
+import { MCP_INTERACTION_KEY, McpToolSet, statusToolName, type McpTool } from './mcp-tools.js';
+import { parseFrontmatter, sha256, skillFiles, type SkillFileBytes } from './skill-files.js';
+import { callHeaders } from './wire.js';
+
+/**
+ * An app's MCP face: a thin stdio adapter between Claude Code and the app's own door. It holds no logic of the app's:
+ * the tool list and the skill are the committed files, and a tool call is one `POST /api/rpc` under an agent's name,
+ * so the app's seam keeps the ★ fence and records the call.
+ *
+ * Both protocol eras are spoken. The era is what the connection opened with: `initialize` (2025-06-18 and earlier,
+ * tools only) or per-request `_meta` (2026-07-28, tools and the served skill). It is remembered for the life of the
+ * server, so the new era's metadata rule never hits an old connection. A method it does not know is answered
+ * `-32601`; it never exits on one.
+ */
+
+export const MCP_PROTOCOL_VERSION = '2026-07-28';
+/** The handshake versions answered, newest first. */
+export const MCP_HANDSHAKE_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'] as const;
+export const MCP_SKILLS_EXTENSION = 'io.modelcontextprotocol/skills';
+export const MCP_DEFAULT_PRINCIPAL = 'agent:mcp';
+export const MCP_CALL_TIMEOUT_MS = 120_000;
+const CACHE = { ttlMs: 60_000, cacheScope: 'private' } as const;
+
+const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
+const META_CAPABILITIES = 'io.modelcontextprotocol/clientCapabilities';
+const META_SERVER = 'io.modelcontextprotocol/serverInfo';
+
+export type McpServerOptions = {
+  app: string;
+  title: string;
+  version: string;
+  manifestFile: string;
+  toolsFile: string;
+  skillDir: string;
+  controlFile: string;
+  /** Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name is refused. */
+  principal?: string;
+  /** One JSON line per frame in and out; the door's token is never written. */
+  logFile?: string;
+  /** What a call answers when the app is not running. */
+  notRunning: string;
+  /** How long a call to the app may take. Default 120 s. */
+  timeoutMs?: number;
+  /** The environment read for `FLI_PRINCIPAL` and `FLI_MCP_INTERACTION`. Default `process.env`. */
+  env?: Readonly<Record<string, string | undefined>>;
+};
+
+export type McpServer = {
+  /** One parsed frame in; its answer, or null when none is due (a notification, a client's reply). */
+  handle(frame: unknown): Promise<unknown>;
+};
+
+/** Stands for a line that was not JSON. */
+class Unparseable {
+  constructor(readonly line: string) {}
+}
+
+class RpcError extends Error {
+  constructor(
+    readonly code: number,
+    message: string,
+    readonly data?: unknown,
+  ) {
+    super(message);
+  }
+}
+
+type Params = Record<string, unknown>;
+type ToolResult = {
+  content: { type: 'text'; text: string }[];
+  structuredContent?: unknown;
+  isError?: boolean;
+};
+
+const isObject = (v: unknown): v is Params =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+const text = (value: string) => ({ type: 'text' as const, text: value });
+const failed = (message: string): ToolResult => ({ content: [text(message)], isError: true });
+
+const MODERN = new Set([
+  'server/discover',
+  'ping',
+  'tools/list',
+  'tools/call',
+  'skills/list',
+  'skills/get',
+  'resources/list',
+  'resources/read',
+]);
+const HANDSHAKE = new Set(['ping', 'tools/list', 'tools/call']);
+const CACHEABLE = new Set([
+  'server/discover',
+  'tools/list',
+  'skills/list',
+  'skills/get',
+  'resources/list',
+  'resources/read',
+]);
+
+const MIME: Record<string, string> = { md: 'text/markdown', json: 'application/json' };
+const mimeOf = (file: string): string => MIME[file.split('.').pop() ?? ''] ?? 'text/plain';
+const without = (of: object, key: string): Params =>
+  Object.fromEntries(Object.entries(of).filter(([k]) => k !== key));
+
+type Skew = 'same' | 'differs' | 'unknown';
+
+export function createMcpServer(o: McpServerOptions): McpServer {
+  const env = o.env ?? process.env;
+  const principal = env['FLI_PRINCIPAL'] || o.principal || MCP_DEFAULT_PRINCIPAL;
+  const kind = principalKind(principal);
+  if (kind === null || kind === 'human') {
+    throw new Error(
+      `"${principal}" may not call through an MCP adapter: name an agent (agent:<name>[@<rig>]).`,
+    );
+  }
+  const info = { name: o.app, title: o.title, version: o.version };
+  const tokens = new Set<string>();
+  let era: 'unopened' | 'handshake' | 'per-request' = 'unopened';
+  let nextId = 0;
+  let skew: { key: string; found: Skew } | null = null;
+
+  const log = (dir: 'in' | 'out', frame: unknown): void => {
+    if (!o.logFile) return;
+    let line = JSON.stringify({ at: new Date().toISOString(), dir, frame });
+    for (const token of tokens) line = line.replaceAll(token, '<token>');
+    try {
+      appendFileSync(o.logFile, `${line}\n`);
+    } catch {
+      // A log that cannot be written never stops a call.
+    }
+  };
+
+  // ── the committed files ────────────────────────────────────────────────────────────────────────────────────────────
+
+  const toolSet = (): McpToolSet =>
+    McpToolSet.parse(JSON.parse(readFileSync(o.toolsFile, 'utf8')) as unknown);
+
+  const statusTool: McpTool = {
+    name: statusToolName(o.app),
+    description: `Only what this adapter knows: is ${o.title} running, and does the verb manifest on disk match the running app's. For anything about the app itself call its system.status verb.`,
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+  };
+
+  const listedTools = (): McpTool[] => {
+    const tools = toolSet().tools.map((tool) => {
+      if (env['FLI_MCP_INTERACTION'] !== 'none' || !tool._meta) return tool;
+      const rest = without(tool._meta, MCP_INTERACTION_KEY);
+      const bare = without(tool, '_meta');
+      return (Object.keys(rest).length > 0 ? { ...bare, _meta: rest } : bare) as McpTool;
+    });
+    return [...tools, statusTool];
+  };
+
+  const fileUri = (relative: string) =>
+    `skill://${o.app}/${relative.split('/').map(encodeURIComponent).join('/')}`;
+  const skillUri = fileUri('SKILL.md');
+
+  const served = (): SkillFileBytes[] => skillFiles(o.skillDir);
+
+  const skillEntry = () => {
+    const files = served();
+    const main = files.find((f) => f.path === 'SKILL.md');
+    if (!main) throw new Error(`${o.skillDir} has no SKILL.md`);
+    return {
+      uri: skillUri,
+      frontmatter: parseFrontmatter(main.bytes.toString('utf8')),
+      resources: files.map((f) => ({
+        uri: fileUri(f.path),
+        digest: sha256(f.bytes),
+        size: f.bytes.length,
+      })),
+    };
+  };
+
+  const readResource = (uri: unknown) => {
+    const file = served().find((f) => fileUri(f.path) === uri);
+    if (!file) throw new RpcError(-32602, `Unknown resource: ${String(uri)}`);
+    const asText = file.bytes.toString('utf8');
+    const body = Buffer.from(asText, 'utf8').equals(file.bytes)
+      ? { text: asText }
+      : { blob: file.bytes.toString('base64') };
+    return { contents: [{ uri, mimeType: mimeOf(file.path), ...body }] };
+  };
+
+  // ── the app's door ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+  /** The running app, or null: no control file, an unreadable one, or one whose process is gone. */
+  const running = async () => {
+    const read = await readControlFile(o.controlFile);
+    if (read.kind === 'live' || read.kind === 'stale') tokens.add(read.control.token);
+    return { state: read.kind, control: read.kind === 'live' ? read.control : null };
+  };
+  const urlOf = (control: ControlFile) => `http://127.0.0.1:${control.port}`;
+
+  /** The manifest on disk against the running app's, asked once for each run of the app and each version on disk. */
+  const skewOf = async (control: ControlFile): Promise<Skew> => {
+    try {
+      const disk = readFileSync(o.manifestFile, 'utf8');
+      const key = `${control.token} ${sha256(disk)}`;
+      if (skew?.key === key) return skew.found;
+      const response = await fetch(`${urlOf(control)}/api/openrpc.json`, {
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) return 'unknown';
+      const methods = (doc: unknown) => JSON.stringify((doc as { methods?: unknown }).methods);
+      const found =
+        methods(JSON.parse(disk)) === methods(await response.json()) ? 'same' : 'differs';
+      skew = { key, found };
+      return found;
+    } catch {
+      return 'unknown';
+    }
+  };
+
+  const status = async (): Promise<ToolResult> => {
+    const { state, control } = await running();
+    const manifest = control ? await skewOf(control) : 'unknown';
+    return {
+      content: [
+        text(
+          JSON.stringify({
+            app: o.app,
+            running: control !== null,
+            controlFile: state,
+            ...(control
+              ? { port: control.port, pid: control.pid, appVersion: control.version }
+              : {}),
+            manifest,
+            adapterVersion: o.version,
+            ...(control ? {} : { note: o.notRunning }),
+          }),
+        ),
+      ],
+    };
+  };
+
+  const callDoor = async (verb: string, args: Params, tool: McpTool): Promise<ToolResult> => {
+    const { control } = await running();
+    if (!control) return failed(o.notRunning);
+    const warning =
+      (await skewOf(control)) === 'differs'
+        ? [
+            text(
+              `Warning: the verb manifest on disk differs from the running ${o.title}'s, so these tools and the skill may not match it.`,
+            ),
+          ]
+        : [];
+    const timeoutMs = o.timeoutMs ?? MCP_CALL_TIMEOUT_MS;
+    let status = 0;
+    let body: unknown;
+    try {
+      const response = await fetch(`${urlOf(control)}/api/rpc`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${control.token}`,
+          'content-type': 'application/json',
+          [PRINCIPAL_HEADER]: principal,
+          ...callHeaders(),
+        },
+        body: JSON.stringify({ jsonrpc: '2.0', id: ++nextId, method: verb, params: args }),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      status = response.status;
+      body = await response.json();
+    } catch (error) {
+      if ((error as { cause?: { code?: string } }).cause?.code === 'ECONNREFUSED') {
+        return failed(o.notRunning);
+      }
+      const why =
+        (error as Error).name === 'TimeoutError'
+          ? `did not answer within ${timeoutMs / 1000} s`
+          : status > 0
+            ? `answered HTTP ${status} with something that is not JSON`
+            : `lost its connection (${errorMessage(error)})`;
+      return failed(
+        `${verb} ${why}. It may still be running or have run: ask its status verb (job.get or system.status) before calling it again.`,
+      );
+    }
+    if (isObject(body) && isObject(body['error'])) {
+      const { message, data } = body['error'];
+      const mode = isObject(data) ? data['failureMode'] : undefined;
+      return {
+        content: [text(`${String(mode ?? body['error']['code'])}: ${String(message)}`), ...warning],
+        isError: true,
+      };
+    }
+    // A verb with no value answers no `result` at all once it is JSON.
+    if (!isObject(body) || body['jsonrpc'] !== '2.0') {
+      return failed(`${verb}: unexpected answer from ${o.title} (HTTP ${status}).`);
+    }
+    const value = body['result'] ?? null;
+    return {
+      content: [text(JSON.stringify(value)), ...warning],
+      ...(tool.outputSchema && isObject(value) ? { structuredContent: value } : {}),
+    };
+  };
+
+  const callTool = async (params: Params): Promise<ToolResult> => {
+    const name = params['name'];
+    const args = params['arguments'] ?? {};
+    if (!isObject(args)) throw new RpcError(-32602, '"arguments" must be an object');
+    if (name === statusTool.name) return status();
+    const set = toolSet();
+    const tool = set.tools.find((t) => t.name === name);
+    if (!tool || !Object.hasOwn(set.verbOf, tool.name)) {
+      throw new RpcError(-32602, `Unknown tool: ${String(name)}`);
+    }
+    return callDoor(set.verbOf[tool.name] as string, args, tool);
+  };
+
+  // ── the protocol ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+  const run = async (method: string, params: Params): Promise<object> => {
+    switch (method) {
+      case 'server/discover':
+        return {
+          supportedVersions: [MCP_PROTOCOL_VERSION],
+          capabilities: {
+            tools: {},
+            resources: {},
+            extensions: { [MCP_SKILLS_EXTENSION]: {} },
+          },
+        };
+      case 'tools/list':
+        return { tools: listedTools() };
+      case 'tools/call':
+        return callTool(params);
+      case 'skills/list':
+        return { skills: [skillEntry()] };
+      case 'skills/get':
+        if (params['uri'] !== skillUri) {
+          throw new RpcError(-32602, `Unknown skill: ${String(params['uri'])}`);
+        }
+        return { skill: skillEntry() };
+      case 'resources/list':
+        return {
+          resources: served().map((f) => ({
+            uri: fileUri(f.path),
+            name: f.path,
+            mimeType: mimeOf(f.path),
+          })),
+        };
+      case 'resources/read':
+        return readResource(params['uri']);
+      default:
+        return {}; // ping
+    }
+  };
+
+  const handshake = (params: Params) => {
+    const asked = params['protocolVersion'];
+    const version = MCP_HANDSHAKE_VERSIONS.find((v) => v === asked) ?? MCP_HANDSHAKE_VERSIONS[0];
+    return { protocolVersion: version, capabilities: { tools: {} }, serverInfo: info };
+  };
+
+  const answer = async (method: string, params: Params): Promise<object> => {
+    if (method === 'initialize') {
+      era = 'handshake';
+      return handshake(params);
+    }
+    const meta = isObject(params['_meta']) ? params['_meta'] : {};
+    // A ping with no metadata is the handshake era's, allowed before `initialize`.
+    if (method === 'ping' && era !== 'per-request' && !(META_VERSION in meta)) return {};
+    if (!(era === 'handshake' ? HANDSHAKE : MODERN).has(method)) {
+      throw new RpcError(-32601, `Method not found: ${method}`);
+    }
+    if (era === 'handshake') return run(method, params);
+    const version = meta[META_VERSION];
+    if (typeof version !== 'string' || !isObject(meta[META_CAPABILITIES])) {
+      throw new RpcError(-32602, `_meta needs ${META_VERSION} and ${META_CAPABILITIES}`);
+    }
+    if (version !== MCP_PROTOCOL_VERSION) {
+      throw new RpcError(-32022, 'Unsupported protocol version', {
+        supported: [MCP_PROTOCOL_VERSION],
+        requested: version,
+      });
+    }
+    era = 'per-request';
+    const result = await run(method, params);
+    return {
+      resultType: 'complete',
+      ...result,
+      ...(CACHEABLE.has(method) ? CACHE : {}),
+      _meta: { [META_SERVER]: info },
+    };
+  };
+
+  const reply = async (frame: unknown): Promise<unknown> => {
+    const fault = (id: unknown, code: number, message: string, data?: unknown) => ({
+      jsonrpc: '2.0',
+      id,
+      error: { code, message, ...(data === undefined ? {} : { data }) },
+    });
+    if (frame instanceof Unparseable) return fault(null, -32700, 'Parse error');
+    if (!isObject(frame)) return fault(null, -32600, 'Not a JSON-RPC 2.0 request');
+    const { id, method, params } = frame;
+    if (typeof method !== 'string') {
+      // The client's reply to something: nothing is due.
+      if ('result' in frame || 'error' in frame) return null;
+      return fault(id ?? null, -32600, 'Not a JSON-RPC 2.0 request');
+    }
+    if (id === undefined) return null;
+    try {
+      return { jsonrpc: '2.0', id, result: await answer(method, isObject(params) ? params : {}) };
+    } catch (error) {
+      if (error instanceof RpcError) return fault(id, error.code, error.message, error.data);
+      return fault(id, -32603, errorMessage(error));
+    }
+  };
+
+  return {
+    async handle(frame) {
+      log('in', frame instanceof Unparseable ? frame.line : frame);
+      const out = await reply(frame);
+      if (out !== null) log('out', out);
+      return out;
+    },
+  };
+}
+
+export type StdioOptions = { input?: Readable; output?: Writable };
+
+/** One JSON frame a line, in and out. Resolves when the input ends and every call in flight has been answered. */
+export function serveStdio(server: McpServer, io: StdioOptions = {}): Promise<void> {
+  const input = io.input ?? process.stdin;
+  const output = io.output ?? process.stdout;
+  // A client that has gone away: nothing left to tell it.
+  output.on('error', () => {});
+  const pending = new Set<Promise<void>>();
+  const lines = createInterface({ input, crlfDelay: Infinity });
+  lines.on('line', (line) => {
+    if (line.trim() === '') return;
+    let frame: unknown;
+    try {
+      frame = JSON.parse(line) as unknown;
+    } catch {
+      frame = new Unparseable(line);
+    }
+    // Not awaited here: a slow call never holds up a ping or a list.
+    const done = server.handle(frame).then((out) => {
+      if (out !== null) output.write(`${JSON.stringify(out)}\n`);
+    });
+    pending.add(done);
+    void done.finally(() => pending.delete(done));
+  });
+  return new Promise((resolve) => {
+    lines.on('close', () => void Promise.allSettled([...pending]).then(() => resolve()));
+  });
+}

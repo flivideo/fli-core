@@ -2,6 +2,21 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.50.0 — not released (branch `mcp-skills`)
+
+One source for every verb, served over MCP. Nothing changes until an app adopts it (README "MCP tools and served
+skill").
+
+### Added
+
+- `@flivideo/core/mcp` (Node only): `toMcpTools`, `mcpToolName`, `mcpToolsText`; `renderVerbReference`, `buildSkill`,
+  `writeSkill`, `checkSkill`, `stampSkill`, `staleStamps`, `loadSkillProject`; `createMcpServer`, `serveStdio`.
+- Bin `fli-skill build | check | stamp --verbs a,b`.
+- `@flivideo/core/testing`: `assertOneSource`, `assertMcpDrives`.
+- `templates/pre-push`.
+- Dev dependency `@modelcontextprotocol/client` (tests only: an independent reading of the adapter's frames). Runtime
+  dependencies are still zod alone.
+
 ## v0.49.0 — 2026-11-29
 
 Less event noise: on one Mac about 80% of events were polling reads, and about 3,000 calls were `agent:anonymous`

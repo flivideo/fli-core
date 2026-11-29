@@ -1,0 +1,87 @@
+import { errorMessage } from './fs-utils.js';
+import {
+  checkSkill,
+  loadSkillProject,
+  problemText,
+  stampSkill,
+  staleStamps,
+  writeSkill,
+} from './skill-source.js';
+
+/** The `fli-skill` command, run from an app's repository root. */
+
+export type SkillCliOptions = {
+  root?: string;
+  out?: (line: string) => void;
+};
+
+const USAGE = `usage: fli-skill build            write the verb reference, the verb block in SKILL.md and the tool list
+       fli-skill check            fail on any drift between the skill and the manifest
+       fli-skill stamp --verbs a,b  say the prose was re-read against exactly these changed verbs`;
+
+function verbsArgument(args: readonly string[]): string[] | null {
+  const at = args.findIndex((a) => a === '--verbs' || a.startsWith('--verbs='));
+  if (at < 0) return null;
+  const arg = args[at] as string;
+  const value = arg.includes('=') ? arg.slice(arg.indexOf('=') + 1) : (args[at + 1] ?? '');
+  return value
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean);
+}
+
+/** Returns the exit code: 0 fine, 1 drift or a refusal, 2 a wrong command. */
+export function runSkillCli(argv: readonly string[], options: SkillCliOptions = {}): number {
+  const out = options.out ?? ((line: string) => process.stdout.write(`${line}\n`));
+  const [command, ...args] = argv;
+  if (command !== 'build' && command !== 'check' && command !== 'stamp') {
+    out(USAGE);
+    return 2;
+  }
+  try {
+    const project = loadSkillProject(options.root ?? process.cwd());
+    if (command === 'build') {
+      const changed = writeSkill(project);
+      for (const file of changed) out(`wrote ${file}`);
+      out(`skill built: ${changed.length} file(s) changed.`);
+      return 0;
+    }
+    if (command === 'check') {
+      const problems = checkSkill(project);
+      for (const problem of problems) out(problemText(problem));
+      const stale = problems.filter((p) => p.rule === 'stamp-stale').length;
+      if (stale > 0) {
+        const verbs = staleStamps(project).map((s) => s.verb);
+        out(`re-read the prose, then: fli-skill stamp --verbs ${verbs.join(',')}`);
+      }
+      out(
+        problems.length === 0
+          ? 'skill is current.'
+          : `skill check failed: ${problems.length} problem(s).`,
+      );
+      return problems.length === 0 ? 0 : 1;
+    }
+    const stale = staleStamps(project);
+    for (const s of stale) {
+      out(`\n=== ${s.verb} (${s.file}:${s.line})\n--- old`);
+      out(s.old ?? '(never stamped)');
+      out('--- new');
+      out(s.new);
+    }
+    const verbs = verbsArgument(args);
+    if (verbs === null) {
+      out(
+        stale.length === 0
+          ? 'Nothing is stale.'
+          : `\nNot stamped. Re-read the prose, then: fli-skill stamp --verbs ${stale.map((s) => s.verb).join(',')}`,
+      );
+      return stale.length === 0 ? 0 : 1;
+    }
+    stampSkill(project, verbs);
+    out(`\nstamped ${verbs.length} verb(s).`);
+    return 0;
+  } catch (error) {
+    out(`fli-skill: ${errorMessage(error)}`);
+    return 1;
+  }
+}

@@ -268,6 +268,21 @@ takes any string key. Refusals are names (`NOTE_REFUSALS`), each app keeps its o
 | `scanNotes(roots, filter?, opts?)`                                                                                                                                         | Matching records under project / brand / estate roots (to depth 4, never into a project's subfolders), each with its folded `state`; unreadable folders listed in `errors`                                                                       |
 | `noteStates(records)`, `matchesNote(record, filter, state?)`                                                                                                               | The pure fold (`life`, reason, pointer, `answeredBy`) and filter behind the above                                                                                                                                                                |
 
+## MCP tools and served skill (v0.50.0)
+
+`@flivideo/core/mcp`, Node only. How an app adopts it: the README's
+[MCP section](../README.md#mcp-tools-and-served-skill-one-source).
+
+| Export | What |
+|---|---|
+| `toMcpTools(doc, { app, interaction?, provenShapes? })`, `mcpToolName`, `mcpToolsText`, `statusToolName`, `McpTool`, `McpToolSet` | One tool per verb (`.` → `_`). No tool for a person-only verb or an old name (`deprecated`, `x-alias-of`). Description = summary, permission rule, refusals. Hints from `x-side-effects` / `x-idempotent`; `anthropic/requiresUserInteraction` where `x-confirmation-required`; `outputSchema` only for proven object results. Throws on a name clash or a full name over 128 characters |
+| `renderVerbReference`, `buildSkill`, `writeSkill`, `loadSkillProject`, `SkillOptions`, `SkillConfig` | The generated files: a reference file per family, the verb table in `SKILL.md`, the tool list |
+| `checkSkill`, `problemText`, `SkillProblem`, `SkillRule` | The drift check: `generated-stale`, `unknown-verb`, `alias-used`, `bad-example`, `raw-route`, `stamp-stale`, `frontmatter`, `too-big` |
+| `stampSkill`, `staleStamps`, `contractOf`, `verbFingerprint`, `SkillLock` | `skill/skill.lock.json`: the contract each mentioned verb had when the prose was last read |
+| `createMcpServer(o)`, `serveStdio(server, io?)`, `McpServerOptions` | The stdio adapter, both protocol eras. Methods: `server/discover`, `initialize`, `ping`, `tools/list`, `tools/call`, `skills/list`, `skills/get`, `resources/list`, `resources/read`. Skill digests are computed from disk as served |
+| `parseFrontmatter`, `SKILL_CONFIG_FILE`, `SKILL_LOCK_FILE` | The strict reading of a `SKILL.md`'s front matter; the two files in `skill/` that are never served |
+| `assertOneSource`, `assertMcpDrives` (on `/testing`) | The same check inside an app's tests; the adapter reaches the app's seam |
+
 ## Data shapes
 
 Every exported schema, generated from the code with file:line anchors: [docs/schema-mirror.md](docs/schema-mirror.md)

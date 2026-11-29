@@ -33,13 +33,14 @@ The package builds itself on install (`prepare` runs `tsc`), so the git dependen
 
 ## Entry points
 
-| Import                                 | For                                                                                          |
-| -------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `@flivideo/core`                       | The whole library. Reads the disk, so it will not bundle for a browser                       |
-| `@flivideo/core/contracts`             | Browser-safe: the agent-drivable layer and the pure naming parsers, no `node:*` in its graph |
-| `@flivideo/core/ui` · `./ui/speed.css` | Shared React UI (the speed control); the only entry that imports `react`                     |
-| `@flivideo/core/serve`                 | Reading who called through Tailscale Serve                                                   |
-| `@flivideo/core/testing`               | The event test kit an app runs in its own tests                                              |
+| Import                                 | For                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `@flivideo/core`                       | The whole library. Reads the disk, so it will not bundle for a browser                                             |
+| `@flivideo/core/contracts`             | Browser-safe: the agent-drivable layer and the pure naming parsers, no `node:*` in its graph                       |
+| `@flivideo/core/ui` · `./ui/speed.css` | Shared React UI (the speed control); the only entry that imports `react`                                           |
+| `@flivideo/core/serve`                 | Reading who called through Tailscale Serve                                                                         |
+| `@flivideo/core/testing`               | The event, one-source and MCP test kits an app runs in its own tests                                               |
+| `@flivideo/core/mcp`                   | Node only: MCP tools and a served skill generated from the manifest, the drift check, the adapter. Bin `fli-skill` |
 
 Both main entries re-export `z` (zod 4), so an app on zod 3 declares its capability shapes with it.
 
@@ -55,6 +56,38 @@ Each area is described, with its exports and the version it arrived in, in
 - **Per-project data**: the word store, video resources, the Publish rules, groups and series, renders, `.gitignore`
   rules, fli-notes, brand settings.
 - **Clients**: FliTools' transcript queue, a read-side mirror of a brand's YouTube channel.
+
+## MCP tools and served skill (one source)
+
+Each verb is typed once, in its contract. The manifest (`api/openrpc.json`) is generated from it, and from the manifest
+`fli-skill build` generates one MCP tool per verb (`api/mcp-tools.json`) and the verb reference
+(`skill/reference/<family>.md`, plus a table in `skill/SKILL.md`). The recipes in `SKILL.md` are written by hand and
+checked.
+
+1. `skill/skill.config.json`:
+   `{ "app": "flicut", "manifest": "api/openrpc.json", "toolsOut": "api/mcp-tools.json", "provenShapes": "api/mcp-proven-shapes.json" }`
+   (also `notVerbs`, `foreignVerbs`, `allowRoutes`).
+2. `skill/SKILL.md`: front matter `name` (the app's) and `description`, no `allowed-tools` or `hooks`, and the two
+   lines `<!-- verbs:begin -->` and `<!-- verbs:end -->`.
+3. Scripts: `"skill:build": "fli-skill build"`, `"skill:check": "fli-skill check"`, `"skill:stamp": "fli-skill stamp"`.
+4. A test that calls `assertOneSource({ root })` from `@flivideo/core/testing`. This is the gate.
+5. The hook: copy `templates/pre-push` to `.githooks/pre-push`, then `git config core.hooksPath .githooks`.
+   `git push --no-verify` skips it, which is why step 4 matters.
+6. The adapter, about 15 lines: `serveStdio(createMcpServer({ … }))` from `@flivideo/core/mcp`, with
+   `controlFile: controlFilePath('<app>')` and `logFile: process.env.FLI_MCP_LOG`.
+
+`check` fails on: `generated-stale`, `unknown-verb`, `alias-used`, `bad-example` (a ` ```call ` block: the verb, then
+its JSON input), `raw-route`, `stamp-stale`, `frontmatter`, `too-big`. The text rules read hand-written text only.
+Write another app's verb as `flitools:audio.clean`. After a mentioned verb changes, re-read the prose and run
+`fli-skill stamp --verbs a,b` (it prints the old and new contract first).
+
+**It cannot catch** prose that describes a verb wrongly while the name and parameters still match, a wrong order of
+steps, or wrong value types in an example. Facts about one verb belong in its contract description.
+
+**The adapter** is spoken to over stdio, in both protocol eras: per-request `_meta` (2026-07-28: tools and the skill)
+and `initialize` (2025-06-18 and earlier: tools only). It calls the running app's `POST /api/rpc` as `agent:mcp`
+(`FLI_PRINCIPAL` overrides; a person's name is refused), so the app's seam keeps the ★ fence and records the call. It
+never starts the app. Environment: `FLI_MCP_LOG`, `FLI_PRINCIPAL`, `FLI_MCP_INTERACTION=none` (no forced prompt).
 
 ## Events
 
