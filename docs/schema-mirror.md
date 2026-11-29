@@ -3,13 +3,13 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `bca41cb61ec9` · **generated** 2026-11-14T15:36:41+00:00
+- **commit** `3de8f7197421` · **generated** 2026-11-29T02:08:03+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
-- **zod bound** in 43 file(s) by a direct import, 0 through a re-export, 0 by call shape only
+- **zod bound** in 53 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
 | shapes | declared sets | derived sets | gaps | declared but not read | findings |
 |---|---|---|---|---|---|
-| 375 | 112 | 7 | 10 | 49 | 7 |
+| 477 | 144 | 9 | 11 | 73 | 9 |
 
 > **Read the gaps, the census and the never-read list before trusting the shape.** Derived sets have no declaring symbol and will drift silently. Gaps are things this mirror could not reach — they are not absences in the code.
 
@@ -17,36 +17,50 @@
 
 Top-level entries by file, with the line each is declared on. Search the page for the name.
 
+- `src/announce.ts` — `AnnounceOptions` :13
 - `src/api-page.ts` — `ApiPageOptions` :16
 - `src/app-file.ts` — `AppName` :15 · `AppSubject` :19 · `AppFile` :26
 - `src/brand-folders.ts` — `BrandSettingsFolder` :19 · `BrandPackCandidate` :61
 - `src/brand-settings.ts` — `TranscriptionChoice` :16 · `BrandPublishSettings` :30 · `BrandYouTubeSettings` :47 · `BrandStudioDefaults` :59 · `BrandResearchSettings` :75 · `BrandSettings` :83 · `WriteBrandSettingsResult` :118 · `UpdateBrandSettingsResult` :152 · `UpdateBrandSettingsOptions` :173
 - `src/brands.ts` — `Brand` :9 · `RegistryEntry` :20 · `BrandsFile` :28 · `SkippedBrand` :32 · `BrandsRead` :35 · `ReadBrandsResult` :45 · `ReadBrandsOptions` :48 · `ResolveBrandRootOptions` :92
-- `src/capability.ts` — `PrincipalKind` (set) :17 · `PrincipalName` :20 · `CapabilityKind` (set) :35 · `SideEffects` (set) :39 · `ExpectedDuration` (set) :47 · `CapabilityName` :51 · `HumanOnlyWhen` :59 · `CapabilityContract` :61 · `Authorization` :122 · `CapabilityMeta` :187
+- `src/capability.ts` — `PrincipalKind` (set) :18 · `PrincipalName` :21 · `CapabilityKind` (set) :39 · `SideEffects` (set) :43 · `ExpectedDuration` (set) :51 · `CapabilityName` :55 · `HumanOnlyWhen` :63 · `PermissionState` (set) :81 · `OnWord` :95 · `OnWordStamp` :129 · `CapabilityDataFile` :163 · `CapabilityEvent` :170 · `CapabilityContract` :177 · `Authorization` :266 · `CapabilityMeta` :357
 - `src/classify.ts` — `ProjectZone` (set) :11 · `ASSEMBLY_FOLDERS` (set) :72 · `LEGACY_FOLDERS` (set) :75 · `MOTION_MACHINERY` (set) :146 · `ProjectTier` (set) :160 · `OverlayRole` (set) :171 · `ProjectEntry` :174 · `OverlayPaths` :221 · `ProjectLayout` (set) :330 · `ProjectLayoutPaths` :333
+- `src/colour/fallback.ts` — `FallbackSourceColour` :46 · `ProbedColourStream` :58 · `ColourChains` :243 · `ColourLut` :250 · `ColourOutputKind` (set) :319 · `ColourCheck` :321
+- `src/colour/lab.ts` — `ColourPrimaries` (set) :16
+- `src/colour/loop.ts` — `ColourReason` :24 · `ColourPrediction` :32 · `ColourProposal` :41 · `ProposeColourOptions` :52 · `Pair` :60
+- `src/colour/recipe.ts` — `ColourXy` :7 · `WhiteBalance` :9 · `TechnicalGrade` :16 · `ColourProfile` (set) :25 · `ColourRound` :29 · `ColourDecision` (set) :39 · `ColourApproval` :42 · `ColourRecipe` :50
+- `src/colour/regions.ts` — `ColourRect` :9 · `RgbFrame` :25 · `FrameStats` :129 · `PickPatchOptions` :168
+- `src/colour/report.ts` — `ColourRegionName` (set) :23 · `Lab` :26 · `ColourRegionValue` :28 · `ColourItem` :42 · `ColourVerdict` (set) :57 · `ColourRegionSource` (set) :60 · `ColourFrameMeasure` :63 · `ClippedShare` :77 · `ColourMeasureReport` :98 · `JudgeColourOptions` :158 · `JudgedColour` :169
 - `src/control-file.ts` — `ControlFile` :18 · `ControlFileRead` :30 · `ControlFileOptions` :39
 - `src/conversations.ts` — `ConversationOptions` :37 · `LiveConversation` :47 · `ConversationList` :62 · `AT_PROMPT_STATUSES` (set) :94 · `SessionFile` :96 · `ConversationRefusal` (set) :207 · `SendResult` :217 · `SendOptions` :236 · `TranscriptRow` :347 · `ConversationMessage` :384 · `ConversationTail` :391
+- `src/describe.ts` — `DESCRIBE_SCHEMA` :21 · `CommandAccess` (set) :24 · `CommandInput` :27 · `CommandUsage` :36 · `DescribedCommand` :45 · `DataFileAccess` (set) :79 · `DescribedDataFile` :80 · `DescribedEvent` :88 · `DescribedSetting` :96 · `DescribedLink` :104 · `PartFacts` :107 · `DescribedPart` :122 · `DescribedApp` :135 · `DescribeDocument` :144 · `Json` :171 · `type (switch)` (set) :217 · `UsageRecord` :291 · `DescribePartOptions` :300 · `DescribeAppOptions` :310
 - `src/estate.ts` — `scanned()` :18 · `MemberProject` :32 · `OtherFolder` :42 · `ArchivedEntry` :54 · `ProjectListing` :67 · `ProjectFound` :191 · `ProjectAmbiguous` :197 · `ProjectNotAProject` :203 · `ProjectNotFound` :208 · `ProjectUnscanned` :209 · `ProjectRefusal` :217 · `ResolveProjectResult` :225 · `NextCodeResult` :282
-- `src/failure-codes.ts` — `FailureCodeTable` :52 · `Refusal` :132 · `ForbiddenDetails` :140 · `MissingDetails` :149 · `BusyWork` :153 · `AppBusyDetails` :160
-- `src/flitools.ts` — `TranscriptFiles` :13 · `TranscriptJobStatus` (set) :16 · `TranscriptJob` :20 · `TranscriptFound` :35 · `FliToolsAnswer` :44 · `FliToolsOptions` :49 · `TranscribeOptions` :64 · `FliToolsEndpoint` :73
+- `src/event-schema.ts` — `TOOL_EVENT_SCHEMA` :8 · `shortText` :13 · `timestamp` :14 · `seqNumber` :16 · `headNumber` :17 · `idsSchema` :22 · `wireEventSchema` :33 · `wirePageSchema` :57 · `headSchema` :64 · `seqAtSchema` :73 · `ParsedWireEvent` :88 · `OWNER_ANNOUNCE_SCHEMA` :117 · `ownerId` :120 · `httpUrl` :123 · `ownerAnnounceSchema` :125
+- `src/failure-codes.ts` — `FailureCodeTable` :52 · `Refusal` :132 · `ForbiddenDetails` :140 · `MissingDetails` :153 · `BusyWork` :157 · `AppBusyDetails` :164
+- `src/flitools.ts` — `TranscriptFiles` :15 · `TranscriptJobStatus` (set) :18 · `TranscriptJob` :22 · `TranscriptFound` :37 · `FliToolsAnswer` :46 · `FliToolsOptions` :51 · `TranscribeOptions` :70 · `FliToolsEndpoint` :79 · `FliToolsJobBase` :222 · `FLITOOLS_JOB_FAMILIES` (set) :232 · `WaitForJobOptions` :240
 - `src/fs-utils.ts` — `NO_HARD_LINKS` (set) :44
 - `src/gitignore-rules.ts` — `GITIGNORE_BASE_VERSION` :19 · `Tag` :24 · `GitignoreOverlayRule` :38 · `GitignoreGroup` :45 · `GitignoreRenderOptions` :166 · `Located` :199 · `GitignoreRenderResult` :243 · `GitignoreCheckResult` :339
 - `src/gitignore.ts` — `TrackedIgnored` :23 · `GitignoreOptions` :31 · `GitignoreRefusal` :42 · `GitignoreRenderedFile` :49 · `GitignoreCheckedFile` :57 · `GitignoreResult` :63
 - `src/groups.ts` — `GroupMember` :37 · `GroupFile` :51 · `GroupHome` (set) :65 · `Group` :69 · `ReadGroupResult` :81 · `GroupListing` :93 · `GroupRefusalReason` (set) :230 · `GroupRefusal` :242 · `ChangeGroupResult` :251 · `ChangeGroupOptions` :257 · `GroupRef` :525 · `Changed` :526
 - `src/guide-doc.ts` — `GUIDE_SCHEMA` :20 · `GuideDocLevel` (set) :42 · `GuideDocAppliesTo` :44 · `GuideDocLayer` (set) :53 · `OptText` :75 · `GUIDE_REQUIRED` (set) :78 · `guideDocWith()` :90 · `ParsedGuide` :121 · `ParseGuideOptions` :147
-- `src/help.ts` — `HelpScreenId` (set) :9 · `HelpRow` :19 · `HelpGroup` :22 · `HelpScreen` :25
+- `src/help.ts` — `HelpScreenId` (set) :9 · `HelpRow` :21 · `HelpGroup` :24 · `HelpScreen` :27
 - `src/identity.ts` — `ProjectAspect` (set) :13 · `ProjectShape` (set) :23 · `ProjectLanguage` :28 · `ProjectIdentity` :31 · `Refused()` :57 · `WriteIdentityResult` :65 · `AdoptIdentityResult` :178 · `AdoptIdentityInput` :193
 - `src/lab-path.ts` — `PathSegment` :8 · `LabPathInput` :16 · `ResolvedLabPath` :84
 - `src/lifecycle.ts` — `LifecycleVerb` (set) :18 · `SystemStatus` :21 · `SystemQuitInput` :34 · `SystemQuitOutput` :40 · `AppScriptOpen` :84
 - `src/locked-change.ts` — `LockedRefusalReason` (set) :13 · `LockedChangeResult` :16 · `LockedChangeOptions` :19
+- `src/log-safe.ts` — `Def` :31
 - `src/machine.ts` — `AbsolutePath` :7 · `MachineSettings` :12 · `ResolvedMachineSettings` :24 · `MachineSettingsOptions` :27 · `MachineSettingsResult` :32
+- `src/manifest-index.ts` — `Method` :20
+- `src/map-page.ts` — `MapPageOptions` :14
 - `src/note-record.ts` — `NoteKind` (set) :30 · `NoteChannel` (set) :34 · `NoteStatus` (set) :38 · `LifeState` (set) :45 · `NoteScope` (set) :49 · `Name` :52 · `NoteTarget` :58 · `NoteWhere` :88 · `NoteProducer` :98 · `NoteLinks` :106 · `NoteForm` (set) :129 · `NoteExcerpt` :133 · `NoteRecord` :147 · `NoteInput` :194 · `ChangeInput` :211 · `SettleInput` :234 · `ResolveAskInput` :270 · `SnapshotOptions` :318 · `ChangeSnapshot` :325 · `NoteState` :411 · `NoteRefusal` (set) :484 · `NoteFilter` :488
 - `src/notes.ts` — `AddNoteResult` :44 · `AddNoteOptions` :57 · `NoteLineProblem` :292 · `NotesRead` :295 · `ScannedNote` :356 · `NotesScan` :365 · `ScanNotesOptions` :376
+- `src/observer.ts` — `ObserverOptions` :16 · `CallObserver` :27
 - `src/open-args.ts` — `OpenContext` :11 · `OpenArgs` :27 · `OpenArgName` (set) :36 · `RawOpenArgs` :40 · `ParseOpenArgsOptions` :53 · `ParsedOpenArgs` :58
 - `src/open-context.ts` — `OpenContextResult` :16 · `ResolveOpenContextOptions` :33
-- `src/openrpc.ts` — `OpenRpcServer` :18 · `OpenRpcDocument` :29 · `OpenRpcOptions` :52 · `JsonRpcRequest` :174 · `CallAnswer` :183 · `JsonRpcOptions` :185
+- `src/openrpc.ts` — `OpenRpcServer` :19 · `OpenRpcDocument` :30 · `OpenRpcOptions` :53 · `JsonRpcRequest` :182 · `CallAnswer` :191 · `JsonRpcOptions` :193
 - `src/project-folder.ts` — `ProjectCode` :5 · `KebabSlug` :11 · `ProjectFolder` :15
 - `src/publish.ts` — `PublishPiece` (set) :44 · `PublishState` (set) :64 · `PUBLISH_RULES` (set) :78 · `EditApp` (set) :91 · `Iso` :94 · `PublishExport` :97 · `PublishEdit` :122 · `PublishLaunch` :126 · `PublishFacts` :138 · `PublishRow` :149 · `PublishReadiness` :170 · `LIVE` (set) :216 · `PUBLISH_PLATFORMS` (set) :702 · `PublishedVideo` :705
+- `src/publisher.ts` — `PublisherOptions` :22 · `PublisherStats` :40 · `Publisher` :49 · `Outcome` (set) :83 · `NOT_THERE` (set) :86
 - `src/recipe-paths.ts` — `RecipePathProblem` (set) :15 · `RecipePathWarning` :18 · `SKIP` (set) :77
 - `src/recording-sets.ts` — `SetRole` (set) :28 · `SetId` :31 · `SetEntry` :36 · `SetsFile` :44 · `ProjectSet` :47 · `MediaLocation` :227
 - `src/recording.ts` — `RecordingTag` :14 · `Recording` :18
@@ -58,9 +72,11 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/serve.ts` — `ServeCaller` :100
 - `src/stamp.ts` — `Stamp` :9
 - `src/tell.ts` — `Name` :22 · `TellOpen` :25 · `TellPosition` :33 · `TellMoment` :40 · `TellSaid` :54 · `TellTo` :61 · `TellMessage` :68 · `TellOutcome` (set) :100 · `TellDelivery` :103 · `TellNoteOptions` :112 · `TellLineOptions` :164
+- `src/testing.ts` — `EventRecorder` :19 · `KitOptions` :33 · `KitReport` :42 · `TroubleMode` (set) :163 · `TroubledService` :165 · `TroubleOptions` :184
 - `src/transport.ts` — `ShuttleState` :15 · `JklKey` (set) :27 · `ShuttleAction` (set) :45 · `SpeedWindow` :78
 - `src/ui/SpeedControl.tsx` — `SpeedControlProps` :12
 - `src/ui/remembered-speed.ts` — `RememberedSpeedOptions` :6 · `RememberedSpeed` :13
+- `src/usage.ts` — `USAGE_SCHEMA` :20 · `UsageFile` :22 · `UsageTelemetryOptions` :35
 - `src/video-file.ts` — `Ext` :23 · `VideoFileKind` (set) :25 · `WholeVideoApp` (set) :32 · `VideoPart` (set) :36 · `VideoFile` :39 · `UnknownVideoFile` :49 · `RetiredVideoTag` (set) :57 · `LegacyVideoFile` :61 · `ParsedVideoFile` :70 · `VideoFolder` :115 · `VideoFolderName` :127
 - `src/whole-video.ts` — `WholeVideoOwner` :24 · `MAKERS` (set) :32
 - `src/window-state.ts` — `WindowRect` :17 · `SavedWindow` :25 · `WindowStateFile` :33 · `DisplayArea` :40 · `PlaceOptions` :48 · `TrackedWindow` :251 · `TrackOptions` :260
@@ -86,17 +102,26 @@ These constructs are outside what this extractor reads **on every run, in every 
 
 ## Coverage census
 
-**579** top-level declarations counted = **506** mirrored + **24** listed as gaps + **49** declared but not read.
+**737** top-level declarations counted = **638** mirrored + **26** listed as gaps + **73** declared but not read.
 
 Counted: every top-level interface, enum, class and type alias (exported or not) and every exported constant, in the files in scope.
-Not counted, as not schema-bearing: 7 functions, 2 function types, 48 literal constants.
+Not counted, as not schema-bearing: 18 functions, 5 function types, 74 literal constants.
 
 | file | declared | mirrored | gaps | not read |
 |---|---|---|---|---|
+| `src/announce.ts` | 2 | 1 | 0 | **1** |
 | `src/brand-folders.ts` | 7 | 4 | 0 | **3** |
-| `src/capability.ts` | 17 | 16 | 0 | **1** |
+| `src/capability.ts` | 29 | 26 | 0 | **3** |
 | `src/classify.ts` | 19 | 17 | 0 | **2** |
+| `src/colour/fallback.ts` | 7 | 6 | 0 | **1** |
+| `src/colour/grade.ts` | 2 | 0 | 0 | **2** |
+| `src/colour/lab.ts` | 6 | 2 | 0 | **4** |
+| `src/colour/loop.ts` | 8 | 7 | 0 | **1** |
+| `src/colour/recipe.ts` | 16 | 15 | 0 | **1** |
+| `src/colour/regions.ts` | 9 | 6 | 0 | **3** |
+| `src/colour/report.ts` | 20 | 18 | 0 | **2** |
 | `src/estate.ts` | 15 | 14 | 0 | **1** |
+| `src/event-schema.ts` | 21 | 17 | 2 | **2** |
 | `src/failure-codes.ts` | 18 | 12 | 0 | **6** |
 | `src/gitignore-rules.ts` | 13 | 10 | 0 | **3** |
 | `src/groups.ts` | 19 | 17 | 0 | **2** |
@@ -104,6 +129,8 @@ Not counted, as not schema-bearing: 7 functions, 2 function types, 48 literal co
 | `src/help.ts` | 9 | 8 | 0 | **1** |
 | `src/identity.ts` | 15 | 12 | 2 | **1** |
 | `src/lifecycle.ts` | 11 | 10 | 0 | **1** |
+| `src/log-safe.ts` | 2 | 1 | 0 | **1** |
+| `src/manifest-index.ts` | 2 | 0 | 0 | **2** |
 | `src/note-record.ts` | 42 | 41 | 0 | **1** |
 | `src/notes.ts` | 13 | 12 | 0 | **1** |
 | `src/open-args.ts` | 12 | 11 | 0 | **1** |
@@ -115,6 +142,8 @@ Not counted, as not schema-bearing: 7 functions, 2 function types, 48 literal co
 | `src/serve.ts` | 2 | 1 | 0 | **1** |
 | `src/transport.ts` | 6 | 5 | 0 | **1** |
 | `src/ui/remembered-speed.ts` | 3 | 2 | 0 | **1** |
+| `src/usage.ts` | 4 | 3 | 0 | **1** |
+| `src/wire.ts` | 1 | 0 | 0 | **1** |
 | `src/words.ts` | 31 | 28 | 2 | **1** |
 | `src/youtube.ts` | 28 | 19 | 6 | **3** |
 
@@ -178,67 +207,101 @@ One symbol states each set. Adding a member changes that symbol, so these cannot
 | `valid` | `src/brands.ts:36` |
 | `invalid` | `src/results.ts:5` |
 
-### `src/capability.PrincipalKind` — `src/capability.ts:17`
+### `src/capability.PrincipalKind` — `src/capability.ts:18`
 
-Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>`, or `cli`.
+Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`, an OpenRig seat; the whole string is the identity), or `cli`.
 
 *`z.enum` `PrincipalKind` - a single declaring symbol*
 
-*aliases* `PrincipalKind` `src/capability.ts:18`
+*aliases* `PrincipalKind` `src/capability.ts:19`
 
 | value | declared at |
 |---|---|
-| `human` | `src/capability.ts:17` |
-| `agent` | `src/capability.ts:17` |
-| `cli` | `src/capability.ts:17` |
+| `human` | `src/capability.ts:18` |
+| `agent` | `src/capability.ts:18` |
+| `cli` | `src/capability.ts:18` |
 
-### `src/capability.CapabilityKind` — `src/capability.ts:35`
+### `src/capability.CapabilityKind` — `src/capability.ts:39`
 
 *`z.enum` `CapabilityKind` - a single declaring symbol*
 
-*aliases* `CapabilityKind` `src/capability.ts:36`
+*aliases* `CapabilityKind` `src/capability.ts:40`
 
 | value | declared at |
 |---|---|
-| `query` | `src/capability.ts:35` |
-| `command` | `src/capability.ts:35` |
-| `task` | `src/capability.ts:35` |
-| `event` | `src/capability.ts:35` |
+| `query` | `src/capability.ts:39` |
+| `command` | `src/capability.ts:39` |
+| `task` | `src/capability.ts:39` |
+| `event` | `src/capability.ts:39` |
 
-### `src/capability.SideEffects` — `src/capability.ts:39-44`
+### `src/capability.SideEffects` — `src/capability.ts:43-48`
 
 What calling it does to the world: nothing, an edit that can be taken back, one that cannot, or something outside.
 
 *`z.enum` `SideEffects` - a single declaring symbol*
 
-*aliases* `SideEffects` `src/capability.ts:45`
+*aliases* `SideEffects` `src/capability.ts:49`
 
 | value | declared at |
 |---|---|
-| `read-only` | `src/capability.ts:40` |
-| `reversible-write` | `src/capability.ts:41` |
-| `destructive` | `src/capability.ts:42` |
-| `external-side-effect` | `src/capability.ts:43` |
+| `read-only` | `src/capability.ts:44` |
+| `reversible-write` | `src/capability.ts:45` |
+| `destructive` | `src/capability.ts:46` |
+| `external-side-effect` | `src/capability.ts:47` |
 
-### `src/capability.ExpectedDuration` — `src/capability.ts:47`
+### `src/capability.ExpectedDuration` — `src/capability.ts:51`
 
 *`z.enum` `ExpectedDuration` - a single declaring symbol*
 
-*aliases* `ExpectedDuration` `src/capability.ts:48`
+*aliases* `ExpectedDuration` `src/capability.ts:52`
 
 | value | declared at |
 |---|---|
-| `fast` | `src/capability.ts:47` |
-| `slow` | `src/capability.ts:47` |
+| `fast` | `src/capability.ts:51` |
+| `slow` | `src/capability.ts:51` |
 
-### `src/capability.Authorization.ok` — `src/capability.ts:122`
+### `src/capability.HumanOnlyWhen.state` — `src/capability.ts:67`
+
+What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`).
+
+*literal union type of `state` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `human` | `src/capability.ts:67` |
+| `agent-on-word` | `src/capability.ts:67` |
+
+### `src/capability.PermissionState` — `src/capability.ts:81`
+
+THE THREE STATES (David, 22 Nov 2026: "agents refused, agents allowed, agents with the human in the loop").
+
+*`z.enum` `PermissionState` - a single declaring symbol*
+
+*aliases* `PermissionState` `src/capability.ts:82`
+
+| value | declared at |
+|---|---|
+| `human` | `src/capability.ts:81` |
+| `agent` | `src/capability.ts:81` |
+| `agent-on-word` | `src/capability.ts:81` |
+
+### `src/capability.CapabilityDataFile.access` — `src/capability.ts:165`
+
+*`z.enum` `access` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `read` | `src/capability.ts:165` |
+| `write` | `src/capability.ts:165` |
+
+### `src/capability.Authorization.ok` — `src/capability.ts:266-268`
 
 *the `ok` discriminator of union type `Authorization` - each value declared by a literal type in one variant*
 
 | value | declared at |
 |---|---|
-| `true` | `src/capability.ts:122` |
-| `false` | `src/capability.ts:122` |
+| `true` | `src/capability.ts:267` |
+| `false` | `src/capability.ts:268` |
 
 ### `src/classify.ProjectZone` — `src/classify.ts:11-45`
 
@@ -312,6 +375,201 @@ What a file under `overlay/` is (B ruling): `beats.json` and `framing.json` are 
 | `hub` | `src/classify.ts:330` |
 | `legacy` | `src/classify.ts:330` |
 
+### `src/colour/fallback.FallbackSourceColour.kind` — `src/colour/fallback.ts:48`
+
+`hlg` / `pq` = HDR, `wide` = SDR in a wider gamut: all converted. `sdr` = BT.709 / BT.601.
+
+*literal union type of `kind` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `hlg` | `src/colour/fallback.ts:48` |
+| `pq` | `src/colour/fallback.ts:48` |
+| `wide` | `src/colour/fallback.ts:48` |
+| `sdr` | `src/colour/fallback.ts:48` |
+
+### `src/colour/fallback.FallbackSourceColour.range` — `src/colour/fallback.ts:53`
+
+*literal union type of `range` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `tv` | `src/colour/fallback.ts:53` |
+| `pc` | `src/colour/fallback.ts:53` |
+
+### `src/colour/fallback.ColourOutputKind` — `src/colour/fallback.ts:319`
+
+*literal union type alias `ColourOutputKind` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `video` | `src/colour/fallback.ts:319` |
+| `still` | `src/colour/fallback.ts:319` |
+
+### `src/colour/lab.ColourPrimaries` — `src/colour/lab.ts:16`
+
+*`z.enum` `ColourPrimaries` - a single declaring symbol*
+
+*aliases* `ColourPrimaries` `src/colour/lab.ts:17`
+
+| value | declared at |
+|---|---|
+| `bt709` | `src/colour/lab.ts:16` |
+| `bt2020` | `src/colour/lab.ts:16` |
+| `smpte432` | `src/colour/lab.ts:16` |
+
+### `src/colour/loop.ColourReason.field` — `src/colour/loop.ts:25`
+
+*`z.enum` `field` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `exposureStops` | `src/colour/loop.ts:25` |
+| `whiteBalance` | `src/colour/loop.ts:25` |
+
+### `src/colour/loop.ColourPrediction.region` — `src/colour/loop.ts:33`
+
+*`z.enum` `region` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `skin` | `src/colour/loop.ts:33` |
+| `background` | `src/colour/loop.ts:33` |
+| `neutral` | `src/colour/loop.ts:33` |
+
+### `src/colour/loop.ProposeColourOptions.method` — `src/colour/loop.ts:57`
+
+The white balance method for a first correction. Default bradford.
+
+*literal union type of `method` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `bradford` | `src/colour/loop.ts:57` |
+| `von-kries` | `src/colour/loop.ts:57` |
+
+### `src/colour/recipe.WhiteBalance.method` — `src/colour/recipe.ts:10`
+
+*`z.enum` `method` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `bradford` | `src/colour/recipe.ts:10` |
+| `von-kries` | `src/colour/recipe.ts:10` |
+
+### `src/colour/recipe.ColourProfile` — `src/colour/recipe.ts:25`
+
+*`z.enum` `ColourProfile` - a single declaring symbol*
+
+*aliases* `ColourProfile` `src/colour/recipe.ts:26`
+
+| value | declared at |
+|---|---|
+| `sdr` | `src/colour/recipe.ts:25` |
+| `wide` | `src/colour/recipe.ts:25` |
+| `hlg` | `src/colour/recipe.ts:25` |
+| `pq` | `src/colour/recipe.ts:25` |
+
+### `src/colour/recipe.ColourRound.verdict` — `src/colour/recipe.ts:35`
+
+*`z.enum` `verdict` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `pass` | `src/colour/recipe.ts:35` |
+| `fail` | `src/colour/recipe.ts:35` |
+| `not-measured` | `src/colour/recipe.ts:35` |
+
+### `src/colour/recipe.ColourDecision` — `src/colour/recipe.ts:39`
+
+*`z.enum` `ColourDecision` - a single declaring symbol*
+
+*aliases* `ColourDecision` `src/colour/recipe.ts:40`
+
+| value | declared at |
+|---|---|
+| `continue` | `src/colour/recipe.ts:39` |
+| `pass` | `src/colour/recipe.ts:39` |
+| `needs-person` | `src/colour/recipe.ts:39` |
+
+### `src/colour/recipe.ColourRecipe.status` — `src/colour/recipe.ts:65`
+
+*`z.enum` `status` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `proposed` | `src/colour/recipe.ts:65` |
+| `approved` | `src/colour/recipe.ts:65` |
+
+### `src/colour/report.ColourRegionName` — `src/colour/report.ts:23`
+
+*`z.enum` `ColourRegionName` - a single declaring symbol*
+
+*aliases* `ColourRegionName` `src/colour/report.ts:24`
+
+| value | declared at |
+|---|---|
+| `skin` | `src/colour/report.ts:23` |
+| `background` | `src/colour/report.ts:23` |
+| `neutral` | `src/colour/report.ts:23` |
+
+### `src/colour/report.ColourItem.metric` — `src/colour/report.ts:46`
+
+*`z.enum` `metric` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `delta-e` | `src/colour/report.ts:46` |
+| `hue` | `src/colour/report.ts:46` |
+| `lightness` | `src/colour/report.ts:46` |
+| `chroma` | `src/colour/report.ts:46` |
+| `clipped-rise` | `src/colour/report.ts:46` |
+| `exposure` | `src/colour/report.ts:46` |
+
+### `src/colour/report.ColourItem.status` — `src/colour/report.ts:52`
+
+*`z.enum` `status` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `pass` | `src/colour/report.ts:52` |
+| `fail` | `src/colour/report.ts:52` |
+| `not-measured` | `src/colour/report.ts:52` |
+
+### `src/colour/report.ColourVerdict` — `src/colour/report.ts:57`
+
+*`z.enum` `ColourVerdict` - a single declaring symbol*
+
+*aliases* `ColourVerdict` `src/colour/report.ts:58`
+
+| value | declared at |
+|---|---|
+| `pass` | `src/colour/report.ts:57` |
+| `fail` | `src/colour/report.ts:57` |
+| `not-measured` | `src/colour/report.ts:57` |
+
+### `src/colour/report.ColourRegionSource` — `src/colour/report.ts:60`
+
+*`z.enum` `ColourRegionSource` - a single declaring symbol*
+
+*aliases* `ColourRegionSource` `src/colour/report.ts:61`
+
+| value | declared at |
+|---|---|
+| `vision` | `src/colour/report.ts:60` |
+| `auto` | `src/colour/report.ts:60` |
+| `given` | `src/colour/report.ts:60` |
+| `reference` | `src/colour/report.ts:60` |
+
+### `src/colour/report.ClippedShare.against` — `src/colour/report.ts:81`
+
+*`z.enum` `against` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `reference` | `src/colour/report.ts:81` |
+| `ungraded` | `src/colour/report.ts:81` |
+
 ### `src/control-file.ControlFileRead.kind` — `src/control-file.ts:30-36`
 
 *the `kind` discriminator of `z.discriminatedUnion` `ControlFileRead` - each value declared by a `z.literal` in one variant*
@@ -355,6 +613,48 @@ What a file under `overlay/` is (B ruling): `beats.json` and `framing.json` are 
 |---|---|
 | `user` | `src/conversations.ts:385` |
 | `assistant` | `src/conversations.ts:385` |
+
+### `src/describe.CommandAccess` — `src/describe.ts:24`
+
+How a command touches the world, in the three words a person uses.
+
+*`z.enum` `CommandAccess` - a single declaring symbol*
+
+*aliases* `CommandAccess` `src/describe.ts:25`
+
+| value | declared at |
+|---|---|
+| `read` | `src/describe.ts:24` |
+| `write` | `src/describe.ts:24` |
+| `long-job` | `src/describe.ts:24` |
+
+### `src/describe.DataFileAccess` — `src/describe.ts:79`
+
+*`z.enum` `DataFileAccess` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `read` | `src/describe.ts:79` |
+| `write` | `src/describe.ts:79` |
+| `read-write` | `src/describe.ts:79` |
+
+### `src/describe.DescribedPart.kind` — `src/describe.ts:123`
+
+*`z.enum` `kind` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `core` | `src/describe.ts:123` |
+| `extension` | `src/describe.ts:123` |
+
+### `src/describe.DescribePartOptions.kind` — `src/describe.ts:302`
+
+*literal union type of `kind` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `core` | `src/describe.ts:302` |
+| `extension` | `src/describe.ts:302` |
 
 ### `src/estate.scanned().state` — `src/estate.ts:18-28`
 
@@ -436,6 +736,15 @@ What a file under `overlay/` is (B ruling): `beats.json` and `framing.json` are 
 | `unscanned` | `src/estate.ts:286` |
 | `exhausted` | `src/estate.ts:286` |
 
+### `src/event-schema.ParsedWireEvent.ok` — `src/event-schema.ts:88-89`
+
+*the `ok` discriminator of union type `ParsedWireEvent` - each value declared by a literal type in one variant*
+
+| value | declared at |
+|---|---|
+| `true` | `src/event-schema.ts:89` |
+| `false` | `src/event-schema.ts:89` |
+
 ### `src/failure-codes.ForbiddenDetails.allowed[]` — `src/failure-codes.ts:143`
 
 *`z.enum` `allowed[]` - a single declaring symbol*
@@ -446,28 +755,69 @@ What a file under `overlay/` is (B ruling): `beats.json` and `framing.json` are 
 | `agent` | `src/failure-codes.ts:143` |
 | `cli` | `src/failure-codes.ts:143` |
 
-### `src/flitools.TranscriptJobStatus` — `src/flitools.ts:16`
+### `src/failure-codes.ForbiddenDetails.permission` — `src/failure-codes.ts:146`
 
-*`z.enum` `TranscriptJobStatus` - a single declaring symbol*
-
-*aliases* `TranscriptJobStatus` `src/flitools.ts:17`
+*`z.enum` `permission` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `queued` | `src/flitools.ts:16` |
-| `running` | `src/flitools.ts:16` |
-| `done` | `src/flitools.ts:16` |
-| `failed` | `src/flitools.ts:16` |
+| `human` | `src/failure-codes.ts:146` |
+| `agent` | `src/failure-codes.ts:146` |
+| `agent-on-word` | `src/failure-codes.ts:146` |
 
-### `src/flitools.FliToolsAnswer.kind` — `src/flitools.ts:44-47`
+### `src/failure-codes.ForbiddenDetails.onWord` — `src/failure-codes.ts:148`
+
+*`z.enum` `onWord` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `missing` | `src/failure-codes.ts:148` |
+| `invalid` | `src/failure-codes.ts:148` |
+
+### `src/flitools.TranscriptJobStatus` — `src/flitools.ts:18`
+
+*`z.enum` `TranscriptJobStatus` - a single declaring symbol*
+
+*aliases* `TranscriptJobStatus` `src/flitools.ts:19`
+
+| value | declared at |
+|---|---|
+| `queued` | `src/flitools.ts:18` |
+| `running` | `src/flitools.ts:18` |
+| `done` | `src/flitools.ts:18` |
+| `failed` | `src/flitools.ts:18` |
+
+### `src/flitools.FliToolsAnswer.kind` — `src/flitools.ts:46-49`
 
 *the `kind` discriminator of union type `FliToolsAnswer` - each value declared by a literal type in one variant*
 
 | value | declared at |
 |---|---|
-| `ok` | `src/flitools.ts:45` |
-| `refused` | `src/flitools.ts:46` |
-| `unavailable` | `src/flitools.ts:47` |
+| `ok` | `src/flitools.ts:47` |
+| `refused` | `src/flitools.ts:48` |
+| `unavailable` | `src/flitools.ts:49` |
+
+### `src/flitools.FliToolsJobBase.status` — `src/flitools.ts:224`
+
+*`z.enum` `status` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `queued` | `src/flitools.ts:224` |
+| `running` | `src/flitools.ts:224` |
+| `done` | `src/flitools.ts:224` |
+| `failed` | `src/flitools.ts:224` |
+
+### `src/flitools.FLITOOLS_JOB_FAMILIES` — `src/flitools.ts:232-237`
+
+*`as const` object keys `FLITOOLS_JOB_FAMILIES`, typed from by `keyof typeof FLITOOLS_JOB_FAMILIES` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `transcribe` | `src/flitools.ts:233` |
+| `audio` | `src/flitools.ts:234` |
+| `face` | `src/flitools.ts:235` |
+| `listen` | `src/flitools.ts:236` |
 
 ### `src/gitignore-rules.GitignoreRenderResult.status` — `src/gitignore-rules.ts:244`
 
@@ -626,13 +976,13 @@ What a file under `overlay/` is (B ruling): `beats.json` and `framing.json` are 
 | `level` | `src/guide-doc.ts:78` |
 | `gist` | `src/guide-doc.ts:78` |
 
-### `src/help.HelpScreenId` — `src/help.ts:9-15`
+### `src/help.HelpScreenId` — `src/help.ts:9-17`
 
 A screen that has a help sheet. Add one here, then give it groups in HELP_SCREENS.
 
 *`z.enum` `HelpScreenId` - a single declaring symbol*
 
-*aliases* `HelpScreenId` `src/help.ts:16`
+*aliases* `HelpScreenId` `src/help.ts:18`
 
 | value | declared at |
 |---|---|
@@ -641,6 +991,8 @@ A screen that has a help sheet. Add one here, then give it groups in HELP_SCREEN
 | `storypilot-listen` | `src/help.ts:12` |
 | `storypilot-prep` | `src/help.ts:13` |
 | `upload-wizard` | `src/help.ts:14` |
+| `overlay-pilot` | `src/help.ts:15` |
+| `broll-pilot` | `src/help.ts:16` |
 
 ### `src/identity.ProjectAspect` — `src/identity.ts:13`
 
@@ -892,14 +1244,14 @@ How `before` / `after` are held on a `change`. `full`: the values themselves. `e
 | `video-invalid` | `src/open-context.ts:23` |
 | `video-not-found` | `src/open-context.ts:25` |
 
-### `src/openrpc.CallAnswer.ok` — `src/openrpc.ts:183`
+### `src/openrpc.CallAnswer.ok` — `src/openrpc.ts:191`
 
 *the `ok` discriminator of union type `CallAnswer` - each value declared by a literal type in one variant*
 
 | value | declared at |
 |---|---|
-| `true` | `src/openrpc.ts:183` |
-| `false` | `src/openrpc.ts:183` |
+| `true` | `src/openrpc.ts:191` |
+| `false` | `src/openrpc.ts:191` |
 
 ### `src/publish.PublishPiece` — `src/publish.ts:44`
 
@@ -1007,6 +1359,16 @@ The apps with an edit document (`fli.<cut|edit|cast>.<video>.json`): FliCut writ
 | `youtube` | `src/publish.ts:702` |
 | `skool` | `src/publish.ts:702` |
 | `other` | `src/publish.ts:702` |
+
+### `src/publisher.Outcome` — `src/publisher.ts:83`
+
+*literal union type alias `Outcome` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `sent` | `src/publisher.ts:83` |
+| `refused` | `src/publisher.ts:83` |
+| `unreachable` | `src/publisher.ts:83` |
 
 ### `src/recipe-paths.RecipePathProblem` — `src/recipe-paths.ts:15`
 
@@ -1237,6 +1599,16 @@ How candidates of a kind are chosen: `one` — at most one `chosen` per video; `
 |---|---|
 | `note` | `src/tell.ts:114` |
 | `ask` | `src/tell.ts:114` |
+
+### `src/testing.TroubleMode` — `src/testing.ts:163`
+
+*literal union type alias `TroubleMode` - a single declaring symbol*
+
+| value | declared at |
+|---|---|
+| `down` | `src/testing.ts:163` |
+| `slow` | `src/testing.ts:163` |
+| `error` | `src/testing.ts:163` |
 
 ### `src/transport.JklKey` — `src/transport.ts:27`
 
@@ -1504,6 +1876,21 @@ Each set below was read out of the real authority — control flow, membership t
 
 > **REFACTOR (minor): `AT_PROMPT_STATUSES` at src/conversations.ts:94 names the set but does not type it. A z.enum or `as const` + `typeof AT_PROMPT_STATUSES[number]` would make a wrong value a static error rather than a runtime miss.**
 
+### `src/describe.type (switch)` — `src/describe.ts:217`
+
+*`switch` on `type` - its type is not a literal union, no enum, no z.enum*
+
+| value | read from |
+|---|---|
+| `string` | `src/describe.ts:218` |
+| `number` | `src/describe.ts:220` |
+| `integer` | `src/describe.ts:221` |
+| `boolean` | `src/describe.ts:223` |
+| `null` | `src/describe.ts:225` |
+| `array` | `src/describe.ts:227` |
+
+> **REFACTOR: `type` is a closed set enforced only by control flow at src/describe.ts:217. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.**
+
 ### `src/fs-utils.NO_HARD_LINKS` — `src/fs-utils.ts:44`
 
 *module constant `NO_HARD_LINKS` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it*
@@ -1529,6 +1916,18 @@ Each set below was read out of the real authority — control flow, membership t
 
 > **REFACTOR (minor): `LIVE` at src/publish.ts:216 names the set but does not type it. A z.enum or `as const` + `typeof LIVE[number]` would make a wrong value a static error rather than a runtime miss.**
 
+### `src/publisher.NOT_THERE` — `src/publisher.ts:86`
+
+*module constant `NOT_THERE` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it*
+
+| value | read from |
+|---|---|
+| `404` | `src/publisher.ts:86` |
+| `408` | `src/publisher.ts:86` |
+| `429` | `src/publisher.ts:86` |
+
+> **REFACTOR (minor): `NOT_THERE` at src/publisher.ts:86 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.**
+
 ### `src/recipe-paths.SKIP` — `src/recipe-paths.ts:77`
 
 *module constant `SKIP` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it*
@@ -1547,12 +1946,24 @@ Each set below was read out of the real authority — control flow, membership t
 
 | constant | value in code | declared at |
 |---|---|---|
+| `src/describe.DESCRIBE_SCHEMA` | `describe/1` | `src/describe.ts:21` |
+| `src/event-schema.TOOL_EVENT_SCHEMA` | `tool-event/1` | `src/event-schema.ts:8` |
+| `src/event-schema.OWNER_ANNOUNCE_SCHEMA` | `owner-announce/1` | `src/event-schema.ts:117` |
 | `src/gitignore-rules.GITIGNORE_BASE_VERSION` | `2` | `src/gitignore-rules.ts:19` |
 | `src/guide-doc.GUIDE_SCHEMA` | `storypilot.guide/1` | `src/guide-doc.ts:20` |
+| `src/usage.USAGE_SCHEMA` | `usage/1` | `src/usage.ts:20` |
 
 > These are what the **code** says. This mirror does not read the data on disk, so a disagreement between the two is still invisible here.
 
 ## Shapes
+
+### `src/announce.AnnounceOptions` — interface — `src/announce.ts:13-18`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `url` | `?: string` | — | `src/announce.ts:15` | Tool Trail's base address. Default `FLI_TOOLTRAIL_URL`, else port 7186 on this Mac. |
+| `timeoutMs` | `?: number` | — | `src/announce.ts:16` |  |
+| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/announce.ts:17` |  |
 
 ### `src/api-page.ApiPageOptions` — interface — `src/api-page.ts:16-55`
 
@@ -1867,101 +2278,169 @@ A registry entry `readBrands` could not use, and why.
 |---|---|---|---|---|
 | `home` | `?: string` | — | `src/brands.ts:94` | Home directory used for the A5 rewrite; default `os.homedir()`. |
 
-### `src/capability.PrincipalName` — zod-scalar — `src/capability.ts:20-22`
+### `src/capability.PrincipalName` — zod-scalar — `src/capability.ts:21-26`
 
-*aliases* `PrincipalName` `src/capability.ts:23`
+*aliases* `PrincipalName` `src/capability.ts:27`
 
-`z.string().regex(/^(human(:[\w.-]+)?|cli|agent:[\w.-]+)$/, 'human[:surface], agent:<name> or cli')`
+`z.string().regex(/^(human(:[\w.-]+)?|cli|agent:[\w.-]+(@[\w.-]+)?)$/, 'human[:surface], agent:<name>[@<rig>] or cli')`
 
-### `src/capability.CapabilityName` — zod-scalar — `src/capability.ts:51-53`
+### `src/capability.CapabilityName` — zod-scalar — `src/capability.ts:55-57`
 
 Capability names are `family.verb` (`project.create`, `app.stop`, `system.quit`).
 
 `z.string().regex(/^[a-z][a-z0-9-]*(\.[a-z][a-zA-Z0-9-]*)+$/, 'family.verb')`
 
-### `src/capability.HumanOnlyWhen` — type — `src/capability.ts:59`
+### `src/capability.HumanOnlyWhen` — type — `src/capability.ts:63-68`
 
 Human-only by input: the capability is open to agents, except when the input asks for the part only a person may
 
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `when` | `(input: I): boolean` | — | `src/capability.ts:64` |  |
+| `note` | `string` | — | `src/capability.ts:65` |  |
+| `state` | `?: 'human' \| 'agent-on-word'` | — | `src/capability.ts:67` | What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`). |
+
+### `src/capability.OnWord` — zod-object — `src/capability.ts:95-118`
+
+The block an agent carries on an `agent-on-word` call. A verb that takes it declares `onWord: OnWord.optional()` in
+
+*aliases* `OnWord` `src/capability.ts:119`
+
 | field | type | default | at |
 |---|---|---|---|
-| `when` | `(input: I): boolean` | — | `src/capability.ts:59` |
-| `note` | `string` | — | `src/capability.ts:59` |
+| `quote` | `z.string().max(1000).refine((q) => wordCount(q) >= ON_WORD_MIN_WORDS, { message: `quote: David's own words, verbatim, at least ${ON_WORD_MI… → src/capability.wordCount, src/capability.ON_WORD_MIN_WORDS` | — | `src/capability.ts:96` |
+| `channel` | `z.string().regex(/^(phone\|[a-z][\w-]*:[\w.@-]+)$/, 'phone, or <kind>:<name> such as codex:zoe or claude:<session>').describe('Where David s…` | — | `src/capability.ts:103` |
+| `turn` | `z.string().trim().min(1).max(200).describe('A reference to the conversation turn the quote came from (a message id, timestamp or line).')` | — | `src/capability.ts:110` |
 
-### `src/capability.CapabilityContract` — type — `src/capability.ts:61-77`
+### `src/capability.OnWordStamp` — zod-object — `src/capability.ts:129-136`
+
+What a change made on David's word carries, kept in its history. `by` is the principal, `onWordOf` is fixed.
+
+*aliases* `OnWordStamp` `src/capability.ts:137`
+
+| field | type | default | at |
+|---|---|---|---|
+| `by` | `z.string()` | — | `src/capability.ts:130` |
+| `onWordOf` | `z.literal('david')` | — | `src/capability.ts:131` |
+| `quote` | `z.string()` | — | `src/capability.ts:132` |
+| `channel` | `z.string()` | — | `src/capability.ts:133` |
+| `turn` | `z.string()` | — | `src/capability.ts:134` |
+| `at` | `z.string()` | — | `src/capability.ts:135` |
+
+### `src/capability.CapabilityDataFile` — zod-object — `src/capability.ts:163-166`
+
+A file a capability reads or writes (RPC Map step 3). `path` may hold `<placeholders>`; optional on every contract.
+
+*aliases* `CapabilityDataFile` `src/capability.ts:167`
+
+| field | type | default | at |
+|---|---|---|---|
+| `path` | `z.string()` | — | `src/capability.ts:164` |
+| `access` | `z.enum(['read', 'write'])` | — | `src/capability.ts:165` |
+
+### `src/capability.CapabilityEvent` — zod-object — `src/capability.ts:170-174`
+
+An event a capability causes (a socket message, a file others watch). Optional on every contract.
+
+*aliases* `CapabilityEvent` `src/capability.ts:175`
+
+| field | type | default | at |
+|---|---|---|---|
+| `name` | `z.string()` | — | `src/capability.ts:171` |
+| `channel` | `z.string().optional()` | — | `src/capability.ts:172` |
+| `purpose` | `z.string().optional()` | — | `src/capability.ts:173` |
+
+### `src/capability.CapabilityContract` — type — `src/capability.ts:177-205`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:62` |  |
-| `description` | `string` | — | `src/capability.ts:63` |  |
-| `input` | `I` | — | `src/capability.ts:64` |  |
-| `output` | `O` | — | `src/capability.ts:65` |  |
-| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:66` |  |
-| `idempotent` | `boolean` | — | `src/capability.ts:67` |  |
-| `confirmationRequired` | `boolean` | — | `src/capability.ts:69` | The UI asks a person before calling it. Metadata only — the fence is `humanOnly`. |
-| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:70` |  |
-| `failureModes` | `readonly string[]` | — | `src/capability.ts:72` | The refusals this capability can make on top of the ones any call can. |
-| `principals` | `readonly PrincipalKind[] → src/capability.PrincipalKind` | — | `src/capability.ts:74` | Who may call it. A human-only capability allows `human` alone. |
-| `humanOnly` | `boolean \| HumanOnlyWhen<z.infer<I>> → src/capability.HumanOnlyWhen, output (../core/index.cjs)` | — | `src/capability.ts:76` | ★ `true`: never an agent or the CLI. An object: only for the inputs `when` picks out. |
+| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:178` |  |
+| `description` | `string` | — | `src/capability.ts:179` |  |
+| `input` | `I` | — | `src/capability.ts:180` |  |
+| `output` | `O` | — | `src/capability.ts:181` |  |
+| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:182` |  |
+| `idempotent` | `boolean` | — | `src/capability.ts:183` |  |
+| `confirmationRequired` | `boolean` | — | `src/capability.ts:185` | The UI asks a person before calling it. Metadata only — the fence is `humanOnly`. |
+| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:186` |  |
+| `failureModes` | `readonly string[]` | — | `src/capability.ts:188` | The refusals this capability can make on top of the ones any call can. |
+| `principals` | `readonly PrincipalKind[] → src/capability.PrincipalKind` | — | `src/capability.ts:190` | Who may call it. A human-only capability allows `human` alone. |
+| `humanOnly` | `HumanOnlyPolicy<z.infer<I>> → src/capability.HumanOnlyPolicy, output (../core/index.cjs)` | — | `src/capability.ts:195` | ★ The permission policy. `true` (human) or `false` (agent) as ever; `'agent-on-word'` (an agent needs `onWord`); |
+| `dataFiles` | `?: readonly CapabilityDataFile[] → src/capability.CapabilityDataFile` | — | `src/capability.ts:197` | Files it reads / writes, for the global map. Documentation only; absent = not established. |
+| `events` | `?: readonly CapabilityEvent[] → src/capability.CapabilityEvent` | — | `src/capability.ts:199` | Events it causes, for the global map. Documentation only. |
+| `logSafe` | `?: readonly string[]` | — | `src/capability.ts:204` | Input fields whose values may be recorded in the event history (`x-log-safe` in the manifest). Ids only; absent = |
 
-### `src/capability.Authorization` — type-union on `ok` — `src/capability.ts:122`
+### `src/capability.Authorization` — type-union on `ok` — `src/capability.ts:266-268`
 
 The result of `authorize`: the caller's kind, or a `forbidden` refusal with typed details.
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `true` | `{ ok: true; kind: PrincipalKind }` | — | `src/capability.ts:122` |
-| `false` | `{ ok: false; refusal: Refusal }` | — | `src/capability.ts:122` |
+| `true` | `{ ok: true; kind: PrincipalKind; permission: PermissionState; onWord?: OnWord }` | — | `src/capability.ts:267` |
+| `false` | `{ ok: false; refusal: Refusal }` | — | `src/capability.ts:268` |
 
-### `src/capability.Authorization[ok=false]` — type — `src/capability.ts:122`
-
-| field | type | default | at |
-|---|---|---|---|
-| `ok` | `false` | — | `src/capability.ts:122` |
-| `refusal` | `Refusal → src/failure-codes.Refusal` | — | `src/capability.ts:122` |
-
-### `src/capability.Authorization[ok=true]` — type — `src/capability.ts:122`
+### `src/capability.Authorization[ok=true]` — type — `src/capability.ts:267`
 
 | field | type | default | at |
 |---|---|---|---|
-| `ok` | `true` | — | `src/capability.ts:122` |
-| `kind` | `PrincipalKind → src/capability.PrincipalKind` | — | `src/capability.ts:122` |
+| `ok` | `true` | — | `src/capability.ts:267` |
+| `kind` | `PrincipalKind → src/capability.PrincipalKind` | — | `src/capability.ts:267` |
+| `permission` | `PermissionState → src/capability.PermissionState` | — | `src/capability.ts:267` |
+| `onWord` | `?: OnWord → src/capability.OnWord` | — | `src/capability.ts:267` |
 
-### `src/capability.CapabilityMeta` — zod-object — `src/capability.ts:187-203`
+### `src/capability.Authorization[ok=false]` — type — `src/capability.ts:268`
+
+| field | type | default | at |
+|---|---|---|---|
+| `ok` | `false` | — | `src/capability.ts:268` |
+| `refusal` | `Refusal → src/failure-codes.Refusal` | — | `src/capability.ts:268` |
+
+### `src/capability.CapabilityMeta` — zod-object — `src/capability.ts:357-381`
 
 One capability as data, for `GET …/capabilities`, a CLI's `list` and the OpenRPC generator.
 
-*aliases* `CapabilityMeta` `src/capability.ts:204`
+*aliases* `CapabilityMeta` `src/capability.ts:382`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `name` | `z.string()` | — | `src/capability.ts:188` |  |
-| `family` | `z.string()` | — | `src/capability.ts:189` |  |
-| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:190` |  |
-| `description` | `z.string()` | — | `src/capability.ts:191` |  |
-| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:192` |  |
-| `idempotent` | `z.boolean()` | — | `src/capability.ts:193` |  |
-| `confirmationRequired` | `z.boolean()` | — | `src/capability.ts:194` |  |
-| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:195` |  |
-| `failureModes` | `z.array(z.string())` | — | `src/capability.ts:196` |  |
-| `principals` | `z.array(PrincipalKind) → src/capability.PrincipalKind` | — | `src/capability.ts:197` |  |
-| `humanOnly` | `z.union([z.boolean(), z.object({ when: z.string() })])` | — | `src/capability.ts:199` | `true`, `false`, or the note saying which inputs are human-only. |
-| `required` | `z.array(z.string())` | — | `src/capability.ts:200` |  |
-| `input` | `z.unknown()` | — | `src/capability.ts:201` |  |
-| `output` | `z.unknown()` | — | `src/capability.ts:202` |  |
+| `name` | `z.string()` | — | `src/capability.ts:358` |  |
+| `family` | `z.string()` | — | `src/capability.ts:359` |  |
+| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:360` |  |
+| `description` | `z.string()` | — | `src/capability.ts:361` |  |
+| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:362` |  |
+| `idempotent` | `z.boolean()` | — | `src/capability.ts:363` |  |
+| `confirmationRequired` | `z.boolean()` | — | `src/capability.ts:364` |  |
+| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:365` |  |
+| `failureModes` | `z.array(z.string())` | — | `src/capability.ts:366` |  |
+| `principals` | `z.array(PrincipalKind) → src/capability.PrincipalKind` | — | `src/capability.ts:367` |  |
+| `humanOnly` | `z.union([z.boolean(), z.object({ when: z.string(), state: PermissionState.optional() })]) → src/capability.PermissionState` | — | `src/capability.ts:369` | `true`, `false`, or the note saying which inputs are human-only (`state` says if they are agent-on-word instead). |
+| `permission` | `z.union([PermissionState, z.literal('by-input')]) → src/capability.PermissionState` | — | `src/capability.ts:374` | The three states: human · agent · agent-on-word, or `by-input` when it depends on the fields sent. |
+| `required` | `z.array(z.string())` | — | `src/capability.ts:375` |  |
+| `dataFiles` | `z.array(CapabilityDataFile).optional() → src/capability.CapabilityDataFile` | — | `src/capability.ts:376` |  |
+| `events` | `z.array(CapabilityEvent).optional() → src/capability.CapabilityEvent` | — | `src/capability.ts:377` |  |
+| `logSafe` | `z.array(z.string()).optional()` | — | `src/capability.ts:378` |  |
+| `input` | `z.unknown()` | — | `src/capability.ts:379` |  |
+| `output` | `z.unknown()` | — | `src/capability.ts:380` |  |
 
-### `src/capability.CapabilityMeta.humanOnly` — zod-union — `src/capability.ts:199`
+### `src/capability.CapabilityMeta.humanOnly` — zod-union — `src/capability.ts:369`
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `boolean` | `z.boolean()` | — | `src/capability.ts:199` |
-| `object` | `z.object({ when: z.string() })` | — | `src/capability.ts:199` |
+| `boolean` | `z.boolean()` | — | `src/capability.ts:370` |
+| `object` | `z.object({ when: z.string(), state: PermissionState.optional() }) → src/capability.PermissionState` | — | `src/capability.ts:371` |
 
-### `src/capability.CapabilityMeta.humanOnly[1]` — zod-object — `src/capability.ts:199`
+### `src/capability.CapabilityMeta.humanOnly[1]` — zod-object — `src/capability.ts:371`
 
 | field | type | default | at |
 |---|---|---|---|
-| `when` | `z.string()` | — | `src/capability.ts:199` |
+| `when` | `z.string()` | — | `src/capability.ts:371` |
+| `state` | `PermissionState.optional() → src/capability.PermissionState` | — | `src/capability.ts:371` |
+
+### `src/capability.CapabilityMeta.permission` — zod-union — `src/capability.ts:374`
+
+| variant | shape | default | at |
+|---|---|---|---|
+| `PermissionState` | `PermissionState → src/capability.PermissionState` | — | `src/capability.ts:374` |
+| `by-input` | `z.literal('by-input')` | — | `src/capability.ts:374` |
 
 ### `src/classify.ProjectEntry` — zod-object — `src/classify.ts:174-187`
 
@@ -1997,6 +2476,374 @@ One capability as data, for `GET …/capabilities`, a CLI's `list` and the OpenR
 | `layout` | `ProjectLayout → src/classify.ProjectLayout` | — | `src/classify.ts:335` | Detected by `projectLayout` (D14). |
 | `recordings` | `z.string()` | — | `src/classify.ts:337` | Absolute path of the recordings folder for this layout (it may not exist yet). |
 | `transcripts` | `z.string()` | — | `src/classify.ts:339` | Absolute path of the transcripts folder for this layout (it may not exist yet). |
+
+### `src/colour/fallback.FallbackSourceColour` — type — `src/colour/fallback.ts:46-55`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `kind` | `'hlg' \| 'pq' \| 'wide' \| 'sdr'` | — | `src/colour/fallback.ts:48` | `hlg` / `pq` = HDR, `wide` = SDR in a wider gamut: all converted. `sdr` = BT.709 / BT.601. |
+| `matrix` | `string` | — | `src/colour/fallback.ts:50` | The YUV matrix, filled in when the file does not say. |
+| `transfer` | `string \| null` | — | `src/colour/fallback.ts:51` |  |
+| `primaries` | `string \| null` | — | `src/colour/fallback.ts:52` |  |
+| `range` | `'tv' \| 'pc'` | — | `src/colour/fallback.ts:53` |  |
+| `pixFmt` | `string` | — | `src/colour/fallback.ts:54` |  |
+
+### `src/colour/fallback.ProbedColourStream` — type — `src/colour/fallback.ts:58-66`
+
+A video stream as ffprobe reports it.
+
+| field | type | default | at |
+|---|---|---|---|
+| `width` | `?: number` | — | `src/colour/fallback.ts:59` |
+| `height` | `?: number` | — | `src/colour/fallback.ts:60` |
+| `pix_fmt` | `?: string` | — | `src/colour/fallback.ts:61` |
+| `color_range` | `?: string` | — | `src/colour/fallback.ts:62` |
+| `color_space` | `?: string` | — | `src/colour/fallback.ts:63` |
+| `color_transfer` | `?: string` | — | `src/colour/fallback.ts:64` |
+| `color_primaries` | `?: string` | — | `src/colour/fallback.ts:65` |
+
+### `src/colour/fallback.ColourChains` — type — `src/colour/fallback.ts:243-248`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `toVideo` | `string` | — | `src/colour/fallback.ts:245` | → yuv420p, BT.709, video range, tagged: what a composite is made of. |
+| `toRgb` | `string` | — | `src/colour/fallback.ts:247` | → rgb24 as BT.709 shows it: what a still, a poster and a sheet are made of. |
+
+### `src/colour/fallback.ColourLut` — type — `src/colour/fallback.ts:250-255`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `fileName` | `string` | — | `src/colour/fallback.ts:252` | `<kind>-<primaries>.cube` |
+| `text` | `() => string` | — | `src/colour/fallback.ts:254` | The `.cube` file's text (made on first call, then cached). |
+
+### `src/colour/fallback.ColourCheck` — type — `src/colour/fallback.ts:321`
+
+| field | type | default | at |
+|---|---|---|---|
+| `ok` | `boolean` | — | `src/colour/fallback.ts:321` |
+| `mismatches` | `string[]` | — | `src/colour/fallback.ts:321` |
+
+### `src/colour/loop.ColourReason` — zod-object — `src/colour/loop.ts:24-29`
+
+*aliases* `ColourReason` `src/colour/loop.ts:30`
+
+| field | type | default | at |
+|---|---|---|---|
+| `field` | `z.enum(['exposureStops', 'whiteBalance'])` | — | `src/colour/loop.ts:25` |
+| `from` | `z.union([z.number(), z.array(z.number())])` | — | `src/colour/loop.ts:26` |
+| `to` | `z.union([z.number(), z.array(z.number())])` | — | `src/colour/loop.ts:27` |
+| `why` | `z.string()` | — | `src/colour/loop.ts:28` |
+
+### `src/colour/loop.ColourReason.from` — zod-union — `src/colour/loop.ts:26`
+
+| variant | shape | default | at |
+|---|---|---|---|
+| `number` | `z.number()` | — | `src/colour/loop.ts:26` |
+| `array` | `z.array(z.number())` | — | `src/colour/loop.ts:26` |
+
+### `src/colour/loop.ColourReason.to` — zod-union — `src/colour/loop.ts:27`
+
+| variant | shape | default | at |
+|---|---|---|---|
+| `number` | `z.number()` | — | `src/colour/loop.ts:27` |
+| `array` | `z.array(z.number())` | — | `src/colour/loop.ts:27` |
+
+### `src/colour/loop.ColourPrediction` — zod-object — `src/colour/loop.ts:32-38`
+
+*aliases* `ColourPrediction` `src/colour/loop.ts:39`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `region` | `z.enum(['skin', 'background', 'neutral'])` | — | `src/colour/loop.ts:33` |  |
+| `now` | `z.tuple([z.number(), z.number(), z.number()])` | — | `src/colour/loop.ts:34` |  |
+| `predicted` | `z.tuple([z.number(), z.number(), z.number()])` | — | `src/colour/loop.ts:36` | An estimate in display light; the tone curve bends it, so the next measurement is what counts. |
+| `target` | `z.tuple([z.number(), z.number(), z.number()])` | — | `src/colour/loop.ts:37` |  |
+
+### `src/colour/loop.ColourProposal` — type — `src/colour/loop.ts:41-50`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `decision` | `ColourDecision → src/colour/recipe.ColourDecision` | — | `src/colour/loop.ts:42` |  |
+| `reason` | `string` | — | `src/colour/loop.ts:44` | One sentence: why this decision. |
+| `recipe` | `ColourRecipe → src/colour/recipe.ColourRecipe` | — | `src/colour/loop.ts:45` |  |
+| `reasons` | `ColourReason[] → src/colour/loop.ColourReason` | — | `src/colour/loop.ts:46` |  |
+| `predictions` | `ColourPrediction[] → src/colour/loop.ColourPrediction` | — | `src/colour/loop.ts:47` |  |
+| `wbGains` | `Triple → src/colour/lab.Triple` | — | `src/colour/loop.ts:49` | The per-channel gains the white balance puts on a neutral, relative to green (derived, for reading). |
+
+### `src/colour/loop.ProposeColourOptions` — type — `src/colour/loop.ts:52-58`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `report` | `ColourMeasureReport → src/colour/report.ColourMeasureReport` | — | `src/colour/loop.ts:53` |  |
+| `reference` | `ColourMeasureReport \| null → src/colour/report.ColourMeasureReport` | — | `src/colour/loop.ts:55` | The reference report the clip was measured against, or null. |
+| `method` | `?: 'bradford' \| 'von-kries'` | — | `src/colour/loop.ts:57` | The white balance method for a first correction. Default bradford. |
+
+### `src/colour/loop.Pair` — type — `src/colour/loop.ts:60`
+
+| field | type | default | at |
+|---|---|---|---|
+| `region` | `ColourRegionName → src/colour/report.ColourRegionName` | — | `src/colour/loop.ts:60` |
+| `now` | `Triple → src/colour/lab.Triple` | — | `src/colour/loop.ts:60` |
+| `target` | `Triple → src/colour/lab.Triple` | — | `src/colour/loop.ts:60` |
+
+### `src/colour/recipe.ColourXy` — zod-scalar — `src/colour/recipe.ts:7`
+
+`z.tuple([z.number().min(0.15).max(0.55), z.number().min(0.15).max(0.55)])`
+
+### `src/colour/recipe.WhiteBalance` — zod-object — `src/colour/recipe.ts:9-13`
+
+*aliases* `WhiteBalance` `src/colour/recipe.ts:14`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `method` | `z.enum(['bradford', 'von-kries'])` | — | `src/colour/recipe.ts:10` |  |
+| `sourceWhite` | `ColourXy → src/colour/recipe.ColourXy` | — | `src/colour/recipe.ts:12` | CIE xy of the light as the source shows it; the correction turns it into D65. |
+
+### `src/colour/recipe.TechnicalGrade` — zod-object — `src/colour/recipe.ts:16-20`
+
+*aliases* `TechnicalGrade` `src/colour/recipe.ts:21`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `exposureStops` | `z.number().min(-1).max(1)` | — | `src/colour/recipe.ts:18` | A gain of 2^stops on linear light, before the tone map. |
+| `whiteBalance` | `WhiteBalance.nullable() → src/colour/recipe.WhiteBalance` | — | `src/colour/recipe.ts:19` |  |
+
+### `src/colour/recipe.ColourRound` — zod-object — `src/colour/recipe.ts:29-36`
+
+One measured state of the loop: the grade that was applied and how it measured.
+
+*aliases* `ColourRound` `src/colour/recipe.ts:37`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `round` | `z.number().int().min(0)` | — | `src/colour/recipe.ts:30` |  |
+| `technical` | `TechnicalGrade → src/colour/recipe.TechnicalGrade` | — | `src/colour/recipe.ts:31` |  |
+| `worstDeltaE` | `z.number().nullable()` | — | `src/colour/recipe.ts:32` |  |
+| `passing` | `z.array(z.string())` | — | `src/colour/recipe.ts:34` | Ids of the items that passed. |
+| `verdict` | `z.enum(['pass', 'fail', 'not-measured'])` | — | `src/colour/recipe.ts:35` |  |
+
+### `src/colour/recipe.ColourApproval` — zod-object — `src/colour/recipe.ts:42-47`
+
+*aliases* `ColourApproval` `src/colour/recipe.ts:48`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `by` | `z.string().min(1)` | — | `src/colour/recipe.ts:43` |  |
+| `at` | `z.string().min(1)` | — | `src/colour/recipe.ts:44` |  |
+| `sheet` | `z.string().min(1)` | — | `src/colour/recipe.ts:46` | The contact sheet the person said yes to. |
+
+### `src/colour/recipe.ColourRecipe` — zod-object — `src/colour/recipe.ts:50-74`
+
+*aliases* `ColourRecipe` `src/colour/recipe.ts:75`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `version` | `z.literal(1)` | — | `src/colour/recipe.ts:52` |  |
+| `source` | `z.string().min(1)` | — | `src/colour/recipe.ts:54` | The source the recipe was made on (absolute path). |
+| `profile` | `ColourProfile → src/colour/recipe.ColourProfile` | — | `src/colour/recipe.ts:56` | The source's kind of signal. A recipe is refused on a source of another kind. |
+| `reference` | `z.string().nullable()` | — | `src/colour/recipe.ts:58` | Path of the measure report used as the reference, or null. |
+| `technical` | `TechnicalGrade → src/colour/recipe.TechnicalGrade` | — | `src/colour/recipe.ts:59` |  |
+| `match` | `z.null()` | — | `src/colour/recipe.ts:61` | Reserved for session matching (a later phase): must be null in version 1 as built. |
+| `look` | `z.null()` | — | `src/colour/recipe.ts:63` | Reserved for a house look (a later phase): must be null in version 1 as built. |
+| `status` | `z.enum(['proposed', 'approved'])` | — | `src/colour/recipe.ts:65` | Only a person sets `approved`, and then `approval` says who, when and on which sheet. |
+| `approval` | `ColourApproval.optional() → src/colour/recipe.ColourApproval` | — | `src/colour/recipe.ts:66` |  |
+| `decision` | `ColourDecision.optional() → src/colour/recipe.ColourDecision` | — | `src/colour/recipe.ts:68` | The loop's last answer for this recipe, and why. |
+| `reason` | `z.string().optional()` | — | `src/colour/recipe.ts:69` |  |
+| `rounds` | `z.array(ColourRound) → src/colour/recipe.ColourRound` | — | `src/colour/recipe.ts:70` |  |
+
+### `src/colour/regions.ColourRect` — zod-object — `src/colour/regions.ts:9-18`
+
+A rectangle in fractions of the frame, origin top-left.
+
+*aliases* `ColourRect` `src/colour/regions.ts:19`
+
+| field | type | default | at |
+|---|---|---|---|
+| `x` | `z.number().min(0).max(1)` | — | `src/colour/regions.ts:11` |
+| `y` | `z.number().min(0).max(1)` | — | `src/colour/regions.ts:12` |
+| `w` | `z.number().gt(0).max(1)` | — | `src/colour/regions.ts:13` |
+| `h` | `z.number().gt(0).max(1)` | — | `src/colour/regions.ts:14` |
+
+### `src/colour/regions.RgbFrame` — type — `src/colour/regions.ts:25-30`
+
+One picture: interleaved R, G, B samples, 0..max.
+
+| field | type | default | at |
+|---|---|---|---|
+| `width` | `number` | — | `src/colour/regions.ts:26` |
+| `height` | `number` | — | `src/colour/regions.ts:27` |
+| `data` | `ArrayLike<number>` | — | `src/colour/regions.ts:28` |
+| `max` | `number` | — | `src/colour/regions.ts:29` |
+
+### `src/colour/regions.FrameStats` — zod-object — `src/colour/regions.ts:129-137`
+
+*aliases* `FrameStats` `src/colour/regions.ts:138`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `p1` | `z.number()` | — | `src/colour/regions.ts:131` | L* percentiles of the whole picture. |
+| `p50` | `z.number()` | — | `src/colour/regions.ts:132` |  |
+| `p99` | `z.number()` | — | `src/colour/regions.ts:133` |  |
+| `clippedPct` | `z.number()` | — | `src/colour/regions.ts:135` | Percent of pixels with any channel at 254/255 or above. |
+| `medianChroma` | `z.number()` | — | `src/colour/regions.ts:136` |  |
+
+### `src/colour/regions.PickPatchOptions` — type — `src/colour/regions.ts:168-173`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `size` | `?: number` | — | `src/colour/regions.ts:170` | Patch size as a fraction of the frame's width and height. |
+| `occupied` | `?: (rect: ColourRect) => boolean → src/colour/regions.ColourRect` | — | `src/colour/regions.ts:172` | True where a rectangle must not be taken (a person, a face) on any frame. |
+
+### `src/colour/report.Lab` — zod-scalar — `src/colour/report.ts:26`
+
+`z.tuple([z.number(), z.number(), z.number()])`
+
+### `src/colour/report.ColourRegionValue` — zod-object — `src/colour/report.ts:28-39`
+
+*aliases* `ColourRegionValue` `src/colour/report.ts:40`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `lab` | `Lab → src/colour/report.Lab` | — | `src/colour/report.ts:30` | Median over the sampled frames of each frame's median L*, a*, b*. |
+| `chroma` | `z.number()` | — | `src/colour/report.ts:31` |  |
+| `hue` | `z.number()` | — | `src/colour/report.ts:32` |  |
+| `frames` | `z.number().int().min(1)` | — | `src/colour/report.ts:34` | Frames it was measured on. |
+| `pixels` | `z.number().int().min(1)` | — | `src/colour/report.ts:36` | Pixels per frame (median). |
+| `spread` | `z.number()` | — | `src/colour/report.ts:38` | The largest ΔE00 between any two frames. |
+
+### `src/colour/report.ColourItem` — zod-object — `src/colour/report.ts:42-54`
+
+*aliases* `ColourItem` `src/colour/report.ts:55`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `id` | `z.string()` | — | `src/colour/report.ts:44` | `<region>.<metric>`, or `exposure`, `clipped`. Stable: a screen can key on it. |
+| `region` | `ColourRegionName.nullable() → src/colour/report.ColourRegionName` | — | `src/colour/report.ts:45` |  |
+| `metric` | `z.enum(['delta-e', 'hue', 'lightness', 'chroma', 'clipped-rise', 'exposure'])` | — | `src/colour/report.ts:46` |  |
+| `value` | `z.number().nullable()` | — | `src/colour/report.ts:48` | The measured number the limit applies to (a difference for delta-e, hue, lightness and clipped-rise). |
+| `target` | `z.number().nullable()` | — | `src/colour/report.ts:50` | What the reference has, where a reference gives one. |
+| `limit` | `z.number().nullable()` | — | `src/colour/report.ts:51` |  |
+| `status` | `z.enum(['pass', 'fail', 'not-measured'])` | — | `src/colour/report.ts:52` |  |
+| `note` | `z.string().optional()` | — | `src/colour/report.ts:53` |  |
+
+### `src/colour/report.ColourFrameMeasure` — zod-object — `src/colour/report.ts:63-74`
+
+*aliases* `ColourFrameMeasure` `src/colour/report.ts:75`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `at` | `z.number()` | — | `src/colour/report.ts:65` | Seconds into the video. |
+| `stats` | `FrameStats → src/colour/regions.FrameStats` | — | `src/colour/report.ts:66` |  |
+| `ungradedClippedPct` | `z.number()` | — | `src/colour/report.ts:68` | The same frame converted by the colour rule alone (no recipe). |
+| `regions` | `z.strictObject({ skin: Lab.nullable(), background: Lab.nullable(), neutral: Lab.nullable() }) → src/colour/report.Lab` | — | `src/colour/report.ts:69` |  |
+
+### `src/colour/report.ColourFrameMeasure.regions` — zod-object — `src/colour/report.ts:69`
+
+| field | type | default | at |
+|---|---|---|---|
+| `skin` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:70` |
+| `background` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:71` |
+| `neutral` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:72` |
+
+### `src/colour/report.ClippedShare` — zod-object — `src/colour/report.ts:77-84`
+
+*aliases* `ClippedShare` `src/colour/report.ts:85`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `pct` | `z.number()` | — | `src/colour/report.ts:78` |  |
+| `ungradedPct` | `z.number()` | — | `src/colour/report.ts:79` |  |
+| `against` | `z.enum(['reference', 'ungraded'])` | — | `src/colour/report.ts:81` | What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`. |
+| `baselinePct` | `z.number()` | — | `src/colour/report.ts:82` |  |
+| `risePoints` | `z.number()` | — | `src/colour/report.ts:83` |  |
+
+### `src/colour/report.ColourMeasureReport` — zod-object — `src/colour/report.ts:98-135`
+
+*aliases* `ColourMeasureReport` `src/colour/report.ts:136`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `version` | `z.literal(1)` | — | `src/colour/report.ts:99` |  |
+| `kind` | `z.literal('colour-measure')` | — | `src/colour/report.ts:100` |  |
+| `input` | `z.string()` | — | `src/colour/report.ts:101` |  |
+| `profile` | `ColourProfile → src/colour/recipe.ColourProfile` | — | `src/colour/report.ts:102` |  |
+| `primaries` | `ColourPrimaries → src/colour/lab.ColourPrimaries` | — | `src/colour/report.ts:104` | The converter's working primaries: where exposure and white balance act. |
+| `recipePath` | `z.string().nullable()` | — | `src/colour/report.ts:105` |  |
+| `recipe` | `ColourRecipe.nullable() → src/colour/recipe.ColourRecipe` | — | `src/colour/report.ts:106` |  |
+| `reference` | `z.string().nullable()` | — | `src/colour/report.ts:108` | Path of the report measured against, or null (this one can then serve as a reference). |
+| `face` | `z.boolean()` | — | `src/colour/report.ts:110` | false: the caller said there is no person, so skin is not an item. |
+| `regions` | `z.strictObject({ skin: z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable(), background: z.strictObject({… → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:111` |  |
+| `frames` | `z.array(ColourFrameMeasure).min(1) → src/colour/report.ColourFrameMeasure` | — | `src/colour/report.ts:116` |  |
+| `values` | `z.strictObject({ skin: ColourRegionValue.nullable(), background: ColourRegionValue.nullable(), neutral: ColourRegionValue.nullable() }) → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:117` |  |
+| `clipped` | `ClippedShare → src/colour/report.ClippedShare` | — | `src/colour/report.ts:127` | Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when |
+| `luma` | `z.strictObject({ p1: z.number(), p50: z.number(), p99: z.number() })` | — | `src/colour/report.ts:128` |  |
+| `items` | `z.array(ColourItem) → src/colour/report.ColourItem` | — | `src/colour/report.ts:129` |  |
+| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:131` | pass: every item passed. fail: one failed. not-measured: none failed but something was not measured. |
+| `worstDeltaE` | `z.number().nullable()` | — | `src/colour/report.ts:133` | The largest ΔE00 to the target over the measured regions; null when none had a target. |
+| `flags` | `z.array(z.string())` | — | `src/colour/report.ts:134` |  |
+
+### `src/colour/report.ColourMeasureReport.regions` — zod-object — `src/colour/report.ts:111`
+
+| field | type | default | at |
+|---|---|---|---|
+| `skin` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:112` |
+| `background` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:113` |
+| `neutral` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:114` |
+
+### `src/colour/report.ColourMeasureReport.regions.skin` — zod-object — `src/colour/report.ts:112`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:112` |
+| `rect` | `ColourRect.nullable() → src/colour/regions.ColourRect` | — | `src/colour/report.ts:112` |
+
+### `src/colour/report.ColourMeasureReport.regions.background` — zod-object — `src/colour/report.ts:113`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:113` |
+| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:113` |
+
+### `src/colour/report.ColourMeasureReport.regions.neutral` — zod-object — `src/colour/report.ts:114`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:114` |
+| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:114` |
+
+### `src/colour/report.ColourMeasureReport.values` — zod-object — `src/colour/report.ts:117`
+
+| field | type | default | at |
+|---|---|---|---|
+| `skin` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:118` |
+| `background` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:119` |
+| `neutral` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:120` |
+
+### `src/colour/report.ColourMeasureReport.luma` — zod-object — `src/colour/report.ts:128`
+
+| field | type | default | at |
+|---|---|---|---|
+| `p1` | `z.number()` | — | `src/colour/report.ts:128` |
+| `p50` | `z.number()` | — | `src/colour/report.ts:128` |
+| `p99` | `z.number()` | — | `src/colour/report.ts:128` |
+
+### `src/colour/report.JudgeColourOptions` — type — `src/colour/report.ts:158-167`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `values` | `ColourValues → src/colour/report.ColourValues` | — | `src/colour/report.ts:159` |  |
+| `target` | `ColourValues \| null → src/colour/report.ColourValues` | — | `src/colour/report.ts:161` | The reference's values, or null when there is no reference. |
+| `face` | `boolean` | — | `src/colour/report.ts:163` | Whether a person is expected in the picture. |
+| `neutral` | `boolean` | — | `src/colour/report.ts:165` | Whether a neutral patch was named (here or on the reference). |
+| `clippedRisePoints` | `number` | — | `src/colour/report.ts:166` |  |
+
+### `src/colour/report.JudgedColour` — type — `src/colour/report.ts:169-173`
+
+| field | type | default | at |
+|---|---|---|---|
+| `items` | `ColourItem[] → src/colour/report.ColourItem` | — | `src/colour/report.ts:170` |
+| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:171` |
+| `worstDeltaE` | `number \| null` | — | `src/colour/report.ts:172` |
 
 ### `src/control-file.ControlFile` — zod-object — `src/control-file.ts:18-27`
 
@@ -2171,6 +3018,261 @@ Control-file discovery (agent-drivable step 2, David 2026-09-23): a running app 
 | `conversation` | `z.string()` | — | `src/conversations.ts:392` |  |
 | `messages` | `z.array(ConversationMessage) → src/conversations.ConversationMessage` | — | `src/conversations.ts:393` |  |
 | `note` | `z.string().nullable()` | — | `src/conversations.ts:395` | Why there's nothing to show, when there isn't. |
+
+### `src/describe.CommandInput` — zod-object — `src/describe.ts:27-33`
+
+*aliases* `CommandInput` `src/describe.ts:34`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `name` | `z.string()` | — | `src/describe.ts:28` |  |
+| `required` | `z.boolean()` | — | `src/describe.ts:29` |  |
+| `type` | `z.string()` | — | `src/describe.ts:31` | `string`, `number`, `"a" \| "b"`, `string[]`, `object` … a person-readable type. |
+| `description` | `z.string().optional()` | — | `src/describe.ts:32` |  |
+
+### `src/describe.CommandUsage` — zod-object — `src/describe.ts:36-42`
+
+*aliases* `CommandUsage` `src/describe.ts:43`
+
+| field | type | default | at |
+|---|---|---|---|
+| `calls` | `z.number().int().min(0)` | — | `src/describe.ts:37` |
+| `firstUsed` | `z.string().nullable()` | — | `src/describe.ts:38` |
+| `lastUsed` | `z.string().nullable()` | — | `src/describe.ts:39` |
+| `lastPrincipal` | `z.string().nullable()` | — | `src/describe.ts:40` |
+| `lastFailureMode` | `z.string().nullable()` | — | `src/describe.ts:41` |
+
+### `src/describe.DescribedCommand` — zod-object — `src/describe.ts:45-76`
+
+*aliases* `DescribedCommand` `src/describe.ts:77`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `name` | `z.string()` | — | `src/describe.ts:46` |  |
+| `family` | `z.string()` | — | `src/describe.ts:47` |  |
+| `summary` | `z.string()` | — | `src/describe.ts:48` |  |
+| `access` | `CommandAccess → src/describe.CommandAccess` | — | `src/describe.ts:49` |  |
+| `humanOnly` | `z.union([z.boolean(), z.object({ when: z.string(), state: PermissionState.optional() })]) → src/capability.PermissionState` | — | `src/describe.ts:51` | `true`, `false`, or the note saying which inputs only a person may send. |
+| `permission` | `z.union([PermissionState, z.literal('by-input')]).optional() → src/capability.PermissionState` | — | `src/describe.ts:56` | human · agent · agent-on-word, or by-input. Absent in a document from before v0.45: read it as the boolean. |
+| `kind` | `z.string()` | — | `src/describe.ts:57` |  |
+| `sideEffects` | `z.string()` | — | `src/describe.ts:58` |  |
+| `inputs` | `z.array(CommandInput) → src/describe.CommandInput` | — | `src/describe.ts:59` |  |
+| `output` | `z.string()` | — | `src/describe.ts:61` | The shape of the answer's `value`, one line: `object { ok, project, … }`. |
+| `example` | `z.object({ jsonrpc: z.literal('2.0'), id: z.number(), method: z.string(), params: z.record(z.string(), z.unknown()) })` | — | `src/describe.ts:63` | One request that would work as written (JSON-RPC 2.0, by-name params). |
+| `failureModes` | `z.array(z.string())` | — | `src/describe.ts:69` |  |
+| `dataFiles` | `z.array(CapabilityDataFile).optional() → src/capability.CapabilityDataFile` | — | `src/describe.ts:71` | Files this command reads / writes (optional; absent = not established, `[]` is never written). |
+| `events` | `z.array(CapabilityEvent).optional() → src/capability.CapabilityEvent` | — | `src/describe.ts:73` | Events this command causes (optional). |
+| `usage` | `CommandUsage.optional() → src/describe.CommandUsage` | — | `src/describe.ts:75` | Present when the app keeps call telemetry (`usage/1`); `calls: 0` is "never called since it began counting". |
+
+### `src/describe.DescribedCommand.humanOnly` — zod-union — `src/describe.ts:51`
+
+| variant | shape | default | at |
+|---|---|---|---|
+| `boolean` | `z.boolean()` | — | `src/describe.ts:52` |
+| `object` | `z.object({ when: z.string(), state: PermissionState.optional() }) → src/capability.PermissionState` | — | `src/describe.ts:53` |
+
+### `src/describe.DescribedCommand.humanOnly[1]` — zod-object — `src/describe.ts:53`
+
+| field | type | default | at |
+|---|---|---|---|
+| `when` | `z.string()` | — | `src/describe.ts:53` |
+| `state` | `PermissionState.optional() → src/capability.PermissionState` | — | `src/describe.ts:53` |
+
+### `src/describe.DescribedCommand.permission` — zod-union — `src/describe.ts:56`
+
+| variant | shape | default | at |
+|---|---|---|---|
+| `PermissionState` | `PermissionState → src/capability.PermissionState` | — | `src/describe.ts:56` |
+| `by-input` | `z.literal('by-input')` | — | `src/describe.ts:56` |
+
+### `src/describe.DescribedCommand.example` — zod-object — `src/describe.ts:63`
+
+| field | type | default | at |
+|---|---|---|---|
+| `jsonrpc` | `z.literal('2.0')` | — | `src/describe.ts:64` |
+| `id` | `z.number()` | — | `src/describe.ts:65` |
+| `method` | `z.string()` | — | `src/describe.ts:66` |
+| `params` | `z.record(z.string(), z.unknown())` | — | `src/describe.ts:67` |
+
+### `src/describe.DescribedDataFile` — zod-object — `src/describe.ts:80-85`
+
+*aliases* `DescribedDataFile` `src/describe.ts:86`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `path` | `z.string()` | — | `src/describe.ts:82` | A path or pattern, with `<placeholders>` for the project / brand / video parts. |
+| `access` | `DataFileAccess → src/describe.DataFileAccess` | — | `src/describe.ts:83` |  |
+| `purpose` | `z.string()` | — | `src/describe.ts:84` |  |
+
+### `src/describe.DescribedEvent` — zod-object — `src/describe.ts:88-93`
+
+*aliases* `DescribedEvent` `src/describe.ts:94`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `name` | `z.string()` | — | `src/describe.ts:89` |  |
+| `channel` | `z.string().optional()` | — | `src/describe.ts:91` | Where it goes: `socket.io`, `file`, `stdout` … |
+| `purpose` | `z.string()` | — | `src/describe.ts:92` |  |
+
+### `src/describe.DescribedSetting` — zod-object — `src/describe.ts:96-101`
+
+*aliases* `DescribedSetting` `src/describe.ts:102`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `name` | `z.string()` | — | `src/describe.ts:97` |  |
+| `where` | `z.string()` | — | `src/describe.ts:99` | Where it lives: `env`, `fli.brand.json`, `<brand root>/-storypilot/settings.json` … |
+| `purpose` | `z.string()` | — | `src/describe.ts:100` |  |
+
+### `src/describe.DescribedLink` — zod-object — `src/describe.ts:104`
+
+| field | type | default | at |
+|---|---|---|---|
+| `label` | `z.string()` | — | `src/describe.ts:104` |
+| `href` | `z.string()` | — | `src/describe.ts:104` |
+
+### `src/describe.PartFacts` — zod-object — `src/describe.ts:107-119`
+
+What a part supplies about itself (everything but its commands, which come from its capability set).
+
+*aliases* `PartFacts` `src/describe.ts:120`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `key` | `z.string()` | — | `src/describe.ts:108` |  |
+| `name` | `z.string()` | — | `src/describe.ts:109` |  |
+| `purpose` | `z.string()` | — | `src/describe.ts:111` | One paragraph: what the part is for. |
+| `version` | `z.string()` | — | `src/describe.ts:112` |  |
+| `owner` | `z.string()` | — | `src/describe.ts:114` | Who answers for it: a person, a lane or a repo. |
+| `dataFiles` | `z.array(DescribedDataFile).default([]) → src/describe.DescribedDataFile` | `[]` | `src/describe.ts:115` |  |
+| `events` | `z.array(DescribedEvent).default([]) → src/describe.DescribedEvent` | `[]` | `src/describe.ts:116` |  |
+| `settings` | `z.array(DescribedSetting).default([]) → src/describe.DescribedSetting` | `[]` | `src/describe.ts:117` |  |
+| `docs` | `z.array(DescribedLink).default([]) → src/describe.DescribedLink` | `[]` | `src/describe.ts:118` |  |
+
+### `src/describe.DescribedPart` — zod-object — `src/describe.ts:122-132`
+
+*extends* `PartFacts`
+
+*aliases* `DescribedPart` `src/describe.ts:133`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `key` | `z.string()` | — | `src/describe.ts:108` |  |
+| `name` | `z.string()` | — | `src/describe.ts:109` |  |
+| `purpose` | `z.string()` | — | `src/describe.ts:111` | One paragraph: what the part is for. |
+| `version` | `z.string()` | — | `src/describe.ts:112` |  |
+| `owner` | `z.string()` | — | `src/describe.ts:114` | Who answers for it: a person, a lane or a repo. |
+| `dataFiles` | `z.array(DescribedDataFile).default([]) → src/describe.DescribedDataFile` | `[]` | `src/describe.ts:115` |  |
+| `events` | `z.array(DescribedEvent).default([]) → src/describe.DescribedEvent` | `[]` | `src/describe.ts:116` |  |
+| `settings` | `z.array(DescribedSetting).default([]) → src/describe.DescribedSetting` | `[]` | `src/describe.ts:117` |  |
+| `docs` | `z.array(DescribedLink).default([]) → src/describe.DescribedLink` | `[]` | `src/describe.ts:118` |  |
+| `kind` | `z.enum(['core', 'extension'])` | — | `src/describe.ts:123` |  |
+| `namespace` | `z.string().optional()` | — | `src/describe.ts:125` | An extension's verb namespace (`story`, `overlay`, `broll`). |
+| `stage` | `z.string().optional()` | — | `src/describe.ts:127` | The pipeline stage box it sits in, when it has one. |
+| `contractVersion` | `z.number().int().optional()` | — | `src/describe.ts:128` |  |
+| `apps` | `z.array(z.string()).optional()` | — | `src/describe.ts:130` | Other apps this part may call. |
+| `commands` | `z.array(DescribedCommand) → src/describe.DescribedCommand` | — | `src/describe.ts:131` |  |
+
+### `src/describe.DescribedApp` — zod-object — `src/describe.ts:135-142`
+
+| field | type | default | at |
+|---|---|---|---|
+| `name` | `z.string()` | — | `src/describe.ts:136` |
+| `version` | `z.string()` | — | `src/describe.ts:137` |
+| `gitSha` | `z.string().nullable()` | — | `src/describe.ts:138` |
+| `machine` | `z.string()` | — | `src/describe.ts:139` |
+| `purpose` | `z.string()` | — | `src/describe.ts:140` |
+| `startedAt` | `z.string().nullable()` | — | `src/describe.ts:141` |
+
+### `src/describe.DescribeDocument` — zod-object — `src/describe.ts:144-166`
+
+*aliases* `DescribeDocument` `src/describe.ts:167`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `schema` | `z.literal(DESCRIBE_SCHEMA) → src/describe.DESCRIBE_SCHEMA` | — | `src/describe.ts:145` |  |
+| `generatedAt` | `z.string()` | — | `src/describe.ts:146` |  |
+| `app` | `DescribedApp → src/describe.DescribedApp` | — | `src/describe.ts:147` |  |
+| `parts` | `z.array(DescribedPart) → src/describe.DescribedPart` | — | `src/describe.ts:148` |  |
+| `totals` | `z.object({ parts: z.number().int(), commands: z.number().int(), read: z.number().int(), write: z.number().int(), longJob: z.number().int(),…` | — | `src/describe.ts:150` | Counts a reader would otherwise have to add up. |
+| `usageSince` | `z.string().nullable().optional()` | — | `src/describe.ts:164` | Where the counts live and since when they have been kept; absent when the app keeps none. |
+| `docs` | `z.array(DescribedLink).default([]) → src/describe.DescribedLink` | `[]` | `src/describe.ts:165` |  |
+
+### `src/describe.DescribeDocument.totals` — zod-object — `src/describe.ts:150`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `parts` | `z.number().int()` | — | `src/describe.ts:151` |  |
+| `commands` | `z.number().int()` | — | `src/describe.ts:152` |  |
+| `read` | `z.number().int()` | — | `src/describe.ts:153` |  |
+| `write` | `z.number().int()` | — | `src/describe.ts:154` |  |
+| `longJob` | `z.number().int()` | — | `src/describe.ts:155` |  |
+| `humanOnly` | `z.number().int()` | — | `src/describe.ts:156` |  |
+| `agentOnWord` | `z.number().int().optional()` | — | `src/describe.ts:158` | Verbs (or inputs) an agent may call only with David's word. Absent before v0.45. |
+| `used` | `z.number().int().optional()` | — | `src/describe.ts:160` | Only when telemetry is on. |
+| `unused` | `z.number().int().optional()` | — | `src/describe.ts:161` |  |
+
+### `src/describe.Json` — type — `src/describe.ts:171-183`
+
+| field | type | default | at |
+|---|---|---|---|
+| `type` | `?: string \| string[]` | — | `src/describe.ts:172` |
+| `enum` | `?: unknown[]` | — | `src/describe.ts:173` |
+| `const` | `?: unknown` | — | `src/describe.ts:174` |
+| `items` | `?: Json → src/describe.Json` | — | `src/describe.ts:175` |
+| `properties` | `?: Record<string, Json & { description?: string }> → src/describe.Json` | — | `src/describe.ts:176` |
+| `required` | `?: string[]` | — | `src/describe.ts:177` |
+| `anyOf` | `?: Json[] → src/describe.Json` | — | `src/describe.ts:178` |
+| `oneOf` | `?: Json[] → src/describe.Json` | — | `src/describe.ts:179` |
+| `default` | `?: unknown` | — | `src/describe.ts:180` |
+| `description` | `?: string` | — | `src/describe.ts:181` |
+| `minimum` | `?: number` | — | `src/describe.ts:182` |
+
+### `src/describe.UsageRecord` — zod-object — `src/describe.ts:291-297`
+
+*aliases* `UsageRecord` `src/describe.ts:298`
+
+| field | type | default | at |
+|---|---|---|---|
+| `calls` | `z.number().int().min(0)` | — | `src/describe.ts:292` |
+| `firstUsed` | `z.string().nullable()` | — | `src/describe.ts:293` |
+| `lastUsed` | `z.string().nullable()` | — | `src/describe.ts:294` |
+| `lastPrincipal` | `z.string().nullable()` | — | `src/describe.ts:295` |
+| `lastFailureMode` | `z.string().nullable()` | — | `src/describe.ts:296` |
+
+### `src/describe.DescribePartOptions` — interface — `src/describe.ts:300-308`
+
+| field | type | default | at |
+|---|---|---|---|
+| `facts` | `PartFacts → src/describe.PartFacts` | — | `src/describe.ts:301` |
+| `kind` | `'core' \| 'extension'` | — | `src/describe.ts:302` |
+| `capabilities` | `Readonly<Record<string, CapabilityContract>> → src/capability.CapabilityContract` | — | `src/describe.ts:303` |
+| `namespace` | `?: string` | — | `src/describe.ts:304` |
+| `stage` | `?: string` | — | `src/describe.ts:305` |
+| `contractVersion` | `?: number` | — | `src/describe.ts:306` |
+| `apps` | `?: readonly string[]` | — | `src/describe.ts:307` |
+
+### `src/describe.DescribeAppOptions` — interface — `src/describe.ts:310-325`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `app` | `{ name: string; version: string; gitSha?: string \| null; machine: string; purpose: string; startedAt?: string \| null; }` | — | `src/describe.ts:311` |  |
+| `parts` | `readonly DescribePartOptions[] → src/describe.DescribePartOptions` | — | `src/describe.ts:319` |  |
+| `usage` | `?: Readonly<Record<string, UsageRecord>> → src/describe.UsageRecord` | — | `src/describe.ts:321` | Per-verb counts; absent → the document carries no `usage`. |
+| `usageSince` | `?: string \| null` | — | `src/describe.ts:322` |  |
+| `docs` | `?: readonly { label: string; href: string }[]` | — | `src/describe.ts:323` |  |
+| `now` | `?: Date` | — | `src/describe.ts:324` |  |
+
+### `src/describe.DescribeAppOptions.app` — type — `src/describe.ts:311-318`
+
+| field | type | default | at |
+|---|---|---|---|
+| `name` | `string` | — | `src/describe.ts:312` |
+| `version` | `string` | — | `src/describe.ts:313` |
+| `gitSha` | `?: string \| null` | — | `src/describe.ts:314` |
+| `machine` | `string` | — | `src/describe.ts:315` |
+| `purpose` | `string` | — | `src/describe.ts:316` |
+| `startedAt` | `?: string \| null` | — | `src/describe.ts:317` |
 
 ### `src/estate.scanned()` — zod-factory (zod-discriminated-union) on `state` — `src/estate.ts:18-28`
 
@@ -2373,6 +3475,134 @@ Every `resolveProject` outcome except `found`: why a reference did not resolve (
 | `reason` | `z.enum(['invalid-letter', 'unscanned', 'exhausted'])` | — | `src/estate.ts:286` |
 | `message` | `z.string()` | — | `src/estate.ts:287` |
 
+### `src/event-schema.shortText` — zod-scalar — `src/event-schema.ts:13`
+
+`z.string().min(1).max(MAX_FIELD_CHARS)`
+
+### `src/event-schema.timestamp` — zod-scalar — `src/event-schema.ts:14`
+
+`z.iso.datetime({ offset: true })`
+
+### `src/event-schema.seqNumber` — zod-scalar — `src/event-schema.ts:16`
+
+`z.int().positive()`
+
+### `src/event-schema.headNumber` — zod-scalar — `src/event-schema.ts:17`
+
+`z.int().nonnegative()`
+
+### `src/event-schema.idsSchema` — zod-object — `src/event-schema.ts:22-27`
+
+*aliases* `ToolEventIds` `src/event-schema.ts:113`
+
+| field | type | default | at |
+|---|---|---|---|
+| `trace` | `droppedIfBad → src/event-schema.droppedIfBad` | — | `src/event-schema.ts:23` |
+| `agent` | `droppedIfBad → src/event-schema.droppedIfBad` | — | `src/event-schema.ts:24` |
+| `user` | `droppedIfBad → src/event-schema.droppedIfBad` | — | `src/event-schema.ts:25` |
+| `run` | `droppedIfBad → src/event-schema.droppedIfBad` | — | `src/event-schema.ts:26` |
+
+### `src/event-schema.wireEventSchema` — zod-object — `src/event-schema.ts:33-43`
+
+An event as it comes off the wire. Unknown keys (`ok`, `ms`, `error`, `result` …) are stripped.
+
+*aliases* `WireEvent` `src/event-schema.ts:45`
+
+| field | type | default | at |
+|---|---|---|---|
+| `seq` | `seqNumber → src/event-schema.seqNumber` | — | `src/event-schema.ts:34` |
+| `receivedAt` | `timestamp → src/event-schema.timestamp` | — | `src/event-schema.ts:35` |
+| `t` | `timestamp → src/event-schema.timestamp` | — | `src/event-schema.ts:36` |
+| `owner` | `shortText → src/event-schema.shortText` | — | `src/event-schema.ts:37` |
+| `tool` | `shortText → src/event-schema.shortText` | — | `src/event-schema.ts:38` |
+| `principal` | `droppedIfBad → src/event-schema.droppedIfBad` | — | `src/event-schema.ts:39` |
+| `params` | `z.unknown().optional()` | — | `src/event-schema.ts:40` |
+| `ids` | `idsSchema.optional().catch(undefined) → src/event-schema.idsSchema` | — | `src/event-schema.ts:41` |
+| `sourceId` | `droppedIfBad → src/event-schema.droppedIfBad` | — | `src/event-schema.ts:42` |
+
+### `src/event-schema.wirePageSchema` — zod-object — `src/event-schema.ts:57-61`
+
+`GET /events?after=N`. Each event is parsed one at a time, so one bad one cannot sink a page.
+
+| field | type | default | at |
+|---|---|---|---|
+| `schema` | `z.literal(TOOL_EVENT_SCHEMA) → src/event-schema.TOOL_EVENT_SCHEMA` | — | `src/event-schema.ts:58` |
+| `events` | `z.array(z.unknown())` | — | `src/event-schema.ts:59` |
+| `head` | `headNumber → src/event-schema.headNumber` | — | `src/event-schema.ts:60` |
+
+### `src/event-schema.headSchema` — zod-object — `src/event-schema.ts:64-68`
+
+`GET /head`. `upSince` is when the service last started; without it an outage stays "not observed".
+
+*aliases* `Head` `src/event-schema.ts:70`
+
+| field | type | default | at |
+|---|---|---|---|
+| `head` | `headNumber → src/event-schema.headNumber` | — | `src/event-schema.ts:65` |
+| `sourceId` | `shortText → src/event-schema.shortText` | — | `src/event-schema.ts:66` |
+| `upSince` | `timestamp.optional().catch(undefined) → src/event-schema.timestamp` | — | `src/event-schema.ts:67` |
+
+### `src/event-schema.seqAtSchema` — zod-object — `src/event-schema.ts:73`
+
+`GET /seq-at?t=`: the last seq received strictly before t; 0 if none.
+
+| field | type | default | at |
+|---|---|---|---|
+| `seq` | `headNumber → src/event-schema.headNumber` | — | `src/event-schema.ts:73` |
+
+### `src/event-schema.ParsedWireEvent` — type-union on `ok` — `src/event-schema.ts:88-89`
+
+| variant | shape | default | at |
+|---|---|---|---|
+| `true` | `{ ok: true; event: WireEvent }` | — | `src/event-schema.ts:89` |
+| `false` | `{ ok: false; seq: number; field: string }` | — | `src/event-schema.ts:89` |
+
+### `src/event-schema.ParsedWireEvent[ok=false]` — type — `src/event-schema.ts:89`
+
+| field | type | default | at |
+|---|---|---|---|
+| `ok` | `false` | — | `src/event-schema.ts:89` |
+| `seq` | `number` | — | `src/event-schema.ts:89` |
+| `field` | `string` | — | `src/event-schema.ts:89` |
+
+### `src/event-schema.ParsedWireEvent[ok=true]` — type — `src/event-schema.ts:89`
+
+| field | type | default | at |
+|---|---|---|---|
+| `ok` | `true` | — | `src/event-schema.ts:89` |
+| `event` | `WireEvent → src/event-schema.WireEvent` | — | `src/event-schema.ts:89` |
+
+### `src/event-schema.ownerId` — zod-scalar — `src/event-schema.ts:120`
+
+Owner ids name files under `data/owners/`, so they are restricted to safe characters.
+
+`z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/)`
+
+### `src/event-schema.httpUrl` — zod-scalar — `src/event-schema.ts:123`
+
+Scheme only. Which hosts are allowed is a rule of the registry (spec §5a).
+
+`z.url({ protocol: /^https?$/ })`
+
+### `src/event-schema.ownerAnnounceSchema` — zod-object — `src/event-schema.ts:125-132`
+
+*aliases* `OwnerAnnounce` `src/event-schema.ts:134`
+
+| field | type | default | at |
+|---|---|---|---|
+| `schema` | `z.literal(OWNER_ANNOUNCE_SCHEMA) → src/event-schema.OWNER_ANNOUNCE_SCHEMA` | — | `src/event-schema.ts:126` |
+| `id` | `ownerId → src/event-schema.ownerId` | — | `src/event-schema.ts:127` |
+| `name` | `shortText → src/event-schema.shortText` | — | `src/event-schema.ts:128` |
+| `parent` | `ownerId.optional() → src/event-schema.ownerId` | — | `src/event-schema.ts:129` |
+| `manifest` | `z.strictObject({ url: httpUrl }) → src/event-schema.httpUrl` | — | `src/event-schema.ts:130` |
+| `healthUrl` | `httpUrl.optional() → src/event-schema.httpUrl` | — | `src/event-schema.ts:131` |
+
+### `src/event-schema.ownerAnnounceSchema.manifest` — zod-object — `src/event-schema.ts:130`
+
+| field | type | default | at |
+|---|---|---|---|
+| `url` | `httpUrl → src/event-schema.httpUrl` | — | `src/event-schema.ts:130` |
+
 ### `src/failure-codes.FailureCodeTable` — zod-scalar — `src/failure-codes.ts:52`
 
 An app's frozen name → code table.
@@ -2393,155 +3623,185 @@ A refusal as data: the name, a neutral sentence saying WHAT IS TRUE (never what 
 | `message` | `z.string()` | — | `src/failure-codes.ts:134` |
 | `details` | `z.unknown().optional()` | — | `src/failure-codes.ts:135` |
 
-### `src/failure-codes.ForbiddenDetails` — zod-object — `src/failure-codes.ts:140-145`
+### `src/failure-codes.ForbiddenDetails` — zod-object — `src/failure-codes.ts:140-149`
 
 `forbidden`: this principal may not call the capability. `humanOnly` says no agent ever may.
 
-*aliases* `ForbiddenDetails` `src/failure-codes.ts:146`
+*aliases* `ForbiddenDetails` `src/failure-codes.ts:150`
 
-| field | type | default | at |
-|---|---|---|---|
-| `capability` | `z.string()` | — | `src/failure-codes.ts:141` |
-| `principal` | `z.string()` | — | `src/failure-codes.ts:142` |
-| `allowed` | `z.array(z.enum(['human', 'agent', 'cli']))` | — | `src/failure-codes.ts:143` |
-| `humanOnly` | `z.boolean()` | — | `src/failure-codes.ts:144` |
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `capability` | `z.string()` | — | `src/failure-codes.ts:141` |  |
+| `principal` | `z.string()` | — | `src/failure-codes.ts:142` |  |
+| `allowed` | `z.array(z.enum(['human', 'agent', 'cli']))` | — | `src/failure-codes.ts:143` |  |
+| `humanOnly` | `z.boolean()` | — | `src/failure-codes.ts:144` |  |
+| `permission` | `z.enum(['human', 'agent', 'agent-on-word']).optional()` | — | `src/failure-codes.ts:146` | human · agent · agent-on-word: which of the three states this call is in. |
+| `onWord` | `z.enum(['missing', 'invalid']).optional()` | — | `src/failure-codes.ts:148` | On an agent-on-word call: `missing` (no onWord) or `invalid` (a quote too short, a bad channel…). |
 
-### `src/failure-codes.MissingDetails` — zod-object — `src/failure-codes.ts:149`
+### `src/failure-codes.MissingDetails` — zod-object — `src/failure-codes.ts:153`
 
 `missing`: the required fields the call left out.
 
-*aliases* `MissingDetails` `src/failure-codes.ts:150`
+*aliases* `MissingDetails` `src/failure-codes.ts:154`
 
 | field | type | default | at |
 |---|---|---|---|
-| `missing` | `z.array(z.string())` | — | `src/failure-codes.ts:149` |
+| `missing` | `z.array(z.string())` | — | `src/failure-codes.ts:153` |
 
-### `src/failure-codes.BusyWork` — zod-object — `src/failure-codes.ts:153-156`
+### `src/failure-codes.BusyWork` — zod-object — `src/failure-codes.ts:157-160`
 
 What an app is doing that a quit would lose.
 
-*aliases* `BusyWork` `src/failure-codes.ts:157`
+*aliases* `BusyWork` `src/failure-codes.ts:161`
 
 | field | type | default | at |
 |---|---|---|---|
-| `what` | `z.string()` | — | `src/failure-codes.ts:154` |
-| `since` | `z.iso.datetime().optional()` | — | `src/failure-codes.ts:155` |
+| `what` | `z.string()` | — | `src/failure-codes.ts:158` |
+| `since` | `z.iso.datetime().optional()` | — | `src/failure-codes.ts:159` |
 
-### `src/failure-codes.AppBusyDetails` — zod-object — `src/failure-codes.ts:160`
+### `src/failure-codes.AppBusyDetails` — zod-object — `src/failure-codes.ts:164`
 
 `app-busy`: what is in progress, so a caller can wait and retry rather than force it.
 
-*aliases* `AppBusyDetails` `src/failure-codes.ts:161`
+*aliases* `AppBusyDetails` `src/failure-codes.ts:165`
 
 | field | type | default | at |
 |---|---|---|---|
-| `busy` | `z.array(BusyWork) → src/failure-codes.BusyWork` | — | `src/failure-codes.ts:160` |
+| `busy` | `z.array(BusyWork) → src/failure-codes.BusyWork` | — | `src/failure-codes.ts:164` |
 
-### `src/flitools.TranscriptFiles` — zod-object — `src/flitools.ts:13`
+### `src/flitools.TranscriptFiles` — zod-object — `src/flitools.ts:15`
 
 Where a transcript's three files live: json (words + timings), srt, txt.
 
-*aliases* `TranscriptFiles` `src/flitools.ts:14`
+*aliases* `TranscriptFiles` `src/flitools.ts:16`
 
 | field | type | default | at |
 |---|---|---|---|
-| `json` | `z.string()` | — | `src/flitools.ts:13` |
-| `srt` | `z.string()` | — | `src/flitools.ts:13` |
-| `txt` | `z.string()` | — | `src/flitools.ts:13` |
+| `json` | `z.string()` | — | `src/flitools.ts:15` |
+| `srt` | `z.string()` | — | `src/flitools.ts:15` |
+| `txt` | `z.string()` | — | `src/flitools.ts:15` |
 
-### `src/flitools.TranscriptJob` — zod-object — `src/flitools.ts:20-31`
+### `src/flitools.TranscriptJob` — zod-object — `src/flitools.ts:22-33`
 
 One FliTools job (`transcribe.jobs`, or `transcribe.run { wait: false }`).
 
-*aliases* `TranscriptJob` `src/flitools.ts:32`
+*aliases* `TranscriptJob` `src/flitools.ts:34`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `id` | `z.string()` | — | `src/flitools.ts:21` |  |
-| `status` | `TranscriptJobStatus → src/flitools.TranscriptJobStatus` | — | `src/flitools.ts:22` |  |
-| `phase` | `z.string()` | — | `src/flitools.ts:23` |  |
-| `pct` | `z.number()` | — | `src/flitools.ts:24` |  |
-| `source` | `z.string()` | — | `src/flitools.ts:26` | The recording's absolute path. |
-| `app` | `z.string()` | — | `src/flitools.ts:27` |  |
-| `project` | `z.string()` | — | `src/flitools.ts:28` |  |
-| `queuedAt` | `z.string()` | — | `src/flitools.ts:29` |  |
-| `error` | `z.string().optional()` | — | `src/flitools.ts:30` |  |
+| `id` | `z.string()` | — | `src/flitools.ts:23` |  |
+| `status` | `TranscriptJobStatus → src/flitools.TranscriptJobStatus` | — | `src/flitools.ts:24` |  |
+| `phase` | `z.string()` | — | `src/flitools.ts:25` |  |
+| `pct` | `z.number()` | — | `src/flitools.ts:26` |  |
+| `source` | `z.string()` | — | `src/flitools.ts:28` | The recording's absolute path. |
+| `app` | `z.string()` | — | `src/flitools.ts:29` |  |
+| `project` | `z.string()` | — | `src/flitools.ts:30` |  |
+| `queuedAt` | `z.string()` | — | `src/flitools.ts:31` |  |
+| `error` | `z.string().optional()` | — | `src/flitools.ts:32` |  |
 
-### `src/flitools.TranscriptFound` — zod-object — `src/flitools.ts:35-41`
+### `src/flitools.TranscriptFound` — zod-object — `src/flitools.ts:37-43`
 
 `transcribe.find`: is there a transcript for this recording, and is it for its current content.
 
-*aliases* `TranscriptFound` `src/flitools.ts:42`
+*aliases* `TranscriptFound` `src/flitools.ts:44`
 
 | field | type | default | at |
 |---|---|---|---|
-| `path` | `z.string()` | — | `src/flitools.ts:36` |
-| `files` | `TranscriptFiles → src/flitools.TranscriptFiles` | — | `src/flitools.ts:37` |
-| `exists` | `z.boolean()` | — | `src/flitools.ts:38` |
-| `current` | `z.boolean()` | — | `src/flitools.ts:39` |
-| `wordTimings` | `z.boolean()` | — | `src/flitools.ts:40` |
+| `path` | `z.string()` | — | `src/flitools.ts:38` |
+| `files` | `TranscriptFiles → src/flitools.TranscriptFiles` | — | `src/flitools.ts:39` |
+| `exists` | `z.boolean()` | — | `src/flitools.ts:40` |
+| `current` | `z.boolean()` | — | `src/flitools.ts:41` |
+| `wordTimings` | `z.boolean()` | — | `src/flitools.ts:42` |
 
-### `src/flitools.FliToolsAnswer` — type-union on `kind` — `src/flitools.ts:44-47`
+### `src/flitools.FliToolsAnswer` — type-union on `kind` — `src/flitools.ts:46-49`
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `ok` | `{ kind: 'ok'; value: T }` | — | `src/flitools.ts:45` |
-| `refused` | `{ kind: 'refused'; failureMode: string; message: string; details?: unknown }` | — | `src/flitools.ts:46` |
-| `unavailable` | `{ kind: 'unavailable'; reason: string }` | — | `src/flitools.ts:47` |
+| `ok` | `{ kind: 'ok'; value: T }` | — | `src/flitools.ts:47` |
+| `refused` | `{ kind: 'refused'; failureMode: string; message: string; details?: unknown }` | — | `src/flitools.ts:48` |
+| `unavailable` | `{ kind: 'unavailable'; reason: string }` | — | `src/flitools.ts:49` |
 
-### `src/flitools.FliToolsAnswer[kind=ok]` — type — `src/flitools.ts:45`
-
-| field | type | default | at |
-|---|---|---|---|
-| `kind` | `'ok'` | — | `src/flitools.ts:45` |
-| `value` | `T` | — | `src/flitools.ts:45` |
-
-### `src/flitools.FliToolsAnswer[kind=refused]` — type — `src/flitools.ts:46`
+### `src/flitools.FliToolsAnswer[kind=ok]` — type — `src/flitools.ts:47`
 
 | field | type | default | at |
 |---|---|---|---|
-| `kind` | `'refused'` | — | `src/flitools.ts:46` |
-| `failureMode` | `string` | — | `src/flitools.ts:46` |
-| `message` | `string` | — | `src/flitools.ts:46` |
-| `details` | `?: unknown` | — | `src/flitools.ts:46` |
+| `kind` | `'ok'` | — | `src/flitools.ts:47` |
+| `value` | `T` | — | `src/flitools.ts:47` |
 
-### `src/flitools.FliToolsAnswer[kind=unavailable]` — type — `src/flitools.ts:47`
+### `src/flitools.FliToolsAnswer[kind=refused]` — type — `src/flitools.ts:48`
 
 | field | type | default | at |
 |---|---|---|---|
-| `kind` | `'unavailable'` | — | `src/flitools.ts:47` |
-| `reason` | `string` | — | `src/flitools.ts:47` |
+| `kind` | `'refused'` | — | `src/flitools.ts:48` |
+| `failureMode` | `string` | — | `src/flitools.ts:48` |
+| `message` | `string` | — | `src/flitools.ts:48` |
+| `details` | `?: unknown` | — | `src/flitools.ts:48` |
 
-### `src/flitools.FliToolsOptions` — interface — `src/flitools.ts:49-62`
+### `src/flitools.FliToolsAnswer[kind=unavailable]` — type — `src/flitools.ts:49`
+
+| field | type | default | at |
+|---|---|---|---|
+| `kind` | `'unavailable'` | — | `src/flitools.ts:49` |
+| `reason` | `string` | — | `src/flitools.ts:49` |
+
+### `src/flitools.FliToolsOptions` — interface — `src/flitools.ts:51-68`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `app` | `string` | — | `src/flitools.ts:51` | The calling app; FliTools records it and scopes its queue by it. Sent as `agent:<app>`. |
-| `url` | `?: string` | — | `src/flitools.ts:57` | A shared FliTools on another machine, reached through Tailscale Serve (e.g. `https://<host>.<tailnet>.ts.net:8443`). |
-| `controlFile` | `?: string` | — | `src/flitools.ts:59` | FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. |
-| `home` | `?: string` | — | `src/flitools.ts:60` |  |
-| `timeoutMs` | `?: number` | — | `src/flitools.ts:61` |  |
+| `app` | `string` | — | `src/flitools.ts:53` | The calling app; FliTools records it and scopes its queue by it. Sent as `agent:<app>`. |
+| `url` | `?: string` | — | `src/flitools.ts:59` | A shared FliTools on another machine, reached through Tailscale Serve (e.g. `https://<host>.<tailnet>.ts.net:8443`). |
+| `controlFile` | `?: string` | — | `src/flitools.ts:61` | FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. |
+| `home` | `?: string` | — | `src/flitools.ts:62` |  |
+| `timeoutMs` | `?: number` | — | `src/flitools.ts:63` |  |
+| `ids` | `?: ToolEventIds → src/event-schema.ToolEventIds` | — | `src/flitools.ts:65` | The ids of the call being served (`observer.called`), so FliTools' event carries the trace and original caller. |
+| `onBehalfOf` | `?: string` | — | `src/flitools.ts:67` | Who made that call (its principal), when `ids` names no earlier caller. |
 
-### `src/flitools.TranscribeOptions` — interface — `src/flitools.ts:64-70`
+### `src/flitools.TranscribeOptions` — interface — `src/flitools.ts:70-76`
 
 *extends* `FliToolsOptions`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `project` | `?: string` | — | `src/flitools.ts:65` |  |
-| `wait` | `?: boolean` | — | `src/flitools.ts:67` | Default true: answer with the transcript. false: answer with the queued job. |
-| `language` | `?: string` | — | `src/flitools.ts:68` |  |
-| `vocabulary` | `?: string[]` | — | `src/flitools.ts:69` |  |
+| `project` | `?: string` | — | `src/flitools.ts:71` |  |
+| `wait` | `?: boolean` | — | `src/flitools.ts:73` | Default true: answer with the transcript. false: answer with the queued job. |
+| `language` | `?: string` | — | `src/flitools.ts:74` |  |
+| `vocabulary` | `?: string[]` | — | `src/flitools.ts:75` |  |
 
-### `src/flitools.FliToolsEndpoint` — type — `src/flitools.ts:73`
+### `src/flitools.FliToolsEndpoint` — type — `src/flitools.ts:79`
 
 Where a FliTools door is, and the token it wants (none for a shared FliTools behind Serve).
 
 | field | type | default | at |
 |---|---|---|---|
-| `base` | `string` | — | `src/flitools.ts:73` |
-| `token` | `string \| null` | — | `src/flitools.ts:73` |
-| `remote` | `boolean` | — | `src/flitools.ts:73` |
+| `base` | `string` | — | `src/flitools.ts:79` |
+| `token` | `string \| null` | — | `src/flitools.ts:79` |
+| `remote` | `boolean` | — | `src/flitools.ts:79` |
+
+### `src/flitools.FliToolsJobBase` — zod-object — `src/flitools.ts:222-228`
+
+The shape every FliTools job view shares (transcribe, audio, face, listen). Looser views pass through as `T`.
+
+*aliases* `FliToolsJobBase` `src/flitools.ts:229`
+
+| field | type | default | at |
+|---|---|---|---|
+| `id` | `z.string()` | — | `src/flitools.ts:223` |
+| `status` | `z.enum(['queued', 'running', 'done', 'failed'])` | — | `src/flitools.ts:224` |
+| `phase` | `z.string().optional()` | — | `src/flitools.ts:225` |
+| `pct` | `z.number().optional()` | — | `src/flitools.ts:226` |
+| `error` | `z.string().optional()` | — | `src/flitools.ts:227` |
+
+### `src/flitools.WaitForJobOptions` — interface — `src/flitools.ts:240-250`
+
+*extends* `FliToolsOptions`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `pollMs` | `?: number` | — | `src/flitools.ts:242` | Poll gap. Default 1000. |
+| `timeoutMs` | `?: number` | — | `src/flitools.ts:244` | Give up after this long and say so plainly. Default 45 minutes (one job at a time; a long file takes minutes). |
+| `onProgress` | `?: (job: FliToolsJobBase) => void → src/flitools.FliToolsJobBase` | — | `src/flitools.ts:246` | Called on every poll with the job as FliTools reports it. |
+| `sleep` | `?: (ms: number) => Promise<void>` | — | `src/flitools.ts:248` | Injected so a test needs no real wait. |
+| `now` | `?: () => number` | — | `src/flitools.ts:249` |  |
 
 ### `src/gitignore-rules.Tag` — zod-scalar — `src/gitignore-rules.ts:24`
 
@@ -2876,34 +4136,34 @@ What `parseGuide` may be told: the guide types it accepts (default `GUIDE_DOC_TY
 |---|---|---|---|
 | `types` | `?: readonly string[]` | — | `src/guide-doc.ts:148` |
 
-### `src/help.HelpRow` — zod-object — `src/help.ts:19`
+### `src/help.HelpRow` — zod-object — `src/help.ts:21`
 
 One row of the sheet: the key(s) and what they do.
 
-*aliases* `HelpRow` `src/help.ts:20`
+*aliases* `HelpRow` `src/help.ts:22`
 
 | field | type | default | at |
 |---|---|---|---|
-| `keys` | `z.string()` | — | `src/help.ts:19` |
-| `what` | `z.string()` | — | `src/help.ts:19` |
+| `keys` | `z.string()` | — | `src/help.ts:21` |
+| `what` | `z.string()` | — | `src/help.ts:21` |
 
-### `src/help.HelpGroup` — zod-object — `src/help.ts:22`
+### `src/help.HelpGroup` — zod-object — `src/help.ts:24`
 
-*aliases* `HelpGroup` `src/help.ts:23`
-
-| field | type | default | at |
-|---|---|---|---|
-| `group` | `z.string()` | — | `src/help.ts:22` |
-| `rows` | `z.array(HelpRow) → src/help.HelpRow` | — | `src/help.ts:22` |
-
-### `src/help.HelpScreen` — zod-object — `src/help.ts:25`
-
-*aliases* `HelpScreen` `src/help.ts:26`
+*aliases* `HelpGroup` `src/help.ts:25`
 
 | field | type | default | at |
 |---|---|---|---|
-| `title` | `z.string()` | — | `src/help.ts:25` |
-| `groups` | `z.array(HelpGroup) → src/help.HelpGroup` | — | `src/help.ts:25` |
+| `group` | `z.string()` | — | `src/help.ts:24` |
+| `rows` | `z.array(HelpRow) → src/help.HelpRow` | — | `src/help.ts:24` |
+
+### `src/help.HelpScreen` — zod-object — `src/help.ts:27`
+
+*aliases* `HelpScreen` `src/help.ts:28`
+
+| field | type | default | at |
+|---|---|---|---|
+| `title` | `z.string()` | — | `src/help.ts:27` |
+| `groups` | `z.array(HelpGroup) → src/help.HelpGroup` | — | `src/help.ts:27` |
 
 ### `src/identity.ProjectLanguage` — zod-scalar — `src/identity.ts:28`
 
@@ -3130,6 +4390,13 @@ Where a project's lab is after `resolveLabPath`: the path, and what (if anything
 | `waitMs` | `?: number` | — | `src/locked-change.ts:31` |  |
 | `staleMs` | `?: number` | — | `src/locked-change.ts:32` |  |
 
+### `src/log-safe.Def` — type — `src/log-safe.ts:31`
+
+| field | type | default | at |
+|---|---|---|---|
+| `innerType` | `?: unknown` | — | `src/log-safe.ts:31` |
+| `out` | `?: unknown` | — | `src/log-safe.ts:31` |
+
 ### `src/machine.AbsolutePath` — zod-scalar — `src/machine.ts:7-9`
 
 `z.string().refine((value) => path.isAbsolute(value), 'must be an absolute path')`
@@ -3185,6 +4452,31 @@ Machine settings with the defaults filled in.
 | `path` | `z.string()` | — | `src/machine.ts:35` |
 | `source` | `z.enum(['file', 'default'])` | — | `src/machine.ts:36` |
 | `value` | `ResolvedMachineSettings → src/machine.ResolvedMachineSettings` | — | `src/machine.ts:37` |
+
+### `src/manifest-index.Method` — zod-object — `src/manifest-index.ts:20-23`
+
+| field | type | default | at |
+|---|---|---|---|
+| `name` | `z.string()` | — | `src/manifest-index.ts:21` |
+| `params` | `z.array(z.looseObject({ name: z.string(), schema: z.unknown() })).default([])` | `[]` | `src/manifest-index.ts:22` |
+
+### `src/manifest-index.Method.params[]` — zod-object — `src/manifest-index.ts:22`
+
+| field | type | default | at |
+|---|---|---|---|
+| `name` | `z.string()` | — | `src/manifest-index.ts:22` |
+| `schema` | `z.unknown()` | — | `src/manifest-index.ts:22` |
+
+### `src/map-page.MapPageOptions` — interface — `src/map-page.ts:14-27`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `describePath` | `string` | — | `src/map-page.ts:16` | Where the page reads the document: same-origin GET answering `describe/1` (e.g. `/api/describe`). |
+| `rpcPath` | `string` | — | `src/map-page.ts:18` | Same-origin JSON-RPC endpoint the Try-it button calls (e.g. `/api/rpc`). |
+| `tokenPath` | `?: string` | — | `src/map-page.ts:20` | Same-origin GET answering `{ token }` (e.g. `/api/session`), when the door needs a bearer token. |
+| `principal` | `?: string` | — | `src/map-page.ts:22` | Who Try-it calls as. Default `agent:map`. |
+| `snapshot` | `?: DescribeDocument → src/describe.DescribeDocument` | — | `src/map-page.ts:24` | A saved copy of the document to show instead of fetching one (a snapshot page). |
+| `consoleHref` | `?: string` | — | `src/map-page.ts:26` | A link to the full console, for writes. |
 
 ### `src/note-record.Name` — zod-scalar — `src/note-record.ts:52`
 
@@ -3522,6 +4814,23 @@ Which records to answer with. Every field is optional and they all have to match
 |---|---|---|---|---|
 | `maxDepth` | `?: number` | — | `src/notes.ts:378` | How many folder levels below each root to look (default 4: estate → brand → archived → bucket → project). |
 
+### `src/observer.ObserverOptions` — interface — `src/observer.ts:16-25`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `owner` | `string \| ((tool: string) => string)` | — | `src/observer.ts:18` | The app's id in Tool Trail (`flicut`), or, per verb, the owner of it (a FliStudio extension's key). |
+| `manifest` | `ObserverManifest → src/manifest-index.ObserverManifest` | — | `src/observer.ts:19` |  |
+| `publish` | `?: (event: ToolEvent) => void → src/event-schema.ToolEvent` | — | `src/observer.ts:21` | Where events go. Default: the process's shared publisher, to this Mac's event service. |
+| `aliases` | `?: Readonly<Record<string, string>>` | — | `src/observer.ts:23` | Old name → the manifest's name, for an app that still answers old names. |
+| `now` | `?: () => Date` | — | `src/observer.ts:24` |  |
+
+### `src/observer.CallObserver` — type — `src/observer.ts:27-40`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `called` | `(name: string, input: unknown, principal: string, ids?: ToolEventIds): ToolEventIds & { trace: string }` | — | `src/observer.ts:32` | Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not |
+| `flush` | `(ms?: number): Promise<boolean>` | — | `src/observer.ts:39` | Before a short-lived process exits: send what the shared publisher holds (≤ 500 ms). |
+
 ### `src/open-args.OpenContext` — zod-object — `src/open-args.ts:11-23`
 
 The resolved context an app is pointed at.
@@ -3651,157 +4960,157 @@ Door 2 end to end (open contract §3, §5; C1, C3): turn the names an app was la
 | `home` | `?: string` | — | `src/open-context.ts:39` | Home directory for the A5 rewrite; default `os.homedir()`. |
 | `requireVideo` | `?: boolean` | — | `src/open-context.ts:41` | Refuse with `missing: ['video']` when no video is given. Default `false`. |
 
-### `src/openrpc.OpenRpcServer` — zod-object — `src/openrpc.ts:18-25`
+### `src/openrpc.OpenRpcServer` — zod-object — `src/openrpc.ts:19-26`
 
 One OpenRPC generator for every Fli app (agent-drivable step 2), built from FliCast's `scripts/gen-openrpc.mjs`.
 
-*aliases* `OpenRpcServer` `src/openrpc.ts:26`
+*aliases* `OpenRpcServer` `src/openrpc.ts:27`
 
 | field | type | default | at |
 |---|---|---|---|
-| `name` | `z.string()` | — | `src/openrpc.ts:19` |
-| `url` | `z.string()` | — | `src/openrpc.ts:20` |
-| `summary` | `z.string().optional()` | — | `src/openrpc.ts:21` |
-| `variables` | `z.record(z.string(), z.object({ default: z.string(), description: z.string().optional() })).optional()` | — | `src/openrpc.ts:22` |
+| `name` | `z.string()` | — | `src/openrpc.ts:20` |
+| `url` | `z.string()` | — | `src/openrpc.ts:21` |
+| `summary` | `z.string().optional()` | — | `src/openrpc.ts:22` |
+| `variables` | `z.record(z.string(), z.object({ default: z.string(), description: z.string().optional() })).optional()` | — | `src/openrpc.ts:23` |
 
-### `src/openrpc.OpenRpcDocument` — zod-object — `src/openrpc.ts:29-49`
+### `src/openrpc.OpenRpcDocument` — zod-object — `src/openrpc.ts:30-50`
 
 The generated document, loosely typed: enough for the page renderer and tests to read.
 
-*aliases* `OpenRpcDocument` `src/openrpc.ts:50`
+*aliases* `OpenRpcDocument` `src/openrpc.ts:51`
 
 | field | type | default | at |
 |---|---|---|---|
-| `openrpc` | `z.literal('1.3.2')` | — | `src/openrpc.ts:30` |
-| `info` | `z.looseObject({ title: z.string(), version: z.string(), description: z.string().optional() })` | — | `src/openrpc.ts:31` |
-| `servers` | `z.array(OpenRpcServer) → src/openrpc.OpenRpcServer` | — | `src/openrpc.ts:36` |
-| `methods` | `z.array(z.looseObject({ name: z.string(), summary: z.string(), params: z.array(z.looseObject({ name: z.string(), required: z.boolean(), sch…` | — | `src/openrpc.ts:37` |
+| `openrpc` | `z.literal('1.3.2')` | — | `src/openrpc.ts:31` |
+| `info` | `z.looseObject({ title: z.string(), version: z.string(), description: z.string().optional() })` | — | `src/openrpc.ts:32` |
+| `servers` | `z.array(OpenRpcServer) → src/openrpc.OpenRpcServer` | — | `src/openrpc.ts:37` |
+| `methods` | `z.array(z.looseObject({ name: z.string(), summary: z.string(), params: z.array(z.looseObject({ name: z.string(), required: z.boolean(), sch…` | — | `src/openrpc.ts:38` |
 
-### `src/openrpc.OpenRpcDocument.info` — zod-object — `src/openrpc.ts:31`
-
-| field | type | default | at |
-|---|---|---|---|
-| `title` | `z.string()` | — | `src/openrpc.ts:32` |
-| `version` | `z.string()` | — | `src/openrpc.ts:33` |
-| `description` | `z.string().optional()` | — | `src/openrpc.ts:34` |
-
-### `src/openrpc.OpenRpcDocument.methods[]` — zod-object — `src/openrpc.ts:37`
+### `src/openrpc.OpenRpcDocument.info` — zod-object — `src/openrpc.ts:32`
 
 | field | type | default | at |
 |---|---|---|---|
-| `name` | `z.string()` | — | `src/openrpc.ts:39` |
-| `summary` | `z.string()` | — | `src/openrpc.ts:40` |
-| `params` | `z.array(z.looseObject({ name: z.string(), required: z.boolean(), schema: z.unknown() }))` | — | `src/openrpc.ts:41` |
-| `errors` | `z.array(z.looseObject({ code: z.number(), message: z.string() }))` | — | `src/openrpc.ts:44` |
-| `x-principals` | `z.array(z.string())` | — | `src/openrpc.ts:45` |
-| `x-human-only` | `z.union([z.boolean(), z.object({ when: z.string() })])` | — | `src/openrpc.ts:46` |
+| `title` | `z.string()` | — | `src/openrpc.ts:33` |
+| `version` | `z.string()` | — | `src/openrpc.ts:34` |
+| `description` | `z.string().optional()` | — | `src/openrpc.ts:35` |
 
-### `src/openrpc.OpenRpcDocument.methods[].params[]` — zod-object — `src/openrpc.ts:41`
+### `src/openrpc.OpenRpcDocument.methods[]` — zod-object — `src/openrpc.ts:38`
 
 | field | type | default | at |
 |---|---|---|---|
-| `name` | `z.string()` | — | `src/openrpc.ts:42` |
-| `required` | `z.boolean()` | — | `src/openrpc.ts:42` |
-| `schema` | `z.unknown()` | — | `src/openrpc.ts:42` |
+| `name` | `z.string()` | — | `src/openrpc.ts:40` |
+| `summary` | `z.string()` | — | `src/openrpc.ts:41` |
+| `params` | `z.array(z.looseObject({ name: z.string(), required: z.boolean(), schema: z.unknown() }))` | — | `src/openrpc.ts:42` |
+| `errors` | `z.array(z.looseObject({ code: z.number(), message: z.string() }))` | — | `src/openrpc.ts:45` |
+| `x-principals` | `z.array(z.string())` | — | `src/openrpc.ts:46` |
+| `x-human-only` | `z.union([z.boolean(), z.object({ when: z.string() })])` | — | `src/openrpc.ts:47` |
 
-### `src/openrpc.OpenRpcDocument.methods[].errors[]` — zod-object — `src/openrpc.ts:44`
+### `src/openrpc.OpenRpcDocument.methods[].params[]` — zod-object — `src/openrpc.ts:42`
 
 | field | type | default | at |
 |---|---|---|---|
-| `code` | `z.number()` | — | `src/openrpc.ts:44` |
-| `message` | `z.string()` | — | `src/openrpc.ts:44` |
+| `name` | `z.string()` | — | `src/openrpc.ts:43` |
+| `required` | `z.boolean()` | — | `src/openrpc.ts:43` |
+| `schema` | `z.unknown()` | — | `src/openrpc.ts:43` |
 
-### `src/openrpc.OpenRpcDocument.methods[].x-human-only` — zod-union — `src/openrpc.ts:46`
+### `src/openrpc.OpenRpcDocument.methods[].errors[]` — zod-object — `src/openrpc.ts:45`
+
+| field | type | default | at |
+|---|---|---|---|
+| `code` | `z.number()` | — | `src/openrpc.ts:45` |
+| `message` | `z.string()` | — | `src/openrpc.ts:45` |
+
+### `src/openrpc.OpenRpcDocument.methods[].x-human-only` — zod-union — `src/openrpc.ts:47`
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `boolean` | `z.boolean()` | — | `src/openrpc.ts:46` |
-| `object` | `z.object({ when: z.string() })` | — | `src/openrpc.ts:46` |
+| `boolean` | `z.boolean()` | — | `src/openrpc.ts:47` |
+| `object` | `z.object({ when: z.string() })` | — | `src/openrpc.ts:47` |
 
-### `src/openrpc.OpenRpcDocument.methods[].x-human-only[1]` — zod-object — `src/openrpc.ts:46`
+### `src/openrpc.OpenRpcDocument.methods[].x-human-only[1]` — zod-object — `src/openrpc.ts:47`
 
 | field | type | default | at |
 |---|---|---|---|
-| `when` | `z.string()` | — | `src/openrpc.ts:46` |
+| `when` | `z.string()` | — | `src/openrpc.ts:47` |
 
-### `src/openrpc.OpenRpcOptions` — interface — `src/openrpc.ts:52-67`
+### `src/openrpc.OpenRpcOptions` — interface — `src/openrpc.ts:53-68`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `title` | `string` | — | `src/openrpc.ts:53` |  |
-| `version` | `string` | — | `src/openrpc.ts:55` | App version, and the API version when it moves separately (`0.3.1+api1`). |
-| `description` | `?: string` | — | `src/openrpc.ts:56` |  |
-| `servers` | `OpenRpcServer[] → src/openrpc.OpenRpcServer` | — | `src/openrpc.ts:57` |  |
-| `capabilities` | `Record<string, CapabilityContract> → src/capability.CapabilityContract` | — | `src/openrpc.ts:58` |  |
-| `codes` | `Readonly<Record<string, number>>` | — | `src/openrpc.ts:60` | The app's frozen name → code table (`defineFailureCodes`). |
-| `refusalDetails` | `?: Readonly<Record<string, z.ZodType>> → ZodType (zod)` | — | `src/openrpc.ts:62` | Typed details per refusal name (zod), e.g. `{ ...SUITE_REFUSAL_DETAILS, overlap: OverlapDetails }`. |
-| `alwaysPossible` | `?: readonly string[]` | — | `src/openrpc.ts:64` | Refusals ANY call can make (a bad principal, bad input, an unknown name, a fault) — listed on every method. |
-| `generatedBy` | `?: string` | — | `src/openrpc.ts:66` | Where the document came from, for `x-generated-by`. |
+| `title` | `string` | — | `src/openrpc.ts:54` |  |
+| `version` | `string` | — | `src/openrpc.ts:56` | App version, and the API version when it moves separately (`0.3.1+api1`). |
+| `description` | `?: string` | — | `src/openrpc.ts:57` |  |
+| `servers` | `OpenRpcServer[] → src/openrpc.OpenRpcServer` | — | `src/openrpc.ts:58` |  |
+| `capabilities` | `Record<string, CapabilityContract> → src/capability.CapabilityContract` | — | `src/openrpc.ts:59` |  |
+| `codes` | `Readonly<Record<string, number>>` | — | `src/openrpc.ts:61` | The app's frozen name → code table (`defineFailureCodes`). |
+| `refusalDetails` | `?: Readonly<Record<string, z.ZodType>> → ZodType (zod)` | — | `src/openrpc.ts:63` | Typed details per refusal name (zod), e.g. `{ ...SUITE_REFUSAL_DETAILS, overlap: OverlapDetails }`. |
+| `alwaysPossible` | `?: readonly string[]` | — | `src/openrpc.ts:65` | Refusals ANY call can make (a bad principal, bad input, an unknown name, a fault) — listed on every method. |
+| `generatedBy` | `?: string` | — | `src/openrpc.ts:67` | Where the document came from, for `x-generated-by`. |
 
-### `src/openrpc.JsonRpcRequest` — zod-object — `src/openrpc.ts:174-179`
+### `src/openrpc.JsonRpcRequest` — zod-object — `src/openrpc.ts:182-187`
 
-*aliases* `JsonRpcRequest` `src/openrpc.ts:180`
+*aliases* `JsonRpcRequest` `src/openrpc.ts:188`
 
 | field | type | default | at |
 |---|---|---|---|
-| `jsonrpc` | `z.literal('2.0')` | — | `src/openrpc.ts:175` |
-| `method` | `z.string().min(1)` | — | `src/openrpc.ts:176` |
-| `params` | `z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).optional()` | — | `src/openrpc.ts:177` |
-| `id` | `z.union([z.string(), z.number(), z.null()]).optional()` | — | `src/openrpc.ts:178` |
+| `jsonrpc` | `z.literal('2.0')` | — | `src/openrpc.ts:183` |
+| `method` | `z.string().min(1)` | — | `src/openrpc.ts:184` |
+| `params` | `z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).optional()` | — | `src/openrpc.ts:185` |
+| `id` | `z.union([z.string(), z.number(), z.null()]).optional()` | — | `src/openrpc.ts:186` |
 
-### `src/openrpc.JsonRpcRequest.params` — zod-union — `src/openrpc.ts:177`
-
-| variant | shape | default | at |
-|---|---|---|---|
-| `record` | `z.record(z.string(), z.unknown())` | — | `src/openrpc.ts:177` |
-| `array` | `z.array(z.unknown())` | — | `src/openrpc.ts:177` |
-
-### `src/openrpc.JsonRpcRequest.id` — zod-union — `src/openrpc.ts:178`
+### `src/openrpc.JsonRpcRequest.params` — zod-union — `src/openrpc.ts:185`
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `string` | `z.string()` | — | `src/openrpc.ts:178` |
-| `number` | `z.number()` | — | `src/openrpc.ts:178` |
-| `null` | `z.null()` | — | `src/openrpc.ts:178` |
+| `record` | `z.record(z.string(), z.unknown())` | — | `src/openrpc.ts:185` |
+| `array` | `z.array(z.unknown())` | — | `src/openrpc.ts:185` |
 
-### `src/openrpc.CallAnswer` — type-union on `ok` — `src/openrpc.ts:183`
+### `src/openrpc.JsonRpcRequest.id` — zod-union — `src/openrpc.ts:186`
+
+| variant | shape | default | at |
+|---|---|---|---|
+| `string` | `z.string()` | — | `src/openrpc.ts:186` |
+| `number` | `z.number()` | — | `src/openrpc.ts:186` |
+| `null` | `z.null()` | — | `src/openrpc.ts:186` |
+
+### `src/openrpc.CallAnswer` — type-union on `ok` — `src/openrpc.ts:191`
 
 What an app's seam answers: the value, or a named refusal.
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `true` | `{ ok: true; value: unknown }` | — | `src/openrpc.ts:183` |
-| `false` | `{ ok: false; error: Refusal }` | — | `src/openrpc.ts:183` |
+| `true` | `{ ok: true; value: unknown }` | — | `src/openrpc.ts:191` |
+| `false` | `{ ok: false; error: Refusal }` | — | `src/openrpc.ts:191` |
 
-### `src/openrpc.CallAnswer[ok=false]` — type — `src/openrpc.ts:183`
-
-| field | type | default | at |
-|---|---|---|---|
-| `ok` | `false` | — | `src/openrpc.ts:183` |
-| `error` | `Refusal → src/failure-codes.Refusal` | — | `src/openrpc.ts:183` |
-
-### `src/openrpc.CallAnswer[ok=true]` — type — `src/openrpc.ts:183`
+### `src/openrpc.CallAnswer[ok=false]` — type — `src/openrpc.ts:191`
 
 | field | type | default | at |
 |---|---|---|---|
-| `ok` | `true` | — | `src/openrpc.ts:183` |
-| `value` | `unknown` | — | `src/openrpc.ts:183` |
+| `ok` | `false` | — | `src/openrpc.ts:191` |
+| `error` | `Refusal → src/failure-codes.Refusal` | — | `src/openrpc.ts:191` |
 
-### `src/openrpc.JsonRpcOptions` — interface — `src/openrpc.ts:185-195`
+### `src/openrpc.CallAnswer[ok=true]` — type — `src/openrpc.ts:191`
+
+| field | type | default | at |
+|---|---|---|---|
+| `ok` | `true` | — | `src/openrpc.ts:191` |
+| `value` | `unknown` | — | `src/openrpc.ts:191` |
+
+### `src/openrpc.JsonRpcOptions` — interface — `src/openrpc.ts:193-203`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `codes` | `Readonly<Record<string, number>>` | — | `src/openrpc.ts:186` |  |
-| `names` | `?: { unknownCapability?: string; invalidInput?: string; internal?: string }` | — | `src/openrpc.ts:188` | The app's names for the three standard cases, when it does not use these. |
-| `refuseNotifications` | `?: boolean` | — | `src/openrpc.ts:194` | Refuse a notification (a request with no `id`) instead of running it. JSON-RPC lets a server stay silent on one, |
+| `codes` | `Readonly<Record<string, number>>` | — | `src/openrpc.ts:194` |  |
+| `names` | `?: { unknownCapability?: string; invalidInput?: string; internal?: string }` | — | `src/openrpc.ts:196` | The app's names for the three standard cases, when it does not use these. |
+| `refuseNotifications` | `?: boolean` | — | `src/openrpc.ts:202` | Refuse a notification (a request with no `id`) instead of running it. JSON-RPC lets a server stay silent on one, |
 
-### `src/openrpc.JsonRpcOptions.names` — type — `src/openrpc.ts:188`
+### `src/openrpc.JsonRpcOptions.names` — type — `src/openrpc.ts:196`
 
 | field | type | default | at |
 |---|---|---|---|
-| `unknownCapability` | `?: string` | — | `src/openrpc.ts:188` |
-| `invalidInput` | `?: string` | — | `src/openrpc.ts:188` |
-| `internal` | `?: string` | — | `src/openrpc.ts:188` |
+| `unknownCapability` | `?: string` | — | `src/openrpc.ts:196` |
+| `invalidInput` | `?: string` | — | `src/openrpc.ts:196` |
+| `internal` | `?: string` | — | `src/openrpc.ts:196` |
 
 ### `src/project-folder.ProjectCode` — zod-scalar — `src/project-folder.ts:5-7`
 
@@ -3953,6 +5262,38 @@ What YLO's `launch.json` (the workshop) offers, reduced to what the rules need.
 | `url` | `z.string()` | — | `src/publish.ts:712` |  |
 | `publishedAt` | `Iso → src/publish.Iso` | — | `src/publish.ts:713` |  |
 | `by` | `z.string()` | — | `src/publish.ts:714` |  |
+
+### `src/publisher.PublisherOptions` — interface — `src/publisher.ts:22-38`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `url` | `?: string` | — | `src/publisher.ts:24` | The service's base address, or its full `/events` address. Overrides `FLI_EVENTS_URL` and discovery. |
+| `controlFile` | `?: string` | — | `src/publisher.ts:26` | FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. |
+| `home` | `?: string` | — | `src/publisher.ts:27` |  |
+| `queueLimit` | `?: number` | — | `src/publisher.ts:28` |  |
+| `timeoutMs` | `?: number` | — | `src/publisher.ts:30` | How long one request may take. Default 1 s. |
+| `backoffMs` | `?: number` | — | `src/publisher.ts:32` | First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles. |
+| `maxBackoffMs` | `?: number` | — | `src/publisher.ts:33` |  |
+| `log` | `?: (line: string) => void` | — | `src/publisher.ts:35` | Where the lines about lost events and an unreachable service go. Default `console.warn`. |
+| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/publisher.ts:37` | The environment read for `FLI_EVENTS_URL`. Default `process.env`. |
+
+### `src/publisher.PublisherStats` — type — `src/publisher.ts:40-47`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `queued` | `number` | — | `src/publisher.ts:41` |  |
+| `sent` | `number` | — | `src/publisher.ts:42` |  |
+| `dropped` | `number` | — | `src/publisher.ts:44` | Pushed out of a full queue. |
+| `refused` | `number` | — | `src/publisher.ts:46` | Refused by the service and not retried. |
+
+### `src/publisher.Publisher` — type — `src/publisher.ts:49-57`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `publish` | `(event: ToolEvent): void` | — | `src/publisher.ts:51` | Queue one event. Synchronous, never throws. |
+| `flush` | `(ms?: number): Promise<boolean>` | — | `src/publisher.ts:53` | Try to send what is queued, for at most `ms` (≤ 500). True when the queue emptied. Never rejects. |
+| `close` | `(ms?: number): Promise<void>` | — | `src/publisher.ts:55` | `flush`, then stop: drop what is left and abort a request in flight. |
+| `stats` | `(): PublisherStats` | — | `src/publisher.ts:56` |  |
 
 ### `src/recipe-paths.RecipePathWarning` — zod-object — `src/recipe-paths.ts:18-27`
 
@@ -4595,6 +5936,48 @@ Where it went. For a conversation: `kind: 'conversation'`, `id` the session id, 
 | `maxChars` | `?: number` | — | `src/tell.ts:168` |  |
 | `dropOrder` | `?: readonly string[]` | — | `src/tell.ts:170` | `detail.<app>` keys to drop, first to go first, when the line is over the limit. |
 
+### `src/testing.EventRecorder` — type — `src/testing.ts:19-23`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `publish` | `(event: ToolEvent) => void → src/event-schema.ToolEvent` | — | `src/testing.ts:21` | Give this to the app's observer as `publish`. |
+| `events` | `ToolEvent[] → src/event-schema.ToolEvent` | — | `src/testing.ts:22` |  |
+
+### `src/testing.KitOptions` — interface — `src/testing.ts:33-40`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `manifest` | `ObserverManifest → src/manifest-index.ObserverManifest` | — | `src/testing.ts:34` |  |
+| `recorder` | `EventRecorder → src/testing.EventRecorder` | — | `src/testing.ts:35` |  |
+| `callThroughSeam` | `SeamCall → src/testing.SeamCall` | — | `src/testing.ts:36` |  |
+| `principal` | `?: string` | — | `src/testing.ts:37` |  |
+| `timeoutMs` | `?: number` | — | `src/testing.ts:39` | How long to wait for one call before moving on (its event must be there already). Default 2 s. |
+
+### `src/testing.KitReport` — type — `src/testing.ts:42`
+
+| field | type | default | at |
+|---|---|---|---|
+| `verbs` | `number` | — | `src/testing.ts:42` |
+| `events` | `number` | — | `src/testing.ts:42` |
+
+### `src/testing.TroubledService` — type — `src/testing.ts:165`
+
+| field | type | default | at |
+|---|---|---|---|
+| `url` | `string` | — | `src/testing.ts:165` |
+| `close` | `(): Promise<void>` | — | `src/testing.ts:165` |
+
+### `src/testing.TroubleOptions` — interface — `src/testing.ts:184-194`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `build` | `(publish: (event: ToolEvent) => void) => SeamCall \| Promise<SeamCall> → src/event-schema.ToolEvent, src/testing.SeamCall` | — | `src/testing.ts:186` | Build the app's seam with this publisher, as the app wires it. |
+| `verb` | `string` | — | `src/testing.ts:188` | A harmless verb to call. |
+| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:189` |  |
+| `principal` | `?: string` | — | `src/testing.ts:190` |  |
+| `calls` | `?: number` | — | `src/testing.ts:191` |  |
+| `slackMs` | `?: number` | — | `src/testing.ts:193` | How much longer the whole run may take than with publishing doing nothing. Default 500 ms. |
+
 ### `src/transport.ShuttleState` — zod-object — `src/transport.ts:15-18`
 
 Playing or not, and the signed rate: +1 forward at 1×, −2 backward at 2×.
@@ -4648,6 +6031,25 @@ The shared speed control (v0.32.0): `[‹] [0.75x] [1x] [1.5x] [›]`. Three run
 |---|---|---|---|
 | `get` | `(): number` | — | `src/ui/remembered-speed.ts:13` |
 | `set` | `(rate: number): void` | — | `src/ui/remembered-speed.ts:13` |
+
+### `src/usage.UsageFile` — zod-object — `src/usage.ts:22-27`
+
+*aliases* `UsageFile` `src/usage.ts:28`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `schema` | `z.literal(USAGE_SCHEMA) → src/usage.USAGE_SCHEMA` | — | `src/usage.ts:23` |  |
+| `since` | `z.string()` | — | `src/usage.ts:25` | When this file's counting began (the first run that wrote it). |
+| `verbs` | `z.record(z.string(), UsageRecord) → src/describe.UsageRecord` | — | `src/usage.ts:26` |  |
+
+### `src/usage.UsageTelemetryOptions` — interface — `src/usage.ts:35-43`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `file` | `?: string` | — | `src/usage.ts:37` | The file; none → counts live in memory only (tests, the CLI). |
+| `flushMs` | `?: number` | — | `src/usage.ts:39` | Least time between two writes. Default 5 s. |
+| `now` | `?: () => Date` | — | `src/usage.ts:40` |  |
+| `onError` | `?: (error: unknown) => void` | — | `src/usage.ts:42` | Told when a write fails (the app logs it); never throws. |
 
 ### `src/video-file.Ext` — zod-scalar — `src/video-file.ts:23`
 
@@ -5275,6 +6677,7 @@ These were looked at and could not be resolved to an authority. **Nothing is gue
 | schemas built by `readFileResult(...)` (8 uses) | built by calling the schema factory `readFileResult(...)`; the factory's own shape is mirrored as `src/results.readFileResult()`, but each parameterised result is not expanded here | `readFileResult(BrandSettings) (src/brand-settings.ts:107)`<br>`readFileResult(ProjectIdentity) (src/identity.ts:49)`<br>`readFileResult(ResourcesFile) (src/resources.ts:135)`<br>`readFileResult(SeriesFile) (src/series.ts:44)`<br>`readFileResult(WordsFile) (src/words.ts:68)`<br>`readFileResult(YouTubeChannel) (src/youtube.ts:126)`<br>`readFileResult(YouTubePlaylistsFile) (src/youtube.ts:128)`<br>`readFileResult(YouTubeSyncRecord) (src/youtube.ts:130)` |
 | schemas built by `scanned(...)` (3 uses) | built by calling the schema factory `scanned(...)`; the factory's own shape is mirrored as `src/estate.scanned()`, but each parameterised result is not expanded here | `scanned(MemberProject) (src/estate.ts:70)`<br>`scanned(OtherFolder) (src/estate.ts:71)`<br>`scanned(ArchivedEntry) (src/estate.ts:72)` |
 | schemas built by `validFile(...)` (1 use) | built by calling the schema factory `validFile(...)`; the factory's own shape is mirrored as `src/results.validFile()`, but each parameterised result is not expanded here | `validFile(value) (src/results.ts:20)` |
+| src/event-schema.publishEventSchema | shape computed by `.omit(...)` - a transform of another schema, not expanded | `wireEventSchema.omit({ seq: true, receivedAt: true, sourceId: true }) (src/event-schema.ts:48)` |
 | src/resources.GroupInput | shape computed by `.omit(...)` - a transform of another schema, not expanded | `ResourceGroup.omit({ changed: true }) (src/resources.ts:460)` |
 | src/resources.KindInput | shape computed by `.omit(...)` - a transform of another schema, not expanded | `ResourceKind.omit({ changed: true }) (src/resources.ts:458)` |
 | src/resources.RegistryLevel | a z.enum whose members are computed or imported - this reader could not reach a literal list | `z.enum(['core', ...WordLevel.options])` |
@@ -5285,15 +6688,18 @@ The census found these top-level declarations and the extractor did not mirror t
 
 | family | count | declarations |
 |---|---|---|
-| array constant | 11 | `src/brand-folders.BRAND_PACK_FILES` `src/brand-folders.ts:57`<br>`src/brand-folders.BRAND_SETTINGS_FOLDERS` `src/brand-folders.ts:30`<br>`src/gitignore-rules.GITIGNORE_BASE` `src/gitignore-rules.ts:55`<br>`src/guide-doc.GUIDE_DOC_TYPES` `src/guide-doc.ts:28`<br>`src/guide-doc.GUIDE_META_KEYS` `src/guide-doc.ts:60`<br>`src/identity.DEFAULT_LANGUAGES` `src/identity.ts:29`<br>`src/note-record.NOTE_REFUSALS` `src/note-record.ts:476`<br>`src/publish.PUBLISH_PIECES` `src/publish.ts:33`<br>`src/publish.READY_STATES` `src/publish.ts:68`<br>`src/publish.SUGGESTION_STATES` `src/publish.ts:70`<br>`src/transport.FORWARD_SPEEDS` `src/transport.ts:25` |
-| object constant | 11 | `src/classify.LAYOUT_DIRS` `src/classify.ts:344`<br>`src/classify.SET_DIRS` `src/classify.ts:324`<br>`src/failure-codes.FAILURE_CODE_RANGE` `src/failure-codes.ts:31`<br>`src/failure-codes.JSONRPC_CODES` `src/failure-codes.ts:22`<br>`src/guide-doc.GUIDE_TYPE_ALIASES` `src/guide-doc.ts:33`<br>`src/help.HELP_SCREENS` `src/help.ts:34`<br>`src/lifecycle.LIFECYCLE_CAPABILITIES` `src/lifecycle.ts:48`<br>`src/open-args.OPEN_ENV` `src/open-args.ts:47`<br>`src/renders.FOLDER_HEAVY` `src/renders.ts:47`<br>`src/resources.EMPTY_RESOURCES` `src/resources.ts:127`<br>`src/words.EMPTY_WORDS` `src/words.ts:151` |
-| const built by a call (helper or non-zod call) | 8 | `src/brand-folders.BRAND_PACK_USER_CONFIG` `src/brand-folders.ts:59`<br>`src/failure-codes.SUITE_FAILURE_CODES` `src/failure-codes.ts:34`<br>`src/failure-codes.SUITE_REFUSAL_DETAILS` `src/failure-codes.ts:164`<br>`src/gitignore-rules.GitignorePattern` `src/gitignore-rules.ts:32`<br>`src/groups.GROUP_CAPABILITIES` `src/groups.ts:536`<br>`src/publish.AUDIO_TREATMENTS` `src/publish.ts:187`<br>`src/resources.CORE_KINDS` `src/resources.ts:195`<br>`src/series.SERIES_CAPABILITIES` `src/series.ts:257` |
-| class | 7 | `src/failure-codes.CapabilityRefusal` `src/failure-codes.ts:171`<br>`src/groups.RuleError` `src/groups.ts:483`<br>`src/publish.NoFinalVideo` `src/publish.ts:819`<br>`src/resources.ResourceNotFound` `src/resources.ts:381`<br>`src/results.FliCoreError` `src/results.ts:25`<br>`src/youtube.YouTubeApiError` `src/youtube.ts:220`<br>`src/youtube.YouTubeReader` `src/youtube.ts:236` |
-| generic type alias | 4 | `src/capability.ContractInput` `src/capability.ts:79`<br>`src/estate.Scanned` `src/estate.ts:29`<br>`src/results.ReadFileResult` `src/results.ts:22`<br>`src/results.ValidFile` `src/results.ts:16` |
-| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 4 | `src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
-| alias of another value (`X = Y`) | 1 | `src/guide-doc.GuideDocType` `src/guide-doc.ts:30` |
+| object constant | 16 | `src/capability.onWordInput` `src/capability.ts:122`<br>`src/classify.LAYOUT_DIRS` `src/classify.ts:344`<br>`src/classify.SET_DIRS` `src/classify.ts:324`<br>`src/colour/grade.CLAMPS` `src/colour/grade.ts:32`<br>`src/colour/loop.STOP_RULE` `src/colour/loop.ts:17`<br>`src/colour/recipe.IDENTITY_GRADE` `src/colour/recipe.ts:23`<br>`src/colour/report.COLOUR_LIMITS` `src/colour/report.ts:11`<br>`src/failure-codes.FAILURE_CODE_RANGE` `src/failure-codes.ts:31`<br>`src/failure-codes.JSONRPC_CODES` `src/failure-codes.ts:22`<br>`src/guide-doc.GUIDE_TYPE_ALIASES` `src/guide-doc.ts:33`<br>`src/help.HELP_SCREENS` `src/help.ts:36`<br>`src/lifecycle.LIFECYCLE_CAPABILITIES` `src/lifecycle.ts:48`<br>`src/open-args.OPEN_ENV` `src/open-args.ts:47`<br>`src/renders.FOLDER_HEAVY` `src/renders.ts:47`<br>`src/resources.EMPTY_RESOURCES` `src/resources.ts:127`<br>`src/words.EMPTY_WORDS` `src/words.ts:151` |
+| array constant | 15 | `src/brand-folders.BRAND_PACK_FILES` `src/brand-folders.ts:57`<br>`src/brand-folders.BRAND_SETTINGS_FOLDERS` `src/brand-folders.ts:30`<br>`src/colour/fallback.SDR709_ENCODE_ARGS` `src/colour/fallback.ts:238`<br>`src/colour/grade.BRADFORD` `src/colour/grade.ts:25`<br>`src/colour/lab.D65` `src/colour/lab.ts:19`<br>`src/gitignore-rules.GITIGNORE_BASE` `src/gitignore-rules.ts:55`<br>`src/guide-doc.GUIDE_DOC_TYPES` `src/guide-doc.ts:28`<br>`src/guide-doc.GUIDE_META_KEYS` `src/guide-doc.ts:60`<br>`src/identity.DEFAULT_LANGUAGES` `src/identity.ts:29`<br>`src/log-safe.USUAL_ID_PARAMS` `src/log-safe.ts:19`<br>`src/note-record.NOTE_REFUSALS` `src/note-record.ts:476`<br>`src/publish.PUBLISH_PIECES` `src/publish.ts:33`<br>`src/publish.READY_STATES` `src/publish.ts:68`<br>`src/publish.SUGGESTION_STATES` `src/publish.ts:70`<br>`src/transport.FORWARD_SPEEDS` `src/transport.ts:25` |
+| class | 8 | `src/failure-codes.CapabilityRefusal` `src/failure-codes.ts:175`<br>`src/groups.RuleError` `src/groups.ts:483`<br>`src/publish.NoFinalVideo` `src/publish.ts:819`<br>`src/resources.ResourceNotFound` `src/resources.ts:381`<br>`src/results.FliCoreError` `src/results.ts:25`<br>`src/usage.UsageTelemetry` `src/usage.ts:45`<br>`src/youtube.YouTubeApiError` `src/youtube.ts:220`<br>`src/youtube.YouTubeReader` `src/youtube.ts:236` |
+| const built by a call (helper or non-zod call) | 8 | `src/brand-folders.BRAND_PACK_USER_CONFIG` `src/brand-folders.ts:59`<br>`src/failure-codes.SUITE_FAILURE_CODES` `src/failure-codes.ts:34`<br>`src/failure-codes.SUITE_REFUSAL_DETAILS` `src/failure-codes.ts:168`<br>`src/gitignore-rules.GitignorePattern` `src/gitignore-rules.ts:32`<br>`src/groups.GROUP_CAPABILITIES` `src/groups.ts:536`<br>`src/publish.AUDIO_TREATMENTS` `src/publish.ts:187`<br>`src/resources.CORE_KINDS` `src/resources.ts:195`<br>`src/series.SERIES_CAPABILITIES` `src/series.ts:257` |
+| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 6 | `src/colour/report.ColourValues` `src/colour/report.ts:156`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
+| generic type alias | 5 | `src/capability.ContractInput` `src/capability.ts:207`<br>`src/capability.HumanOnlyPolicy` `src/capability.ts:85`<br>`src/estate.Scanned` `src/estate.ts:29`<br>`src/results.ReadFileResult` `src/results.ts:22`<br>`src/results.ValidFile` `src/results.ts:16` |
+| tuple / array type | 4 | `src/colour/lab.Matrix` `src/colour/lab.ts:12`<br>`src/colour/lab.Triple` `src/colour/lab.ts:11`<br>`src/colour/lab.Xy` `src/colour/lab.ts:14`<br>`src/colour/regions.FramePoint` `src/colour/regions.ts:22` |
+| union of named or mixed types | 4 | `src/announce.AnnounceOwner` `src/announce.ts:11`<br>`src/gitignore-rules.BlockLocation` `src/gitignore-rules.ts:206`<br>`src/manifest-index.ObserverManifest` `src/manifest-index.ts:11`<br>`src/wire.WireHeaders` `src/wire.ts:17` |
+| alias of another type (`X = Y`) | 2 | `src/colour/regions.Mask` `src/colour/regions.ts:33`<br>`src/event-schema.ToolEvent` `src/event-schema.ts:109` |
+| alias of another value (`X = Y`) | 2 | `src/event-schema.ToolEvent` `src/event-schema.ts:108`<br>`src/guide-doc.GuideDocType` `src/guide-doc.ts:30` |
+| constant (other form) | 1 | `src/colour/regions.CLIP_LEVEL` `src/colour/regions.ts:127` |
 | derived type (`keyof typeof`, indexed access, `typeof`) | 1 | `src/failure-codes.SuiteFailureMode` `src/failure-codes.ts:49` |
-| union of named or mixed types | 1 | `src/gitignore-rules.BlockLocation` `src/gitignore-rules.ts:206` |
 | z.infer alias | 1 | `src/guide-doc.GuideDocType` `src/guide-doc.ts:31` |
 
 ## Findings — changes needed in the target application
@@ -5304,9 +6710,11 @@ These are refactors of the **application**, not of this mirror. Each one convert
 2. `src/classify.ts:75-82` — REFACTOR (minor): `LEGACY_FOLDERS` at src/classify.ts:75 names the set but does not type it. A z.enum or `as const` + `typeof LEGACY_FOLDERS[number]` would make a wrong value a static error rather than a runtime miss.
 3. `src/classify.ts:146-153` — REFACTOR (minor): `MOTION_MACHINERY` at src/classify.ts:146 names the set but does not type it. A z.enum or `as const` + `typeof MOTION_MACHINERY[number]` would make a wrong value a static error rather than a runtime miss.
 4. `src/conversations.ts:94` — REFACTOR (minor): `AT_PROMPT_STATUSES` at src/conversations.ts:94 names the set but does not type it. A z.enum or `as const` + `typeof AT_PROMPT_STATUSES[number]` would make a wrong value a static error rather than a runtime miss.
-5. `src/fs-utils.ts:44` — REFACTOR (minor): `NO_HARD_LINKS` at src/fs-utils.ts:44 names the set but does not type it. A z.enum or `as const` + `typeof NO_HARD_LINKS[number]` would make a wrong value a static error rather than a runtime miss.
-6. `src/publish.ts:216` — REFACTOR (minor): `LIVE` at src/publish.ts:216 names the set but does not type it. A z.enum or `as const` + `typeof LIVE[number]` would make a wrong value a static error rather than a runtime miss.
-7. `src/recipe-paths.ts:77` — REFACTOR (minor): `SKIP` at src/recipe-paths.ts:77 names the set but does not type it. A z.enum or `as const` + `typeof SKIP[number]` would make a wrong value a static error rather than a runtime miss.
+5. `src/describe.ts:217` — REFACTOR: `type` is a closed set enforced only by control flow at src/describe.ts:217. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
+6. `src/fs-utils.ts:44` — REFACTOR (minor): `NO_HARD_LINKS` at src/fs-utils.ts:44 names the set but does not type it. A z.enum or `as const` + `typeof NO_HARD_LINKS[number]` would make a wrong value a static error rather than a runtime miss.
+7. `src/publish.ts:216` — REFACTOR (minor): `LIVE` at src/publish.ts:216 names the set but does not type it. A z.enum or `as const` + `typeof LIVE[number]` would make a wrong value a static error rather than a runtime miss.
+8. `src/publisher.ts:86` — REFACTOR (minor): `NOT_THERE` at src/publisher.ts:86 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.
+9. `src/recipe-paths.ts:77` — REFACTOR (minor): `SKIP` at src/recipe-paths.ts:77 names the set but does not type it. A z.enum or `as const` + `typeof SKIP[number]` would make a wrong value a static error rather than a runtime miss.
 
 ---
 

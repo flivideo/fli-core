@@ -24,7 +24,7 @@ An **event** is one record "this verb was called, when, by whom". The **seam** i
 - Caller names and the two headers are the caller's own claim.
 - No source check that handlers are reachable only through the seam; each app tests one call per door.
 - Not in this build (event half only): result shape fix, aliases/kebab, `decidePrincipal`, refusal helper, job shape.
-- `docs/schema-mirror.*` not regenerated (already behind since 14 Nov).
+- `docs/schema-mirror.*` regenerated and verified; its new "derived set" findings were not hand-reviewed.
 
 **See events live** (once an app and FliTools run): `curl -s localhost:7162/head`, then
 `curl -N 'localhost:7162/events/stream?after=0'`.
