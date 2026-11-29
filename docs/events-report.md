@@ -7,7 +7,7 @@ An **event** is one record "this verb was called, when, by whom". The **seam** i
 
 **Verbs covered:** 0 of 853 in the apps until each wires it (this build is the library). Toy app in the kit: 3 of 3.
 
-**Tests:** 1000 of 1000 pass (52 files); typecheck, lint, build green. Tests need no running service.
+**Tests:** 1001 of 1001 pass (52 files); typecheck, lint, build green. Tests need no running service.
 **Checked live:** 151 events sent to the FliTools `event-service` branch (found by control file; free port, temp folder):
 151 stored, only the marked id kept.
 
