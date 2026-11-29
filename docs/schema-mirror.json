@@ -6567,7 +6567,7 @@
       "target": "src/recipe-paths.SKIP"
     }
   ],
-  "generated": "2026-11-29T02:21:19+00:00",
+  "generated": "2026-11-29T02:24:27+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -31601,7 +31601,7 @@
     }
   ],
   "target": {
-    "commit": "137d8aa8ef615e4a1213a93e5e98baeb73e3c5d1",
+    "commit": "35c97828cbdd269c99ff4f28ea6dc40dabb50521",
     "root": "..",
     "stack": "typescript"
   },
