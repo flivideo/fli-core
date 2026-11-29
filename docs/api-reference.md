@@ -320,3 +320,8 @@ Design: `flivideo/docs/youtube-channel-architecture.md`.
 | `syncYouTubeChannel({ mirrorRoot, brandKey, channel: {id}\|{handle}, apiKey, fetch?, by? })` | Refresh one brand: `synced` / `failed` (record says why; last good files kept) / `busy`. Records quota units spent |
 | `readYouTubeChannel`, `readYouTubePlaylists`, `readYouTubeSync`, `readYouTubeVideos`         | Read the copy; never-synced → `null` / empty                                                                       |
 | `YouTubeReader`                                                                              | The read-only Data API v3 client (API key; If-None-Match on playlist members)                                      |
+
+## Events (v0.48.0)
+
+How to wire an app: the README's [Events](../README.md#events) section. Exports are listed in `CHANGELOG.md` under
+v0.48.0.

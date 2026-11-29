@@ -1,6 +1,6 @@
 {
   "name": "@flivideo/core",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "description": "Shared video-project rules for the Fli apps: brands, project identity, layout, naming, lab paths and the open contract.",
   "license": "MIT",
   "repository": {
@@ -26,6 +26,10 @@
     "./serve": {
       "types": "./dist/serve.d.ts",
       "import": "./dist/serve.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
     },
     "./ui/speed.css": "./dist/ui/speed.css",
     "./package.json": "./package.json"

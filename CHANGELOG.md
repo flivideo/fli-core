@@ -2,6 +2,21 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.48.0 — 2026-11-29
+
+One shared emitter, so every call in every app can be recorded (README "Events"). Nothing changes until an app wires it.
+
+### Added
+
+- Both entries: `tool-event/1` (`ToolEvent`, `publishEventSchema` and Tool Trail's other schemas) and
+  `owner-announce/1` (`OwnerAnnounce`), copied unchanged from Tool Trail.
+- Both entries: `logSafe` on a capability contract, written as `x-log-safe` on the parameter by `toOpenRpc`; refused on a
+  secret-looking or unknown name. `withUsualIds`, `markUsualIds`, `looksSecret`.
+- Both entries: `x-fli-trace` and `x-fli-on-behalf-of` (`readCallIds`, `callHeaders`); `flitoolsCall` sends them when
+  given `ids`.
+- Main entry: `createObserver`, `createPublisher`, `sharedPublisher`, `flushEvents`, `eventServiceUrl`, `announce`.
+- `@flivideo/core/testing`: `assertEveryVerbEmits`, `assertUnsafeInputsNeverAppear`, `assertTroubleNeverSlowsCalls`.
+
 ## v0.47.0 — 2026-11-28
 
 One colour fallback for FliStudio, FliCut, FliEdit and FliCast: the chain each app carried a copy of, used when
