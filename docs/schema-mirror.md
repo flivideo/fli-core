@@ -3,7 +3,7 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `35c97828cbdd` · **generated** 2026-11-29T02:24:27+00:00
+- **commit** `cfb0c7e9ca76` · **generated** 2026-11-29T04:03:22+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 53 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
@@ -72,7 +72,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/serve.ts` — `ServeCaller` :100
 - `src/stamp.ts` — `Stamp` :9
 - `src/tell.ts` — `Name` :22 · `TellOpen` :25 · `TellPosition` :33 · `TellMoment` :40 · `TellSaid` :54 · `TellTo` :61 · `TellMessage` :68 · `TellOutcome` (set) :100 · `TellDelivery` :103 · `TellNoteOptions` :112 · `TellLineOptions` :164
-- `src/testing.ts` — `EventRecorder` :21 · `KitOptions` :35 · `KitReport` :47 · `DoorOptions` :115 · `DoorReport` :128 · `TroubleMode` (set) :217 · `TroubledService` :219 · `TroubleOptions` :238
+- `src/testing.ts` — `EventRecorder` :21 · `KitOptions` :35 · `KitReport` :47 · `DoorOptions` :115 · `DoorReport` :128 · `TroubleMode` (set) :219 · `TroubledService` :221 · `TroubleOptions` :240
 - `src/transport.ts` — `ShuttleState` :15 · `JklKey` (set) :27 · `ShuttleAction` (set) :45 · `SpeedWindow` :78
 - `src/ui/SpeedControl.tsx` — `SpeedControlProps` :12
 - `src/ui/remembered-speed.ts` — `RememberedSpeedOptions` :6 · `RememberedSpeed` :13
@@ -1600,15 +1600,15 @@ How candidates of a kind are chosen: `one` — at most one `chosen` per video; `
 | `note` | `src/tell.ts:114` |
 | `ask` | `src/tell.ts:114` |
 
-### `src/testing.TroubleMode` — `src/testing.ts:217`
+### `src/testing.TroubleMode` — `src/testing.ts:219`
 
 *literal union type alias `TroubleMode` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `down` | `src/testing.ts:217` |
-| `slow` | `src/testing.ts:217` |
-| `error` | `src/testing.ts:217` |
+| `down` | `src/testing.ts:219` |
+| `slow` | `src/testing.ts:219` |
+| `error` | `src/testing.ts:219` |
 
 ### `src/transport.JklKey` — `src/transport.ts:27`
 
@@ -5993,23 +5993,23 @@ Where it went. For a conversation: `kind: 'conversation'`, `id` the session id, 
 | `doors` | `number` | — | `src/testing.ts:128` |
 | `events` | `number` | — | `src/testing.ts:128` |
 
-### `src/testing.TroubledService` — type — `src/testing.ts:219`
+### `src/testing.TroubledService` — type — `src/testing.ts:221`
 
 | field | type | default | at |
 |---|---|---|---|
-| `url` | `string` | — | `src/testing.ts:219` |
-| `close` | `(): Promise<void>` | — | `src/testing.ts:219` |
+| `url` | `string` | — | `src/testing.ts:221` |
+| `close` | `(): Promise<void>` | — | `src/testing.ts:221` |
 
-### `src/testing.TroubleOptions` — interface — `src/testing.ts:238-248`
+### `src/testing.TroubleOptions` — interface — `src/testing.ts:240-250`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `build` | `(publish: (event: ToolEvent) => void) => SeamCall \| Promise<SeamCall> → src/event-schema.ToolEvent, src/testing.SeamCall` | — | `src/testing.ts:240` | Build the app's seam with this publisher, as the app wires it. |
-| `verb` | `string` | — | `src/testing.ts:242` | A harmless verb to call. |
-| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:243` |  |
-| `principal` | `?: string` | — | `src/testing.ts:244` |  |
-| `calls` | `?: number` | — | `src/testing.ts:245` |  |
-| `slackMs` | `?: number` | — | `src/testing.ts:247` | How much longer the whole run may take than with publishing doing nothing. Default 500 ms. |
+| `build` | `(publish: (event: ToolEvent) => void) => SeamCall \| Promise<SeamCall> → src/event-schema.ToolEvent, src/testing.SeamCall` | — | `src/testing.ts:242` | Build the app's seam with this publisher, as the app wires it. |
+| `verb` | `string` | — | `src/testing.ts:244` | A harmless verb to call. |
+| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:245` |  |
+| `principal` | `?: string` | — | `src/testing.ts:246` |  |
+| `calls` | `?: number` | — | `src/testing.ts:247` |  |
+| `slackMs` | `?: number` | — | `src/testing.ts:249` | How much longer the whole run may take than with publishing doing nothing. Default 500 ms. |
 
 ### `src/transport.ShuttleState` — zod-object — `src/transport.ts:15-18`
 
