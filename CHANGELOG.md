@@ -2,6 +2,19 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.48.1 — 2026-11-29
+
+A safe-marked string must look like an id: most marked inputs are plain strings, so a sentence or a prompt put in one
+would have been kept forever.
+
+### Changed
+
+- `createObserver` keeps a recorded string only when it matches `^[\w.:@/-]{1,120}$` (no spaces; was any one-line string
+  of up to 200 characters). A field that fails is dropped, a list whole, and the event is still recorded. Numbers and
+  booleans are unchanged.
+- `@flivideo/core/testing`: `assertUnsafeInputsNeverAppear` also calls each verb with a marker containing a space,
+  which may not appear in an event, marked field or not.
+
 ## v0.48.0 — 2026-11-29
 
 One shared emitter, so every call in every app can be recorded (README "Events"). Nothing changes until an app wires it.

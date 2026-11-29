@@ -150,7 +150,8 @@ export const UNSAFE_MARKER = 'fli-unsafe-marker-7f3a';
 
 /**
  * Put a marker string in every input of every verb: it may appear in an event only as the value of a parameter the
- * manifest marks safe. `params` lists each verb's parameter names (an OpenRPC document supplies its own).
+ * manifest marks safe. A marker with a space in it (free text) may not appear at all, marked or not.
+ * `params` lists each verb's parameter names (an OpenRPC document supplies its own).
  */
 export async function assertUnsafeInputsNeverAppear(
   options: KitOptions & { params?: (verb: string) => readonly string[] },
@@ -166,8 +167,9 @@ export async function assertUnsafeInputsNeverAppear(
     const nested = Object.fromEntries(
       names.map((p) => [p, { [`${UNSAFE_MARKER}:${p}`]: UNSAFE_MARKER }]),
     );
+    const spaced = Object.fromEntries(names.map((p) => [p, `${UNSAFE_MARKER} ${p}`]));
     const calls = principalsOf(options).flatMap((who) =>
-      [flat, nested].map((i) => [who, i] as const),
+      [flat, nested, spaced].map((i) => [who, i] as const),
     );
     for (const [principal, input] of calls) {
       const before = recorder.events.length;
@@ -184,7 +186,7 @@ export async function assertUnsafeInputsNeverAppear(
         const params = (event.params ?? {}) as Record<string, unknown>;
         if (Object.entries(params).some(([p, v]) => safe.has(p) && v === ids.run)) delete ids.run;
         if (JSON.stringify({ ...event, ids, params: allowed }).includes(UNSAFE_MARKER)) {
-          problems.push(`${name}: an unmarked input appears in its event`);
+          problems.push(`${name}: an unmarked input, or free text, appears in its event`);
         }
       }
     }

@@ -81,8 +81,9 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
 - **`manifest`** is the capability set, or the OpenRPC document of an app with its own generator
   (`"x-log-safe": true` on a parameter).
 - **`owner`** is the app's id, or a function of the verb (a FliStudio extension owns its verbs).
-- **Recorded values:** strings of one line, numbers, booleans and lists of those, re-checked against the field's
-  schema. One string is at most 200 characters and a whole list 2,000 as JSON. Objects never. A name that looks secret (`token`, `key`, `secret`, `password`, …)
+- **Recorded values:** id-shaped strings, numbers, booleans and lists of those, re-checked against the field's
+  schema. A string must match `^[\w.:@/-]{1,120}$` (no spaces), so free text in a marked field is not kept: that field
+  is dropped (a list with one such string, whole), never the event. A whole list is at most 2,000 as JSON. Objects never. A name that looks secret (`token`, `key`, `secret`, `password`, …)
   cannot be marked. `markUsualIds` marks `brand`, `project`, `code`, `video`, `edit`, `job`, `run`, `runId`, `id`:
   leave out any verb where one of those holds text. A marked `runId`, `run`, `jobId` or `job` is copied to `ids.run`.
 - **Who and which chain:** the principal is recorded only when it is a principal name (`human[:surface]`,
@@ -119,7 +120,7 @@ const recorder = createRecorder();
 const app = buildApp({ publish: recorder.publish });
 const kit = { manifest: CAPS, recorder, callThroughSeam: (n, i, p) => app.call(n, i, p) };
 await assertEveryVerbEmits(kit); // one valid event per call: each verb refused and accepted
-await assertUnsafeInputsNeverAppear(kit);
+await assertUnsafeInputsNeverAppear(kit); // unmarked inputs never; text with a space not even when marked
 await assertTroubleNeverSlowsCalls({
   build: (publish) => buildApp({ publish }).call,
   verb: 'system.status',

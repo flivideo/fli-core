@@ -10,7 +10,7 @@ import { TRACE_ID, newTraceId } from './wire.js';
  * happens before the seam. It records what was called, when and by whom; never a result.
  */
 
-/** The longest a recorded value may be, as JSON (a list); one string in it is capped at `MAX_FIELD_CHARS`. */
+/** The longest a recorded value may be, as JSON (a list); each string in it must also look like an id. */
 export const MAX_PARAM_JSON_CHARS = 2000;
 /** Recorded in place of anything that is not a principal name: the claim itself is free text and is never kept. */
 const UNNAMED_PRINCIPAL = 'agent:anonymous';
@@ -41,9 +41,12 @@ export type CallObserver = {
   flush(ms?: number): Promise<boolean>;
 };
 
-/** Ids only: a one-line string, a number or a boolean, or a list of those. Never an object. */
+/** What a recorded string may look like: an id, so no spaces. A sentence or a prompt in a marked field is not kept. */
+const PARAM_ID = /^[\w.:@/-]{1,120}$/;
+
+/** Ids only: an id-shaped string, a number or a boolean, or a list of those. Never an object. */
 function isScalar(value: unknown): boolean {
-  if (typeof value === 'string') return value.length <= MAX_FIELD_CHARS && !/[\r\n]/.test(value);
+  if (typeof value === 'string') return PARAM_ID.test(value);
   return typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value));
 }
 

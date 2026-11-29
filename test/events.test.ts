@@ -202,14 +202,29 @@ describe('observer', () => {
     observer.called('story.write', { runId: 'two words' }, 'cli');
     observer.called('story.write', { runId: 'r-2' }, 'cli', { run: 'not a run' });
     expect(recorder.events.map((e) => [e.params, e.ids?.run])).toEqual([
-      [{ runId: 'two words' }, undefined],
+      [undefined, undefined],
       [{ runId: 'r-2' }, 'r-2'],
     ]);
   });
 
-  it('records a safe string of at most 200 characters, in a list too', () => {
-    const at = 'x'.repeat(200);
-    const over = 'x'.repeat(201);
+  it('never records a string with a space or other free text in a marked field', () => {
+    for (const text of [`${UNSAFE_MARKER} and a prompt`, ' b31', 'b31\n', 'say "hi"', '']) {
+      const [event] = one({ brand: text, project: 'a01' });
+      expect(event?.params).toEqual({ project: 'a01' });
+      const [listed] = one({ runId: 'r-1', tags: ['a', text] }, 'story.write');
+      expect(listed?.params).toEqual({ runId: 'r-1' });
+    }
+  });
+
+  it('records a normal id in a marked field', () => {
+    const ids = ['b31', 'appydave', 'a07-colour', 'run_2026-11-29T03:00Z', 'joy@rig/edit.json'];
+    for (const id of ids) expect(one({ brand: id })[0]?.params).toEqual({ brand: id });
+    expect(one({ tags: ids }, 'story.write')[0]?.params).toEqual({ tags: ids });
+  });
+
+  it('records a safe string of at most 120 characters, in a list too', () => {
+    const at = 'x'.repeat(120);
+    const over = 'x'.repeat(121);
     expect(one({ brand: at })[0]?.params).toEqual({ brand: at });
     expect(one({ brand: over })[0]?.params).toBeUndefined();
     expect(one({ runId: over, tags: ['a', over] }, 'story.write')[0]?.params).toBeUndefined();
@@ -812,6 +827,29 @@ describe('test kit', () => {
         callThroughSeam: (name, input) => recorder.publish({ ...good(name), params: input }),
       }),
     ).rejects.toThrow(/unmarked input/);
+  });
+
+  it('never lets a marker with a space through a marked field, and fails an app that does', async () => {
+    const recorder = createRecorder();
+    const seam = toyApp(recorder.publish);
+    const marked = { manifest: SET, recorder, callThroughSeam: seam };
+    await assertUnsafeInputsNeverAppear(marked);
+    expect(JSON.stringify(recorder.events)).toContain(`${UNSAFE_MARKER}:brand`);
+    expect(JSON.stringify(recorder.events)).not.toContain(`${UNSAFE_MARKER} `);
+    // A seam that records every marked string as it came.
+    await expect(
+      assertUnsafeInputsNeverAppear({
+        ...marked,
+        callThroughSeam: (name, input) => {
+          const brand = input['brand'];
+          recorder.publish({
+            ...event(0),
+            tool: name,
+            ...(name === 'project.get' && typeof brand === 'string' ? { params: { brand } } : {}),
+          });
+        },
+      }),
+    ).rejects.toThrow(/project\.get: .*free text/);
   });
 
   it('calls each verb refused and accepted, so a seam silent on one of them fails', async () => {
