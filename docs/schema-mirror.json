@@ -5719,7 +5719,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 219
+        "line": 221
       },
       "authority": "literal union type alias `TroubleMode` - a single declaring symbol",
       "grade": "declared",
@@ -5728,21 +5728,21 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 219
+            "line": 221
           },
           "value": "down"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 219
+            "line": 221
           },
           "value": "slow"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 219
+            "line": 221
           },
           "value": "error"
         }
@@ -6567,7 +6567,7 @@
       "target": "src/recipe-paths.SKIP"
     }
   ],
-  "generated": "2026-11-29T04:03:22+00:00",
+  "generated": "2026-11-29T04:06:09+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -27852,7 +27852,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 221
+        "line": 223
       },
       "bases": [],
       "doc": null,
@@ -27861,7 +27861,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 221
+            "line": 223
           },
           "default": null,
           "name": "url",
@@ -27870,7 +27870,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 221
+            "line": 223
           },
           "default": null,
           "name": "close",
@@ -27883,9 +27883,9 @@
     },
     {
       "anchor": {
-        "end_line": 250,
+        "end_line": 252,
         "file": "src/testing.ts",
-        "line": 240
+        "line": 242
       },
       "bases": [],
       "doc": null,
@@ -27894,7 +27894,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 242
+            "line": 244
           },
           "default": null,
           "doc": "Build the app's seam with this publisher, as the app wires it.",
@@ -27904,7 +27904,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 244
+            "line": 246
           },
           "default": null,
           "doc": "A harmless verb to call.",
@@ -27914,7 +27914,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 245
+            "line": 247
           },
           "default": null,
           "name": "input",
@@ -27923,7 +27923,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 246
+            "line": 248
           },
           "default": null,
           "name": "principal",
@@ -27932,7 +27932,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 247
+            "line": 249
           },
           "default": null,
           "name": "calls",
@@ -27941,7 +27941,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 249
+            "line": 251
           },
           "default": null,
           "doc": "How much longer the whole run may take than with publishing doing nothing. Default 500 ms.",
@@ -31601,7 +31601,7 @@
     }
   ],
   "target": {
-    "commit": "cfb0c7e9ca769d8ebf9fd56dbbac702a2bd26513",
+    "commit": "4e5325b6a9e047b9794d0f29d4d5c4160b903646",
     "root": "..",
     "stack": "typescript"
   },
