@@ -2,6 +2,11 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## Unreleased
+
+- `gitignore.render` base v3: `-archive/` (Overlay Pilot's archived renders) is never committed. A brand shows drift
+  until it is rendered again.
+
 ## v0.49.0 — 2026-11-29
 
 Less event noise: on one Mac about 80% of events were polling reads, and about 3,000 calls were `agent:anonymous`

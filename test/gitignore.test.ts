@@ -67,6 +67,8 @@ describe('gitignore.render: the §3 test vectors, proven with git check-ignore',
     'a01-x/-renders/remotion/out/v.mp4',
     'a01-x/-trash/old/notes.md', // trash wins over the !*.md allow: the order test
     'a01-x/-trash/old/script.json',
+    'a01-x/-archive/overlay/intro/frame/intro-overlay-frame.srt',
+    'a01-x/-archive/overlay/intro/frame/frame.jpg',
     'a01-x/final/a01.mp4',
     'a01-x/motion/remotion/node_modules/x/index.js',
     'a01-x/motion/remotion/out/f.mp4',
