@@ -15,7 +15,16 @@ One shared emitter, so every call in every app can be recorded (README "Events")
 - Both entries: `x-fli-trace` and `x-fli-on-behalf-of` (`readCallIds`, `callHeaders`); `flitoolsCall` sends them when
   given `ids`.
 - Main entry: `createObserver`, `createPublisher`, `sharedPublisher`, `flushEvents`, `eventServiceUrl`, `announce`.
-- `@flivideo/core/testing`: `assertEveryVerbEmits`, `assertUnsafeInputsNeverAppear`, `assertTroubleNeverSlowsCalls`.
+- `@flivideo/core/testing`: `assertEveryVerbEmits`, `assertUnsafeInputsNeverAppear` (both call each verb with a refused
+  and an accepted principal), `assertDoorEmits` (one call through each way in), `assertTroubleNeverSlowsCalls`.
+
+### Kept out of the history
+
+- The principal is recorded only when it is a principal name, else `agent:anonymous`; a bad `ids.trace` is replaced.
+- A recorded string is at most 200 characters.
+- Events and announcements go to this Mac only (`127.0.0.1`, `::1`, `localhost`), unless `allowRemote` (tests).
+
+`announce` repeats every 60 s (`ANNOUNCE_INTERVAL_MS`; `intervalMs`, `signal`).
 
 ## v0.47.0 — 2026-11-28
 

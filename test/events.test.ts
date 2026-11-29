@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import {
   ON_BEHALF_HEADER,
@@ -26,9 +26,12 @@ import {
   type CapabilityContract,
   type PublisherOptions,
   type ToolEvent,
+  ANNOUNCE_INTERVAL_MS,
 } from '../src/index.js';
+import { isLoopbackUrl } from '../src/publisher.js';
 import {
   UNSAFE_MARKER,
+  assertDoorEmits,
   assertEveryVerbEmits,
   assertTroubleNeverSlowsCalls,
   assertUnsafeInputsNeverAppear,
@@ -147,7 +150,45 @@ describe('observer', () => {
     observer.called('project.get', {}, '');
     observer.called('project.get', {}, 'p'.repeat(400));
     observer.called('project.get', {}, undefined as unknown as string);
-    expect(recorder.events.map((e) => e.principal?.length)).toEqual([undefined, 200, undefined]);
+    expect(recorder.events.map((e) => e.principal)).toEqual(Array(3).fill('agent:anonymous'));
+  });
+
+  it('records a principal name only, never a free-text claim', () => {
+    const recorder = createRecorder();
+    const observer = createObserver({ owner: 'toy', manifest: SET, publish: recorder.publish });
+    const names = ['human', 'human:ui', 'cli', 'agent:joy@rig'];
+    const claims = ['a sentence with a sk-SECRET token', 'probe!', `agent:${'a'.repeat(200)}`];
+    for (const who of [...names, ...claims]) observer.called('project.get', {}, who);
+    expect(recorder.events.map((e) => e.principal)).toEqual([
+      ...names,
+      ...claims.map(() => 'agent:anonymous'),
+    ]);
+  });
+
+  it('replaces a trace id that is not one with a new id', () => {
+    const recorder = createRecorder();
+    const observer = createObserver({ owner: 'toy', manifest: SET, publish: recorder.publish });
+    for (const trace of ['free text with sk-SECRET', 'x'.repeat(201), 7 as unknown as string]) {
+      const ids = observer.called('project.get', {}, 'cli', { trace });
+      expect(ids.trace).toMatch(/^[0-9a-f-]{36}$/);
+      expect(recorder.events.at(-1)?.ids?.trace).toBe(ids.trace);
+    }
+    expect(JSON.stringify(recorder.events)).not.toContain('sk-SECRET');
+  });
+
+  it('records a safe string of at most 200 characters, in a list too', () => {
+    const at = 'x'.repeat(200);
+    const over = 'x'.repeat(201);
+    expect(one({ brand: at })[0]?.params).toEqual({ brand: at });
+    expect(one({ brand: over })[0]?.params).toBeUndefined();
+    expect(one({ runId: over, tags: ['a', over] }, 'story.write')[0]?.params).toBeUndefined();
+  });
+
+  it('copies each run parameter, `job` included, into ids.run', () => {
+    for (const name of ['runId', 'run', 'jobId', 'job']) {
+      const set = { 'a.b': verb(z.object({ [name]: z.string() }), { logSafe: [name] }) };
+      expect(one({ [name]: 'j-1' }, 'a.b', set)[0]?.ids?.run).toBe('j-1');
+    }
   });
 
   it('never throws, and never leaves a rejected publish unhandled', async () => {
@@ -319,6 +360,8 @@ describe('wire headers', () => {
 
 const servers: Server[] = [];
 afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
   for (const server of servers.splice(0)) {
     server.closeAllConnections();
     server.close();
@@ -538,7 +581,98 @@ describe('publisher', () => {
   });
 });
 
+describe('loopback only', () => {
+  const REMOTE = [
+    'http://events.example.test:7162',
+    'http://192.0.2.1/events',
+    'http://127.0.0.1@events.example.test',
+    'http://localhost.example.test',
+    'not an address',
+  ];
+
+  it('knows this Mac’s own addresses', () => {
+    for (const url of ['http://127.0.0.1:7162', 'http://[::1]:7162/events', 'http://LOCALHOST']) {
+      expect(isLoopbackUrl(url)).toBe(true);
+    }
+    for (const url of REMOTE) expect(isLoopbackUrl(url)).toBe(false);
+  });
+
+  it('never posts events off this Mac, by option or environment, and counts them', async () => {
+    const fetched = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null));
+    for (const url of REMOTE) {
+      for (const options of [{ url }, { env: { FLI_EVENTS_URL: url } }]) {
+        const { publisher, lines } = publisherFor(options);
+        publisher.publish(event(1));
+        await publisher.flush();
+        expect(publisher.stats()).toEqual({ queued: 0, sent: 0, dropped: 0, refused: 1 });
+        expect(lines).toEqual([expect.stringContaining('not on this Mac')]);
+      }
+    }
+    expect(fetched).not.toHaveBeenCalled();
+    const allowed = publisherFor({ url: REMOTE[0] as string, allowRemote: true }).publisher;
+    allowed.publish(event(1));
+    await expect(allowed.flush()).resolves.toBe(true);
+    expect(fetched).toHaveBeenCalledTimes(1);
+  });
+
+  it('never announces off this Mac', async () => {
+    const fetched = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null));
+    const manifest = 'http://localhost:7151/api/openrpc.json';
+    for (const url of REMOTE) {
+      await expect(announce('toy', manifest, undefined, { url })).resolves.toBe(false);
+      const env = { FLI_TOOLTRAIL_URL: url };
+      await expect(announce('toy', manifest, undefined, { env })).resolves.toBe(false);
+    }
+    expect(fetched).not.toHaveBeenCalled();
+    const allowed = { url: REMOTE[0] as string, allowRemote: true, intervalMs: 0 };
+    await expect(announce('toy', manifest, undefined, allowed)).resolves.toBe(true);
+    expect(fetched).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('announce', () => {
+  const MANIFEST = 'http://localhost:7151/api/openrpc.json';
+  const url = 'http://127.0.0.1:7999';
+  const answering = () =>
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(null));
+
+  it('announces again on the interval, so a Tool Trail started later learns the owner', async () => {
+    vi.useFakeTimers();
+    const fetched = answering().mockRejectedValueOnce(new Error('not running'));
+    const door = new AbortController();
+    await expect(announce('late', MANIFEST, undefined, { url, signal: door.signal })).resolves.toBe(
+      false,
+    );
+    await vi.advanceTimersByTimeAsync(ANNOUNCE_INTERVAL_MS - 1);
+    expect(fetched).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(fetched).toHaveBeenCalledTimes(2);
+    expect(fetched.mock.calls[1]?.[1]?.body).toBe(fetched.mock.calls[0]?.[1]?.body);
+    await vi.advanceTimersByTimeAsync(ANNOUNCE_INTERVAL_MS);
+    expect(fetched).toHaveBeenCalledTimes(3);
+    door.abort();
+    await vi.advanceTimersByTimeAsync(ANNOUNCE_INTERVAL_MS * 3);
+    expect(fetched).toHaveBeenCalledTimes(3);
+  });
+
+  it('keeps one repeat per owner, and none for 0 or a door already closed', async () => {
+    vi.useFakeTimers();
+    const fetched = answering();
+    const door = new AbortController();
+    const options = { url, intervalMs: 100 };
+    await announce('twice', MANIFEST, undefined, { ...options, signal: door.signal });
+    await announce('twice', MANIFEST, undefined, options);
+    // The first door closing must not stop the announcement that replaced it.
+    door.abort();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(fetched).toHaveBeenCalledTimes(3);
+    await announce('twice', MANIFEST, undefined, { url, intervalMs: 0 });
+    await announce('closed', MANIFEST, undefined, { ...options, signal: AbortSignal.abort() });
+    fetched.mockClear();
+    await vi.advanceTimersByTimeAsync(500);
+    expect(fetched).not.toHaveBeenCalled();
+  });
+
   it('posts owner-announce/1 and answers whether Tool Trail took it', async () => {
     const bodies: unknown[] = [];
     const stub = await listen((_h, body, url) => {
@@ -547,10 +681,16 @@ describe('announce', () => {
     });
     const manifest = 'http://localhost:7151/api/openrpc.json';
     await expect(
-      announce({ id: 'storypilot', name: 'Story Pilot' }, manifest, 'flistudio', { url: stub.url }),
+      announce({ id: 'storypilot', name: 'Story Pilot' }, manifest, 'flistudio', {
+        url: stub.url,
+        intervalMs: 0,
+      }),
     ).resolves.toBe(true);
     await expect(
-      announce('toy', manifest, undefined, { env: { FLI_TOOLTRAIL_URL: stub.url } }),
+      announce('toy', manifest, undefined, {
+        env: { FLI_TOOLTRAIL_URL: stub.url },
+        intervalMs: 0,
+      }),
     ).resolves.toBe(true);
     expect(bodies[0]).toEqual([
       '/api/owners/announce',
@@ -567,9 +707,8 @@ describe('announce', () => {
 
   it('never rejects: not running, a bad id, switched off, or under tests', async () => {
     const down = await troubledService('down');
-    await expect(announce('toy', 'http://x.test/m', undefined, { url: down.url })).resolves.toBe(
-      false,
-    );
+    const once = { url: down.url, intervalMs: 0 };
+    await expect(announce('toy', 'http://x.test/m', undefined, once)).resolves.toBe(false);
     await expect(announce('Bad Id', 'http://x.test/m', undefined, { url: down.url })).resolves.toBe(
       false,
     );
@@ -584,7 +723,7 @@ describe('test kit', () => {
   it('passes a seam that calls the observer first', async () => {
     const recorder = createRecorder();
     const options = { manifest: SET, recorder, callThroughSeam: toyApp(recorder.publish) };
-    await expect(assertEveryVerbEmits(options)).resolves.toEqual({ verbs: 3, events: 3 });
+    await expect(assertEveryVerbEmits(options)).resolves.toEqual({ verbs: 3, events: 6 });
     await expect(assertUnsafeInputsNeverAppear(options)).resolves.toMatchObject({ verbs: 3 });
     expect(JSON.stringify(recorder.events)).toContain(`${UNSAFE_MARKER}:brand`);
     expect(JSON.stringify(recorder.events)).not.toContain(`${UNSAFE_MARKER}:script`);
@@ -642,6 +781,65 @@ describe('test kit', () => {
         callThroughSeam: (name, input) => recorder.publish({ ...good(name), params: input }),
       }),
     ).rejects.toThrow(/unmarked input/);
+  });
+
+  it('calls each verb refused and accepted, so a seam silent on one of them fails', async () => {
+    const recorder = createRecorder();
+    const seen: string[] = [];
+    const onlyWhen = (records: (accepted: boolean) => boolean) => ({
+      manifest: SET,
+      recorder,
+      callThroughSeam: (name: string, _input: unknown, principal: string) => {
+        seen.push(principal);
+        const contract = (SET as Record<string, CapabilityContract>)[name] as CapabilityContract;
+        if (records(authorize(name, contract, principal).ok)) {
+          recorder.publish({ ...event(0), tool: name });
+        }
+      },
+    });
+    await expect(assertEveryVerbEmits(onlyWhen((ok) => !ok))).rejects.toThrow(
+      /as human:ui: published 0/,
+    );
+    await expect(assertEveryVerbEmits(onlyWhen((ok) => ok))).rejects.toThrow(
+      /as probe!: published 0/,
+    );
+    seen.length = 0;
+    const own = { principal: 'nobody!', acceptedPrincipal: 'human:window' };
+    await assertEveryVerbEmits({ ...onlyWhen(() => true), ...own });
+    expect(new Set(seen)).toEqual(new Set(['nobody!', 'human:window']));
+    // A leak on the accepted path only is found.
+    await expect(
+      assertUnsafeInputsNeverAppear({
+        manifest: SET,
+        recorder,
+        callThroughSeam: (name, input, principal) =>
+          recorder.publish({
+            ...event(0),
+            tool: name,
+            ...(principal === 'human:ui' ? { params: input } : {}),
+          }),
+      }),
+    ).rejects.toThrow(/unmarked input/);
+  });
+
+  it('proves each door goes through the seam', async () => {
+    const recorder = createRecorder();
+    const app = toyApp(recorder.publish);
+    const through = (name: string) => app(name, {}, 'human:ui');
+    const options = { recorder, verb: 'project.get' };
+    await expect(
+      assertDoorEmits({ ...options, doors: { rpc: through, rest: through, cli: through } }),
+    ).resolves.toEqual({ doors: 3, events: 3 });
+    for (const [door, message] of [
+      [() => 'answered without the seam', /cli: published 0/],
+      [(n: string) => Promise.all([through(n), through(n)]), /cli: published 2/],
+      [() => through('system.quit'), /cli: the event names "system.quit"/],
+    ] as const) {
+      await expect(
+        assertDoorEmits({ ...options, doors: { rpc: through, cli: door } }),
+      ).rejects.toThrow(message);
+    }
+    await expect(assertDoorEmits({ ...options, doors: {} })).rejects.toThrow(/no doors/);
   });
 
   it('proves the service being down, slow or failing costs a call nothing', async () => {

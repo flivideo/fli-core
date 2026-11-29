@@ -23,6 +23,8 @@ const BATCH_BYTES = 512 * 1024;
 export interface PublisherOptions {
   /** The service's base address, or its full `/events` address. Overrides `FLI_EVENTS_URL` and discovery. */
   url?: string;
+  /** Accept an address that is not on this Mac. For tests only: history is per Mac. */
+  allowRemote?: boolean;
   /** FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. */
   controlFile?: string;
   home?: string;
@@ -43,7 +45,7 @@ export type PublisherStats = {
   sent: number;
   /** Pushed out of a full queue. */
   dropped: number;
-  /** Refused by the service and not retried. */
+  /** Refused by the service and not retried, or not sent because the address is not on this Mac. */
   refused: number;
 };
 
@@ -56,6 +58,17 @@ export type Publisher = {
   close(ms?: number): Promise<void>;
   stats(): PublisherStats;
 };
+
+const LOOPBACK_HOSTS: ReadonlySet<string> = new Set(['127.0.0.1', '[::1]', 'localhost']);
+
+/** Whether an address names this Mac (`127.0.0.1`, `::1` or `localhost`). One that cannot be read does not. */
+export function isLoopbackUrl(url: string): boolean {
+  try {
+    return LOOPBACK_HOSTS.has(new URL(url.trim()).hostname);
+  } catch {
+    return false;
+  }
+}
 
 const eventsUrl = (base: string): string => {
   const trimmed = base.trim().replace(/\/+$/, '');
@@ -94,6 +107,13 @@ export function createPublisher(options: PublisherOptions = {}): Publisher {
   const log = options.log ?? ((line: string) => console.warn(line));
   const override = options.url ?? env[EVENTS_URL_ENV];
   const off = override?.trim() === 'off';
+  /** An address off this Mac: nothing is queued or sent, and each event is counted as refused. */
+  const remote =
+    !off &&
+    options.allowRemote !== true &&
+    override !== undefined &&
+    override.trim() !== '' &&
+    !isLoopbackUrl(override);
 
   /** Each event as its JSON text: fixed at the time of the call, and its size is known. */
   let queue: string[] = [];
@@ -116,6 +136,8 @@ export function createPublisher(options: PublisherOptions = {}): Publisher {
       /* logging never costs a call */
     }
   };
+
+  if (remote) say('the event service address is not on this Mac; no events are sent');
 
   const trim = (): void => {
     const over = queue.length - limit;
@@ -263,6 +285,10 @@ export function createPublisher(options: PublisherOptions = {}): Publisher {
   return {
     publish(event) {
       if (off || closed) return;
+      if (remote) {
+        counts.refused++;
+        return;
+      }
       try {
         queue.push(JSON.stringify(event));
         trim();

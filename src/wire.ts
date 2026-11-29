@@ -11,7 +11,8 @@ export const TRACE_HEADER = 'x-fli-trace';
 /** The original caller's principal name, when the call was forwarded by another app. */
 export const ON_BEHALF_HEADER = 'x-fli-on-behalf-of';
 
-const TRACE_ID = /^[\w.:@-]{1,200}$/;
+/** What a trace id may look like. */
+export const TRACE_ID = /^[\w.:@-]{1,200}$/;
 
 /** Node's request headers, a fetch `Headers`, or a plain object. */
 export type WireHeaders =

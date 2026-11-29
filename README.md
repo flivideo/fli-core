@@ -82,23 +82,32 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   (`"x-log-safe": true` on a parameter).
 - **`owner`** is the app's id, or a function of the verb (a FliStudio extension owns its verbs).
 - **Recorded values:** strings of one line, numbers, booleans and lists of those, re-checked against the field's
-  schema, at most 2,000 characters. Objects never. A name that looks secret (`token`, `key`, `secret`, `password`, …)
+  schema. One string is at most 200 characters and a whole list 2,000 as JSON. Objects never. A name that looks secret (`token`, `key`, `secret`, `password`, …)
   cannot be marked. `markUsualIds` marks `brand`, `project`, `code`, `video`, `edit`, `job`, `run`, `runId`, `id`:
-  leave out any verb where one of those holds text.
+  leave out any verb where one of those holds text. A marked `runId`, `run`, `jobId` or `job` is copied to `ids.run`.
+- **Who and which chain:** the principal is recorded only when it is a principal name (`human[:surface]`,
+  `agent:<name>[@<rig>]`, `cli`) of at most 200 characters, else as `agent:anonymous`. An `ids.trace` that is not a
+  trace id is replaced with a new one.
 - **Never blocks:** a queue of 1,000, one sender, 1 s timeout, back-off while the service is away. A short-lived CLI
   ends with `await observer.flush()` (≤ 500 ms). An in-process service passes its own `publish`.
 - **Address:** `eventsPort` in FliTools' local control file; 7162 when FliTools is not running. A running FliTools
   with no `eventsPort`, or a 404, means the service is away: events are kept and tried again. `FLI_EVENTS_URL`
   overrides the address and `off` publishes nothing; set that for end-to-end runs. Under Vitest, `node --test` or
   `NODE_ENV=test` nothing is sent without it. `FLI_TOOLTRAIL_URL` does the same for `announce`.
+- **This Mac only:** both addresses must be on `127.0.0.1`, `::1` or `localhost`. Any other is never posted to
+  (events are counted as refused and one line is logged; `announce` answers false). `allowRemote: true` is for tests.
+- **Announcing repeats:** `announce` resolves with the first answer, then posts again every 60 s while the process
+  lives, so a Tool Trail that started later still learns the owner. It never keeps the process alive. Pass `signal`
+  and abort it when the door closes; `intervalMs: 0` announces once. A second call for an owner replaces the first.
 - **Can be lost:** the oldest events past the queue, a batch the service refuses, and what is unsent at exit. A batch
   that timed out is sent again, so a slow service can hold an event twice.
 - **Wire:** `POST /events` takes one event, or an array of up to 100.
 
-Each app proves it in its own tests, with handlers stubbed:
+Each app proves it in its own tests, **with handlers stubbed** (the kit calls them):
 
 ```ts
 import {
+  assertDoorEmits,
   assertEveryVerbEmits,
   assertUnsafeInputsNeverAppear,
   assertTroubleNeverSlowsCalls,
@@ -108,16 +117,23 @@ import {
 const recorder = createRecorder();
 const app = buildApp({ publish: recorder.publish });
 const kit = { manifest: CAPS, recorder, callThroughSeam: (n, i, p) => app.call(n, i, p) };
-await assertEveryVerbEmits(kit); // one valid event per verb, refused and failed calls included
+await assertEveryVerbEmits(kit); // one valid event per call: each verb refused and accepted
 await assertUnsafeInputsNeverAppear(kit);
 await assertTroubleNeverSlowsCalls({
   build: (publish) => buildApp({ publish }).call,
   verb: 'system.status',
 });
+await assertDoorEmits({
+  recorder,
+  verb: 'system.status',
+  doors: { rpc: callOverRpc, rest: callOverRest, cli: runCli }, // each: (verb) => one real call, in this process
+});
 ```
 
-The kit calls each verb as `probe!`, which core's `authorize` refuses before any handler. It does not prove that
-every door goes through the seam: test one call through each door (RPC, REST, CLI, window).
+The kit calls each verb twice: as `probe!` (`principal`), which core's `authorize` refuses before any handler, and as
+`human:ui` (`acceptedPrincipal`), which reaches the handler. An app whose fence differs passes its own two.
+`assertDoorEmits` covers only the doors it is given: name every one (RPC, REST, CLI, window). It does not read the
+source to find a handler reachable some other way.
 
 ## Docs
 

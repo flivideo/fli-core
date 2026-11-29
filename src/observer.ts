@@ -1,7 +1,8 @@
-import { ToolEvent, ownerId, type ToolEventIds } from './event-schema.js';
+import { PrincipalName } from './capability.js';
+import { MAX_FIELD_CHARS, ToolEvent, ownerId, type ToolEventIds } from './event-schema.js';
 import { indexManifest, type ObserverManifest, type SafeCheck } from './manifest-index.js';
 import { sharedPublisher, type Publisher } from './publisher.js';
-import { newTraceId } from './wire.js';
+import { TRACE_ID, newTraceId } from './wire.js';
 
 /**
  * The one shared emitter (David, 29 Nov 2026: every call is recorded, reads, polls and refusals included). An app
@@ -9,9 +10,10 @@ import { newTraceId } from './wire.js';
  * happens before the seam. It records what was called, when and by whom; never a result.
  */
 
-/** The longest a recorded value may be, as JSON. */
+/** The longest a recorded value may be, as JSON (a list); one string in it is capped at `MAX_FIELD_CHARS`. */
 export const MAX_PARAM_JSON_CHARS = 2000;
-const MAX_PRINCIPAL_CHARS = 200;
+/** Recorded in place of anything that is not a principal name: the claim itself is free text and is never kept. */
+const UNNAMED_PRINCIPAL = 'agent:anonymous';
 
 export interface ObserverOptions {
   /** The app's id in Tool Trail (`flicut`), or, per verb, the owner of it (a FliStudio extension's key). */
@@ -41,7 +43,7 @@ export type CallObserver = {
 
 /** Ids only: a one-line string, a number or a boolean, or a list of those. Never an object. */
 function isScalar(value: unknown): boolean {
-  if (typeof value === 'string') return !/[\r\n]/.test(value);
+  if (typeof value === 'string') return value.length <= MAX_FIELD_CHARS && !/[\r\n]/.test(value);
   return typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value));
 }
 
@@ -70,7 +72,14 @@ function safeParams(
   return Object.keys(params).length > 0 ? params : undefined;
 }
 
-const RUN_PARAMS = ['runId', 'run', 'jobId'] as const;
+const RUN_PARAMS = ['runId', 'run', 'jobId', 'job'] as const;
+
+const recordedPrincipal = (claim: unknown): string =>
+  typeof claim === 'string' &&
+  claim.length <= MAX_FIELD_CHARS &&
+  PrincipalName.safeParse(claim).success
+    ? claim
+    : UNNAMED_PRINCIPAL;
 
 /** Throws on a bad owner id or manifest, at start-up; `called` itself never throws. */
 export function createObserver(options: ObserverOptions): CallObserver {
@@ -89,7 +98,11 @@ export function createObserver(options: ObserverOptions): CallObserver {
     called(name, input, principal, ids) {
       let out: ToolEventIds & { trace: string } = { trace: '' };
       try {
-        out = { ...ids, trace: ids?.trace || newTraceId() };
+        const trace = ids?.trace;
+        out = {
+          ...ids,
+          trace: typeof trace === 'string' && TRACE_ID.test(trace) ? trace : newTraceId(),
+        };
         const tool = Object.prototype.hasOwnProperty.call(aliases, name)
           ? (aliases[name] as string)
           : name;
@@ -104,9 +117,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
           owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
           tool,
           t: now().toISOString(),
-          ...(typeof principal === 'string' && principal !== ''
-            ? { principal: principal.slice(0, MAX_PRINCIPAL_CHARS) }
-            : {}),
+          principal: recordedPrincipal(principal),
           ...(params ? { params } : {}),
           ids: out,
         });

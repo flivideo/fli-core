@@ -7,7 +7,7 @@ An **event** is one record "this verb was called, when, by whom". The **seam** i
 
 **Verbs covered:** 0 of 853 in the apps until each wires it (this build is the library). Toy app in the kit: 3 of 3.
 
-**Tests:** 1001 of 1001 pass (52 files); typecheck, lint, build green. Tests need no running service.
+**Tests:** 1012 of 1012 pass (52 files); typecheck, lint, build green. Tests need no running service.
 **Checked live:** 151 events sent to the FliTools `event-service` branch (found by control file; free port, temp folder):
 151 stored, only the marked id kept.
 
@@ -22,9 +22,14 @@ An **event** is one record "this verb was called, when, by whom". The **seam** i
 - Lost: overflow past 1,000, refused batches, unsent at exit. A timed-out batch may be stored twice.
 - `x-log-safe` from an OpenRPC document whose param schema uses `$ref` records nothing; union inputs cannot be marked.
 - Caller names and the two headers are the caller's own claim.
-- No source check that handlers are reachable only through the seam; each app tests one call per door.
+- No source check that handlers are reachable only through the seam; each app names its doors to `assertDoorEmits`.
+- `ids.run`, `ids.user` and `ids.agent` that an app passes itself are length-capped but not shape-checked
+  (`readCallIds` checks the headers; a marked run parameter is checked by its schema).
 - Not in this build (event half only): result shape fix, aliases/kebab, `decidePrincipal`, refusal helper, job shape.
 - `docs/schema-mirror.*` regenerated and verified; its new "derived set" findings were not hand-reviewed.
+
+**Review fixes (29 Nov, `docs/events-review.md`):** must-fixes 1–2, should-fixes 3–5, nits 6–7, and `announce` now
+repeats every 60 s. Nits 8–9 are left for later. The live check above was not re-run after these.
 
 **See events live** (once an app and FliTools run): `curl -s localhost:7162/head`, then
 `curl -N 'localhost:7162/events/stream?after=0'`.

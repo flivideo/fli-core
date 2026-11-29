@@ -9,12 +9,14 @@ import { createPublisher } from './publisher.js';
  * The test kit each app runs in its own suite (`@flivideo/core/testing`), against its REAL seam. It needs no event
  * service and no test framework: a failed check throws with what is wrong.
  *
- * Stub the app's handlers (or use a throwaway home) as well: the default principal is refused by core's fence before
- * any handler, but only a seam that fences can promise that.
+ * Stub the app's handlers (or use a throwaway home): each verb is called with a refused principal AND an accepted one,
+ * so the handlers are reached.
  */
 
 /** A principal every fence refuses, so no handler runs. */
 export const PROBE_PRINCIPAL = 'probe!';
+/** A principal core's fence lets through, human-only verbs included. Handlers run. */
+export const ACCEPTED_PRINCIPAL = 'human:ui';
 
 export type EventRecorder = {
   /** Give this to the app's observer as `publish`. */
@@ -34,7 +36,10 @@ export interface KitOptions {
   manifest: ObserverManifest;
   recorder: EventRecorder;
   callThroughSeam: SeamCall;
+  /** The caller the app refuses. Default `probe!`. */
   principal?: string;
+  /** A caller the app accepts. Default `human:ui`. */
+  acceptedPrincipal?: string;
   /** How long to wait for one call before moving on (its event must be there already). Default 2 s. */
   timeoutMs?: number;
 }
@@ -65,26 +70,33 @@ const listed = (problems: string[]): string =>
 
 const KEYS = new Set(Object.keys(ToolEvent.shape));
 
-/** Call every verb in the manifest: each must publish exactly one valid event naming it. */
+/** What is wrong with the events one call published: it must be exactly one valid event naming the verb. */
+function eventProblem(verb: string, published: ToolEvent[]): string | null {
+  const [event] = published;
+  if (published.length !== 1 || !event) return `published ${published.length} events, expected 1`;
+  if (event.tool !== verb) return `the event names "${event.tool}"`;
+  const unknown = Object.keys(event).filter((key) => !KEYS.has(key));
+  if (!ToolEvent.safeParse(event).success || unknown.length > 0) {
+    return `not a tool-event/1 event ${unknown.join(', ')}`;
+  }
+  return null;
+}
+
+/**
+ * Call every verb in the manifest, refused and accepted: each call must publish exactly one valid event naming it.
+ */
 export async function assertEveryVerbEmits(options: KitOptions): Promise<KitReport> {
-  const { recorder, callThroughSeam, principal = PROBE_PRINCIPAL, timeoutMs = 2000 } = options;
+  const { recorder, callThroughSeam, timeoutMs = 2000 } = options;
   const names = [...indexManifest(options.manifest).keys()];
   if (names.length === 0) throw new Error('assertEveryVerbEmits: the manifest has no verbs');
+  const start = recorder.events.length;
   const problems: string[] = [];
   for (const name of names) {
-    const before = recorder.events.length;
-    await settle(() => callThroughSeam(name, {}, principal), timeoutMs);
-    const mine = recorder.events.slice(before);
-    const [event] = mine;
-    if (mine.length !== 1 || !event) {
-      problems.push(`${name}: published ${mine.length} events, expected 1`);
-      continue;
-    }
-    if (event.tool !== name) problems.push(`${name}: the event names "${event.tool}"`);
-    const parsed = ToolEvent.safeParse(event);
-    const unknown = Object.keys(event).filter((key) => !KEYS.has(key));
-    if (!parsed.success || unknown.length > 0) {
-      problems.push(`${name}: not a tool-event/1 event ${unknown.join(', ')}`);
+    for (const principal of principalsOf(options)) {
+      const before = recorder.events.length;
+      await settle(() => callThroughSeam(name, {}, principal), timeoutMs);
+      const problem = eventProblem(name, recorder.events.slice(before));
+      if (problem) problems.push(`${name} as ${principal}: ${problem}`);
     }
   }
   if (problems.length > 0) {
@@ -92,7 +104,46 @@ export async function assertEveryVerbEmits(options: KitOptions): Promise<KitRepo
       `assertEveryVerbEmits: ${problems.length} problem(s) in ${names.length} verbs\n${listed(problems)}`,
     );
   }
-  return { verbs: names.length, events: recorder.events.length };
+  return { verbs: names.length, events: recorder.events.length - start };
+}
+
+const principalsOf = (options: KitOptions): string[] => [
+  options.principal ?? PROBE_PRINCIPAL,
+  options.acceptedPrincipal ?? ACCEPTED_PRINCIPAL,
+];
+
+export interface DoorOptions {
+  recorder: EventRecorder;
+  /**
+   * Each way into the app (RPC, REST, CLI, window), as one real call of `verb` through it, in this process so the
+   * recorder sees it. Resolve once the app has answered.
+   */
+  doors: Readonly<Record<string, (verb: string) => unknown>>;
+  /** A harmless verb that every door can call. */
+  verb: string;
+  /** How long to wait for one call before moving on. Default 2 s. */
+  timeoutMs?: number;
+}
+
+export type DoorReport = { doors: number; events: number };
+
+/** One call through each door must publish exactly one valid event naming the verb, so no door skips the seam. */
+export async function assertDoorEmits(options: DoorOptions): Promise<DoorReport> {
+  const { recorder, doors, verb, timeoutMs = 2000 } = options;
+  const ways = Object.entries(doors);
+  if (ways.length === 0) throw new Error('assertDoorEmits: no doors given');
+  const start = recorder.events.length;
+  const problems: string[] = [];
+  for (const [door, call] of ways) {
+    const before = recorder.events.length;
+    await settle(() => call(verb), timeoutMs);
+    const problem = eventProblem(verb, recorder.events.slice(before));
+    if (problem) problems.push(`${door}: ${problem}`);
+  }
+  if (problems.length > 0) {
+    throw new Error(`assertDoorEmits: ${verb}\n${listed(problems)}`);
+  }
+  return { doors: ways.length, events: recorder.events.length - start };
 }
 
 export const UNSAFE_MARKER = 'fli-unsafe-marker-7f3a';
@@ -104,7 +155,7 @@ export const UNSAFE_MARKER = 'fli-unsafe-marker-7f3a';
 export async function assertUnsafeInputsNeverAppear(
   options: KitOptions & { params?: (verb: string) => readonly string[] },
 ): Promise<KitReport> {
-  const { recorder, callThroughSeam, principal = PROBE_PRINCIPAL, timeoutMs = 2000 } = options;
+  const { recorder, callThroughSeam, timeoutMs = 2000 } = options;
   const index = indexManifest(options.manifest);
   const paramsOf = options.params ?? paramNames(options.manifest);
   const problems: string[] = [];
@@ -115,7 +166,10 @@ export async function assertUnsafeInputsNeverAppear(
     const nested = Object.fromEntries(
       names.map((p) => [p, { [`${UNSAFE_MARKER}:${p}`]: UNSAFE_MARKER }]),
     );
-    for (const input of [flat, nested]) {
+    const calls = principalsOf(options).flatMap((who) =>
+      [flat, nested].map((i) => [who, i] as const),
+    );
+    for (const [principal, input] of calls) {
       const before = recorder.events.length;
       await settle(() => callThroughSeam(name, structuredClone(input), principal), timeoutMs);
       for (const event of recorder.events.slice(before)) {

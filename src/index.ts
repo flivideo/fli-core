@@ -842,6 +842,7 @@ export {
   type PublisherStats,
 } from './publisher.js';
 export {
+  ANNOUNCE_INTERVAL_MS,
   TOOLTRAIL_URL,
   TOOLTRAIL_URL_ENV,
   announce,
