@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { ForbiddenDetails, Refusal } from './failure-codes.js';
+import { logSafeProblem } from './log-safe.js';
 
 /**
  * The capability contract (agent-drivable step 2, David 2026-09-23), modelled on FliCast's `defineCapability`
@@ -196,6 +197,11 @@ export type CapabilityContract<I extends z.ZodType = z.ZodType, O extends z.ZodT
   dataFiles?: readonly CapabilityDataFile[];
   /** Events it causes, for the global map. Documentation only. */
   events?: readonly CapabilityEvent[];
+  /**
+   * Input fields whose values may be recorded in the event history (`x-log-safe` in the manifest). Ids only; absent =
+   * nothing. A name that looks like a secret is refused.
+   */
+  logSafe?: readonly string[];
 };
 
 type ContractInput<I extends z.ZodType, O extends z.ZodType> = Omit<
@@ -218,6 +224,8 @@ export function defineCapability<I extends z.ZodType, O extends z.ZodType>(
   if (humanOnly === true && principals.some((p) => p !== 'human')) {
     throw new Error(`${contract.description}: human-only but allows ${principals.join(', ')}`);
   }
+  const unsafe = logSafeProblem(contract.input, contract.logSafe ?? []);
+  if (unsafe) throw new Error(`${contract.description}: ${unsafe}`);
   return {
     ...contract,
     expectedDuration: contract.expectedDuration ?? 'fast',
@@ -367,6 +375,7 @@ export const CapabilityMeta = z.object({
   required: z.array(z.string()),
   dataFiles: z.array(CapabilityDataFile).optional(),
   events: z.array(CapabilityEvent).optional(),
+  logSafe: z.array(z.string()).optional(),
   input: z.unknown(),
   output: z.unknown(),
 });
@@ -379,6 +388,9 @@ export function describeCapabilities(set: Record<string, CapabilityContract>): C
   return Object.entries(set)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([name, c]) => {
+      // Checked again here: a contract written as a plain object never went through `defineCapability`.
+      const unsafe = logSafeProblem(c.input, c.logSafe ?? []);
+      if (unsafe) throw new Error(`${name}: ${unsafe}`);
       return {
         name,
         family: familyOf(name),
@@ -406,6 +418,7 @@ export function describeCapabilities(set: Record<string, CapabilityContract>): C
           ? { dataFiles: c.dataFiles.map((d) => ({ ...d })) }
           : {}),
         ...(c.events && c.events.length > 0 ? { events: c.events.map((e) => ({ ...e })) } : {}),
+        ...(c.logSafe && c.logSafe.length > 0 ? { logSafe: [...c.logSafe] } : {}),
         input: z.toJSONSchema(c.input, { unrepresentable: 'any' }),
         output: z.toJSONSchema(c.output, { unrepresentable: 'any', io: 'output' }),
       };

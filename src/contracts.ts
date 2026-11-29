@@ -237,3 +237,41 @@ export {
 
 // Colour measure-and-fix (browser-safe).
 export * from './colour/index.js';
+
+// ── Events: every call recorded, ids only (v0.48.0). The pure half; the emitter is in the main entry. ──
+
+export {
+  OWNER_ANNOUNCE_SCHEMA,
+  OwnerAnnounce,
+  TOOL_EVENT_SCHEMA,
+  ToolEvent,
+  ToolEventIds,
+  headSchema,
+  idsSchema,
+  ownerAnnounceSchema,
+  ownerId,
+  publishEventSchema,
+  seqAtSchema,
+  wireEventSchema,
+  wirePageSchema,
+  type PublishEvent,
+  type WireEvent,
+} from './event-schema.js';
+
+export {
+  USUAL_ID_PARAMS,
+  X_LOG_SAFE,
+  looksSecret,
+  markUsualIds,
+  withUsualIds,
+} from './log-safe.js';
+
+export {
+  ON_BEHALF_HEADER,
+  TRACE_HEADER,
+  callHeaders,
+  idsOfCaller,
+  newTraceId,
+  readCallIds,
+  type WireHeaders,
+} from './wire.js';

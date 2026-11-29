@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { controlFilePath, readControlFile } from './control-file.js';
 import { PRINCIPAL_HEADER } from './capability.js';
+import type { ToolEventIds } from './event-schema.js';
+import { callHeaders } from './wire.js';
 
 /**
  * The thin FliTools client (David 2026-09-23, 13:19: "FliHub, FliCut and FliStudio ask it for a transcript. The shared
@@ -59,6 +61,10 @@ export interface FliToolsOptions {
   controlFile?: string;
   home?: string;
   timeoutMs?: number;
+  /** The ids of the call being served (`observer.called`), so FliTools' event carries the trace and original caller. */
+  ids?: ToolEventIds;
+  /** Who made that call (its principal), when `ids` names no earlier caller. */
+  onBehalfOf?: string;
 }
 
 export interface TranscribeOptions extends FliToolsOptions {
@@ -121,6 +127,7 @@ export async function flitoolsCall(
         'content-type': 'application/json',
         ...(token ? { authorization: `Bearer ${token}` } : {}),
         [PRINCIPAL_HEADER]: `agent:${options.app}`,
+        ...(options.ids ? callHeaders(options.ids, options.onBehalfOf) : {}),
       },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
       signal: AbortSignal.timeout(options.timeoutMs ?? 10_000),

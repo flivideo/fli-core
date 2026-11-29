@@ -5,6 +5,7 @@ import {
   type CapabilityMeta,
 } from './capability.js';
 import { JSONRPC_CODES, failureCode, type Refusal } from './failure-codes.js';
+import { X_LOG_SAFE } from './log-safe.js';
 
 /**
  * One OpenRPC generator for every Fli app (agent-drivable step 2), built from FliCast's `scripts/gen-openrpc.mjs`.
@@ -91,11 +92,13 @@ function paramsOf(meta: CapabilityMeta) {
     return [{ name: 'input', required: true, schema }];
   }
   const required = new Set(schema.required ?? []);
+  const safe = new Set(meta.logSafe);
   return Object.entries(schema.properties).map(([name, s]) => ({
     name,
     required: required.has(name),
     ...(s.description ? { summary: s.description } : {}),
     schema: s,
+    ...(safe.has(name) ? { [X_LOG_SAFE]: true } : {}),
   }));
 }
 

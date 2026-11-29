@@ -1,0 +1,135 @@
+/**
+ * `tool-event/1` and `owner-announce/1`, copied unchanged from Tool Trail (`shared/src/schemas/toolEvent.ts` and
+ * `announce.ts`, 29 Nov 2026). The shape is Tool Trail's contract: add optional fields only; a breaking change is `/2`.
+ * `ids.user` / `ids.agent` carry the original caller of a forwarded call, `ids.trace` one chain of calls.
+ */
+import { z } from 'zod';
+
+export const TOOL_EVENT_SCHEMA = 'tool-event/1';
+
+/** Whitelisted text fields are short (spec S6, review finding 5). */
+export const MAX_FIELD_CHARS = 200;
+
+export const shortText = z.string().min(1).max(MAX_FIELD_CHARS);
+export const timestamp = z.iso.datetime({ offset: true });
+
+const seqNumber = z.int().positive();
+const headNumber = z.int().nonnegative();
+
+/** An optional field of the wrong type or size is dropped, never refused. */
+const droppedIfBad = shortText.optional().catch(undefined);
+
+export const idsSchema = z.object({
+  trace: droppedIfBad,
+  agent: droppedIfBad,
+  user: droppedIfBad,
+  run: droppedIfBad,
+});
+
+/**
+ * An event as it comes off the wire. Unknown keys (`ok`, `ms`, `error`, `result` …) are stripped.
+ * `params` is NOT filtered here: only the safety filter decides what survives of it.
+ */
+export const wireEventSchema = z.object({
+  seq: seqNumber,
+  receivedAt: timestamp,
+  t: timestamp,
+  owner: shortText,
+  tool: shortText,
+  principal: droppedIfBad,
+  params: z.unknown().optional(),
+  ids: idsSchema.optional().catch(undefined),
+  sourceId: droppedIfBad,
+});
+
+export type WireEvent = z.infer<typeof wireEventSchema>;
+
+/** The body of `POST /events`: the service adds `seq`, `receivedAt` and `sourceId`. */
+export const publishEventSchema = wireEventSchema.omit({
+  seq: true,
+  receivedAt: true,
+  sourceId: true,
+});
+
+export type PublishEvent = z.infer<typeof publishEventSchema>;
+
+/** `GET /events?after=N`. Each event is parsed one at a time, so one bad one cannot sink a page. */
+export const wirePageSchema = z.object({
+  schema: z.literal(TOOL_EVENT_SCHEMA),
+  events: z.array(z.unknown()),
+  head: headNumber,
+});
+
+/** `GET /head`. `upSince` is when the service last started; without it an outage stays "not observed". */
+export const headSchema = z.object({
+  head: headNumber,
+  sourceId: shortText,
+  upSince: timestamp.optional().catch(undefined),
+});
+
+export type Head = z.infer<typeof headSchema>;
+
+/** `GET /seq-at?t=`: the last seq received strictly before t; 0 if none. */
+export const seqAtSchema = z.object({ seq: headNumber });
+
+/** The seq an adapter may carry outside the seal when the message has no usable number (gate finding 2). */
+export const NO_SEQ = -1;
+
+/**
+ * The only value read from a message before it is sealed: a positive whole number, or `NO_SEQ`. Never text, so
+ * nothing from the wire can ride into a log line through it.
+ */
+export function seqOf(raw: unknown): number {
+  const parsed = z.object({ seq: seqNumber }).safeParse(raw);
+
+  return parsed.success ? parsed.data.seq : NO_SEQ;
+}
+
+export type ParsedWireEvent =
+  { ok: true; event: WireEvent } | { ok: false; seq: number; field: string };
+
+/** Parse one wire message. A refusal names the seq and a whitelisted field, never a value or an unknown key. */
+export function parseWireEvent(raw: unknown): ParsedWireEvent {
+  const parsed = wireEventSchema.safeParse(raw);
+
+  if (parsed.success) {
+    return { ok: true, event: parsed.data };
+  }
+
+  // The schema is not strict, so every path starts with one of its own keys.
+  return {
+    ok: false,
+    seq: seqOf(raw),
+    field: String(parsed.error.issues[0]?.path[0] ?? 'message'),
+  };
+}
+
+/** An event as an app sends it, under core's own naming. The same schema as `publishEventSchema`. */
+export const ToolEvent = publishEventSchema;
+export type ToolEvent = PublishEvent;
+
+/** The ids an event may carry. */
+export const ToolEventIds = idsSchema;
+export type ToolEventIds = z.infer<typeof idsSchema>;
+
+// ── owner-announce/1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+export const OWNER_ANNOUNCE_SCHEMA = 'owner-announce/1';
+
+/** Owner ids name files under `data/owners/`, so they are restricted to safe characters. */
+export const ownerId = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/);
+
+/** Scheme only. Which hosts are allowed is a rule of the registry (spec §5a). */
+export const httpUrl = z.url({ protocol: /^https?$/ });
+
+export const ownerAnnounceSchema = z.object({
+  schema: z.literal(OWNER_ANNOUNCE_SCHEMA),
+  id: ownerId,
+  name: shortText,
+  parent: ownerId.optional(),
+  manifest: z.strictObject({ url: httpUrl }),
+  healthUrl: httpUrl.optional(),
+});
+
+export type OwnerAnnounce = z.infer<typeof ownerAnnounceSchema>;
+export const OwnerAnnounce = ownerAnnounceSchema;
