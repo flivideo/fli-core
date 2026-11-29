@@ -41,8 +41,8 @@ export type CallObserver = {
   flush(ms?: number): Promise<boolean>;
 };
 
-/** What a recorded string may look like: an id, so no spaces. A sentence or a prompt in a marked field is not kept. */
-const PARAM_ID = /^[\w.:@/-]{1,120}$/;
+/** What a recorded string may look like: an id, so no spaces and no `/`. Free text or a path is never kept. */
+const PARAM_ID = /^[\w.:@-]{1,120}$/;
 
 /** Ids only: an id-shaped string, a number or a boolean, or a list of those. Never an object. */
 function isScalar(value: unknown): boolean {

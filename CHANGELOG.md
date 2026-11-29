@@ -9,11 +9,11 @@ would have been kept forever.
 
 ### Changed
 
-- `createObserver` keeps a recorded string only when it matches `^[\w.:@/-]{1,120}$` (no spaces; was any one-line string
+- `createObserver` keeps a recorded string only when it matches `^[\w.:@-]{1,120}$` (no spaces, no `/`, so no paths; was any one-line string
   of up to 200 characters). A field that fails is dropped, a list whole, and the event is still recorded. Numbers and
   booleans are unchanged.
-- `@flivideo/core/testing`: `assertUnsafeInputsNeverAppear` also calls each verb with a marker containing a space,
-  which may not appear in an event, marked field or not.
+- `@flivideo/core/testing`: `assertUnsafeInputsNeverAppear` also calls each verb with a marker containing a space and
+  a path-shaped one, neither of which may appear in an event, marked field or not.
 
 ## v0.48.0 — 2026-11-29
 

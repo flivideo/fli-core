@@ -216,8 +216,21 @@ describe('observer', () => {
     }
   });
 
+  it('never records a path-shaped string in a marked field', () => {
+    for (const path of [
+      '/Users/someone/video.mov',
+      '~/notes.md',
+      'a01/edit.json',
+      'C:\\Users\\x',
+    ]) {
+      expect(one({ brand: path, project: 'a01' })[0]?.params).toEqual({ project: 'a01' });
+      const [listed] = one({ runId: 'r-1', tags: ['a', path] }, 'story.write');
+      expect(listed?.params).toEqual({ runId: 'r-1' });
+    }
+  });
+
   it('records a normal id in a marked field', () => {
-    const ids = ['b31', 'appydave', 'a07-colour', 'run_2026-11-29T03:00Z', 'joy@rig/edit.json'];
+    const ids = ['b31', 'appydave', 'a07-colour', 'run_2026-11-29T03:00Z', 'joy@rig'];
     for (const id of ids) expect(one({ brand: id })[0]?.params).toEqual({ brand: id });
     expect(one({ tags: ids }, 'story.write')[0]?.params).toEqual({ tags: ids });
   });
@@ -836,6 +849,7 @@ describe('test kit', () => {
     await assertUnsafeInputsNeverAppear(marked);
     expect(JSON.stringify(recorder.events)).toContain(`${UNSAFE_MARKER}:brand`);
     expect(JSON.stringify(recorder.events)).not.toContain(`${UNSAFE_MARKER} `);
+    expect(JSON.stringify(recorder.events)).not.toContain('/Users/');
     // A seam that records every marked string as it came.
     await expect(
       assertUnsafeInputsNeverAppear({
@@ -850,6 +864,21 @@ describe('test kit', () => {
         },
       }),
     ).rejects.toThrow(/project\.get: .*free text/);
+    // A seam that drops free text but records a path.
+    await expect(
+      assertUnsafeInputsNeverAppear({
+        ...marked,
+        callThroughSeam: (name, input) => {
+          const brand = input['brand'];
+          const path = typeof brand === 'string' && brand.startsWith('/');
+          recorder.publish({
+            ...event(0),
+            tool: name,
+            ...(name === 'project.get' && path ? { params: { brand } } : {}),
+          });
+        },
+      }),
+    ).rejects.toThrow(/project\.get: .*a path/);
   });
 
   it('calls each verb refused and accepted, so a seam silent on one of them fails', async () => {
