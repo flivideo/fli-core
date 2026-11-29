@@ -10,7 +10,8 @@ import type { ToolEvent } from './event-schema.js';
  * can receive an event twice.
  */
 
-export const DEFAULT_EVENTS_PORT = 7161;
+/** FliTools' event service; its main door (7161) is a different listener and is never posted to. */
+export const DEFAULT_EVENTS_PORT = 7162;
 /** `FLI_EVENTS_URL`: another address for the event service (tests, a second service). `off` publishes nothing. */
 export const EVENTS_URL_ENV = 'FLI_EVENTS_URL';
 export const EVENT_QUEUE_LIMIT = 1000;
@@ -62,21 +63,20 @@ const eventsUrl = (base: string): string => {
 };
 
 /**
- * Where this Mac's event service is: FliTools' LOCAL control file (`eventsPort` when the service listens apart from
- * the door, else `port`), else port 7161. A shared FliTools is never used: history is per Mac.
+ * Where this Mac's event service is: `eventsPort` in FliTools' LOCAL control file, or port 7162 when FliTools is not
+ * running (no live file). Null when a running FliTools names no `eventsPort`: its event service is not up. A shared
+ * FliTools is never used: history is per Mac.
  */
 export async function eventServiceUrl(
   options: Pick<PublisherOptions, 'controlFile' | 'home'> = {},
-): Promise<string> {
+): Promise<string | null> {
   const file =
     options.controlFile ??
     controlFilePath('flitools', options.home === undefined ? {} : { home: options.home });
   const read = await readControlFile(file);
-  let port = DEFAULT_EVENTS_PORT;
-  if (read.kind === 'live') {
-    const own = read.control['eventsPort'];
-    port = typeof own === 'number' && Number.isInteger(own) && own > 0 ? own : read.control.port;
-  }
+  let port: unknown = DEFAULT_EVENTS_PORT;
+  if (read.kind === 'live') port = read.control['eventsPort'];
+  if (typeof port !== 'number' || !Number.isInteger(port) || port <= 0) return null;
   return `http://127.0.0.1:${port}/events`;
 }
 
@@ -150,6 +150,7 @@ export function createPublisher(options: PublisherOptions = {}): Publisher {
         override === undefined || override.trim() === ''
           ? await eventServiceUrl(options)
           : eventsUrl(override);
+      if (url === null) return 'unreachable';
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

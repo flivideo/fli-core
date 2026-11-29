@@ -8,12 +8,12 @@ An **event** is one record "this verb was called, when, by whom". The **seam** i
 **Verbs covered:** 0 of 853 in the apps until each wires it (this build is the library). Toy app in the kit: 3 of 3.
 
 **Tests:** 1000 of 1000 pass (52 files); typecheck, lint, build green. Tests need no running service.
-**Checked live:** 151 events sent to the FliTools `event-service` branch (uncommitted, free port, throwaway folder):
+**Checked live:** 151 events sent to the FliTools `event-service` branch (found by control file; free port, temp folder):
 151 stored, only the marked id kept.
 
 **Choices a reviewer should know**
 - Wire: one event is sent bare, several as an array (≤100). Tool Trail's stand-in takes only single events.
-- Address: control file `eventsPort` (FliTools now writes it, service on 7162), else `port`, else 7161.
+- Address: control file `eventsPort`; 7162 if FliTools is not running; running without it = service away.
 - 404, 408, 429 and 5xx are "service away" (kept and retried); other 4xx are refusals (dropped, logged).
 - Values: scalars and lists of scalars only; never objects or multi-line text.
 - `ids.run` is copied from a marked `runId`, `run` or `jobId`.

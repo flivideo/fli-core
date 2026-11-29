@@ -3,7 +3,7 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `3de8f7197421` · **generated** 2026-11-29T02:08:03+00:00
+- **commit** `da1fd5f8c4bc` · **generated** 2026-11-29T02:09:00+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 53 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
@@ -60,7 +60,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/openrpc.ts` — `OpenRpcServer` :19 · `OpenRpcDocument` :30 · `OpenRpcOptions` :53 · `JsonRpcRequest` :182 · `CallAnswer` :191 · `JsonRpcOptions` :193
 - `src/project-folder.ts` — `ProjectCode` :5 · `KebabSlug` :11 · `ProjectFolder` :15
 - `src/publish.ts` — `PublishPiece` (set) :44 · `PublishState` (set) :64 · `PUBLISH_RULES` (set) :78 · `EditApp` (set) :91 · `Iso` :94 · `PublishExport` :97 · `PublishEdit` :122 · `PublishLaunch` :126 · `PublishFacts` :138 · `PublishRow` :149 · `PublishReadiness` :170 · `LIVE` (set) :216 · `PUBLISH_PLATFORMS` (set) :702 · `PublishedVideo` :705
-- `src/publisher.ts` — `PublisherOptions` :22 · `PublisherStats` :40 · `Publisher` :49 · `Outcome` (set) :83 · `NOT_THERE` (set) :86
+- `src/publisher.ts` — `PublisherOptions` :23 · `PublisherStats` :41 · `Publisher` :50 · `Outcome` (set) :83 · `NOT_THERE` (set) :86
 - `src/recipe-paths.ts` — `RecipePathProblem` (set) :15 · `RecipePathWarning` :18 · `SKIP` (set) :77
 - `src/recording-sets.ts` — `SetRole` (set) :28 · `SetId` :31 · `SetEntry` :36 · `SetsFile` :44 · `ProjectSet` :47 · `MediaLocation` :227
 - `src/recording.ts` — `RecordingTag` :14 · `Recording` :18
@@ -5263,37 +5263,37 @@ What YLO's `launch.json` (the workshop) offers, reduced to what the rules need.
 | `publishedAt` | `Iso → src/publish.Iso` | — | `src/publish.ts:713` |  |
 | `by` | `z.string()` | — | `src/publish.ts:714` |  |
 
-### `src/publisher.PublisherOptions` — interface — `src/publisher.ts:22-38`
+### `src/publisher.PublisherOptions` — interface — `src/publisher.ts:23-39`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `url` | `?: string` | — | `src/publisher.ts:24` | The service's base address, or its full `/events` address. Overrides `FLI_EVENTS_URL` and discovery. |
-| `controlFile` | `?: string` | — | `src/publisher.ts:26` | FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. |
-| `home` | `?: string` | — | `src/publisher.ts:27` |  |
-| `queueLimit` | `?: number` | — | `src/publisher.ts:28` |  |
-| `timeoutMs` | `?: number` | — | `src/publisher.ts:30` | How long one request may take. Default 1 s. |
-| `backoffMs` | `?: number` | — | `src/publisher.ts:32` | First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles. |
-| `maxBackoffMs` | `?: number` | — | `src/publisher.ts:33` |  |
-| `log` | `?: (line: string) => void` | — | `src/publisher.ts:35` | Where the lines about lost events and an unreachable service go. Default `console.warn`. |
-| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/publisher.ts:37` | The environment read for `FLI_EVENTS_URL`. Default `process.env`. |
+| `url` | `?: string` | — | `src/publisher.ts:25` | The service's base address, or its full `/events` address. Overrides `FLI_EVENTS_URL` and discovery. |
+| `controlFile` | `?: string` | — | `src/publisher.ts:27` | FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. |
+| `home` | `?: string` | — | `src/publisher.ts:28` |  |
+| `queueLimit` | `?: number` | — | `src/publisher.ts:29` |  |
+| `timeoutMs` | `?: number` | — | `src/publisher.ts:31` | How long one request may take. Default 1 s. |
+| `backoffMs` | `?: number` | — | `src/publisher.ts:33` | First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles. |
+| `maxBackoffMs` | `?: number` | — | `src/publisher.ts:34` |  |
+| `log` | `?: (line: string) => void` | — | `src/publisher.ts:36` | Where the lines about lost events and an unreachable service go. Default `console.warn`. |
+| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/publisher.ts:38` | The environment read for `FLI_EVENTS_URL`. Default `process.env`. |
 
-### `src/publisher.PublisherStats` — type — `src/publisher.ts:40-47`
-
-| field | type | default | at | note |
-|---|---|---|---|---|
-| `queued` | `number` | — | `src/publisher.ts:41` |  |
-| `sent` | `number` | — | `src/publisher.ts:42` |  |
-| `dropped` | `number` | — | `src/publisher.ts:44` | Pushed out of a full queue. |
-| `refused` | `number` | — | `src/publisher.ts:46` | Refused by the service and not retried. |
-
-### `src/publisher.Publisher` — type — `src/publisher.ts:49-57`
+### `src/publisher.PublisherStats` — type — `src/publisher.ts:41-48`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `publish` | `(event: ToolEvent): void` | — | `src/publisher.ts:51` | Queue one event. Synchronous, never throws. |
-| `flush` | `(ms?: number): Promise<boolean>` | — | `src/publisher.ts:53` | Try to send what is queued, for at most `ms` (≤ 500). True when the queue emptied. Never rejects. |
-| `close` | `(ms?: number): Promise<void>` | — | `src/publisher.ts:55` | `flush`, then stop: drop what is left and abort a request in flight. |
-| `stats` | `(): PublisherStats` | — | `src/publisher.ts:56` |  |
+| `queued` | `number` | — | `src/publisher.ts:42` |  |
+| `sent` | `number` | — | `src/publisher.ts:43` |  |
+| `dropped` | `number` | — | `src/publisher.ts:45` | Pushed out of a full queue. |
+| `refused` | `number` | — | `src/publisher.ts:47` | Refused by the service and not retried. |
+
+### `src/publisher.Publisher` — type — `src/publisher.ts:50-58`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `publish` | `(event: ToolEvent): void` | — | `src/publisher.ts:52` | Queue one event. Synchronous, never throws. |
+| `flush` | `(ms?: number): Promise<boolean>` | — | `src/publisher.ts:54` | Try to send what is queued, for at most `ms` (≤ 500). True when the queue emptied. Never rejects. |
+| `close` | `(ms?: number): Promise<void>` | — | `src/publisher.ts:56` | `flush`, then stop: drop what is left and abort a request in flight. |
+| `stats` | `(): PublisherStats` | — | `src/publisher.ts:57` |  |
 
 ### `src/recipe-paths.RecipePathWarning` — zod-object — `src/recipe-paths.ts:18-27`
 

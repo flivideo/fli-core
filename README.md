@@ -33,13 +33,13 @@ The package builds itself on install (`prepare` runs `tsc`), so the git dependen
 
 ## Entry points
 
-| Import | For |
-| --- | --- |
-| `@flivideo/core` | The whole library. Reads the disk, so it will not bundle for a browser |
-| `@flivideo/core/contracts` | Browser-safe: the agent-drivable layer and the pure naming parsers, no `node:*` in its graph |
-| `@flivideo/core/ui` · `./ui/speed.css` | Shared React UI (the speed control); the only entry that imports `react` |
-| `@flivideo/core/serve` | Reading who called through Tailscale Serve |
-| `@flivideo/core/testing` | The event test kit an app runs in its own tests |
+| Import                                 | For                                                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `@flivideo/core`                       | The whole library. Reads the disk, so it will not bundle for a browser                       |
+| `@flivideo/core/contracts`             | Browser-safe: the agent-drivable layer and the pure naming parsers, no `node:*` in its graph |
+| `@flivideo/core/ui` · `./ui/speed.css` | Shared React UI (the speed control); the only entry that imports `react`                     |
+| `@flivideo/core/serve`                 | Reading who called through Tailscale Serve                                                   |
+| `@flivideo/core/testing`               | The event test kit an app runs in its own tests                                              |
 
 Both main entries re-export `z` (zod 4), so an app on zod 3 declares its capability shapes with it.
 
@@ -87,9 +87,10 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   leave out any verb where one of those holds text.
 - **Never blocks:** a queue of 1,000, one sender, 1 s timeout, back-off while the service is away. A short-lived CLI
   ends with `await observer.flush()` (≤ 500 ms). An in-process service passes its own `publish`.
-- **Address:** FliTools' local control file (`eventsPort`, else `port`), else 7161. `FLI_EVENTS_URL` overrides it and
-  `off` publishes nothing; set that for end-to-end runs. Under Vitest, `node --test` or `NODE_ENV=test` nothing is sent
-  without it. `FLI_TOOLTRAIL_URL` does the same for `announce`.
+- **Address:** `eventsPort` in FliTools' local control file; 7162 when FliTools is not running. A running FliTools
+  with no `eventsPort`, or a 404, means the service is away: events are kept and tried again. `FLI_EVENTS_URL`
+  overrides the address and `off` publishes nothing; set that for end-to-end runs. Under Vitest, `node --test` or
+  `NODE_ENV=test` nothing is sent without it. `FLI_TOOLTRAIL_URL` does the same for `announce`.
 - **Can be lost:** the oldest events past the queue, a batch the service refuses, and what is unsent at exit. A batch
   that timed out is sent again, so a slow service can hold an event twice.
 - **Wire:** `POST /events` takes one event, or an array of up to 100.
@@ -97,14 +98,22 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
 Each app proves it in its own tests, with handlers stubbed:
 
 ```ts
-import { assertEveryVerbEmits, assertUnsafeInputsNeverAppear, assertTroubleNeverSlowsCalls, createRecorder } from '@flivideo/core/testing';
+import {
+  assertEveryVerbEmits,
+  assertUnsafeInputsNeverAppear,
+  assertTroubleNeverSlowsCalls,
+  createRecorder,
+} from '@flivideo/core/testing';
 
 const recorder = createRecorder();
 const app = buildApp({ publish: recorder.publish });
 const kit = { manifest: CAPS, recorder, callThroughSeam: (n, i, p) => app.call(n, i, p) };
 await assertEveryVerbEmits(kit); // one valid event per verb, refused and failed calls included
 await assertUnsafeInputsNeverAppear(kit);
-await assertTroubleNeverSlowsCalls({ build: (publish) => buildApp({ publish }).call, verb: 'system.status' });
+await assertTroubleNeverSlowsCalls({
+  build: (publish) => buildApp({ publish }).call,
+  verb: 'system.status',
+});
 ```
 
 The kit calls each verb as `probe!`, which core's `authorize` refuses before any handler. It does not prove that
@@ -112,13 +121,13 @@ every door goes through the seam: test one call through each door (RPC, REST, CL
 
 ## Docs
 
-| Read | For |
-| --- | --- |
-| [docs/schema-mirror.md](docs/schema-mirror.md) | Every exported schema and closed set, generated from the code with `file:line` anchors |
-| [docs/api-reference.md](docs/api-reference.md) | The exports by area |
-| [docs/brand-settings-folders.md](docs/brand-settings-folders.md) | Which brand folders are settings, not projects |
-| [docs/point-and-tell.md](docs/point-and-tell.md) | Marking a moment in an app and sending it to a live Claude conversation |
-| [CHANGELOG.md](CHANGELOG.md) | What changed in each release since v0.26.0 |
+| Read                                                             | For                                                                                    |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [docs/schema-mirror.md](docs/schema-mirror.md)                   | Every exported schema and closed set, generated from the code with `file:line` anchors |
+| [docs/api-reference.md](docs/api-reference.md)                   | The exports by area                                                                    |
+| [docs/brand-settings-folders.md](docs/brand-settings-folders.md) | Which brand folders are settings, not projects                                         |
+| [docs/point-and-tell.md](docs/point-and-tell.md)                 | Marking a moment in an app and sending it to a live Claude conversation                |
+| [CHANGELOG.md](CHANGELOG.md)                                     | What changed in each release since v0.26.0                                             |
 
 ## Develop
 

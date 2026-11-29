@@ -6525,7 +6525,7 @@
       "target": "src/recipe-paths.SKIP"
     }
   ],
-  "generated": "2026-11-29T02:08:03+00:00",
+  "generated": "2026-11-29T02:09:00+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -24073,9 +24073,9 @@
     },
     {
       "anchor": {
-        "end_line": 38,
+        "end_line": 39,
         "file": "src/publisher.ts",
-        "line": 22
+        "line": 23
       },
       "bases": [],
       "doc": null,
@@ -24084,7 +24084,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 24
+            "line": 25
           },
           "default": null,
           "doc": "The service's base address, or its full `/events` address. Overrides `FLI_EVENTS_URL` and discovery.",
@@ -24094,7 +24094,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 26
+            "line": 27
           },
           "default": null,
           "doc": "FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`.",
@@ -24104,7 +24104,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 27
+            "line": 28
           },
           "default": null,
           "name": "home",
@@ -24113,7 +24113,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 28
+            "line": 29
           },
           "default": null,
           "name": "queueLimit",
@@ -24122,7 +24122,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 30
+            "line": 31
           },
           "default": null,
           "doc": "How long one request may take. Default 1 s.",
@@ -24132,7 +24132,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 32
+            "line": 33
           },
           "default": null,
           "doc": "First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles.",
@@ -24142,7 +24142,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 33
+            "line": 34
           },
           "default": null,
           "name": "maxBackoffMs",
@@ -24151,7 +24151,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 35
+            "line": 36
           },
           "default": null,
           "doc": "Where the lines about lost events and an unreachable service go. Default `console.warn`.",
@@ -24161,7 +24161,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 37
+            "line": 38
           },
           "default": null,
           "doc": "The environment read for `FLI_EVENTS_URL`. Default `process.env`.",
@@ -24175,9 +24175,9 @@
     },
     {
       "anchor": {
-        "end_line": 47,
+        "end_line": 48,
         "file": "src/publisher.ts",
-        "line": 40
+        "line": 41
       },
       "bases": [],
       "doc": null,
@@ -24186,7 +24186,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 41
+            "line": 42
           },
           "default": null,
           "name": "queued",
@@ -24195,7 +24195,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 42
+            "line": 43
           },
           "default": null,
           "name": "sent",
@@ -24204,7 +24204,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 44
+            "line": 45
           },
           "default": null,
           "doc": "Pushed out of a full queue.",
@@ -24214,7 +24214,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 46
+            "line": 47
           },
           "default": null,
           "doc": "Refused by the service and not retried.",
@@ -24228,9 +24228,9 @@
     },
     {
       "anchor": {
-        "end_line": 57,
+        "end_line": 58,
         "file": "src/publisher.ts",
-        "line": 49
+        "line": 50
       },
       "bases": [],
       "doc": null,
@@ -24239,7 +24239,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 51
+            "line": 52
           },
           "default": null,
           "doc": "Queue one event. Synchronous, never throws.",
@@ -24249,7 +24249,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 53
+            "line": 54
           },
           "default": null,
           "doc": "Try to send what is queued, for at most `ms` (\u2264 500). True when the queue emptied. Never rejects.",
@@ -24259,7 +24259,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 55
+            "line": 56
           },
           "default": null,
           "doc": "`flush`, then stop: drop what is left and abort a request in flight.",
@@ -24269,7 +24269,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 56
+            "line": 57
           },
           "default": null,
           "name": "stats",
@@ -31422,7 +31422,7 @@
     }
   ],
   "target": {
-    "commit": "3de8f719742163650d69bedcdb76f990755c4d14",
+    "commit": "da1fd5f8c4bcdc6b55492fb290e4f48a1b5a6897",
     "root": "..",
     "stack": "typescript"
   },

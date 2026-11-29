@@ -484,21 +484,30 @@ describe('publisher', () => {
     await slow.close();
   });
 
-  it('finds this Mac’s service through the local control file, else port 7161', async () => {
+  it('finds this Mac’s service by eventsPort in the control file, else port 7162', async () => {
     const home = await tempDir();
-    await expect(eventServiceUrl({ home })).resolves.toBe('http://127.0.0.1:7161/events');
+    await expect(eventServiceUrl({ home })).resolves.toBe('http://127.0.0.1:7162/events');
     const controlFile = path.join(home, 'control.json');
     const control = { port: 7301, token: 't'.repeat(32), pid: process.pid };
-    await writeControlFile(controlFile, control);
-    await expect(eventServiceUrl({ controlFile })).resolves.toBe('http://127.0.0.1:7301/events');
     await writeControlFile(controlFile, { ...control, eventsPort: 7302 });
     await expect(eventServiceUrl({ controlFile })).resolves.toBe('http://127.0.0.1:7302/events');
+  });
 
+  it('keeps events while the events port is missing, then sends them; never to the main door', async () => {
+    const door = await service();
     const stub = await service();
-    await writeControlFile(controlFile, { ...control, port: stub.port });
-    const { publisher } = publisherFor({ controlFile });
+    const controlFile = path.join(await tempDir(), 'control.json');
+    const control = { port: door.port, token: 't'.repeat(32), pid: process.pid };
+    await writeControlFile(controlFile, control);
+    await expect(eventServiceUrl({ controlFile })).resolves.toBeNull();
+    const { publisher, lines } = publisherFor({ controlFile, backoffMs: 5, maxBackoffMs: 10 });
     publisher.publish(event(1));
-    await until(() => stub.tools().length === 1);
+    await until(() => lines.length === 1);
+    expect(publisher.stats()).toMatchObject({ queued: 1, refused: 0 });
+    await writeControlFile(controlFile, { ...control, eventsPort: stub.port });
+    await until(() => publisher.stats().sent === 1);
+    expect(stub.tools()).toEqual(['a.v1']);
+    expect(door.paths).toEqual([]);
   });
 
   it('follows FLI_EVENTS_URL, and `off` publishes nothing', async () => {
