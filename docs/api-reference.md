@@ -62,7 +62,7 @@ const gate = authorize('project.empty-trash', CAPS['project.empty-trash'], 'agen
 ```
 
 - **Contract and fence**: `defineCapability` / `defineCapabilities`, `authorize(name, contract, principal, input)`.
-  Principals are `human[:surface]`, `agent:<name>`, `cli`, named in the `x-fli-principal` header. `humanOnly` is
+  Principals are `human[:surface]`, `agent:<name>`, `app:<name>` (fenced as an agent), `cli`, named in the `x-fli-principal` header. `humanOnly` is
   `true` or `{ when(input), note }` (a dry run open to agents, `apply: true` a person's). The fence guides
   cooperating agents; the bearer token is what keeps other machines and web pages out.
 - **Refusals are data**: `SUITE_FAILURE_CODES` keeps the numbers FliCast published; `defineFailureCodes` adds an
@@ -132,7 +132,7 @@ up to 3 s then answers `busy`. The pattern across words, brand settings and reso
 `flivideo/docs/shared-data-levels.md`.
 
 Every entry carries a **`Stamp`**, `{ at, by }`, where `by` is the principal the change came through (`human:ui`,
-`cli`, `agent:<name>`). That is the answer to "who changed this, and when". It is a separate export so other stores
+`cli`, `agent:<name>`, `app:<name>`). That is the answer to "who changed this, and when". It is a separate export so other stores
 can adopt it.
 
 ## Video resources (v0.12.0)
@@ -321,7 +321,7 @@ Design: `flivideo/docs/youtube-channel-architecture.md`.
 | `readYouTubeChannel`, `readYouTubePlaylists`, `readYouTubeSync`, `readYouTubeVideos`         | Read the copy; never-synced → `null` / empty                                                                       |
 | `YouTubeReader`                                                                              | The read-only Data API v3 client (API key; If-None-Match on playlist members)                                      |
 
-## Events (v0.48.0)
+## Events (v0.48.0, roll-up v0.49.0)
 
 How to wire an app: the README's [Events](../README.md#events) section. Exports are listed in `CHANGELOG.md` under
 v0.48.0.

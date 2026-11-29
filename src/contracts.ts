@@ -114,6 +114,7 @@ export {
   onWordStamp,
   permissionOf,
   permissionSummary,
+  principalFor,
   principalKind,
   requiredFields,
   type Authorization,
@@ -246,6 +247,7 @@ export {
   TOOL_EVENT_SCHEMA,
   ToolEvent,
   ToolEventIds,
+  eventKind,
   headSchema,
   idsSchema,
   ownerAnnounceSchema,
@@ -254,6 +256,7 @@ export {
   seqAtSchema,
   wireEventSchema,
   wirePageSchema,
+  type EventKind,
   type PublishEvent,
   type WireEvent,
 } from './event-schema.js';

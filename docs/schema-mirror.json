@@ -1,6 +1,6 @@
 {
   "census": {
-    "declared": 739,
+    "declared": 745,
     "files": {
       "src/announce.ts": {
         "declared": 2,
@@ -143,9 +143,9 @@
         "not_schema_bearing": 1
       },
       "src/event-schema.ts": {
-        "declared": 21,
+        "declared": 23,
         "gaps": 2,
-        "mirrored": 17,
+        "mirrored": 19,
         "not_read": 2,
         "not_schema_bearing": 4
       },
@@ -241,9 +241,9 @@
         "not_schema_bearing": 0
       },
       "src/manifest-index.ts": {
-        "declared": 2,
+        "declared": 3,
         "gaps": 0,
-        "mirrored": 0,
+        "mirrored": 1,
         "not_read": 2,
         "not_schema_bearing": 1
       },
@@ -366,6 +366,13 @@
         "not_read": 0,
         "not_schema_bearing": 0
       },
+      "src/rollup.ts": {
+        "declared": 3,
+        "gaps": 0,
+        "mirrored": 3,
+        "not_read": 0,
+        "not_schema_bearing": 2
+      },
       "src/series.ts": {
         "declared": 12,
         "gaps": 2,
@@ -473,13 +480,13 @@
       }
     },
     "gaps": 26,
-    "mirrored": 640,
+    "mirrored": 646,
     "not_read": 73,
-    "not_schema_bearing": 100,
+    "not_schema_bearing": 102,
     "not_schema_bearing_by_family": {
       "function": 18,
       "function type": 5,
-      "literal constant": 77
+      "literal constant": 79
     }
   },
   "closed_sets": [
@@ -654,38 +661,38 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 19
+            "line": 23
           },
           "name": "PrincipalKind"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 18
+        "line": 22
       },
       "authority": "`z.enum` `PrincipalKind` - a single declaring symbol",
-      "doc": "Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`, an OpenRig seat; the whole string is the identity), or `cli`.",
+      "doc": "Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`,",
       "grade": "declared",
       "id": "src/capability.PrincipalKind",
       "members": [
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 18
+            "line": 22
           },
           "value": "human"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 18
+            "line": 22
           },
           "value": "agent"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 18
+            "line": 22
           },
           "value": "cli"
         }
@@ -696,14 +703,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 40
+            "line": 61
           },
           "name": "CapabilityKind"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 39
+        "line": 60
       },
       "authority": "`z.enum` `CapabilityKind` - a single declaring symbol",
       "grade": "declared",
@@ -712,28 +719,28 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 39
+            "line": 60
           },
           "value": "query"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 39
+            "line": 60
           },
           "value": "command"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 39
+            "line": 60
           },
           "value": "task"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 39
+            "line": 60
           },
           "value": "event"
         }
@@ -744,15 +751,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 49
+            "line": 70
           },
           "name": "SideEffects"
         }
       ],
       "anchor": {
-        "end_line": 48,
+        "end_line": 69,
         "file": "src/capability.ts",
-        "line": 43
+        "line": 64
       },
       "authority": "`z.enum` `SideEffects` - a single declaring symbol",
       "doc": "What calling it does to the world: nothing, an edit that can be taken back, one that cannot, or something outside.",
@@ -762,28 +769,28 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 44
+            "line": 65
           },
           "value": "read-only"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 45
+            "line": 66
           },
           "value": "reversible-write"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 46
+            "line": 67
           },
           "value": "destructive"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 47
+            "line": 68
           },
           "value": "external-side-effect"
         }
@@ -794,14 +801,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 52
+            "line": 73
           },
           "name": "ExpectedDuration"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 51
+        "line": 72
       },
       "authority": "`z.enum` `ExpectedDuration` - a single declaring symbol",
       "grade": "declared",
@@ -810,14 +817,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 51
+            "line": 72
           },
           "value": "fast"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 51
+            "line": 72
           },
           "value": "slow"
         }
@@ -826,7 +833,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 67
+        "line": 88
       },
       "authority": "literal union type of `state` - a single declaring symbol",
       "doc": "What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`).",
@@ -836,14 +843,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 67
+            "line": 88
           },
           "value": "human"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 67
+            "line": 88
           },
           "value": "agent-on-word"
         }
@@ -854,14 +861,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 82
+            "line": 103
           },
           "name": "PermissionState"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 81
+        "line": 102
       },
       "authority": "`z.enum` `PermissionState` - a single declaring symbol",
       "doc": "THE THREE STATES (David, 22 Nov 2026: \"agents refused, agents allowed, agents with the human in the loop\").",
@@ -871,21 +878,21 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 81
+            "line": 102
           },
           "value": "human"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 81
+            "line": 102
           },
           "value": "agent"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 81
+            "line": 102
           },
           "value": "agent-on-word"
         }
@@ -894,7 +901,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 165
+        "line": 186
       },
       "authority": "`z.enum` `access` - a single declaring symbol",
       "grade": "declared",
@@ -903,14 +910,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 165
+            "line": 186
           },
           "value": "read"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 165
+            "line": 186
           },
           "value": "write"
         }
@@ -918,9 +925,9 @@
     },
     {
       "anchor": {
-        "end_line": 268,
+        "end_line": 289,
         "file": "src/capability.ts",
-        "line": 266
+        "line": 287
       },
       "authority": "the `ok` discriminator of union type `Authorization` - each value declared by a literal type in one variant",
       "grade": "declared",
@@ -929,14 +936,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 267
+            "line": 288
           },
           "value": "true"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 268
+            "line": 289
           },
           "value": "false"
         }
@@ -2617,10 +2624,45 @@
       ]
     },
     {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/event-schema.ts",
+            "line": 32
+          },
+          "name": "EventKind"
+        }
+      ],
       "anchor": {
-        "end_line": 89,
         "file": "src/event-schema.ts",
-        "line": 88
+        "line": 31
+      },
+      "authority": "`z.enum` `eventKind` - a single declaring symbol",
+      "doc": "`read`: the verb changes nothing and the call was not refused or failed. Everything else is `change`.",
+      "grade": "declared",
+      "id": "src/event-schema.eventKind",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/event-schema.ts",
+            "line": 31
+          },
+          "value": "read"
+        },
+        {
+          "anchor": {
+            "file": "src/event-schema.ts",
+            "line": 31
+          },
+          "value": "change"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "end_line": 101,
+        "file": "src/event-schema.ts",
+        "line": 100
       },
       "authority": "the `ok` discriminator of union type `ParsedWireEvent` - each value declared by a literal type in one variant",
       "grade": "declared",
@@ -2629,14 +2671,14 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "value": "true"
         },
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "value": "false"
         }
@@ -4817,31 +4859,31 @@
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 62
+        "line": 63
       },
       "authority": "module constant `LOOPBACK_HOSTS` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it",
-      "finding": "REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:62 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.",
+      "finding": "REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:63 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.",
       "grade": "derived",
       "id": "src/publisher.LOOPBACK_HOSTS",
       "members": [
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 62
+            "line": 63
           },
           "value": "127.0.0.1"
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 62
+            "line": 63
           },
           "value": "[::1]"
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 62
+            "line": 63
           },
           "value": "localhost"
         }
@@ -4850,7 +4892,7 @@
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 96
+        "line": 97
       },
       "authority": "literal union type alias `Outcome` - a single declaring symbol",
       "grade": "declared",
@@ -4859,21 +4901,21 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 96
+            "line": 97
           },
           "value": "sent"
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 96
+            "line": 97
           },
           "value": "refused"
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 96
+            "line": 97
           },
           "value": "unreachable"
         }
@@ -4882,31 +4924,31 @@
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 99
+        "line": 100
       },
       "authority": "module constant `NOT_THERE` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it",
-      "finding": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:99 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
+      "finding": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:100 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
       "grade": "derived",
       "id": "src/publisher.NOT_THERE",
       "members": [
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 99
+            "line": 100
           },
           "value": 404
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 99
+            "line": 100
           },
           "value": 408
         },
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 99
+            "line": 100
           },
           "value": 429
         }
@@ -5719,7 +5761,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 221
+        "line": 227
       },
       "authority": "literal union type alias `TroubleMode` - a single declaring symbol",
       "grade": "declared",
@@ -5728,21 +5770,21 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 221
+            "line": 227
           },
           "value": "down"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 221
+            "line": 227
           },
           "value": "slow"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 221
+            "line": 227
           },
           "value": "error"
         }
@@ -6542,19 +6584,19 @@
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 62
+        "line": 63
       },
       "kind": "refactor_required",
-      "message": "REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:62 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.",
+      "message": "REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:63 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.",
       "target": "src/publisher.LOOPBACK_HOSTS"
     },
     {
       "anchor": {
         "file": "src/publisher.ts",
-        "line": 99
+        "line": 100
       },
       "kind": "refactor_required",
-      "message": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:99 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
+      "message": "REFACTOR (minor): `NOT_THERE` at src/publisher.ts:100 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.",
       "target": "src/publisher.NOT_THERE"
     },
     {
@@ -6567,7 +6609,7 @@
       "target": "src/recipe-paths.SKIP"
     }
   ],
-  "generated": "2026-11-29T04:06:09+00:00",
+  "generated": "2026-11-29T06:41:39+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -8211,15 +8253,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 27
+            "line": 31
           },
           "name": "PrincipalName"
         }
       ],
       "anchor": {
-        "end_line": 26,
+        "end_line": 30,
         "file": "src/capability.ts",
-        "line": 21
+        "line": 25
       },
       "bases": [],
       "doc": null,
@@ -8228,13 +8270,13 @@
       "grade": "declared",
       "id": "src/capability.PrincipalName",
       "kind": "zod-scalar",
-      "value": "z.string().regex(/^(human(:[\\w.-]+)?|cli|agent:[\\w.-]+(@[\\w.-]+)?)$/, 'human[:surface], agent:<name>[@<rig>] or cli')"
+      "value": "z.string().regex(/^(human(:[\\w.-]+)?|cli|agent:[\\w.-]+(@[\\w.-]+)?|app:[\\w.-]+)$/, 'human[:surface], agent:<name>[@<rig>], app:<name> or cli\u2026"
     },
     {
       "anchor": {
-        "end_line": 57,
+        "end_line": 78,
         "file": "src/capability.ts",
-        "line": 55
+        "line": 76
       },
       "bases": [],
       "doc": "Capability names are `family.verb` (`project.create`, `app.stop`, `system.quit`).",
@@ -8247,9 +8289,9 @@
     },
     {
       "anchor": {
-        "end_line": 68,
+        "end_line": 89,
         "file": "src/capability.ts",
-        "line": 63
+        "line": 84
       },
       "bases": [],
       "doc": "Human-only by input: the capability is open to agents, except when the input asks for the part only a person may",
@@ -8258,7 +8300,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 64
+            "line": 85
           },
           "default": null,
           "name": "when",
@@ -8267,7 +8309,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 65
+            "line": 86
           },
           "default": null,
           "name": "note",
@@ -8276,7 +8318,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 67
+            "line": 88
           },
           "default": null,
           "doc": "What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`).",
@@ -8293,15 +8335,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 119
+            "line": 140
           },
           "name": "OnWord"
         }
       ],
       "anchor": {
-        "end_line": 118,
+        "end_line": 139,
         "file": "src/capability.ts",
-        "line": 95
+        "line": 116
       },
       "bases": [],
       "doc": "The block an agent carries on an `agent-on-word` call. A verb that takes it declares `onWord: OnWord.optional()` in",
@@ -8310,7 +8352,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 96
+            "line": 117
           },
           "default": null,
           "name": "quote",
@@ -8319,7 +8361,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 103
+            "line": 124
           },
           "default": null,
           "name": "channel",
@@ -8328,7 +8370,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 110
+            "line": 131
           },
           "default": null,
           "name": "turn",
@@ -8344,15 +8386,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 137
+            "line": 158
           },
           "name": "OnWordStamp"
         }
       ],
       "anchor": {
-        "end_line": 136,
+        "end_line": 157,
         "file": "src/capability.ts",
-        "line": 129
+        "line": 150
       },
       "bases": [],
       "doc": "What a change made on David's word carries, kept in its history. `by` is the principal, `onWordOf` is fixed.",
@@ -8361,7 +8403,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 130
+            "line": 151
           },
           "default": null,
           "name": "by",
@@ -8370,7 +8412,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 131
+            "line": 152
           },
           "default": null,
           "name": "onWordOf",
@@ -8379,7 +8421,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 132
+            "line": 153
           },
           "default": null,
           "name": "quote",
@@ -8388,7 +8430,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 133
+            "line": 154
           },
           "default": null,
           "name": "channel",
@@ -8397,7 +8439,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 134
+            "line": 155
           },
           "default": null,
           "name": "turn",
@@ -8406,7 +8448,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 135
+            "line": 156
           },
           "default": null,
           "name": "at",
@@ -8422,15 +8464,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 167
+            "line": 188
           },
           "name": "CapabilityDataFile"
         }
       ],
       "anchor": {
-        "end_line": 166,
+        "end_line": 187,
         "file": "src/capability.ts",
-        "line": 163
+        "line": 184
       },
       "bases": [],
       "doc": "A file a capability reads or writes (RPC Map step 3). `path` may hold `<placeholders>`; optional on every contract.",
@@ -8439,7 +8481,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 164
+            "line": 185
           },
           "default": null,
           "name": "path",
@@ -8448,7 +8490,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 165
+            "line": 186
           },
           "default": null,
           "name": "access",
@@ -8464,15 +8506,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 175
+            "line": 196
           },
           "name": "CapabilityEvent"
         }
       ],
       "anchor": {
-        "end_line": 174,
+        "end_line": 195,
         "file": "src/capability.ts",
-        "line": 170
+        "line": 191
       },
       "bases": [],
       "doc": "An event a capability causes (a socket message, a file others watch). Optional on every contract.",
@@ -8481,7 +8523,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 171
+            "line": 192
           },
           "default": null,
           "name": "name",
@@ -8490,7 +8532,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 172
+            "line": 193
           },
           "default": null,
           "name": "channel",
@@ -8499,7 +8541,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 173
+            "line": 194
           },
           "default": null,
           "name": "purpose",
@@ -8512,9 +8554,9 @@
     },
     {
       "anchor": {
-        "end_line": 205,
+        "end_line": 226,
         "file": "src/capability.ts",
-        "line": 177
+        "line": 198
       },
       "bases": [],
       "doc": null,
@@ -8523,7 +8565,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 178
+            "line": 199
           },
           "default": null,
           "name": "kind",
@@ -8532,7 +8574,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 179
+            "line": 200
           },
           "default": null,
           "name": "description",
@@ -8541,7 +8583,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 180
+            "line": 201
           },
           "default": null,
           "name": "input",
@@ -8550,7 +8592,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 181
+            "line": 202
           },
           "default": null,
           "name": "output",
@@ -8559,7 +8601,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 182
+            "line": 203
           },
           "default": null,
           "name": "sideEffects",
@@ -8568,7 +8610,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 183
+            "line": 204
           },
           "default": null,
           "name": "idempotent",
@@ -8577,7 +8619,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 185
+            "line": 206
           },
           "default": null,
           "doc": "The UI asks a person before calling it. Metadata only \u2014 the fence is `humanOnly`.",
@@ -8587,7 +8629,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 186
+            "line": 207
           },
           "default": null,
           "name": "expectedDuration",
@@ -8596,7 +8638,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 188
+            "line": 209
           },
           "default": null,
           "doc": "The refusals this capability can make on top of the ones any call can.",
@@ -8606,7 +8648,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 190
+            "line": 211
           },
           "default": null,
           "doc": "Who may call it. A human-only capability allows `human` alone.",
@@ -8616,7 +8658,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 195
+            "line": 216
           },
           "default": null,
           "doc": "\u2605 The permission policy. `true` (human) or `false` (agent) as ever; `'agent-on-word'` (an agent needs `onWord`);",
@@ -8626,7 +8668,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 197
+            "line": 218
           },
           "default": null,
           "doc": "Files it reads / writes, for the global map. Documentation only; absent = not established.",
@@ -8636,7 +8678,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 199
+            "line": 220
           },
           "default": null,
           "doc": "Events it causes, for the global map. Documentation only.",
@@ -8646,7 +8688,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 204
+            "line": 225
           },
           "default": null,
           "doc": "Input fields whose values may be recorded in the event history (`x-log-safe` in the manifest). Ids only; absent =",
@@ -8660,9 +8702,9 @@
     },
     {
       "anchor": {
-        "end_line": 268,
+        "end_line": 289,
         "file": "src/capability.ts",
-        "line": 266
+        "line": 287
       },
       "bases": [],
       "doc": "The result of `authorize`: the caller's kind, or a `forbidden` refusal with typed details.",
@@ -8671,7 +8713,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 267
+            "line": 288
           },
           "default": null,
           "name": "true",
@@ -8680,7 +8722,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 268
+            "line": 289
           },
           "default": null,
           "name": "false",
@@ -8694,7 +8736,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 267
+        "line": 288
       },
       "bases": [],
       "doc": null,
@@ -8703,7 +8745,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 267
+            "line": 288
           },
           "default": null,
           "name": "ok",
@@ -8712,7 +8754,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 267
+            "line": 288
           },
           "default": null,
           "name": "kind",
@@ -8721,7 +8763,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 267
+            "line": 288
           },
           "default": null,
           "name": "permission",
@@ -8730,7 +8772,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 267
+            "line": 288
           },
           "default": null,
           "name": "onWord",
@@ -8744,7 +8786,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 268
+        "line": 289
       },
       "bases": [],
       "doc": null,
@@ -8753,7 +8795,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 268
+            "line": 289
           },
           "default": null,
           "name": "ok",
@@ -8762,7 +8804,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 268
+            "line": 289
           },
           "default": null,
           "name": "refusal",
@@ -8778,15 +8820,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 382
+            "line": 403
           },
           "name": "CapabilityMeta"
         }
       ],
       "anchor": {
-        "end_line": 381,
+        "end_line": 402,
         "file": "src/capability.ts",
-        "line": 357
+        "line": 378
       },
       "bases": [],
       "doc": "One capability as data, for `GET \u2026/capabilities`, a CLI's `list` and the OpenRPC generator.",
@@ -8795,7 +8837,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 358
+            "line": 379
           },
           "default": null,
           "name": "name",
@@ -8804,7 +8846,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 359
+            "line": 380
           },
           "default": null,
           "name": "family",
@@ -8813,7 +8855,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 360
+            "line": 381
           },
           "default": null,
           "name": "kind",
@@ -8822,7 +8864,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 361
+            "line": 382
           },
           "default": null,
           "name": "description",
@@ -8831,7 +8873,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 362
+            "line": 383
           },
           "default": null,
           "name": "sideEffects",
@@ -8840,7 +8882,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 363
+            "line": 384
           },
           "default": null,
           "name": "idempotent",
@@ -8849,7 +8891,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 364
+            "line": 385
           },
           "default": null,
           "name": "confirmationRequired",
@@ -8858,7 +8900,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 365
+            "line": 386
           },
           "default": null,
           "name": "expectedDuration",
@@ -8867,7 +8909,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 366
+            "line": 387
           },
           "default": null,
           "name": "failureModes",
@@ -8876,7 +8918,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 367
+            "line": 388
           },
           "default": null,
           "name": "principals",
@@ -8885,7 +8927,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 369
+            "line": 390
           },
           "default": null,
           "doc": "`true`, `false`, or the note saying which inputs are human-only (`state` says if they are agent-on-word instead).",
@@ -8895,7 +8937,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 374
+            "line": 395
           },
           "default": null,
           "doc": "The three states: human \u00b7 agent \u00b7 agent-on-word, or `by-input` when it depends on the fields sent.",
@@ -8905,7 +8947,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 375
+            "line": 396
           },
           "default": null,
           "name": "required",
@@ -8914,7 +8956,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 376
+            "line": 397
           },
           "default": null,
           "name": "dataFiles",
@@ -8923,7 +8965,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 377
+            "line": 398
           },
           "default": null,
           "name": "events",
@@ -8932,7 +8974,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 378
+            "line": 399
           },
           "default": null,
           "name": "logSafe",
@@ -8941,7 +8983,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 379
+            "line": 400
           },
           "default": null,
           "name": "input",
@@ -8950,7 +8992,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 380
+            "line": 401
           },
           "default": null,
           "name": "output",
@@ -8964,7 +9006,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 369
+        "line": 390
       },
       "bases": [],
       "doc": null,
@@ -8972,7 +9014,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 370
+            "line": 391
           },
           "default": null,
           "name": "boolean",
@@ -8981,7 +9023,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 371
+            "line": 392
           },
           "default": null,
           "name": "object",
@@ -8995,7 +9037,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 371
+        "line": 392
       },
       "bases": [],
       "doc": null,
@@ -9003,7 +9045,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 371
+            "line": 392
           },
           "default": null,
           "name": "when",
@@ -9012,7 +9054,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 371
+            "line": 392
           },
           "default": null,
           "name": "state",
@@ -9026,7 +9068,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 374
+        "line": 395
       },
       "bases": [],
       "doc": null,
@@ -9034,7 +9076,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 374
+            "line": 395
           },
           "default": null,
           "name": "PermissionState",
@@ -9043,7 +9085,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 374
+            "line": 395
           },
           "default": null,
           "name": "by-input",
@@ -14820,7 +14862,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 8
+        "line": 9
       },
       "fields": [],
       "grade": "declared",
@@ -14832,7 +14874,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 13
+        "line": 14
       },
       "bases": [],
       "doc": null,
@@ -14846,7 +14888,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 14
+        "line": 15
       },
       "bases": [],
       "doc": null,
@@ -14860,7 +14902,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 16
+        "line": 17
       },
       "bases": [],
       "doc": null,
@@ -14874,7 +14916,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 17
+        "line": 18
       },
       "bases": [],
       "doc": null,
@@ -14890,15 +14932,15 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 113
+            "line": 125
           },
           "name": "ToolEventIds"
         }
       ],
       "anchor": {
-        "end_line": 27,
+        "end_line": 28,
         "file": "src/event-schema.ts",
-        "line": 22
+        "line": 23
       },
       "bases": [],
       "doc": null,
@@ -14907,7 +14949,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 23
+            "line": 24
           },
           "default": null,
           "name": "trace",
@@ -14916,7 +14958,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 24
+            "line": 25
           },
           "default": null,
           "name": "agent",
@@ -14925,7 +14967,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 25
+            "line": 26
           },
           "default": null,
           "name": "user",
@@ -14934,7 +14976,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 26
+            "line": 27
           },
           "default": null,
           "name": "run",
@@ -14950,15 +14992,15 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 45
+            "line": 57
           },
           "name": "WireEvent"
         }
       ],
       "anchor": {
-        "end_line": 43,
+        "end_line": 55,
         "file": "src/event-schema.ts",
-        "line": 33
+        "line": 38
       },
       "bases": [],
       "doc": "An event as it comes off the wire. Unknown keys (`ok`, `ms`, `error`, `result` \u2026) are stripped.",
@@ -14967,7 +15009,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 34
+            "line": 39
           },
           "default": null,
           "name": "seq",
@@ -14976,7 +15018,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 35
+            "line": 40
           },
           "default": null,
           "name": "receivedAt",
@@ -14985,7 +15027,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 36
+            "line": 41
           },
           "default": null,
           "name": "t",
@@ -14994,7 +15036,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 37
+            "line": 42
           },
           "default": null,
           "name": "owner",
@@ -15003,7 +15045,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 38
+            "line": 43
           },
           "default": null,
           "name": "tool",
@@ -15012,7 +15054,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 39
+            "line": 44
           },
           "default": null,
           "name": "principal",
@@ -15021,7 +15063,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 40
+            "line": 45
           },
           "default": null,
           "name": "params",
@@ -15030,7 +15072,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 41
+            "line": 46
           },
           "default": null,
           "name": "ids",
@@ -15039,11 +15081,50 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 42
+            "line": 47
           },
           "default": null,
           "name": "sourceId",
           "type": "droppedIfBad \u2192 src/event-schema.droppedIfBad"
+        },
+        {
+          "anchor": {
+            "file": "src/event-schema.ts",
+            "line": 49
+          },
+          "default": null,
+          "doc": "Absent from an older emitter: treat as unknown, not as a read.",
+          "name": "kind",
+          "type": "eventKind.optional().catch(undefined) \u2192 src/event-schema.eventKind"
+        },
+        {
+          "anchor": {
+            "file": "src/event-schema.ts",
+            "line": 51
+          },
+          "default": null,
+          "doc": "How many identical reads this one event stands for; absent means 1.",
+          "name": "count",
+          "type": "z.int().positive().optional().catch(undefined)"
+        },
+        {
+          "anchor": {
+            "file": "src/event-schema.ts",
+            "line": 53
+          },
+          "default": null,
+          "doc": "When the first and last of those calls arrived; `t` equals `first`.",
+          "name": "first",
+          "type": "timestamp.optional().catch(undefined) \u2192 src/event-schema.timestamp"
+        },
+        {
+          "anchor": {
+            "file": "src/event-schema.ts",
+            "line": 54
+          },
+          "default": null,
+          "name": "last",
+          "type": "timestamp.optional().catch(undefined) \u2192 src/event-schema.timestamp"
         }
       ],
       "grade": "declared",
@@ -15052,9 +15133,9 @@
     },
     {
       "anchor": {
-        "end_line": 61,
+        "end_line": 73,
         "file": "src/event-schema.ts",
-        "line": 57
+        "line": 69
       },
       "bases": [],
       "doc": "`GET /events?after=N`. Each event is parsed one at a time, so one bad one cannot sink a page.",
@@ -15063,7 +15144,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 58
+            "line": 70
           },
           "default": null,
           "name": "schema",
@@ -15072,7 +15153,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 59
+            "line": 71
           },
           "default": null,
           "name": "events",
@@ -15081,7 +15162,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 60
+            "line": 72
           },
           "default": null,
           "name": "head",
@@ -15097,15 +15178,15 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 70
+            "line": 82
           },
           "name": "Head"
         }
       ],
       "anchor": {
-        "end_line": 68,
+        "end_line": 80,
         "file": "src/event-schema.ts",
-        "line": 64
+        "line": 76
       },
       "bases": [],
       "doc": "`GET /head`. `upSince` is when the service last started; without it an outage stays \"not observed\".",
@@ -15114,7 +15195,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 65
+            "line": 77
           },
           "default": null,
           "name": "head",
@@ -15123,7 +15204,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 66
+            "line": 78
           },
           "default": null,
           "name": "sourceId",
@@ -15132,7 +15213,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 67
+            "line": 79
           },
           "default": null,
           "name": "upSince",
@@ -15146,7 +15227,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 73
+        "line": 85
       },
       "bases": [],
       "doc": "`GET /seq-at?t=`: the last seq received strictly before t; 0 if none.",
@@ -15155,7 +15236,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 73
+            "line": 85
           },
           "default": null,
           "name": "seq",
@@ -15168,9 +15249,9 @@
     },
     {
       "anchor": {
-        "end_line": 89,
+        "end_line": 101,
         "file": "src/event-schema.ts",
-        "line": 88
+        "line": 100
       },
       "bases": [],
       "doc": null,
@@ -15179,7 +15260,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "default": null,
           "name": "true",
@@ -15188,7 +15269,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "default": null,
           "name": "false",
@@ -15202,7 +15283,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 89
+        "line": 101
       },
       "bases": [],
       "doc": null,
@@ -15211,7 +15292,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "default": null,
           "name": "ok",
@@ -15220,7 +15301,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "default": null,
           "name": "seq",
@@ -15229,7 +15310,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "default": null,
           "name": "field",
@@ -15243,7 +15324,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 89
+        "line": 101
       },
       "bases": [],
       "doc": null,
@@ -15252,7 +15333,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "default": null,
           "name": "ok",
@@ -15261,7 +15342,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 89
+            "line": 101
           },
           "default": null,
           "name": "event",
@@ -15275,7 +15356,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 117
+        "line": 129
       },
       "fields": [],
       "grade": "declared",
@@ -15287,7 +15368,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 120
+        "line": 132
       },
       "bases": [],
       "doc": "Owner ids name files under `data/owners/`, so they are restricted to safe characters.",
@@ -15301,7 +15382,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 123
+        "line": 135
       },
       "bases": [],
       "doc": "Scheme only. Which hosts are allowed is a rule of the registry (spec \u00a75a).",
@@ -15317,15 +15398,15 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 134
+            "line": 146
           },
           "name": "OwnerAnnounce"
         }
       ],
       "anchor": {
-        "end_line": 132,
+        "end_line": 144,
         "file": "src/event-schema.ts",
-        "line": 125
+        "line": 137
       },
       "bases": [],
       "doc": null,
@@ -15334,7 +15415,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 126
+            "line": 138
           },
           "default": null,
           "name": "schema",
@@ -15343,7 +15424,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 127
+            "line": 139
           },
           "default": null,
           "name": "id",
@@ -15352,7 +15433,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 128
+            "line": 140
           },
           "default": null,
           "name": "name",
@@ -15361,7 +15442,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 129
+            "line": 141
           },
           "default": null,
           "name": "parent",
@@ -15370,7 +15451,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 130
+            "line": 142
           },
           "default": null,
           "name": "manifest",
@@ -15379,7 +15460,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 131
+            "line": 143
           },
           "default": null,
           "name": "healthUrl",
@@ -15393,7 +15474,7 @@
     {
       "anchor": {
         "file": "src/event-schema.ts",
-        "line": 130
+        "line": 142
       },
       "bases": [],
       "doc": null,
@@ -15401,7 +15482,7 @@
         {
           "anchor": {
             "file": "src/event-schema.ts",
-            "line": 130
+            "line": 142
           },
           "default": null,
           "name": "url",
@@ -19903,6 +19984,101 @@
     },
     {
       "anchor": {
+        "end_line": 77,
+        "file": "src/manifest-index.ts",
+        "line": 72
+      },
+      "bases": [],
+      "doc": "What the manifest says about a verb, beyond what may be recorded of it.",
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/manifest-index.ts",
+            "line": 74
+          },
+          "default": null,
+          "doc": "Declared `read-only` and not a task. A verb that does not say is not a read.",
+          "name": "read",
+          "type": "boolean"
+        },
+        {
+          "anchor": {
+            "file": "src/manifest-index.ts",
+            "line": 76
+          },
+          "default": null,
+          "doc": "Whether the manifest's own fence refuses this caller before any input is read.",
+          "name": "refuses",
+          "type": "(principal: string): boolean"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/manifest-index.VerbTraits",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "end_line": 85,
+        "file": "src/manifest-index.ts",
+        "line": 79
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/manifest-index.ts",
+            "line": 80
+          },
+          "default": null,
+          "name": "name",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/manifest-index.ts",
+            "line": 81
+          },
+          "default": null,
+          "name": "x-kind",
+          "type": "z.unknown().optional()"
+        },
+        {
+          "anchor": {
+            "file": "src/manifest-index.ts",
+            "line": 82
+          },
+          "default": null,
+          "name": "x-side-effects",
+          "type": "z.unknown().optional()"
+        },
+        {
+          "anchor": {
+            "file": "src/manifest-index.ts",
+            "line": 83
+          },
+          "default": null,
+          "name": "x-principals",
+          "type": "z.array(z.string()).optional().catch(undefined)"
+        },
+        {
+          "anchor": {
+            "file": "src/manifest-index.ts",
+            "line": 84
+          },
+          "default": null,
+          "name": "x-human-only",
+          "type": "z.unknown().optional()"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/manifest-index.Traits",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
         "end_line": 27,
         "file": "src/map-page.ts",
         "line": 14
@@ -21857,9 +22033,9 @@
     },
     {
       "anchor": {
-        "end_line": 27,
+        "end_line": 38,
         "file": "src/observer.ts",
-        "line": 18
+        "line": 27
       },
       "bases": [],
       "doc": null,
@@ -21868,7 +22044,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 20
+            "line": 29
           },
           "default": null,
           "doc": "The app's id in Tool Trail (`flicut`), or, per verb, the owner of it (a FliStudio extension's key).",
@@ -21878,7 +22054,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 21
+            "line": 30
           },
           "default": null,
           "name": "manifest",
@@ -21887,7 +22063,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 23
+            "line": 32
           },
           "default": null,
           "doc": "Where events go. Default: the process's shared publisher, to this Mac's event service.",
@@ -21897,7 +22073,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 25
+            "line": 34
           },
           "default": null,
           "doc": "Old name \u2192 the manifest's name, for an app that still answers old names.",
@@ -21907,11 +22083,21 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 26
+            "line": 35
           },
           "default": null,
           "name": "now",
           "type": "?: () => Date"
+        },
+        {
+          "anchor": {
+            "file": "src/observer.ts",
+            "line": 37
+          },
+          "default": null,
+          "doc": "How long identical reads are collected into one event. Default 60 s; `0` sends every read at once.",
+          "name": "rollUpMs",
+          "type": "?: number"
         }
       ],
       "grade": "declared",
@@ -21920,9 +22106,9 @@
     },
     {
       "anchor": {
-        "end_line": 42,
+        "end_line": 71,
         "file": "src/observer.ts",
-        "line": 29
+        "line": 40
       },
       "bases": [],
       "doc": null,
@@ -21931,7 +22117,7 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 34
+            "line": 45
           },
           "default": null,
           "doc": "Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not",
@@ -21941,10 +22127,30 @@
         {
           "anchor": {
             "file": "src/observer.ts",
-            "line": 41
+            "line": 54
           },
           "default": null,
-          "doc": "Before a short-lived process exits: send what the shared publisher holds (\u2264 500 ms).",
+          "doc": "Record a call a door refused before the seam: `called`, but never a read, so it is sent at once and on its own.",
+          "name": "refused",
+          "type": "(name: string, input: unknown, principal: string, ids?: ToolEventIds): ToolEventIds & { trace: string }"
+        },
+        {
+          "anchor": {
+            "file": "src/observer.ts",
+            "line": 65
+          },
+          "default": null,
+          "doc": "A call recorded with `called` was then refused or failed. Pass the very object `called` returned. A read still",
+          "name": "failed",
+          "type": "(ids: ToolEventIds): void"
+        },
+        {
+          "anchor": {
+            "file": "src/observer.ts",
+            "line": 70
+          },
+          "default": null,
+          "doc": "Send the reads this observer holds, then what the shared publisher holds (\u2264 500 ms). Call it before a process",
           "name": "flush",
           "type": "(ms?: number): Promise<boolean>"
         }
@@ -24145,9 +24351,9 @@
     },
     {
       "anchor": {
-        "end_line": 41,
+        "end_line": 42,
         "file": "src/publisher.ts",
-        "line": 23
+        "line": 24
       },
       "bases": [],
       "doc": null,
@@ -24156,7 +24362,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 25
+            "line": 26
           },
           "default": null,
           "doc": "The service's base address, or its full `/events` address. Overrides `FLI_EVENTS_URL` and discovery.",
@@ -24166,7 +24372,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 27
+            "line": 28
           },
           "default": null,
           "doc": "Accept an address that is not on this Mac. For tests only: history is per Mac.",
@@ -24176,7 +24382,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 29
+            "line": 30
           },
           "default": null,
           "doc": "FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`.",
@@ -24186,7 +24392,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 30
+            "line": 31
           },
           "default": null,
           "name": "home",
@@ -24195,7 +24401,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 31
+            "line": 32
           },
           "default": null,
           "name": "queueLimit",
@@ -24204,7 +24410,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 33
+            "line": 34
           },
           "default": null,
           "doc": "How long one request may take. Default 1 s.",
@@ -24214,7 +24420,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 35
+            "line": 36
           },
           "default": null,
           "doc": "First and longest wait while the service is away. Defaults 500 ms and 30 s; the wait doubles.",
@@ -24224,7 +24430,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 36
+            "line": 37
           },
           "default": null,
           "name": "maxBackoffMs",
@@ -24233,7 +24439,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 38
+            "line": 39
           },
           "default": null,
           "doc": "Where the lines about lost events and an unreachable service go. Default `console.warn`.",
@@ -24243,7 +24449,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 40
+            "line": 41
           },
           "default": null,
           "doc": "The environment read for `FLI_EVENTS_URL`. Default `process.env`.",
@@ -24257,9 +24463,9 @@
     },
     {
       "anchor": {
-        "end_line": 50,
+        "end_line": 51,
         "file": "src/publisher.ts",
-        "line": 43
+        "line": 44
       },
       "bases": [],
       "doc": null,
@@ -24268,7 +24474,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 44
+            "line": 45
           },
           "default": null,
           "name": "queued",
@@ -24277,7 +24483,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 45
+            "line": 46
           },
           "default": null,
           "name": "sent",
@@ -24286,7 +24492,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 47
+            "line": 48
           },
           "default": null,
           "doc": "Pushed out of a full queue.",
@@ -24296,7 +24502,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 49
+            "line": 50
           },
           "default": null,
           "doc": "Refused by the service and not retried, or not sent because the address is not on this Mac.",
@@ -24310,9 +24516,9 @@
     },
     {
       "anchor": {
-        "end_line": 60,
+        "end_line": 61,
         "file": "src/publisher.ts",
-        "line": 52
+        "line": 53
       },
       "bases": [],
       "doc": null,
@@ -24321,7 +24527,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 54
+            "line": 55
           },
           "default": null,
           "doc": "Queue one event. Synchronous, never throws.",
@@ -24331,7 +24537,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 56
+            "line": 57
           },
           "default": null,
           "doc": "Try to send what is queued, for at most `ms` (\u2264 500). True when the queue emptied. Never rejects.",
@@ -24341,7 +24547,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 58
+            "line": 59
           },
           "default": null,
           "doc": "`flush`, then stop: drop what is left and abort a request in flight.",
@@ -24351,7 +24557,7 @@
         {
           "anchor": {
             "file": "src/publisher.ts",
-            "line": 59
+            "line": 60
           },
           "default": null,
           "name": "stats",
@@ -26390,6 +26596,105 @@
       "kind": "interface"
     },
     {
+      "anchor": {
+        "file": "src/rollup.ts",
+        "line": 14
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 14
+          },
+          "default": null,
+          "name": "event",
+          "type": "ToolEvent \u2192 src/event-schema.ToolEvent"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/rollup.Call",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/rollup.ts",
+        "line": 15
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 15
+          },
+          "default": null,
+          "name": "openedAt",
+          "type": "number"
+        },
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 15
+          },
+          "default": null,
+          "name": "calls",
+          "type": "Set<Call> \u2192 src/rollup.Call"
+        },
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 15
+          },
+          "default": null,
+          "name": "timer",
+          "type": "NodeJS.Timeout \u2192 NodeJS (@types/node), Timeout (@types/node)"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/rollup.Window",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "end_line": 31,
+        "file": "src/rollup.ts",
+        "line": 26
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 28
+          },
+          "default": null,
+          "doc": "Hold one read. `at` is when it arrived. Returns a way to take it out again and have it sent alone.",
+          "name": "add",
+          "type": "(key: string, event: ToolEvent, at: number): () => ToolEvent"
+        },
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 30
+          },
+          "default": null,
+          "doc": "Send every open window now.",
+          "name": "flush",
+          "type": "(): void"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/rollup.RollUp",
+      "kind": "type"
+    },
+    {
       "aliases": [
         {
           "anchor": {
@@ -27627,9 +27932,9 @@
     },
     {
       "anchor": {
-        "end_line": 25,
+        "end_line": 26,
         "file": "src/testing.ts",
-        "line": 21
+        "line": 22
       },
       "bases": [],
       "doc": null,
@@ -27638,7 +27943,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 23
+            "line": 24
           },
           "default": null,
           "doc": "Give this to the app's observer as `publish`.",
@@ -27648,7 +27953,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 24
+            "line": 25
           },
           "default": null,
           "name": "events",
@@ -27661,9 +27966,9 @@
     },
     {
       "anchor": {
-        "end_line": 45,
+        "end_line": 46,
         "file": "src/testing.ts",
-        "line": 35
+        "line": 36
       },
       "bases": [],
       "doc": null,
@@ -27672,7 +27977,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 36
+            "line": 37
           },
           "default": null,
           "name": "manifest",
@@ -27681,7 +27986,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 37
+            "line": 38
           },
           "default": null,
           "name": "recorder",
@@ -27690,7 +27995,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 38
+            "line": 39
           },
           "default": null,
           "name": "callThroughSeam",
@@ -27699,7 +28004,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 40
+            "line": 41
           },
           "default": null,
           "doc": "The caller the app refuses. Default `probe!`.",
@@ -27709,7 +28014,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 42
+            "line": 43
           },
           "default": null,
           "doc": "A caller the app accepts. Default `human:ui`.",
@@ -27719,7 +28024,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 44
+            "line": 45
           },
           "default": null,
           "doc": "How long to wait for one call before moving on (its event must be there already). Default 2 s.",
@@ -27734,7 +28039,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 47
+        "line": 48
       },
       "bases": [],
       "doc": null,
@@ -27743,7 +28048,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 47
+            "line": 48
           },
           "default": null,
           "name": "verbs",
@@ -27752,7 +28057,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 47
+            "line": 48
           },
           "default": null,
           "name": "events",
@@ -27765,9 +28070,9 @@
     },
     {
       "anchor": {
-        "end_line": 126,
+        "end_line": 130,
         "file": "src/testing.ts",
-        "line": 115
+        "line": 119
       },
       "bases": [],
       "doc": null,
@@ -27776,7 +28081,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 116
+            "line": 120
           },
           "default": null,
           "name": "recorder",
@@ -27785,7 +28090,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 121
+            "line": 125
           },
           "default": null,
           "doc": "Each way into the app (RPC, REST, CLI, window), as one real call of `verb` through it, in this process so the",
@@ -27795,7 +28100,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 123
+            "line": 127
           },
           "default": null,
           "doc": "A harmless verb that every door can call.",
@@ -27805,7 +28110,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 125
+            "line": 129
           },
           "default": null,
           "doc": "How long to wait for one call before moving on. Default 2 s.",
@@ -27820,7 +28125,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 128
+        "line": 132
       },
       "bases": [],
       "doc": null,
@@ -27829,7 +28134,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 128
+            "line": 132
           },
           "default": null,
           "name": "doors",
@@ -27838,7 +28143,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 128
+            "line": 132
           },
           "default": null,
           "name": "events",
@@ -27852,7 +28157,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 223
+        "line": 229
       },
       "bases": [],
       "doc": null,
@@ -27861,7 +28166,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 223
+            "line": 229
           },
           "default": null,
           "name": "url",
@@ -27870,7 +28175,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 223
+            "line": 229
           },
           "default": null,
           "name": "close",
@@ -27883,9 +28188,9 @@
     },
     {
       "anchor": {
-        "end_line": 252,
+        "end_line": 258,
         "file": "src/testing.ts",
-        "line": 242
+        "line": 248
       },
       "bases": [],
       "doc": null,
@@ -27894,7 +28199,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 244
+            "line": 250
           },
           "default": null,
           "doc": "Build the app's seam with this publisher, as the app wires it.",
@@ -27904,7 +28209,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 246
+            "line": 252
           },
           "default": null,
           "doc": "A harmless verb to call.",
@@ -27914,7 +28219,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 247
+            "line": 253
           },
           "default": null,
           "name": "input",
@@ -27923,7 +28228,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 248
+            "line": 254
           },
           "default": null,
           "name": "principal",
@@ -27932,7 +28237,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 249
+            "line": 255
           },
           "default": null,
           "name": "calls",
@@ -27941,7 +28246,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 251
+            "line": 257
           },
           "default": null,
           "doc": "How much longer the whole run may take than with publishing doing nothing. Default 500 ms.",
@@ -31601,7 +31906,7 @@
     }
   ],
   "target": {
-    "commit": "4e5325b6a9e047b9794d0f29d4d5c4160b903646",
+    "commit": "2bcc3927be94010f33ce50bb15aa8b2f5e7b9b43",
     "root": "..",
     "stack": "typescript"
   },
@@ -31646,7 +31951,7 @@
       "census": true,
       "family": "generic type alias",
       "looked_at": [
-        "src/capability.ts:207"
+        "src/capability.ts:228"
       ],
       "reason": "declared but not read: generic type alias. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/capability.ContractInput` - declared but not read"
@@ -31655,7 +31960,7 @@
       "census": true,
       "family": "generic type alias",
       "looked_at": [
-        "src/capability.ts:85"
+        "src/capability.ts:106"
       ],
       "reason": "declared but not read: generic type alias. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/capability.HumanOnlyPolicy` - declared but not read"
@@ -31664,7 +31969,7 @@
       "census": true,
       "family": "object constant",
       "looked_at": [
-        "src/capability.ts:122"
+        "src/capability.ts:143"
       ],
       "reason": "declared but not read: object constant. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/capability.onWordInput` - declared but not read"
@@ -31826,7 +32131,7 @@
       "census": true,
       "family": "alias of another value (`X = Y`)",
       "looked_at": [
-        "src/event-schema.ts:108"
+        "src/event-schema.ts:120"
       ],
       "reason": "declared but not read: alias of another value (`X = Y`) (`= publishEventSchema`). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/event-schema.ToolEvent` - declared but not read"
@@ -31835,7 +32140,7 @@
       "census": true,
       "family": "alias of another type (`X = Y`)",
       "looked_at": [
-        "src/event-schema.ts:109"
+        "src/event-schema.ts:121"
       ],
       "reason": "declared but not read: alias of another type (`X = Y`) (`= PublishEvent`). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/event-schema.ToolEvent` - declared but not read"
@@ -32328,7 +32633,7 @@
     },
     {
       "looked_at": [
-        "wireEventSchema.omit({ seq: true, receivedAt: true, sourceId: true }) (src/event-schema.ts:48)"
+        "wireEventSchema.omit({ seq: true, receivedAt: true, sourceId: true }) (src/event-schema.ts:60)"
       ],
       "reason": "shape computed by `.omit(...)` - a transform of another schema, not expanded",
       "subject": "src/event-schema.publishEventSchema"

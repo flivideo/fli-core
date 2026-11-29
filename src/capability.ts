@@ -14,15 +14,19 @@ import { logSafeProblem } from './log-safe.js';
  * keeps other machines and web pages out; nothing keeps out a local process that chooses to lie about who it is.
  */
 
-/** Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`, an OpenRig seat; the whole string is the identity), or `cli`. */
+/**
+ * Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`,
+ * an OpenRig seat; the whole string is the identity), `app:<name>` (one of our own apps' background callers; fenced
+ * as an agent), or `cli`.
+ */
 export const PrincipalKind = z.enum(['human', 'agent', 'cli']);
 export type PrincipalKind = z.infer<typeof PrincipalKind>;
 
 export const PrincipalName = z
   .string()
   .regex(
-    /^(human(:[\w.-]+)?|cli|agent:[\w.-]+(@[\w.-]+)?)$/,
-    'human[:surface], agent:<name>[@<rig>] or cli',
+    /^(human(:[\w.-]+)?|cli|agent:[\w.-]+(@[\w.-]+)?|app:[\w.-]+)$/,
+    'human[:surface], agent:<name>[@<rig>], app:<name> or cli',
   );
 export type PrincipalName = z.infer<typeof PrincipalName>;
 
@@ -33,7 +37,24 @@ export const PRINCIPAL_HEADER = 'x-fli-principal';
 export function principalKind(name: string): PrincipalKind | null {
   if (!PrincipalName.safeParse(name).success) return null;
   if (name === 'cli') return 'cli';
-  return name.startsWith('agent:') ? 'agent' : 'human';
+  return name.startsWith('agent:') || name.startsWith('app:') ? 'agent' : 'human';
+}
+
+/**
+ * The name one of our own apps calls under. No anonymous callers from our own apps: every screen and every background
+ * poller sends one of these in `x-fli-principal`.
+ *
+ * - `principalFor('ui')` → `human:ui`: a person acting on an app's screen.
+ * - `principalFor('poller', 'flihub')` → `app:flihub-ui`: what that app asks for by itself, on a timer.
+ */
+export function principalFor(surface: 'ui'): PrincipalName;
+export function principalFor(surface: 'poller', app: string): PrincipalName;
+export function principalFor(surface: 'ui' | 'poller', app?: string): PrincipalName {
+  if (surface === 'ui') return 'human:ui';
+  if (app === undefined || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(app)) {
+    throw new Error(`principalFor: a poller needs its app's id, got ${JSON.stringify(app)}`);
+  }
+  return `app:${app}-ui`;
 }
 
 export const CapabilityKind = z.enum(['query', 'command', 'task', 'event']);
@@ -293,7 +314,7 @@ export function authorize(
       ok: false,
       refusal: {
         failureMode: 'forbidden',
-        message: `"${principal}" is not a principal (human[:surface], agent:<name>[@<rig>] or cli).`,
+        message: `"${principal}" is not a principal (human[:surface], agent:<name>[@<rig>], app:<name> or cli).`,
         details: details(),
       },
     };

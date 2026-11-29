@@ -2,6 +2,36 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.49.0 — 2026-11-29
+
+Less event noise: on one Mac about 80% of events were polling reads, and about 3,000 calls were `agent:anonymous`
+(README "Events").
+
+### Added
+
+- `tool-event/1`: optional `kind` (`read` | `change`), `count`, `first`, `last`. Same schema name: a reader that does
+  not know them strips them. `eventKind`, `EventKind`.
+- `createObserver`: identical reads within 60 s become one event (`rollUpMs`; `0` turns it off), sent when the window
+  closes, on `flush`, or when the process runs out of work. `observer.refused(…)` and `observer.failed(ids)`.
+  `ROLL_UP_MS`, `MAX_OPEN_WINDOWS`.
+- Principals `app:<name>`, fenced as agents (`principalKind` answers `agent`).
+- `principalFor('ui')` → `human:ui`; `principalFor('poller', 'flihub')` → `app:flihub-ui`. No anonymous callers from
+  our own apps.
+
+### Changed
+
+- A read (`x-side-effects: read-only`, not a task) now reaches the publisher up to 60 s late. A test that reads its own
+  recorder calls `flushEvents()` first, or builds the observer with `rollUpMs: 0`. The test kit does this itself.
+- `observer.flush()` and `flushEvents()` send held reads first. A service with its own `publish` calls
+  `observer.flush()` before it closes its history.
+
+### Upgrade order
+
+- The event service (FliTools) must move first: an older one strips the new fields, so a rolled-up event would be kept
+  as a single call.
+- A server must move before anything calls it as `app:…`: an older one refuses that name and records it as
+  `agent:anonymous`.
+
 ## v0.48.1 — 2026-11-29
 
 A safe-marked string must look like an id: most marked inputs are plain strings, so a sentence or a prompt put in one

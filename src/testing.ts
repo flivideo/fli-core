@@ -4,6 +4,7 @@ import { ToolEvent } from './event-schema.js';
 import { inputFields } from './log-safe.js';
 import { indexManifest, type ObserverManifest } from './manifest-index.js';
 import { createPublisher } from './publisher.js';
+import { flushRollUps } from './rollup.js';
 
 /**
  * The test kit each app runs in its own suite (`@flivideo/core/testing`), against its REAL seam. It needs no event
@@ -61,6 +62,8 @@ async function settle(call: () => unknown, timeoutMs: number): Promise<boolean> 
     return true;
   } finally {
     clearTimeout(timer);
+    // Reads are held for roll-up: send them, so the call's event is there to check.
+    flushRollUps();
   }
 }
 
@@ -89,6 +92,7 @@ export async function assertEveryVerbEmits(options: KitOptions): Promise<KitRepo
   const { recorder, callThroughSeam, timeoutMs = 2000 } = options;
   const names = [...indexManifest(options.manifest).keys()];
   if (names.length === 0) throw new Error('assertEveryVerbEmits: the manifest has no verbs');
+  flushRollUps();
   const start = recorder.events.length;
   const problems: string[] = [];
   for (const name of names) {
@@ -132,6 +136,7 @@ export async function assertDoorEmits(options: DoorOptions): Promise<DoorReport>
   const { recorder, doors, verb, timeoutMs = 2000 } = options;
   const ways = Object.entries(doors);
   if (ways.length === 0) throw new Error('assertDoorEmits: no doors given');
+  flushRollUps();
   const start = recorder.events.length;
   const problems: string[] = [];
   for (const [door, call] of ways) {
@@ -162,6 +167,7 @@ export async function assertUnsafeInputsNeverAppear(
   const paramsOf = options.params ?? paramNames(options.manifest);
   const problems: string[] = [];
   let seen = 0;
+  flushRollUps();
   for (const [name, safe] of index) {
     const names = [...new Set([...paramsOf(name), 'fliUnknownParam'])];
     const flat = Object.fromEntries(names.map((p) => [p, `${UNSAFE_MARKER}:${p}`]));

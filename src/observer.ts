@@ -1,13 +1,22 @@
 import { PrincipalName } from './capability.js';
 import { MAX_FIELD_CHARS, ToolEvent, ownerId, type ToolEventIds } from './event-schema.js';
-import { indexManifest, type ObserverManifest, type SafeCheck } from './manifest-index.js';
+import {
+  indexManifest,
+  indexTraits,
+  type ObserverManifest,
+  type SafeCheck,
+} from './manifest-index.js';
 import { sharedPublisher, type Publisher } from './publisher.js';
+import { ROLL_UP_MS, createRollUp } from './rollup.js';
 import { TRACE_ID, newTraceId } from './wire.js';
 
 /**
  * The one shared emitter (David, 29 Nov 2026: every call is recorded, reads, polls and refusals included). An app
  * calls `observer.called` first in its seam, before it parses or fences the input, and from each door refusal that
  * happens before the seam. It records what was called, when and by whom; never a result.
+ *
+ * Each event says whether it is a `read` or a `change`. Identical reads are rolled up (`rollup.ts`); changes, tasks,
+ * refusals and failures are sent one by one, at once.
  */
 
 /** The longest a recorded value may be, as JSON (a list); each string in it must also look like an id. */
@@ -24,6 +33,8 @@ export interface ObserverOptions {
   /** Old name → the manifest's name, for an app that still answers old names. */
   aliases?: Readonly<Record<string, string>>;
   now?: () => Date;
+  /** How long identical reads are collected into one event. Default 60 s; `0` sends every read at once. */
+  rollUpMs?: number;
 }
 
 export type CallObserver = {
@@ -37,7 +48,25 @@ export type CallObserver = {
     principal: string,
     ids?: ToolEventIds,
   ): ToolEventIds & { trace: string };
-  /** Before a short-lived process exits: send what the shared publisher holds (≤ 500 ms). */
+  /**
+   * Record a call a door refused before the seam: `called`, but never a read, so it is sent at once and on its own.
+   */
+  refused(
+    name: string,
+    input: unknown,
+    principal: string,
+    ids?: ToolEventIds,
+  ): ToolEventIds & { trace: string };
+  /**
+   * A call recorded with `called` was then refused or failed. Pass the very object `called` returned. A read still
+   * waiting in its window is taken out and sent alone as a `change`. A change was already sent, so nothing happens.
+   * A read whose window has closed is sent again, alone (it is also in that window's count). Never throws.
+   */
+  failed(ids: ToolEventIds): void;
+  /**
+   * Send the reads this observer holds, then what the shared publisher holds (≤ 500 ms). Call it before a process
+   * exits or a service closes its history.
+   */
   flush(ms?: number): Promise<boolean>;
 };
 
@@ -104,6 +133,8 @@ export function createObserver(options: ObserverOptions): CallObserver {
   const { owner, aliases = {}, now = () => new Date() } = options;
   if (typeof owner === 'string') ownerId.parse(owner);
   const index = indexManifest(options.manifest);
+  const traits = indexTraits(options.manifest);
+  const rollUpMs = options.rollUpMs ?? ROLL_UP_MS;
   let publisher: Publisher | null = null;
   const publish =
     options.publish ??
@@ -112,35 +143,88 @@ export function createObserver(options: ObserverOptions): CallObserver {
       publisher.publish(event);
     });
 
+  const send = (event: ToolEvent): void => {
+    try {
+      // A publisher that returns a rejected promise must not become an unhandled rejection.
+      const sent: unknown = publish(event);
+      if (sent instanceof Promise) sent.catch(() => {});
+    } catch {
+      /* recording never costs a call */
+    }
+  };
+  const rollUp = createRollUp(rollUpMs, send);
+  /** For each read held or sent: how to take it out of its window, by the ids object its caller was given. */
+  const reads = new WeakMap<ToolEventIds, () => ToolEvent>();
+
+  const record = (
+    name: string,
+    input: unknown,
+    principal: string,
+    ids: ToolEventIds | undefined,
+    refused: boolean,
+  ): ToolEventIds & { trace: string } => {
+    let out: ToolEventIds & { trace: string } = { trace: '' };
+    try {
+      out = checkedIds(ids);
+      const tool = Object.prototype.hasOwnProperty.call(aliases, name)
+        ? (aliases[name] as string)
+        : name;
+      const safe = index.get(tool);
+      const verb = traits.get(tool);
+      if (!safe || !verb) return out;
+      const params = safeParams(input, safe);
+      const run = out.run ?? RUN_PARAMS.map((p) => params?.[p]).find(isRunId);
+      if (run !== undefined) out.run = run;
+      const read = !refused && verb.read && !verb.refuses(principal);
+      const at = now();
+      const event = ToolEvent.parse({
+        owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
+        tool,
+        t: at.toISOString(),
+        principal: isPrincipalName(principal) ? principal : UNNAMED_PRINCIPAL,
+        ...(params ? { params } : {}),
+        // A copy: what the caller does with its ids later does not change a held event.
+        ids: { ...out },
+        kind: read ? 'read' : 'change',
+      });
+      if (!read || rollUpMs <= 0) {
+        if (read) reads.set(out, () => event);
+        send(event);
+        return out;
+      }
+      // Everything that makes two reads the same call. The trace id is new each time, so it is not part of it.
+      const key = JSON.stringify([
+        event.owner,
+        event.tool,
+        event.principal,
+        event.params ?? null,
+        out.user ?? null,
+        out.agent ?? null,
+        out.run ?? null,
+      ]);
+      reads.set(out, rollUp.add(key, event, at.getTime()));
+    } catch {
+      /* recording never costs a call */
+    }
+    return out;
+  };
+
   return {
-    called(name, input, principal, ids) {
-      let out: ToolEventIds & { trace: string } = { trace: '' };
+    called: (name, input, principal, ids) => record(name, input, principal, ids, false),
+    refused: (name, input, principal, ids) => record(name, input, principal, ids, true),
+    failed(ids) {
       try {
-        out = checkedIds(ids);
-        const tool = Object.prototype.hasOwnProperty.call(aliases, name)
-          ? (aliases[name] as string)
-          : name;
-        const safe = index.get(tool);
-        if (!safe) return out;
-        const params = safeParams(input, safe);
-        const run = out.run ?? RUN_PARAMS.map((p) => params?.[p]).find(isRunId);
-        if (run !== undefined) out.run = run;
-        const event = ToolEvent.parse({
-          owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
-          tool,
-          t: now().toISOString(),
-          principal: isPrincipalName(principal) ? principal : UNNAMED_PRINCIPAL,
-          ...(params ? { params } : {}),
-          ids: out,
-        });
-        // A publisher that returns a rejected promise must not become an unhandled rejection.
-        const sent: unknown = publish(event);
-        if (sent instanceof Promise) sent.catch(() => {});
+        const take = reads.get(ids);
+        if (!take) return;
+        reads.delete(ids);
+        send({ ...take(), kind: 'change' });
       } catch {
         /* recording never costs a call */
       }
-      return out;
     },
-    flush: (ms) => (publisher ? publisher.flush(ms) : Promise.resolve(true)),
+    flush(ms) {
+      rollUp.flush();
+      return publisher ? publisher.flush(ms) : Promise.resolve(true);
+    },
   };
 }

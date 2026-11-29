@@ -76,8 +76,20 @@ async function call(name, input, principal, headers = {}) {
 void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the door is listening
 ```
 
-- **Where to call it:** first in the seam, and from every refusal answered before the seam. Never from
-  `answerJsonRpc` (screens, REST and CLIs skip it). A name that is not in the manifest is not published.
+- **Where to call it:** `called` first in the seam; `refused` (same arguments) from every refusal answered before the
+  seam. Never from `answerJsonRpc` (screens, REST and CLIs skip it). A name that is not in the manifest is not
+  published. If a recorded call is then refused or throws, call `observer.failed(ids)` with the object `called` returned.
+- **Read or change:** each event has `kind`. `read` means the manifest says `read-only` (`x-side-effects`), the verb is
+  not a task, and the call was not refused or failed. Everything else is `change`. The observer itself sees a caller
+  the manifest's fence refuses (not a principal, a kind not allowed, a human-only verb); a refusal that depends on the
+  input or on the app's own rules is known only through `refused` or `failed`.
+- **Roll-up:** reads with the same owner, verb, principal, safe params, `ids.user`, `ids.agent` and `ids.run` within
+  60 s become one event: the first call's (its `t` and trace id) with `count`, `first` and `last`; one call alone has
+  none of those three. Other inputs do not keep reads apart, and the later calls' trace ids are not kept. It is sent
+  when the window closes, so history can show it after a later change. Changes, tasks, refusals and failures are never
+  collapsed and are sent at once. A failure takes its read out of the window; one reported after the window closed is
+  sent again as a `change` (and stays in that count). At most 500 windows are held (the oldest is sent early).
+  `rollUpMs: 0` turns it off.
 - **`manifest`** is the capability set, or the OpenRPC document of an app with its own generator
   (`"x-log-safe": true` on a parameter).
 - **`owner`** is the app's id, or a function of the verb (a FliStudio extension owns its verbs).
@@ -87,11 +99,15 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   cannot be marked. `markUsualIds` marks `brand`, `project`, `code`, `video`, `edit`, `job`, `run`, `runId`, `id`:
   leave out any verb where one of those holds text. A marked `runId`, `run`, `jobId` or `job` is copied to `ids.run`.
 - **Who and which chain:** the principal is recorded only when it is a principal name (`human[:surface]`,
-  `agent:<name>[@<rig>]`, `cli`) of at most 200 characters, else as `agent:anonymous`. An `ids.trace` that is not a
+  `agent:<name>[@<rig>]`, `app:<name>`, `cli`) of at most 200 characters, else as `agent:anonymous`. An `ids.trace` that is not a
   trace id is replaced with a new one. `ids.user` and `ids.agent` must be principal names, and `ids.run` at most 80
   of letters, digits, `-`, `_`, `:` and `.`; one that fails is dropped, and the call is still recorded.
+- **No anonymous callers from our own apps:** every screen and background poller sends its name in
+  `x-fli-principal`, from `principalFor('ui')` (`human:ui`) or `principalFor('poller', 'flihub')`
+  (`app:flihub-ui`). `app:` names are fenced as agents. The app being called must be on v0.49.0 or later first.
 - **Never blocks:** a queue of 1,000, one sender, 1 s timeout, back-off while the service is away. A short-lived CLI
-  ends with `await observer.flush()` (≤ 500 ms). An in-process service passes its own `publish`.
+  ends with `await observer.flush()` (≤ 500 ms), which sends held reads first. An in-process service passes its own
+  `publish` and calls `observer.flush()` before it closes its history.
 - **Address:** `eventsPort` in FliTools' local control file; 7162 when FliTools is not running. A running FliTools
   with no `eventsPort`, or a 404, means the service is away: events are kept and tried again. `FLI_EVENTS_URL`
   overrides the address and `off` publishes nothing; set that for end-to-end runs. Under Vitest, `node --test` or
@@ -101,7 +117,8 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
 - **Announcing repeats:** `announce` resolves with the first answer, then posts again every 60 s while the process
   lives, so a Tool Trail that started later still learns the owner. It never keeps the process alive. Pass `signal`
   and abort it when the door closes; `intervalMs: 0` announces once. A second call for an owner replaces the first.
-- **Can be lost:** the oldest events past the queue, a batch the service refuses, and what is unsent at exit. A batch
+- **Can be lost:** the oldest events past the queue, a batch the service refuses, and what is unsent at exit (held
+  reads too, if the process is killed or calls `process.exit` without flushing). A batch
   that timed out is sent again, so a slow service can hold an event twice.
 - **Wire:** `POST /events` takes one event, or an array of up to 100.
 
@@ -116,7 +133,7 @@ import {
   createRecorder,
 } from '@flivideo/core/testing';
 
-const recorder = createRecorder();
+const recorder = createRecorder(); // reading it yourself? `await flushEvents()` first: reads are held
 const app = buildApp({ publish: recorder.publish });
 const kit = { manifest: CAPS, recorder, callThroughSeam: (n, i, p) => app.call(n, i, p) };
 await assertEveryVerbEmits(kit); // one valid event per call: each verb refused and accepted

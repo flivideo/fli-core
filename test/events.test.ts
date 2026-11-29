@@ -113,6 +113,7 @@ describe('observer', () => {
         principal: 'agent:joy',
         params: { runId: 'r-1', tags: ['a', 'b'] },
         ids: { trace: ids.trace, run: 'r-1' },
+        kind: 'change',
       },
     ]);
     expect(ids.trace).toMatch(/^[0-9a-f-]{36}$/);

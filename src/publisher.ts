@@ -1,5 +1,6 @@
 import { controlFilePath, readControlFile } from './control-file.js';
 import type { ToolEvent } from './event-schema.js';
+import { flushRollUps } from './rollup.js';
 
 /**
  * Sends events to THIS Mac's event service (`POST /events`, inside FliTools). A call never waits on it and never fails
@@ -331,7 +332,11 @@ export function sharedPublisher(): Publisher {
   return shared;
 }
 
-/** Flush the shared publisher before a short-lived process exits. At most 500 ms; never rejects. */
+/**
+ * Before a short-lived process exits: send every observer's held reads, then flush the shared publisher. At most
+ * 500 ms; never rejects.
+ */
 export function flushEvents(ms?: number): Promise<boolean> {
+  flushRollUps();
   return shared ? shared.flush(ms) : Promise.resolve(true);
 }
