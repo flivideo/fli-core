@@ -1,4 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { z } from 'zod';
 import {
   MAX_OPEN_WINDOWS,
@@ -10,6 +12,8 @@ import {
   defineCapability,
   flushEvents,
   idsOfCaller,
+  installFlushOnExit,
+  newTraceId,
   principalFor,
   principalKind,
   publishEventSchema,
@@ -17,13 +21,16 @@ import {
   wireEventSchema,
   type CapabilityContract,
   type ObserverOptions,
+  type ToolEventIds,
 } from '../src/index.js';
 import {
   assertDoorEmits,
   assertEveryVerbEmits,
+  assertFailureIsChange,
   assertTroubleNeverSlowsCalls,
   createRecorder,
 } from '../src/testing.js';
+import { createRollUp } from '../src/rollup.js';
 
 const verb = (extra: Partial<CapabilityContract> = {}): CapabilityContract =>
   defineCapability({
@@ -203,6 +210,69 @@ describe('roll-up', () => {
     expect(events.map((e) => e.count)).toEqual(Array(6).fill(2));
   });
 
+  it('keeps forwarded chains apart, and rolls up within one chain', () => {
+    const { observer, events } = rig();
+    const one = newTraceId();
+    const two = newTraceId();
+    for (const trace of [one, two, one]) observer.called('config.get', {}, 'cli', { trace });
+    // A trace that is not one is replaced, so it does not keep reads apart.
+    observer.called('config.get', {}, 'cli', { trace: 'not a trace' });
+    observer.called('config.get', {}, 'cli');
+    vi.advanceTimersByTime(60_000);
+    expect(events.map((e) => e.count)).toEqual([2, undefined, 2]);
+    expect(events.slice(0, 2).map((e) => e.ids?.trace)).toEqual([one, two]);
+  });
+
+  it('starts at the next call when the first one fails', () => {
+    const { observer, events } = rig();
+    const calls = [0, 1, 2].map(() => {
+      const ids = observer.called('config.get', {}, 'cli');
+      vi.advanceTimersByTime(1000);
+      return ids;
+    });
+    observer.failed(calls[0] as ToolEventIds);
+    vi.advanceTimersByTime(60_000);
+    expect(events[1]).toMatchObject({
+      t: at(1000),
+      ids: calls[1],
+      count: 2,
+      first: at(1000),
+      last: at(2000),
+    });
+  });
+
+  it('keeps counting when the first calls all fail but a later one worked', () => {
+    const { observer, events } = rig();
+    const calls = [0, 1, 2].map(() => observer.called('config.get', {}, 'cli'));
+    observer.failed(calls[0] as ToolEventIds);
+    observer.failed(calls[1] as ToolEventIds);
+    vi.advanceTimersByTime(60_000);
+    expect(events.map((e) => [e.kind, e.count])).toEqual([
+      ['change', undefined],
+      ['change', undefined],
+      ['read', undefined],
+    ]);
+  });
+
+  it('does not hold every call of a window', async () => {
+    setFlagsFromString('--expose-gc');
+    const gc = runInNewContext('gc') as () => void;
+    const sent: ToolEvent[] = [];
+    const rollUp = createRollUp(60_000, (event) => void sent.push(event));
+    const refs: WeakRef<ToolEvent>[] = [];
+    for (let i = 0; i < 100; i++) {
+      const event: ToolEvent = { owner: 'toy', tool: 'a.b', t: at(i) };
+      refs.push(new WeakRef(event));
+      rollUp.add('k', event, START + i);
+    }
+    // A WeakRef holds its target until the current job ends.
+    await new Promise((resolve) => setImmediate(resolve));
+    gc();
+    expect(refs.filter((ref) => ref.deref()).length).toBeLessThan(5);
+    rollUp.flush();
+    expect(sent).toEqual([expect.objectContaining({ count: 100, first: at(0), last: at(99) })]);
+  });
+
   it('starts a new window after a minute, even when the timer is late', () => {
     const { observer, events } = rig();
     observer.called('config.get', {}, 'cli');
@@ -285,6 +355,125 @@ describe('the kit with roll-up on', () => {
         return (name, input, principal) => void troubled.called(name, input, principal);
       },
     });
+  });
+});
+
+describe('the kit: a failed read', () => {
+  const app = (reportsFailures: boolean, rollUpMs?: number) => {
+    const recorder = createRecorder();
+    const observer = createObserver({
+      owner: 'toy',
+      manifest: SET,
+      publish: recorder.publish,
+      ...(rollUpMs === undefined ? {} : { rollUpMs }),
+    });
+    const callThroughSeam = async (name: string, input: unknown, principal: string) => {
+      const ids = observer.called(name, input, principal);
+      try {
+        await Promise.reject(new Error('the handler throws'));
+      } catch (error) {
+        if (reportsFailures) observer.failed(ids);
+        throw error;
+      }
+    };
+    return { manifest: SET, recorder, callThroughSeam, verb: 'config.get' };
+  };
+
+  it('passes a seam that reports it', async () => {
+    await expect(assertFailureIsChange(app(true))).resolves.toBeUndefined();
+  });
+
+  it('fails a seam that does not', async () => {
+    await expect(assertFailureIsChange(app(false))).rejects.toThrow(/observer\.failed/);
+  });
+
+  it('fails when the call is recorded twice', async () => {
+    await expect(assertFailureIsChange(app(true, 0))).rejects.toThrow(/published 2 events/);
+  });
+
+  it('refuses to pass on a verb or caller that proves nothing', async () => {
+    const good = app(true);
+    await expect(assertFailureIsChange({ ...good, verb: 'config.set' })).rejects.toThrow(
+      /not a read/,
+    );
+    await expect(assertFailureIsChange({ ...good, verb: 'no.such' })).rejects.toThrow(
+      /not in the manifest/,
+    );
+    await expect(
+      assertFailureIsChange({ ...good, verb: 'secret.get', acceptedPrincipal: 'cli' }),
+    ).rejects.toThrow(/refuses cli/);
+  });
+});
+
+describe('flush on exit', () => {
+  const SIGNALS = ['SIGTERM', 'SIGINT'] as const;
+  let remove: (() => void) | undefined;
+  /** The test runner's own listeners, set aside so each case controls who is listening. */
+  let others: [(typeof SIGNALS)[number], NodeJS.SignalsListener][] = [];
+  let kill: MockInstance<typeof process.kill>;
+
+  beforeEach(() => {
+    others = SIGNALS.flatMap((s) => process.listeners(s).map((l) => [s, l] as (typeof others)[0]));
+    for (const s of SIGNALS) process.removeAllListeners(s);
+    kill = vi.spyOn(process, 'kill').mockImplementation(() => true);
+  });
+
+  afterEach(() => {
+    remove?.();
+    for (const s of SIGNALS) process.removeAllListeners(s);
+    for (const [s, l] of others) process.on(s, l);
+    kill.mockRestore();
+  });
+
+  const settled = () => new Promise((resolve) => setImmediate(resolve));
+
+  it.each(SIGNALS)('sends held reads on %s, then ends by that signal', async (signal) => {
+    const { observer, events } = rig();
+    remove = installFlushOnExit();
+    observer.called('config.get', {}, 'cli');
+    observer.called('config.get', {}, 'cli');
+    vi.useRealTimers();
+    process.emit(signal, signal);
+    expect(events).toEqual([expect.objectContaining({ count: 2 })]);
+    process.emit(signal, signal);
+    await settled();
+    expect(kill.mock.calls).toEqual([[process.pid, signal]]);
+    expect(process.listenerCount(signal)).toBe(0);
+  });
+
+  it.each(['on', 'once'] as const)(
+    'leaves the ending to an app that listens with %s, after the reads are queued',
+    async (how) => {
+      const { observer, events } = rig();
+      let queuedFirst = 0;
+      process[how]('SIGTERM', () => void (queuedFirst = events.length));
+      remove = installFlushOnExit();
+      observer.called('config.get', {}, 'cli');
+      vi.useRealTimers();
+      process.emit('SIGTERM', 'SIGTERM');
+      await settled();
+      expect(queuedFirst).toBe(1);
+      expect(kill).not.toHaveBeenCalled();
+    },
+  );
+
+  it('is installed once, and can be removed', () => {
+    remove = installFlushOnExit();
+    expect(installFlushOnExit()).toBe(remove);
+    expect(SIGNALS.map((s) => process.listenerCount(s))).toEqual([1, 1]);
+    remove();
+    expect(SIGNALS.map((s) => process.listenerCount(s))).toEqual([0, 0]);
+  });
+
+  it('ends the process once when a second copy of the package installed one too', async () => {
+    remove = installFlushOnExit();
+    vi.resetModules();
+    const copy = await import('../src/publisher.js');
+    const removeCopy = copy.installFlushOnExit();
+    process.emit('SIGTERM', 'SIGTERM');
+    await settled();
+    expect(kill).toHaveBeenCalledTimes(1);
+    removeCopy();
   });
 });
 

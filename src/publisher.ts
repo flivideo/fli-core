@@ -340,3 +340,43 @@ export function flushEvents(ms?: number): Promise<boolean> {
   flushRollUps();
   return shared ? shared.flush(ms) : Promise.resolve(true);
 }
+
+const EXIT_SIGNALS = ['SIGTERM', 'SIGINT'] as const;
+/** Marks these listeners, so a second copy of this package does not take them for the app's own. */
+const FLUSHER = Symbol.for('flivideo.flushOnExit');
+let uninstallFlushOnExit: (() => void) | null = null;
+
+/**
+ * For a server: on SIGTERM or SIGINT, send the held reads and the queue (≤ 500 ms), so a restart loses nothing it can
+ * help. When nothing else listens for the signal, the process then ends by it, as it would have. When the app has its
+ * own listener, ending the process stays that listener's job, and it must `await flushEvents()` before it calls
+ * `process.exit`. Calling it again changes nothing. Returns a way to remove it.
+ */
+export function installFlushOnExit(): () => void {
+  if (uninstallFlushOnExit) return uninstallFlushOnExit;
+  const installed = EXIT_SIGNALS.map((signal) => {
+    let ending = false;
+    const listener = Object.assign(
+      (): void => {
+        // Counted now: a `once` listener of the app's is gone by the time the flush ends.
+        const alone = process.listeners(signal).every((other) => FLUSHER in other);
+        const flushed = flushEvents();
+        if (!alone || ending) return;
+        ending = true;
+        void flushed.finally(() => {
+          process.removeListener(signal, listener);
+          if (process.listenerCount(signal) === 0) process.kill(process.pid, signal);
+        });
+      },
+      { [FLUSHER]: true },
+    );
+    // First in line, so held reads are queued before an app listener runs.
+    process.prependListener(signal, listener);
+    return () => void process.removeListener(signal, listener);
+  });
+  uninstallFlushOnExit = () => {
+    for (const remove of installed) remove();
+    uninstallFlushOnExit = null;
+  };
+  return uninstallFlushOnExit;
+}

@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { ToolEvent } from './event-schema.js';
 import { inputFields } from './log-safe.js';
-import { indexManifest, type ObserverManifest } from './manifest-index.js';
+import { indexManifest, indexTraits, type ObserverManifest } from './manifest-index.js';
 import { createPublisher } from './publisher.js';
 import { flushRollUps } from './rollup.js';
 
@@ -149,6 +149,52 @@ export async function assertDoorEmits(options: DoorOptions): Promise<DoorReport>
     throw new Error(`assertDoorEmits: ${verb}\n${listed(problems)}`);
   }
   return { doors: ways.length, events: recorder.events.length - start };
+}
+
+export interface FailureOptions {
+  manifest: ObserverManifest;
+  recorder: EventRecorder;
+  /** The app's seam, with the handler of `verb` stubbed to throw. */
+  callThroughSeam: SeamCall;
+  /** A read: declared `read-only`, not a task. */
+  verb: string;
+  /** Input the seam accepts, so that the call gets as far as the handler. Default `{}`. */
+  input?: Record<string, unknown>;
+  /** A caller the app accepts. Default `human:ui`. */
+  acceptedPrincipal?: string;
+  /** How long to wait for the call before moving on. Default 2 s. */
+  timeoutMs?: number;
+}
+
+/**
+ * A read whose handler throws must be recorded once, as a `change`: the app's seam calls `observer.failed(ids)`.
+ * Without it the failure is rolled up with the reads that worked.
+ */
+export async function assertFailureIsChange(options: FailureOptions): Promise<void> {
+  const { manifest, recorder, callThroughSeam, verb, input = {}, timeoutMs = 2000 } = options;
+  const principal = options.acceptedPrincipal ?? ACCEPTED_PRINCIPAL;
+  const fail = (why: string): never => {
+    throw new Error(`assertFailureIsChange: ${verb}: ${why}`);
+  };
+  const traits = indexTraits(manifest).get(verb);
+  if (!traits) fail('not in the manifest');
+  if (!traits?.read) fail('not a read, so it is a change anyway and nothing is checked');
+  if (traits?.refuses(principal)) {
+    fail(`the fence refuses ${principal}, so the handler is never reached`);
+  }
+  flushRollUps();
+  const before = recorder.events.length;
+  await settle(() => callThroughSeam(verb, structuredClone(input), principal), timeoutMs);
+  const published = recorder.events.slice(before);
+  const problem = eventProblem(verb, published);
+  if (problem) {
+    fail(`${problem} (build the observer with roll-up on, and record the call once)`);
+  }
+  if (published[0]?.kind !== 'change') {
+    fail(
+      'the failed call was recorded as a read: call observer.failed(ids) when the handler throws',
+    );
+  }
 }
 
 export const UNSAFE_MARKER = 'fli-unsafe-marker-7f3a';

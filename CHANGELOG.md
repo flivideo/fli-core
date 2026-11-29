@@ -13,7 +13,10 @@ Less event noise: on one Mac about 80% of events were polling reads, and about 3
   not know them strips them. `eventKind`, `EventKind`.
 - `createObserver`: identical reads within 60 s become one event (`rollUpMs`; `0` turns it off), sent when the window
   closes, on `flush`, or when the process runs out of work. `observer.refused(…)` and `observer.failed(ids)`.
-  `ROLL_UP_MS`, `MAX_OPEN_WINDOWS`.
+  `ROLL_UP_MS`, `MAX_OPEN_WINDOWS`. Reads that arrive with different trace ids stay separate events. A window holds
+  no list of its calls: after a failed read, `last` can be the failed call's time (and after two, so can `first`).
+- `installFlushOnExit()`: a server sends its held reads on SIGTERM and SIGINT.
+- `@flivideo/core/testing`: `assertFailureIsChange`, which an app passes when its seam calls `observer.failed`.
 - Principals `app:<name>`, fenced as agents (`principalKind` answers `agent`).
 - `principalFor('ui')` → `human:ui`; `principalFor('poller', 'flihub')` → `app:flihub-ui`. No anonymous callers from
   our own apps.
@@ -27,8 +30,13 @@ Less event noise: on one Mac about 80% of events were polling reads, and about 3
 
 ### Upgrade order
 
-- The event service (FliTools) must move first: an older one strips the new fields, so a rolled-up event would be kept
-  as a single call.
+Move in this order: **FliTools → Tool Trail → apps**.
+
+1. FliTools (the event service): an older one strips the new fields without an error, so a rolled-up event is kept as a
+   single call and its count is lost for good. Pin the apps only to a FliTools release that keeps the fields.
+2. Tool Trail: it has its own copy of the schema, so until it knows `kind` and `count` it shows one call.
+3. The apps.
+
 - A server must move before anything calls it as `app:…`: an older one refuses that name and records it as
   `agent:anonymous`.
 

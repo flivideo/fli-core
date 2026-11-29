@@ -192,7 +192,9 @@ export function createObserver(options: ObserverOptions): CallObserver {
         send(event);
         return out;
       }
-      // Everything that makes two reads the same call. The trace id is new each time, so it is not part of it.
+      // Everything that makes two reads the same call. A trace id the caller passed in names a chain of calls, so two
+      // chains stay two events; one made here is new each time, so it is not part of the key.
+      const inbound = out.trace === ids?.trace ? out.trace : null;
       const key = JSON.stringify([
         event.owner,
         event.tool,
@@ -201,6 +203,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         out.user ?? null,
         out.agent ?? null,
         out.run ?? null,
+        inbound,
       ]);
       reads.set(out, rollUp.add(key, event, at.getTime()));
     } catch {

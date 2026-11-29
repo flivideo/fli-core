@@ -79,17 +79,24 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
 - **Where to call it:** `called` first in the seam; `refused` (same arguments) from every refusal answered before the
   seam. Never from `answerJsonRpc` (screens, REST and CLIs skip it). A name that is not in the manifest is not
   published. If a recorded call is then refused or throws, call `observer.failed(ids)` with the object `called` returned.
+  Without that, a failed read is counted among the reads that worked; `assertFailureIsChange` (below) checks it.
+- **Flush on stop:** a server calls `installFlushOnExit()` once at start-up. On SIGTERM or SIGINT (a `launchd` or
+  `my-app` restart, Ctrl-C) it sends the held reads and the queue (≤ 500 ms), then lets the process end by that signal.
+  An app with its own listener for either signal keeps ending the process itself, and must `await flushEvents()` there
+  before `process.exit`. SIGKILL and a direct `process.exit` cannot be caught.
 - **Read or change:** each event has `kind`. `read` means the manifest says `read-only` (`x-side-effects`), the verb is
   not a task, and the call was not refused or failed. Everything else is `change`. The observer itself sees a caller
   the manifest's fence refuses (not a principal, a kind not allowed, a human-only verb); a refusal that depends on the
   input or on the app's own rules is known only through `refused` or `failed`.
-- **Roll-up:** reads with the same owner, verb, principal, safe params, `ids.user`, `ids.agent` and `ids.run` within
-  60 s become one event: the first call's (its `t` and trace id) with `count`, `first` and `last`; one call alone has
-  none of those three. Other inputs do not keep reads apart, and the later calls' trace ids are not kept. It is sent
-  when the window closes, so history can show it after a later change. Changes, tasks, refusals and failures are never
-  collapsed and are sent at once. A failure takes its read out of the window; one reported after the window closed is
-  sent again as a `change` (and stays in that count). At most 500 windows are held (the oldest is sent early).
-  `rollUpMs: 0` turns it off.
+- **Roll-up:** reads with the same owner, verb, principal, safe params, `ids.user`, `ids.agent`, `ids.run` and
+  passed-in `ids.trace` within 60 s become one event: the first call's (its `t` and trace id) with `count`, `first` and
+  `last`; one call alone has none of those three. Other inputs do not keep reads apart. A trace id the observer made
+  does not either, and the later calls' ones are not kept; reads forwarded under different traces stay separate. It is
+  sent when the window closes, so history can show it after a later change. Changes, tasks, refusals and failures are
+  never collapsed and are sent at once. A failure takes its read out of the window; one reported after the window
+  closed is sent again as a `change` (and stays in that count). A window does not keep every call, so after a failed
+  read `last` can be the failed call's time (and after two, so can `first`). At most 500 windows are held (the oldest
+  is sent early). `rollUpMs: 0` turns it off.
 - **`manifest`** is the capability set, or the OpenRPC document of an app with its own generator
   (`"x-log-safe": true` on a parameter).
 - **`owner`** is the app's id, or a function of the verb (a FliStudio extension owns its verbs).
@@ -118,8 +125,9 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   lives, so a Tool Trail that started later still learns the owner. It never keeps the process alive. Pass `signal`
   and abort it when the door closes; `intervalMs: 0` announces once. A second call for an owner replaces the first.
 - **Can be lost:** the oldest events past the queue, a batch the service refuses, and what is unsent at exit (held
-  reads too, if the process is killed or calls `process.exit` without flushing). A batch
-  that timed out is sent again, so a slow service can hold an event twice.
+  reads too, if the process is killed outright, calls `process.exit` without flushing, or has no `installFlushOnExit`
+  or flush of its own when it is signalled). A batch that timed out is sent again, so a slow service can hold an event
+  twice.
 - **Wire:** `POST /events` takes one event, or an array of up to 100.
 
 Each app proves it in its own tests, **with handlers stubbed** (the kit calls them):
@@ -128,6 +136,7 @@ Each app proves it in its own tests, **with handlers stubbed** (the kit calls th
 import {
   assertDoorEmits,
   assertEveryVerbEmits,
+  assertFailureIsChange,
   assertUnsafeInputsNeverAppear,
   assertTroubleNeverSlowsCalls,
   createRecorder,
@@ -141,6 +150,13 @@ await assertUnsafeInputsNeverAppear(kit); // unmarked inputs never; text with a 
 await assertTroubleNeverSlowsCalls({
   build: (publish) => buildApp({ publish }).call,
   verb: 'system.status',
+});
+const broken = buildApp({ publish: recorder.publish, handlers: { 'system.status': throws } });
+await assertFailureIsChange({
+  manifest: CAPS,
+  recorder,
+  verb: 'system.status', // a read; give `input` if it needs some to reach the handler
+  callThroughSeam: (n, i, p) => broken.call(n, i, p),
 });
 await assertDoorEmits({
   recorder,

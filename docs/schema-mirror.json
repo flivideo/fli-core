@@ -367,9 +367,9 @@
         "not_schema_bearing": 0
       },
       "src/rollup.ts": {
-        "declared": 3,
+        "declared": 2,
         "gaps": 0,
-        "mirrored": 3,
+        "mirrored": 2,
         "not_read": 0,
         "not_schema_bearing": 2
       },
@@ -402,9 +402,9 @@
         "not_schema_bearing": 4
       },
       "src/testing.ts": {
-        "declared": 8,
+        "declared": 9,
         "gaps": 0,
-        "mirrored": 8,
+        "mirrored": 9,
         "not_read": 0,
         "not_schema_bearing": 4
       },
@@ -5761,7 +5761,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 227
+        "line": 273
       },
       "authority": "literal union type alias `TroubleMode` - a single declaring symbol",
       "grade": "declared",
@@ -5770,21 +5770,21 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 227
+            "line": 273
           },
           "value": "down"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 227
+            "line": 273
           },
           "value": "slow"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 227
+            "line": 273
           },
           "value": "error"
         }
@@ -6609,7 +6609,7 @@
       "target": "src/recipe-paths.SKIP"
     }
   ],
-  "generated": "2026-11-29T06:41:39+00:00",
+  "generated": "2026-11-29T06:58:48+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -26597,8 +26597,9 @@
     },
     {
       "anchor": {
+        "end_line": 27,
         "file": "src/rollup.ts",
-        "line": 14
+        "line": 17
       },
       "bases": [],
       "doc": null,
@@ -26607,30 +26608,7 @@
         {
           "anchor": {
             "file": "src/rollup.ts",
-            "line": 14
-          },
-          "default": null,
-          "name": "event",
-          "type": "ToolEvent \u2192 src/event-schema.ToolEvent"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/rollup.Call",
-      "kind": "type"
-    },
-    {
-      "anchor": {
-        "file": "src/rollup.ts",
-        "line": 15
-      },
-      "bases": [],
-      "doc": null,
-      "exported": false,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/rollup.ts",
-            "line": 15
+            "line": 18
           },
           "default": null,
           "name": "openedAt",
@@ -26639,20 +26617,50 @@
         {
           "anchor": {
             "file": "src/rollup.ts",
-            "line": 15
-          },
-          "default": null,
-          "name": "calls",
-          "type": "Set<Call> \u2192 src/rollup.Call"
-        },
-        {
-          "anchor": {
-            "file": "src/rollup.ts",
-            "line": 15
+            "line": 19
           },
           "default": null,
           "name": "timer",
           "type": "NodeJS.Timeout \u2192 NodeJS (@types/node), Timeout (@types/node)"
+        },
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 20
+          },
+          "default": null,
+          "name": "count",
+          "type": "number"
+        },
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 22
+          },
+          "default": null,
+          "doc": "The event sent for the window: the first call still counted.",
+          "name": "head",
+          "type": "ToolEvent | undefined \u2192 src/event-schema.ToolEvent"
+        },
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 24
+          },
+          "default": null,
+          "doc": "The call after `head`, which takes its place if `head` is taken out.",
+          "name": "next",
+          "type": "ToolEvent | undefined \u2192 src/event-schema.ToolEvent"
+        },
+        {
+          "anchor": {
+            "file": "src/rollup.ts",
+            "line": 26
+          },
+          "default": null,
+          "doc": "When the latest call arrived, even if it was taken out since.",
+          "name": "last",
+          "type": "string"
         }
       ],
       "grade": "declared",
@@ -26661,9 +26669,9 @@
     },
     {
       "anchor": {
-        "end_line": 31,
+        "end_line": 43,
         "file": "src/rollup.ts",
-        "line": 26
+        "line": 38
       },
       "bases": [],
       "doc": null,
@@ -26672,7 +26680,7 @@
         {
           "anchor": {
             "file": "src/rollup.ts",
-            "line": 28
+            "line": 40
           },
           "default": null,
           "doc": "Hold one read. `at` is when it arrived. Returns a way to take it out again and have it sent alone.",
@@ -26682,7 +26690,7 @@
         {
           "anchor": {
             "file": "src/rollup.ts",
-            "line": 30
+            "line": 42
           },
           "default": null,
           "doc": "Send every open window now.",
@@ -28156,8 +28164,9 @@
     },
     {
       "anchor": {
+        "end_line": 167,
         "file": "src/testing.ts",
-        "line": 229
+        "line": 154
       },
       "bases": [],
       "doc": null,
@@ -28166,7 +28175,89 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 229
+            "line": 155
+          },
+          "default": null,
+          "name": "manifest",
+          "type": "ObserverManifest \u2192 src/manifest-index.ObserverManifest"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 156
+          },
+          "default": null,
+          "name": "recorder",
+          "type": "EventRecorder \u2192 src/testing.EventRecorder"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 158
+          },
+          "default": null,
+          "doc": "The app's seam, with the handler of `verb` stubbed to throw.",
+          "name": "callThroughSeam",
+          "type": "SeamCall \u2192 src/testing.SeamCall"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 160
+          },
+          "default": null,
+          "doc": "A read: declared `read-only`, not a task.",
+          "name": "verb",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 162
+          },
+          "default": null,
+          "doc": "Input the seam accepts, so that the call gets as far as the handler. Default `{}`.",
+          "name": "input",
+          "type": "?: Record<string, unknown>"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 164
+          },
+          "default": null,
+          "doc": "A caller the app accepts. Default `human:ui`.",
+          "name": "acceptedPrincipal",
+          "type": "?: string"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 166
+          },
+          "default": null,
+          "doc": "How long to wait for the call before moving on. Default 2 s.",
+          "name": "timeoutMs",
+          "type": "?: number"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.FailureOptions",
+      "kind": "interface"
+    },
+    {
+      "anchor": {
+        "file": "src/testing.ts",
+        "line": 275
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 275
           },
           "default": null,
           "name": "url",
@@ -28175,7 +28266,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 229
+            "line": 275
           },
           "default": null,
           "name": "close",
@@ -28188,9 +28279,9 @@
     },
     {
       "anchor": {
-        "end_line": 258,
+        "end_line": 304,
         "file": "src/testing.ts",
-        "line": 248
+        "line": 294
       },
       "bases": [],
       "doc": null,
@@ -28199,7 +28290,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 250
+            "line": 296
           },
           "default": null,
           "doc": "Build the app's seam with this publisher, as the app wires it.",
@@ -28209,7 +28300,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 252
+            "line": 298
           },
           "default": null,
           "doc": "A harmless verb to call.",
@@ -28219,7 +28310,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 253
+            "line": 299
           },
           "default": null,
           "name": "input",
@@ -28228,7 +28319,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 254
+            "line": 300
           },
           "default": null,
           "name": "principal",
@@ -28237,7 +28328,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 255
+            "line": 301
           },
           "default": null,
           "name": "calls",
@@ -28246,7 +28337,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 257
+            "line": 303
           },
           "default": null,
           "doc": "How much longer the whole run may take than with publishing doing nothing. Default 500 ms.",
@@ -31906,7 +31997,7 @@
     }
   ],
   "target": {
-    "commit": "2bcc3927be94010f33ce50bb15aa8b2f5e7b9b43",
+    "commit": "32a856d5f52e309ba1ae5d41277da5a0388ccd2e",
     "root": "..",
     "stack": "typescript"
   },

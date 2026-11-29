@@ -3,7 +3,7 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `2bcc3927be94` · **generated** 2026-11-29T06:41:39+00:00
+- **commit** `32a856d5f52e` · **generated** 2026-11-29T06:58:48+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 53 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
@@ -68,12 +68,12 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/resources.ts` — `Text` :25 · `Key` :26 · `ResourceValue` (set) :31 · `ResourceChoose` (set) :47 · `ResourceStatus` (set) :50 · `ResourceAudience` (set) :53 · `ResourceGroup` :56 · `ResourceKind` :64 · `ResourceOff` :79 · `ResourceVideo` :85 · `ResourceRef` :90 · `Resource` :97 · `ResourcesFile` :118 · `ResourceRegistry` :147 · `ReadResourcesOptions` :156 · `ResourcesRead` :162 · `ResourceInput` :285 · `ResourceChange` :309 · `ResourcePatch` :387 · `WriteResourcesResult` :531
 - `src/results.ts` — `InvalidFile` :4 · `validFile()` :13 · `readFileResult()` :19
 - `src/reveal.ts` — `RevealResult` :13 · `RevealOptions` :24
-- `src/rollup.ts` — `Call` :14 · `Window` :15 · `RollUp` :26
+- `src/rollup.ts` — `Window` :17 · `RollUp` :38
 - `src/series.ts` — `SeriesMember` :23 · `SeriesFile` :33 · `SeriesListing` :75 · `Refusal` :103 · `ChangeSeriesResult` :118 · `ChangeSeriesOptions` :124 · `SeriesRef` :243 · `Changed` :244
 - `src/serve.ts` — `ServeCaller` :100
 - `src/stamp.ts` — `Stamp` :9
 - `src/tell.ts` — `Name` :22 · `TellOpen` :25 · `TellPosition` :33 · `TellMoment` :40 · `TellSaid` :54 · `TellTo` :61 · `TellMessage` :68 · `TellOutcome` (set) :100 · `TellDelivery` :103 · `TellNoteOptions` :112 · `TellLineOptions` :164
-- `src/testing.ts` — `EventRecorder` :22 · `KitOptions` :36 · `KitReport` :48 · `DoorOptions` :119 · `DoorReport` :132 · `TroubleMode` (set) :227 · `TroubledService` :229 · `TroubleOptions` :248
+- `src/testing.ts` — `EventRecorder` :22 · `KitOptions` :36 · `KitReport` :48 · `DoorOptions` :119 · `DoorReport` :132 · `FailureOptions` :154 · `TroubleMode` (set) :273 · `TroubledService` :275 · `TroubleOptions` :294
 - `src/transport.ts` — `ShuttleState` :15 · `JklKey` (set) :27 · `ShuttleAction` (set) :45 · `SpeedWindow` :78
 - `src/ui/SpeedControl.tsx` — `SpeedControlProps` :12
 - `src/ui/remembered-speed.ts` — `RememberedSpeedOptions` :6 · `RememberedSpeed` :13
@@ -1614,15 +1614,15 @@ How candidates of a kind are chosen: `one` — at most one `chosen` per video; `
 | `note` | `src/tell.ts:114` |
 | `ask` | `src/tell.ts:114` |
 
-### `src/testing.TroubleMode` — `src/testing.ts:227`
+### `src/testing.TroubleMode` — `src/testing.ts:273`
 
 *literal union type alias `TroubleMode` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `down` | `src/testing.ts:227` |
-| `slow` | `src/testing.ts:227` |
-| `error` | `src/testing.ts:227` |
+| `down` | `src/testing.ts:273` |
+| `slow` | `src/testing.ts:273` |
+| `error` | `src/testing.ts:273` |
 
 ### `src/transport.JklKey` — `src/transport.ts:27`
 
@@ -5746,26 +5746,23 @@ Open a location in Finder (David 2026-09-24, folder access — "Open in Finder" 
 | `roots` | `readonly string[]` | — | `src/reveal.ts:26` | Absolute folders the path must be inside (after resolving links). |
 | `run` | `?: (args: string[]) => Promise<void>` | — | `src/reveal.ts:28` | Runs `open`; tests pass a stub so no window is ever raised. |
 
-### `src/rollup.Call` — type — `src/rollup.ts:14`
-
-| field | type | default | at |
-|---|---|---|---|
-| `event` | `ToolEvent → src/event-schema.ToolEvent` | — | `src/rollup.ts:14` |
-
-### `src/rollup.Window` — type — `src/rollup.ts:15`
-
-| field | type | default | at |
-|---|---|---|---|
-| `openedAt` | `number` | — | `src/rollup.ts:15` |
-| `calls` | `Set<Call> → src/rollup.Call` | — | `src/rollup.ts:15` |
-| `timer` | `NodeJS.Timeout → NodeJS (@types/node), Timeout (@types/node)` | — | `src/rollup.ts:15` |
-
-### `src/rollup.RollUp` — type — `src/rollup.ts:26-31`
+### `src/rollup.Window` — type — `src/rollup.ts:17-27`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `add` | `(key: string, event: ToolEvent, at: number): () => ToolEvent` | — | `src/rollup.ts:28` | Hold one read. `at` is when it arrived. Returns a way to take it out again and have it sent alone. |
-| `flush` | `(): void` | — | `src/rollup.ts:30` | Send every open window now. |
+| `openedAt` | `number` | — | `src/rollup.ts:18` |  |
+| `timer` | `NodeJS.Timeout → NodeJS (@types/node), Timeout (@types/node)` | — | `src/rollup.ts:19` |  |
+| `count` | `number` | — | `src/rollup.ts:20` |  |
+| `head` | `ToolEvent \| undefined → src/event-schema.ToolEvent` | — | `src/rollup.ts:22` | The event sent for the window: the first call still counted. |
+| `next` | `ToolEvent \| undefined → src/event-schema.ToolEvent` | — | `src/rollup.ts:24` | The call after `head`, which takes its place if `head` is taken out. |
+| `last` | `string` | — | `src/rollup.ts:26` | When the latest call arrived, even if it was taken out since. |
+
+### `src/rollup.RollUp` — type — `src/rollup.ts:38-43`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `add` | `(key: string, event: ToolEvent, at: number): () => ToolEvent` | — | `src/rollup.ts:40` | Hold one read. `at` is when it arrived. Returns a way to take it out again and have it sent alone. |
+| `flush` | `(): void` | — | `src/rollup.ts:42` | Send every open window now. |
 
 ### `src/series.SeriesMember` — zod-object — `src/series.ts:23-30`
 
@@ -6054,23 +6051,35 @@ Where it went. For a conversation: `kind: 'conversation'`, `id` the session id, 
 | `doors` | `number` | — | `src/testing.ts:132` |
 | `events` | `number` | — | `src/testing.ts:132` |
 
-### `src/testing.TroubledService` — type — `src/testing.ts:229`
-
-| field | type | default | at |
-|---|---|---|---|
-| `url` | `string` | — | `src/testing.ts:229` |
-| `close` | `(): Promise<void>` | — | `src/testing.ts:229` |
-
-### `src/testing.TroubleOptions` — interface — `src/testing.ts:248-258`
+### `src/testing.FailureOptions` — interface — `src/testing.ts:154-167`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `build` | `(publish: (event: ToolEvent) => void) => SeamCall \| Promise<SeamCall> → src/event-schema.ToolEvent, src/testing.SeamCall` | — | `src/testing.ts:250` | Build the app's seam with this publisher, as the app wires it. |
-| `verb` | `string` | — | `src/testing.ts:252` | A harmless verb to call. |
-| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:253` |  |
-| `principal` | `?: string` | — | `src/testing.ts:254` |  |
-| `calls` | `?: number` | — | `src/testing.ts:255` |  |
-| `slackMs` | `?: number` | — | `src/testing.ts:257` | How much longer the whole run may take than with publishing doing nothing. Default 500 ms. |
+| `manifest` | `ObserverManifest → src/manifest-index.ObserverManifest` | — | `src/testing.ts:155` |  |
+| `recorder` | `EventRecorder → src/testing.EventRecorder` | — | `src/testing.ts:156` |  |
+| `callThroughSeam` | `SeamCall → src/testing.SeamCall` | — | `src/testing.ts:158` | The app's seam, with the handler of `verb` stubbed to throw. |
+| `verb` | `string` | — | `src/testing.ts:160` | A read: declared `read-only`, not a task. |
+| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:162` | Input the seam accepts, so that the call gets as far as the handler. Default `{}`. |
+| `acceptedPrincipal` | `?: string` | — | `src/testing.ts:164` | A caller the app accepts. Default `human:ui`. |
+| `timeoutMs` | `?: number` | — | `src/testing.ts:166` | How long to wait for the call before moving on. Default 2 s. |
+
+### `src/testing.TroubledService` — type — `src/testing.ts:275`
+
+| field | type | default | at |
+|---|---|---|---|
+| `url` | `string` | — | `src/testing.ts:275` |
+| `close` | `(): Promise<void>` | — | `src/testing.ts:275` |
+
+### `src/testing.TroubleOptions` — interface — `src/testing.ts:294-304`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `build` | `(publish: (event: ToolEvent) => void) => SeamCall \| Promise<SeamCall> → src/event-schema.ToolEvent, src/testing.SeamCall` | — | `src/testing.ts:296` | Build the app's seam with this publisher, as the app wires it. |
+| `verb` | `string` | — | `src/testing.ts:298` | A harmless verb to call. |
+| `input` | `?: Record<string, unknown>` | — | `src/testing.ts:299` |  |
+| `principal` | `?: string` | — | `src/testing.ts:300` |  |
+| `calls` | `?: number` | — | `src/testing.ts:301` |  |
+| `slackMs` | `?: number` | — | `src/testing.ts:303` | How much longer the whole run may take than with publishing doing nothing. Default 500 ms. |
 
 ### `src/transport.ShuttleState` — zod-object — `src/transport.ts:15-18`
 

@@ -840,6 +840,7 @@ export {
   createPublisher,
   eventServiceUrl,
   flushEvents,
+  installFlushOnExit,
   sharedPublisher,
   type Publisher,
   type PublisherOptions,
