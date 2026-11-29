@@ -1,22 +1,17 @@
 # Events review: fli-core v0.48.0 (branch `events`, head 872d86d, 29 Nov 2026)
 
-Reviewer: Opus, M2. Review only, no code changed. Checked against `ev-a-core.md` and plan `10-plan.md` §1 "The event" + §3.
-
+Opus, M2, review only (no code changed), against `ev-a-core.md` and plan `10-plan.md` §1 "The event" and §3.
 ## Verdict: CHANGES NEEDED (two small must-fixes, then MERGE)
 
 The design is right and the build is solid. Two things should be fixed **before the v0.48.0 tag**. Seven apps will pin
 the tag, and the history is kept forever, so fixing them later means a new version plus history that cannot be cleaned.
 
-**What I ran** (not just read):
-- typecheck, lint, build: green. 1,001 of 1,001 tests pass.
-- `npm pack --dry-run` includes `dist/{observer,publisher,event-schema,testing}.*`.
+**Ran:** typecheck, lint, build green; 1,001/1,001 tests; `npm pack` ships `dist/{observer,publisher,testing}.*`.
 - End to end against FliTools `event-service` (152a565) on a free port with a temp folder: 250 events went in batches,
   250 were stored **in order**, and only the marked `runId` was kept. After a service restart the next event got seq
-  251 with the same `sourceId`, so the history survives a restart.
-- The schema matches Tool Trail's `toolEvent.ts` line for line.
+  251 with the same `sourceId`, so the history survives a restart.The schema matches Tool Trail's `toolEvent.ts` line for line.
 
-**What this did NOT establish:** that any app wires it (0 of 853 verbs so far, as the report says); behaviour with the
-real FliTools process and its control file (I called `startEventService` directly); Tool Trail reading the events.
+**Not established:** any app wiring it (0 of 853 verbs), the real FliTools process and its control file, Tool Trail reading it.
 
 ## Must-fix
 
@@ -56,20 +51,11 @@ real FliTools process and its control file (I called `startEventService` directl
 
 ## Answers to the brief's questions
 
-- **Recorded, kept, readable?** Yes: the e2e run above. Order holds (a failed batch goes back to the front of the
-  queue). What is lost is counted: overflow past 1,000, refused batches, and whatever is unsent at exit.
-- **Can a call skip it?** Not inside the seam: a name missing from the manifest is dropped on purpose (L2). Other
-  doors and early refusals are each app's job, and the kit cannot see them yet (5).
-- **Can publishing slow or fail a call?** No. `called` is synchronous and wrapped in try/catch, the queue is
-  in memory, timers do not keep the process running (`unref`), and the kit's down/slow/error check proves it.
-- **Privacy:** values are marked parameters only, re-checked against their schema; names that look secret are refused
-  in three places. The gaps are 1 and 2 above (principal and trace are free text), and 3 (an address off this Mac).
-- **Do the tests prove it?** Yes for core: a silent verb, a double event, a wrong name, an extra key and a leak each
-  fail the kit (`test/events.test.ts:617`). The gaps are 4 and 5.
-- **Git-tag install:** `dist/` is gitignored, and `prepare` builds it when the git tag is installed, the same way as
-  v0.47.0. `./testing` is in `exports` and `files`.
-- **API:** small and stable: `createObserver`, `called`, `flush`, `createPublisher`, `announce`, the wire helpers and
-  the kit. Pure exports are also in `/contracts` for the browser.
-- **Manifest check:** the observer looks each verb up in the manifest index, not by name shape (`observer.ts:96`).
-- **Port:** 7162 matches FliTools `DEFAULT_EVENTS_PORT`, and the service writes `eventsPort` to the control file.
-  Node's fetch sends no `Origin`, so the service's guards accept it.
+- **Recorded, kept, readable:** yes (e2e above). Order holds. What is lost is counted: overflow, refusals, unsent at exit.
+- **Skipping:** not inside the seam; names missing from the manifest are dropped on purpose (L2). Doors: see 5.
+- **Slowing a call:** no. `called` is synchronous with try/catch, timers are `unref`, and the kit's trouble test proves it.
+- **Privacy:** only marked, re-checked parameters; names that look secret are refused in 3 places. Gaps: 1, 2, 3.
+- **Tests:** a silent verb, a double, a wrong name, an extra key and a leak each fail the kit (`test/events.test.ts:617`).
+- **Install / API / manifest / port:** `prepare` builds the gitignored `dist/` on a git-tag install, as in v0.47.0, and
+  `./testing` is exported. The API is small. The observer looks verbs up in the manifest (`observer.ts:96`). 7162 and
+  `eventsPort` match FliTools, and its guards accept Node's fetch, which sends no `Origin`.
