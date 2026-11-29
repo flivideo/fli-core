@@ -782,3 +782,69 @@ export {
   writeColourPlan,
   type ColourProbeRunner,
 } from './colour-probe.js';
+
+// ── Events: every call recorded, ids only (v0.48.0). The pure half; the emitter is in the main entry. ──
+
+export {
+  OWNER_ANNOUNCE_SCHEMA,
+  OwnerAnnounce,
+  TOOL_EVENT_SCHEMA,
+  ToolEvent,
+  ToolEventIds,
+  headSchema,
+  idsSchema,
+  ownerAnnounceSchema,
+  ownerId,
+  publishEventSchema,
+  seqAtSchema,
+  wireEventSchema,
+  wirePageSchema,
+  type PublishEvent,
+  type WireEvent,
+} from './event-schema.js';
+
+export {
+  USUAL_ID_PARAMS,
+  X_LOG_SAFE,
+  looksSecret,
+  markUsualIds,
+  withUsualIds,
+} from './log-safe.js';
+
+export {
+  ON_BEHALF_HEADER,
+  TRACE_HEADER,
+  callHeaders,
+  idsOfCaller,
+  newTraceId,
+  readCallIds,
+  type WireHeaders,
+} from './wire.js';
+
+export {
+  MAX_PARAM_JSON_CHARS,
+  createObserver,
+  type CallObserver,
+  type ObserverOptions,
+} from './observer.js';
+export type { ObserverManifest } from './manifest-index.js';
+export {
+  DEFAULT_EVENTS_PORT,
+  EVENTS_URL_ENV,
+  EVENT_QUEUE_LIMIT,
+  MAX_FLUSH_MS,
+  createPublisher,
+  eventServiceUrl,
+  flushEvents,
+  sharedPublisher,
+  type Publisher,
+  type PublisherOptions,
+  type PublisherStats,
+} from './publisher.js';
+export {
+  TOOLTRAIL_URL,
+  TOOLTRAIL_URL_ENV,
+  announce,
+  type AnnounceOptions,
+  type AnnounceOwner,
+} from './announce.js';
