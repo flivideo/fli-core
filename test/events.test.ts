@@ -176,6 +176,37 @@ describe('observer', () => {
     expect(JSON.stringify(recorder.events)).not.toContain('sk-SECRET');
   });
 
+  it('drops a user, agent or run id that is not one, and still records the call', () => {
+    const recorder = createRecorder();
+    const observer = createObserver({ owner: 'toy', manifest: SET, publish: recorder.publish });
+    const good = { user: 'human:ui', agent: 'agent:joy@rig', run: `a-B_9:.${'r'.repeat(73)}` };
+    const kept = observer.called('project.get', {}, 'cli', { trace: 't-1', ...good });
+    expect(kept).toEqual({ trace: 't-1', ...good });
+    expect(recorder.events.at(-1)?.ids).toEqual(kept);
+    const long = `agent:${'a'.repeat(200)}`;
+    for (const bad of [
+      { user: 'David said sk-SECRET', agent: 'sk-SECRET', run: 'run sk-SECRET' },
+      { user: long, agent: long, run: 'r'.repeat(81) },
+      { user: 7, agent: {}, run: 'a/sk-SECRET' } as unknown as typeof good,
+    ]) {
+      const ids = observer.called('project.get', {}, 'cli', { trace: 't-2', ...bad });
+      expect(ids).toEqual({ trace: 't-2' });
+      expect(recorder.events.at(-1)?.ids).toEqual({ trace: 't-2' });
+    }
+    expect(recorder.events).toHaveLength(4);
+  });
+
+  it('copies a marked run parameter into ids.run only when it looks like a run id', () => {
+    const recorder = createRecorder();
+    const observer = createObserver({ owner: 'toy', manifest: SET, publish: recorder.publish });
+    observer.called('story.write', { runId: 'two words' }, 'cli');
+    observer.called('story.write', { runId: 'r-2' }, 'cli', { run: 'not a run' });
+    expect(recorder.events.map((e) => [e.params, e.ids?.run])).toEqual([
+      [{ runId: 'two words' }, undefined],
+      [{ runId: 'r-2' }, 'r-2'],
+    ]);
+  });
+
   it('records a safe string of at most 200 characters, in a list too', () => {
     const at = 'x'.repeat(200);
     const over = 'x'.repeat(201);

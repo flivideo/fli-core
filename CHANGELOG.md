@@ -21,6 +21,7 @@ One shared emitter, so every call in every app can be recorded (README "Events")
 ### Kept out of the history
 
 - The principal is recorded only when it is a principal name, else `agent:anonymous`; a bad `ids.trace` is replaced.
+- A bad `ids.user`, `ids.agent` (principal names) or `ids.run` (a short id) is dropped; the event is kept.
 - A recorded string is at most 200 characters.
 - Events and announcements go to this Mac only (`127.0.0.1`, `::1`, `localhost`), unless `allowRemote` (tests).
 

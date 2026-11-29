@@ -23,8 +23,8 @@ An **event** is one record "this verb was called, when, by whom". The **seam** i
 - `x-log-safe` from an OpenRPC document whose param schema uses `$ref` records nothing; union inputs cannot be marked.
 - Caller names and the two headers are the caller's own claim.
 - No source check that handlers are reachable only through the seam; each app names its doors to `assertDoorEmits`.
-- `ids.run`, `ids.user` and `ids.agent` that an app passes itself are length-capped but not shape-checked
-  (`readCallIds` checks the headers; a marked run parameter is checked by its schema).
+- `ids.user` / `ids.agent` (principal names) and `ids.run` (80 characters, id characters only) are shape-checked and
+  dropped when they fail. A one-word secret in the shape of a run id would still be kept.
 - Not in this build (event half only): result shape fix, aliases/kebab, `decidePrincipal`, refusal helper, job shape.
 - `docs/schema-mirror.*` regenerated and verified; its new "derived set" findings were not hand-reviewed.
 

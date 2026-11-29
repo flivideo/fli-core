@@ -74,12 +74,27 @@ function safeParams(
 
 const RUN_PARAMS = ['runId', 'run', 'jobId', 'job'] as const;
 
-const recordedPrincipal = (claim: unknown): string =>
+/** What a run id may look like in `ids.run`. */
+const RUN_ID = /^[A-Za-z0-9_:.-]{1,80}$/;
+
+const isRunId = (value: unknown): value is string =>
+  typeof value === 'string' && RUN_ID.test(value);
+
+const isPrincipalName = (claim: unknown): claim is string =>
   typeof claim === 'string' &&
   claim.length <= MAX_FIELD_CHARS &&
-  PrincipalName.safeParse(claim).success
-    ? claim
-    : UNNAMED_PRINCIPAL;
+  PrincipalName.safeParse(claim).success;
+
+/** The ids to record: each is kept only in its own shape (a bad one is dropped), and there is always a trace id. */
+function checkedIds(ids: ToolEventIds | undefined): ToolEventIds & { trace: string } {
+  const { trace, user, agent, run } = ids ?? {};
+  return {
+    trace: typeof trace === 'string' && TRACE_ID.test(trace) ? trace : newTraceId(),
+    ...(isPrincipalName(user) ? { user } : {}),
+    ...(isPrincipalName(agent) ? { agent } : {}),
+    ...(isRunId(run) ? { run } : {}),
+  };
+}
 
 /** Throws on a bad owner id or manifest, at start-up; `called` itself never throws. */
 export function createObserver(options: ObserverOptions): CallObserver {
@@ -98,26 +113,20 @@ export function createObserver(options: ObserverOptions): CallObserver {
     called(name, input, principal, ids) {
       let out: ToolEventIds & { trace: string } = { trace: '' };
       try {
-        const trace = ids?.trace;
-        out = {
-          ...ids,
-          trace: typeof trace === 'string' && TRACE_ID.test(trace) ? trace : newTraceId(),
-        };
+        out = checkedIds(ids);
         const tool = Object.prototype.hasOwnProperty.call(aliases, name)
           ? (aliases[name] as string)
           : name;
         const safe = index.get(tool);
         if (!safe) return out;
         const params = safeParams(input, safe);
-        const run =
-          out.run ??
-          RUN_PARAMS.map((p) => params?.[p]).find((v): v is string => typeof v === 'string');
+        const run = out.run ?? RUN_PARAMS.map((p) => params?.[p]).find(isRunId);
         if (run !== undefined) out.run = run;
         const event = ToolEvent.parse({
           owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
           tool,
           t: now().toISOString(),
-          principal: recordedPrincipal(principal),
+          principal: isPrincipalName(principal) ? principal : UNNAMED_PRINCIPAL,
           ...(params ? { params } : {}),
           ids: out,
         });

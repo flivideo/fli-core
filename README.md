@@ -87,7 +87,8 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   leave out any verb where one of those holds text. A marked `runId`, `run`, `jobId` or `job` is copied to `ids.run`.
 - **Who and which chain:** the principal is recorded only when it is a principal name (`human[:surface]`,
   `agent:<name>[@<rig>]`, `cli`) of at most 200 characters, else as `agent:anonymous`. An `ids.trace` that is not a
-  trace id is replaced with a new one.
+  trace id is replaced with a new one. `ids.user` and `ids.agent` must be principal names, and `ids.run` at most 80
+  of letters, digits, `-`, `_`, `:` and `.`; one that fails is dropped, and the call is still recorded.
 - **Never blocks:** a queue of 1,000, one sender, 1 s timeout, back-off while the service is away. A short-lived CLI
   ends with `await observer.flush()` (≤ 500 ms). An in-process service passes its own `publish`.
 - **Address:** `eventsPort` in FliTools' local control file; 7162 when FliTools is not running. A running FliTools
