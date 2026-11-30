@@ -100,9 +100,10 @@ const STOP_BLOCK = [
   STOP_BEGIN,
   '## First rule: a refusal ends the job',
   '',
-  `If a call is refused \`forbidden\` (${MCP_STOP_PERSON_ONLY}). This stops the whole job, not only that call.`,
-  'Do not try another way: not the same verb without the refused input, not a sibling verb, not a command line, a',
-  'file edit or another app. Say what was refused and why, then wait for the person.',
+  `If any call is refused \`forbidden\`: ${MCP_STOP_PERSON_ONLY}.`,
+  '',
+  'That ends the whole job, not only that call. Another way means any of these: the same verb without the refused',
+  'input, a sibling verb, a command line, a file edit, another app. Say what was refused and why, then wait.',
   STOP_END,
 ];
 

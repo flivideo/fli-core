@@ -3,7 +3,7 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `356d2f94284f` · **generated** 2026-11-30T12:50:46+00:00
+- **commit** `209079e6a74d` · **generated** 2026-11-30T12:51:56+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 55 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
@@ -76,7 +76,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/serve.ts` — `ServeCaller` :100
 - `src/skill-cli.ts` — `SkillCliOptions` :14
 - `src/skill-files.ts` — `NOT_SERVED` (set) :13 · `SkillFileBytes` :15
-- `src/skill-source.ts` — `SkillRule` (set) :36 · `SkillProblem` :48 · `SkillLock` :57 · `SkillConfig` :64 · `SkillOptions` :79 · `Line` :295 · `Example` :296 · `Prose` :297 · `Mention` :343 · `Reading` :344 · `StaleStamp` :463 · `ProvenShapes[]` :636
+- `src/skill-source.ts` — `SkillRule` (set) :36 · `SkillProblem` :48 · `SkillLock` :57 · `SkillConfig` :64 · `SkillOptions` :79 · `Line` :296 · `Example` :297 · `Prose` :298 · `Mention` :344 · `Reading` :345 · `StaleStamp` :464 · `ProvenShapes[]` :637
 - `src/stamp.ts` — `Stamp` :9
 - `src/tell.ts` — `Name` :22 · `TellOpen` :25 · `TellPosition` :33 · `TellMoment` :40 · `TellSaid` :54 · `TellTo` :61 · `TellMessage` :68 · `TellOutcome` (set) :100 · `TellDelivery` :103 · `TellNoteOptions` :112 · `TellLineOptions` :164
 - `src/testing.ts` — `EventRecorder` :24 · `KitOptions` :38 · `KitReport` :50 · `DoorOptions` :121 · `DoorReport` :134 · `FailureOptions` :156 · `TroubleMode` (set) :275 · `TroubledService` :277 · `TroubleOptions` :296 · `McpDriveOptions` :362 · `McpReply` :372
@@ -6131,59 +6131,59 @@ What a person or agent last re-read the prose against: each mentioned verb's con
 | `toolsFile` | `?: string` | — | `src/skill-source.ts:88` | Where the generated tool list goes; absent = no tool list is built or checked. |
 | `provenShapes` | `?: string[]` | — | `src/skill-source.ts:89` |  |
 
-### `src/skill-source.Line` — type — `src/skill-source.ts:295`
-
-| field | type | default | at |
-|---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:295` |
-| `line` | `number` | — | `src/skill-source.ts:295` |
-| `text` | `string` | — | `src/skill-source.ts:295` |
-
-### `src/skill-source.Example` — type — `src/skill-source.ts:296`
+### `src/skill-source.Line` — type — `src/skill-source.ts:296`
 
 | field | type | default | at |
 |---|---|---|---|
 | `file` | `string` | — | `src/skill-source.ts:296` |
 | `line` | `number` | — | `src/skill-source.ts:296` |
-| `lines` | `string[]` | — | `src/skill-source.ts:296` |
+| `text` | `string` | — | `src/skill-source.ts:296` |
 
-### `src/skill-source.Prose` — type — `src/skill-source.ts:297`
-
-| field | type | default | at |
-|---|---|---|---|
-| `lines` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:297` |
-| `spans` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:297` |
-| `examples` | `Example[] → src/skill-source.Example` | — | `src/skill-source.ts:297` |
-
-### `src/skill-source.Mention` — type — `src/skill-source.ts:343`
+### `src/skill-source.Example` — type — `src/skill-source.ts:297`
 
 | field | type | default | at |
 |---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:343` |
-| `line` | `number` | — | `src/skill-source.ts:343` |
+| `file` | `string` | — | `src/skill-source.ts:297` |
+| `line` | `number` | — | `src/skill-source.ts:297` |
+| `lines` | `string[]` | — | `src/skill-source.ts:297` |
 
-### `src/skill-source.Reading` — type — `src/skill-source.ts:344`
+### `src/skill-source.Prose` — type — `src/skill-source.ts:298`
 
 | field | type | default | at |
 |---|---|---|---|
-| `problems` | `SkillProblem[] → src/skill-source.SkillProblem` | — | `src/skill-source.ts:344` |
-| `mentions` | `Map<string, Mention> → src/skill-source.Mention` | — | `src/skill-source.ts:344` |
+| `lines` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:298` |
+| `spans` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:298` |
+| `examples` | `Example[] → src/skill-source.Example` | — | `src/skill-source.ts:298` |
 
-### `src/skill-source.StaleStamp` — zod-object — `src/skill-source.ts:463-470`
+### `src/skill-source.Mention` — type — `src/skill-source.ts:344`
+
+| field | type | default | at |
+|---|---|---|---|
+| `file` | `string` | — | `src/skill-source.ts:344` |
+| `line` | `number` | — | `src/skill-source.ts:344` |
+
+### `src/skill-source.Reading` — type — `src/skill-source.ts:345`
+
+| field | type | default | at |
+|---|---|---|---|
+| `problems` | `SkillProblem[] → src/skill-source.SkillProblem` | — | `src/skill-source.ts:345` |
+| `mentions` | `Map<string, Mention> → src/skill-source.Mention` | — | `src/skill-source.ts:345` |
+
+### `src/skill-source.StaleStamp` — zod-object — `src/skill-source.ts:464-471`
 
 A verb the prose mentions whose contract is not the one the prose was last read against.
 
-*aliases* `StaleStamp` `src/skill-source.ts:471`
+*aliases* `StaleStamp` `src/skill-source.ts:472`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `verb` | `z.string()` | — | `src/skill-source.ts:464` |  |
-| `file` | `z.string()` | — | `src/skill-source.ts:465` |  |
-| `line` | `z.number().int()` | — | `src/skill-source.ts:466` |  |
-| `old` | `z.string().nullable()` | — | `src/skill-source.ts:468` | The contract as last stamped; null when the verb was never stamped. |
-| `new` | `z.string()` | — | `src/skill-source.ts:469` |  |
+| `verb` | `z.string()` | — | `src/skill-source.ts:465` |  |
+| `file` | `z.string()` | — | `src/skill-source.ts:466` |  |
+| `line` | `z.number().int()` | — | `src/skill-source.ts:467` |  |
+| `old` | `z.string().nullable()` | — | `src/skill-source.ts:469` | The contract as last stamped; null when the verb was never stamped. |
+| `new` | `z.string()` | — | `src/skill-source.ts:470` |  |
 
-### `src/skill-source.ProvenShapes[]` — zod-scalar — `src/skill-source.ts:636`
+### `src/skill-source.ProvenShapes[]` — zod-scalar — `src/skill-source.ts:637`
 
 `z.array(z.string())`
 

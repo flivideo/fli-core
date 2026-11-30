@@ -6957,7 +6957,7 @@
       "target": "src/skill-files.NOT_SERVED"
     }
   ],
-  "generated": "2026-11-30T12:50:46+00:00",
+  "generated": "2026-11-30T12:51:56+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -28534,47 +28534,6 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 295
-      },
-      "bases": [],
-      "doc": null,
-      "exported": false,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/skill-source.ts",
-            "line": 295
-          },
-          "default": null,
-          "name": "file",
-          "type": "string"
-        },
-        {
-          "anchor": {
-            "file": "src/skill-source.ts",
-            "line": 295
-          },
-          "default": null,
-          "name": "line",
-          "type": "number"
-        },
-        {
-          "anchor": {
-            "file": "src/skill-source.ts",
-            "line": 295
-          },
-          "default": null,
-          "name": "text",
-          "type": "string"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/skill-source.Line",
-      "kind": "type"
-    },
-    {
-      "anchor": {
-        "file": "src/skill-source.ts",
         "line": 296
       },
       "bases": [],
@@ -28605,12 +28564,12 @@
             "line": 296
           },
           "default": null,
-          "name": "lines",
-          "type": "string[]"
+          "name": "text",
+          "type": "string"
         }
       ],
       "grade": "declared",
-      "id": "src/skill-source.Example",
+      "id": "src/skill-source.Line",
       "kind": "type"
     },
     {
@@ -28628,36 +28587,36 @@
             "line": 297
           },
           "default": null,
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 297
+          },
+          "default": null,
+          "name": "line",
+          "type": "number"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 297
+          },
+          "default": null,
           "name": "lines",
-          "type": "Line[] \u2192 src/skill-source.Line"
-        },
-        {
-          "anchor": {
-            "file": "src/skill-source.ts",
-            "line": 297
-          },
-          "default": null,
-          "name": "spans",
-          "type": "Line[] \u2192 src/skill-source.Line"
-        },
-        {
-          "anchor": {
-            "file": "src/skill-source.ts",
-            "line": 297
-          },
-          "default": null,
-          "name": "examples",
-          "type": "Example[] \u2192 src/skill-source.Example"
+          "type": "string[]"
         }
       ],
       "grade": "declared",
-      "id": "src/skill-source.Prose",
+      "id": "src/skill-source.Example",
       "kind": "type"
     },
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 343
+        "line": 298
       },
       "bases": [],
       "doc": null,
@@ -28666,24 +28625,33 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 343
+            "line": 298
           },
           "default": null,
-          "name": "file",
-          "type": "string"
+          "name": "lines",
+          "type": "Line[] \u2192 src/skill-source.Line"
         },
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 343
+            "line": 298
           },
           "default": null,
-          "name": "line",
-          "type": "number"
+          "name": "spans",
+          "type": "Line[] \u2192 src/skill-source.Line"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 298
+          },
+          "default": null,
+          "name": "examples",
+          "type": "Example[] \u2192 src/skill-source.Example"
         }
       ],
       "grade": "declared",
-      "id": "src/skill-source.Mention",
+      "id": "src/skill-source.Prose",
       "kind": "type"
     },
     {
@@ -28701,13 +28669,45 @@
             "line": 344
           },
           "default": null,
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 344
+          },
+          "default": null,
+          "name": "line",
+          "type": "number"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.Mention",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-source.ts",
+        "line": 345
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 345
+          },
+          "default": null,
           "name": "problems",
           "type": "SkillProblem[] \u2192 src/skill-source.SkillProblem"
         },
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 344
+            "line": 345
           },
           "default": null,
           "name": "mentions",
@@ -28723,15 +28723,15 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 471
+            "line": 472
           },
           "name": "StaleStamp"
         }
       ],
       "anchor": {
-        "end_line": 470,
+        "end_line": 471,
         "file": "src/skill-source.ts",
-        "line": 463
+        "line": 464
       },
       "bases": [],
       "doc": "A verb the prose mentions whose contract is not the one the prose was last read against.",
@@ -28740,7 +28740,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 464
+            "line": 465
           },
           "default": null,
           "name": "verb",
@@ -28749,7 +28749,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 465
+            "line": 466
           },
           "default": null,
           "name": "file",
@@ -28758,7 +28758,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 466
+            "line": 467
           },
           "default": null,
           "name": "line",
@@ -28767,7 +28767,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 468
+            "line": 469
           },
           "default": null,
           "doc": "The contract as last stamped; null when the verb was never stamped.",
@@ -28777,7 +28777,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 469
+            "line": 470
           },
           "default": null,
           "name": "new",
@@ -28791,7 +28791,7 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 636
+        "line": 637
       },
       "bases": [],
       "doc": null,
@@ -33655,7 +33655,7 @@
     }
   ],
   "target": {
-    "commit": "356d2f94284f206e586be7c09c4b86aa8a1953c4",
+    "commit": "209079e6a74d8fb7eda824329ed0512bb0edc77d",
     "root": "..",
     "stack": "typescript"
   },
