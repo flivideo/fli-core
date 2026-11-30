@@ -2,7 +2,7 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
-## v0.50.0 — not released (branch `mcp-skills`)
+## v0.50.0 — 2026-11-30
 
 One source for every verb, served over MCP. Nothing changes until an app adopts it (README "MCP tools and served
 skill").
