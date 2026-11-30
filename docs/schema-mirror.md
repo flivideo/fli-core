@@ -3,7 +3,7 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `209079e6a74d` · **generated** 2026-11-30T12:51:56+00:00
+- **commit** `510bbb2ebc0d` · **generated** 2026-11-30T14:59:42+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 55 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
@@ -23,14 +23,14 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/brand-folders.ts` — `BrandSettingsFolder` :19 · `BrandPackCandidate` :61
 - `src/brand-settings.ts` — `TranscriptionChoice` :16 · `BrandPublishSettings` :30 · `BrandYouTubeSettings` :47 · `BrandStudioDefaults` :59 · `BrandResearchSettings` :75 · `BrandSettings` :83 · `WriteBrandSettingsResult` :118 · `UpdateBrandSettingsResult` :152 · `UpdateBrandSettingsOptions` :173
 - `src/brands.ts` — `Brand` :9 · `RegistryEntry` :20 · `BrandsFile` :28 · `SkippedBrand` :32 · `BrandsRead` :35 · `ReadBrandsResult` :45 · `ReadBrandsOptions` :48 · `ResolveBrandRootOptions` :92
-- `src/capability.ts` — `PrincipalKind` (set) :22 · `PrincipalName` :25 · `CapabilityKind` (set) :60 · `SideEffects` (set) :64 · `ExpectedDuration` (set) :72 · `CapabilityName` :76 · `HumanOnlyWhen` :84 · `PermissionState` (set) :102 · `OnWord` :116 · `OnWordStamp` :150 · `CapabilityDataFile` :184 · `CapabilityEvent` :191 · `CapabilityContract` :198 · `Authorization` :287 · `CapabilityMeta` :378
+- `src/capability.ts` — `PrincipalKind` (set) :23 · `PrincipalName` :26 · `CapabilityKind` (set) :61 · `SideEffects` (set) :65 · `ExpectedDuration` (set) :73 · `CapabilityName` :77 · `HumanOnlyWhen` :85 · `PermissionState` (set) :103 · `OnWord` :117 · `OnWordStamp` :151 · `CapabilityDataFile` :185 · `CapabilityEvent` :192 · `CapabilityContract` :199 · `Authorization` :288 · `CapabilityMeta` :379
 - `src/classify.ts` — `ProjectZone` (set) :11 · `ASSEMBLY_FOLDERS` (set) :72 · `LEGACY_FOLDERS` (set) :75 · `MOTION_MACHINERY` (set) :146 · `ProjectTier` (set) :160 · `OverlayRole` (set) :171 · `ProjectEntry` :174 · `OverlayPaths` :221 · `ProjectLayout` (set) :330 · `ProjectLayoutPaths` :333
 - `src/colour/fallback.ts` — `FallbackSourceColour` :46 · `ProbedColourStream` :58 · `ColourChains` :243 · `ColourLut` :250 · `ColourOutputKind` (set) :319 · `ColourCheck` :321
 - `src/colour/lab.ts` — `ColourPrimaries` (set) :16
 - `src/colour/loop.ts` — `ColourReason` :24 · `ColourPrediction` :32 · `ColourProposal` :41 · `ProposeColourOptions` :52 · `Pair` :60
 - `src/colour/recipe.ts` — `ColourXy` :7 · `WhiteBalance` :9 · `TechnicalGrade` :16 · `ColourProfile` (set) :25 · `ColourRound` :29 · `ColourDecision` (set) :39 · `ColourApproval` :42 · `ColourRecipe` :50
 - `src/colour/regions.ts` — `ColourRect` :9 · `RgbFrame` :25 · `FrameStats` :129 · `PickPatchOptions` :168
-- `src/colour/report.ts` — `ColourRegionName` (set) :23 · `Lab` :26 · `ColourRegionValue` :28 · `ColourItem` :42 · `ColourVerdict` (set) :57 · `ColourRegionSource` (set) :60 · `ColourFrameMeasure` :63 · `ClippedShare` :77 · `ColourMeasureReport` :98 · `JudgeColourOptions` :158 · `JudgedColour` :169
+- `src/colour/report.ts` — `ColourRegionName` (set) :29 · `Lab` :32 · `ColourRegionValue` :34 · `ColourItem` :48 · `ColourVerdict` (set) :63 · `ColourRegionSource` (set) :66 · `ColourFrameMeasure` :69 · `ClippedShare` :83 · `ColourMeasureReport` :104 · `JudgeColourOptions` :164 · `JudgedColour` :175
 - `src/control-file.ts` — `ControlFile` :18 · `ControlFileRead` :32 · `ControlFileOptions` :41
 - `src/conversations.ts` — `ConversationOptions` :37 · `LiveConversation` :47 · `ConversationList` :62 · `AT_PROMPT_STATUSES` (set) :94 · `SessionFile` :96 · `ConversationRefusal` (set) :207 · `SendResult` :217 · `SendOptions` :236 · `TranscriptRow` :347 · `ConversationMessage` :384 · `ConversationTail` :391
 - `src/describe.ts` — `DESCRIBE_SCHEMA` :21 · `CommandAccess` (set) :24 · `CommandInput` :27 · `CommandUsage` :36 · `DescribedCommand` :45 · `DataFileAccess` (set) :79 · `DescribedDataFile` :80 · `DescribedEvent` :88 · `DescribedSetting` :96 · `DescribedLink` :104 · `PartFacts` :107 · `DescribedPart` :122 · `DescribedApp` :135 · `DescribeDocument` :144 · `Json` :171 · `type (switch)` (set) :217 · `UsageRecord` :291 · `DescribePartOptions` :300 · `DescribeAppOptions` :310
@@ -53,7 +53,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/machine.ts` — `AbsolutePath` :7 · `MachineSettings` :12 · `ResolvedMachineSettings` :24 · `MachineSettingsOptions` :27 · `MachineSettingsResult` :32
 - `src/manifest-index.ts` — `Method` :20 · `VerbTraits` :72 · `Traits` :79
 - `src/map-page.ts` — `MapPageOptions` :14
-- `src/mcp-server.ts` — `MCP_PROTOCOL_VERSION` :22 · `META_VERSION` :38 · `McpServerOptions` :42 · `McpServer` :62 · `ToolResult` :83 · `CACHEABLE` (set) :105 · `Skew` (set) :119 · `method (switch)` (set) :360 · `StdioOptions` :467
+- `src/mcp-server.ts` — `MCP_PROTOCOL_VERSION` :22 · `META_VERSION` :38 · `McpServerOptions` :42 · `McpServer` :62 · `ToolResult` :83 · `CACHEABLE` (set) :105 · `Skew` (set) :119 · `method (switch)` (set) :362 · `StdioOptions` :469
 - `src/mcp-tools.ts` — `McpTool` :9 · `McpToolSet` :25 · `McpToolOptions` :39
 - `src/note-record.ts` — `NoteKind` (set) :30 · `NoteChannel` (set) :34 · `NoteStatus` (set) :38 · `LifeState` (set) :45 · `NoteScope` (set) :49 · `Name` :52 · `NoteTarget` :58 · `NoteWhere` :88 · `NoteProducer` :98 · `NoteLinks` :106 · `NoteForm` (set) :129 · `NoteExcerpt` :133 · `NoteRecord` :147 · `NoteInput` :194 · `ChangeInput` :211 · `SettleInput` :234 · `ResolveAskInput` :270 · `SnapshotOptions` :318 · `ChangeSnapshot` :325 · `NoteState` :411 · `NoteRefusal` (set) :484 · `NoteFilter` :488
 - `src/notes.ts` — `AddNoteResult` :44 · `AddNoteOptions` :57 · `NoteLineProblem` :292 · `NotesRead` :295 · `ScannedNote` :356 · `NotesScan` :365 · `ScanNotesOptions` :376
@@ -76,7 +76,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/serve.ts` — `ServeCaller` :100
 - `src/skill-cli.ts` — `SkillCliOptions` :14
 - `src/skill-files.ts` — `NOT_SERVED` (set) :13 · `SkillFileBytes` :15
-- `src/skill-source.ts` — `SkillRule` (set) :36 · `SkillProblem` :48 · `SkillLock` :57 · `SkillConfig` :64 · `SkillOptions` :79 · `Line` :296 · `Example` :297 · `Prose` :298 · `Mention` :344 · `Reading` :345 · `StaleStamp` :464 · `ProvenShapes[]` :637
+- `src/skill-source.ts` — `SkillRule` (set) :36 · `SkillProblem` :48 · `SkillLock` :57 · `SkillConfig` :64 · `SkillOptions` :79 · `Line` :298 · `Example` :299 · `Prose` :300 · `Mention` :346 · `Reading` :347 · `StaleStamp` :466 · `ProvenShapes[]` :639
 - `src/stamp.ts` — `Stamp` :9
 - `src/tell.ts` — `Name` :22 · `TellOpen` :25 · `TellPosition` :33 · `TellMoment` :40 · `TellSaid` :54 · `TellTo` :61 · `TellMessage` :68 · `TellOutcome` (set) :100 · `TellDelivery` :103 · `TellNoteOptions` :112 · `TellLineOptions` :164
 - `src/testing.ts` — `EventRecorder` :24 · `KitOptions` :38 · `KitReport` :50 · `DoorOptions` :121 · `DoorReport` :134 · `FailureOptions` :156 · `TroubleMode` (set) :275 · `TroubledService` :277 · `TroubleOptions` :296 · `McpDriveOptions` :362 · `McpReply` :372
@@ -217,60 +217,60 @@ One symbol states each set. Adding a member changes that symbol, so these cannot
 | `valid` | `src/brands.ts:36` |
 | `invalid` | `src/results.ts:5` |
 
-### `src/capability.PrincipalKind` — `src/capability.ts:22`
+### `src/capability.PrincipalKind` — `src/capability.ts:23`
 
 Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`,
 
 *`z.enum` `PrincipalKind` - a single declaring symbol*
 
-*aliases* `PrincipalKind` `src/capability.ts:23`
+*aliases* `PrincipalKind` `src/capability.ts:24`
 
 | value | declared at |
 |---|---|
-| `human` | `src/capability.ts:22` |
-| `agent` | `src/capability.ts:22` |
-| `cli` | `src/capability.ts:22` |
+| `human` | `src/capability.ts:23` |
+| `agent` | `src/capability.ts:23` |
+| `cli` | `src/capability.ts:23` |
 
-### `src/capability.CapabilityKind` — `src/capability.ts:60`
+### `src/capability.CapabilityKind` — `src/capability.ts:61`
 
 *`z.enum` `CapabilityKind` - a single declaring symbol*
 
-*aliases* `CapabilityKind` `src/capability.ts:61`
+*aliases* `CapabilityKind` `src/capability.ts:62`
 
 | value | declared at |
 |---|---|
-| `query` | `src/capability.ts:60` |
-| `command` | `src/capability.ts:60` |
-| `task` | `src/capability.ts:60` |
-| `event` | `src/capability.ts:60` |
+| `query` | `src/capability.ts:61` |
+| `command` | `src/capability.ts:61` |
+| `task` | `src/capability.ts:61` |
+| `event` | `src/capability.ts:61` |
 
-### `src/capability.SideEffects` — `src/capability.ts:64-69`
+### `src/capability.SideEffects` — `src/capability.ts:65-70`
 
 What calling it does to the world: nothing, an edit that can be taken back, one that cannot, or something outside.
 
 *`z.enum` `SideEffects` - a single declaring symbol*
 
-*aliases* `SideEffects` `src/capability.ts:70`
+*aliases* `SideEffects` `src/capability.ts:71`
 
 | value | declared at |
 |---|---|
-| `read-only` | `src/capability.ts:65` |
-| `reversible-write` | `src/capability.ts:66` |
-| `destructive` | `src/capability.ts:67` |
-| `external-side-effect` | `src/capability.ts:68` |
+| `read-only` | `src/capability.ts:66` |
+| `reversible-write` | `src/capability.ts:67` |
+| `destructive` | `src/capability.ts:68` |
+| `external-side-effect` | `src/capability.ts:69` |
 
-### `src/capability.ExpectedDuration` — `src/capability.ts:72`
+### `src/capability.ExpectedDuration` — `src/capability.ts:73`
 
 *`z.enum` `ExpectedDuration` - a single declaring symbol*
 
-*aliases* `ExpectedDuration` `src/capability.ts:73`
+*aliases* `ExpectedDuration` `src/capability.ts:74`
 
 | value | declared at |
 |---|---|
-| `fast` | `src/capability.ts:72` |
-| `slow` | `src/capability.ts:72` |
+| `fast` | `src/capability.ts:73` |
+| `slow` | `src/capability.ts:73` |
 
-### `src/capability.HumanOnlyWhen.state` — `src/capability.ts:88`
+### `src/capability.HumanOnlyWhen.state` — `src/capability.ts:89`
 
 What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`).
 
@@ -278,40 +278,40 @@ What a call `when` picks out is: `human` (default, an agent is refused) or `agen
 
 | value | declared at |
 |---|---|
-| `human` | `src/capability.ts:88` |
-| `agent-on-word` | `src/capability.ts:88` |
+| `human` | `src/capability.ts:89` |
+| `agent-on-word` | `src/capability.ts:89` |
 
-### `src/capability.PermissionState` — `src/capability.ts:102`
+### `src/capability.PermissionState` — `src/capability.ts:103`
 
 THE THREE STATES (David, 22 Nov 2026: "agents refused, agents allowed, agents with the human in the loop").
 
 *`z.enum` `PermissionState` - a single declaring symbol*
 
-*aliases* `PermissionState` `src/capability.ts:103`
+*aliases* `PermissionState` `src/capability.ts:104`
 
 | value | declared at |
 |---|---|
-| `human` | `src/capability.ts:102` |
-| `agent` | `src/capability.ts:102` |
-| `agent-on-word` | `src/capability.ts:102` |
+| `human` | `src/capability.ts:103` |
+| `agent` | `src/capability.ts:103` |
+| `agent-on-word` | `src/capability.ts:103` |
 
-### `src/capability.CapabilityDataFile.access` — `src/capability.ts:186`
+### `src/capability.CapabilityDataFile.access` — `src/capability.ts:187`
 
 *`z.enum` `access` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `read` | `src/capability.ts:186` |
-| `write` | `src/capability.ts:186` |
+| `read` | `src/capability.ts:187` |
+| `write` | `src/capability.ts:187` |
 
-### `src/capability.Authorization.ok` — `src/capability.ts:287-289`
+### `src/capability.Authorization.ok` — `src/capability.ts:288-290`
 
 *the `ok` discriminator of union type `Authorization` - each value declared by a literal type in one variant*
 
 | value | declared at |
 |---|---|
-| `true` | `src/capability.ts:288` |
-| `false` | `src/capability.ts:289` |
+| `true` | `src/capability.ts:289` |
+| `false` | `src/capability.ts:290` |
 
 ### `src/classify.ProjectZone` — `src/classify.ts:11-45`
 
@@ -511,74 +511,74 @@ The white balance method for a first correction. Default bradford.
 | `proposed` | `src/colour/recipe.ts:65` |
 | `approved` | `src/colour/recipe.ts:65` |
 
-### `src/colour/report.ColourRegionName` — `src/colour/report.ts:23`
+### `src/colour/report.ColourRegionName` — `src/colour/report.ts:29`
 
 *`z.enum` `ColourRegionName` - a single declaring symbol*
 
-*aliases* `ColourRegionName` `src/colour/report.ts:24`
+*aliases* `ColourRegionName` `src/colour/report.ts:30`
 
 | value | declared at |
 |---|---|
-| `skin` | `src/colour/report.ts:23` |
-| `background` | `src/colour/report.ts:23` |
-| `neutral` | `src/colour/report.ts:23` |
+| `skin` | `src/colour/report.ts:29` |
+| `background` | `src/colour/report.ts:29` |
+| `neutral` | `src/colour/report.ts:29` |
 
-### `src/colour/report.ColourItem.metric` — `src/colour/report.ts:46`
+### `src/colour/report.ColourItem.metric` — `src/colour/report.ts:52`
 
 *`z.enum` `metric` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `delta-e` | `src/colour/report.ts:46` |
-| `hue` | `src/colour/report.ts:46` |
-| `lightness` | `src/colour/report.ts:46` |
-| `chroma` | `src/colour/report.ts:46` |
-| `clipped-rise` | `src/colour/report.ts:46` |
-| `exposure` | `src/colour/report.ts:46` |
+| `delta-e` | `src/colour/report.ts:52` |
+| `hue` | `src/colour/report.ts:52` |
+| `lightness` | `src/colour/report.ts:52` |
+| `chroma` | `src/colour/report.ts:52` |
+| `clipped-rise` | `src/colour/report.ts:52` |
+| `exposure` | `src/colour/report.ts:52` |
 
-### `src/colour/report.ColourItem.status` — `src/colour/report.ts:52`
+### `src/colour/report.ColourItem.status` — `src/colour/report.ts:58`
 
 *`z.enum` `status` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `pass` | `src/colour/report.ts:52` |
-| `fail` | `src/colour/report.ts:52` |
-| `not-measured` | `src/colour/report.ts:52` |
+| `pass` | `src/colour/report.ts:58` |
+| `fail` | `src/colour/report.ts:58` |
+| `not-measured` | `src/colour/report.ts:58` |
 
-### `src/colour/report.ColourVerdict` — `src/colour/report.ts:57`
+### `src/colour/report.ColourVerdict` — `src/colour/report.ts:63`
 
 *`z.enum` `ColourVerdict` - a single declaring symbol*
 
-*aliases* `ColourVerdict` `src/colour/report.ts:58`
+*aliases* `ColourVerdict` `src/colour/report.ts:64`
 
 | value | declared at |
 |---|---|
-| `pass` | `src/colour/report.ts:57` |
-| `fail` | `src/colour/report.ts:57` |
-| `not-measured` | `src/colour/report.ts:57` |
+| `pass` | `src/colour/report.ts:63` |
+| `fail` | `src/colour/report.ts:63` |
+| `not-measured` | `src/colour/report.ts:63` |
 
-### `src/colour/report.ColourRegionSource` — `src/colour/report.ts:60`
+### `src/colour/report.ColourRegionSource` — `src/colour/report.ts:66`
 
 *`z.enum` `ColourRegionSource` - a single declaring symbol*
 
-*aliases* `ColourRegionSource` `src/colour/report.ts:61`
+*aliases* `ColourRegionSource` `src/colour/report.ts:67`
 
 | value | declared at |
 |---|---|
-| `vision` | `src/colour/report.ts:60` |
-| `auto` | `src/colour/report.ts:60` |
-| `given` | `src/colour/report.ts:60` |
-| `reference` | `src/colour/report.ts:60` |
+| `vision` | `src/colour/report.ts:66` |
+| `auto` | `src/colour/report.ts:66` |
+| `given` | `src/colour/report.ts:66` |
+| `reference` | `src/colour/report.ts:66` |
 
-### `src/colour/report.ClippedShare.against` — `src/colour/report.ts:81`
+### `src/colour/report.ClippedShare.against` — `src/colour/report.ts:87`
 
 *`z.enum` `against` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `reference` | `src/colour/report.ts:81` |
-| `ungraded` | `src/colour/report.ts:81` |
+| `reference` | `src/colour/report.ts:87` |
+| `ungraded` | `src/colour/report.ts:87` |
 
 ### `src/control-file.ControlFileRead.kind` — `src/control-file.ts:32-38`
 
@@ -1983,21 +1983,21 @@ Each set below was read out of the real authority — control flow, membership t
 
 > **REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:105 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.**
 
-### `src/mcp-server.method (switch)` — `src/mcp-server.ts:360`
+### `src/mcp-server.method (switch)` — `src/mcp-server.ts:362`
 
 *`switch` on `method` - its type is not a literal union, no enum, no z.enum*
 
 | value | read from |
 |---|---|
-| `server/discover` | `src/mcp-server.ts:361` |
-| `tools/list` | `src/mcp-server.ts:370` |
-| `tools/call` | `src/mcp-server.ts:372` |
-| `skills/list` | `src/mcp-server.ts:374` |
-| `skills/get` | `src/mcp-server.ts:376` |
-| `resources/list` | `src/mcp-server.ts:381` |
-| `resources/read` | `src/mcp-server.ts:389` |
+| `server/discover` | `src/mcp-server.ts:363` |
+| `tools/list` | `src/mcp-server.ts:372` |
+| `tools/call` | `src/mcp-server.ts:374` |
+| `skills/list` | `src/mcp-server.ts:376` |
+| `skills/get` | `src/mcp-server.ts:378` |
+| `resources/list` | `src/mcp-server.ts:383` |
+| `resources/read` | `src/mcp-server.ts:391` |
 
-> **REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:360. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.**
+> **REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:362. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.**
 
 ### `src/publish.LIVE` — `src/publish.ts:216`
 
@@ -2400,169 +2400,169 @@ A registry entry `readBrands` could not use, and why.
 |---|---|---|---|---|
 | `home` | `?: string` | — | `src/brands.ts:94` | Home directory used for the A5 rewrite; default `os.homedir()`. |
 
-### `src/capability.PrincipalName` — zod-scalar — `src/capability.ts:25-30`
+### `src/capability.PrincipalName` — zod-scalar — `src/capability.ts:26-31`
 
-*aliases* `PrincipalName` `src/capability.ts:31`
+*aliases* `PrincipalName` `src/capability.ts:32`
 
 `z.string().regex(/^(human(:[\w.-]+)?|cli|agent:[\w.-]+(@[\w.-]+)?|app:[\w.-]+)$/, 'human[:surface], agent:<name>[@<rig>], app:<name> or cli…`
 
-### `src/capability.CapabilityName` — zod-scalar — `src/capability.ts:76-78`
+### `src/capability.CapabilityName` — zod-scalar — `src/capability.ts:77-79`
 
 Capability names are `family.verb` (`project.create`, `app.stop`, `system.quit`).
 
 `z.string().regex(/^[a-z][a-z0-9-]*(\.[a-z][a-zA-Z0-9-]*)+$/, 'family.verb')`
 
-### `src/capability.HumanOnlyWhen` — type — `src/capability.ts:84-89`
+### `src/capability.HumanOnlyWhen` — type — `src/capability.ts:85-90`
 
 Human-only by input: the capability is open to agents, except when the input asks for the part only a person may
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `when` | `(input: I): boolean` | — | `src/capability.ts:85` |  |
-| `note` | `string` | — | `src/capability.ts:86` |  |
-| `state` | `?: 'human' \| 'agent-on-word'` | — | `src/capability.ts:88` | What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`). |
+| `when` | `(input: I): boolean` | — | `src/capability.ts:86` |  |
+| `note` | `string` | — | `src/capability.ts:87` |  |
+| `state` | `?: 'human' \| 'agent-on-word'` | — | `src/capability.ts:89` | What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`). |
 
-### `src/capability.OnWord` — zod-object — `src/capability.ts:116-139`
+### `src/capability.OnWord` — zod-object — `src/capability.ts:117-140`
 
 The block an agent carries on an `agent-on-word` call. A verb that takes it declares `onWord: OnWord.optional()` in
 
-*aliases* `OnWord` `src/capability.ts:140`
+*aliases* `OnWord` `src/capability.ts:141`
 
 | field | type | default | at |
 |---|---|---|---|
-| `quote` | `z.string().max(1000).refine((q) => wordCount(q) >= ON_WORD_MIN_WORDS, { message: `quote: David's own words, verbatim, at least ${ON_WORD_MI… → src/capability.wordCount, src/capability.ON_WORD_MIN_WORDS` | — | `src/capability.ts:117` |
-| `channel` | `z.string().regex(/^(phone\|[a-z][\w-]*:[\w.@-]+)$/, 'phone, or <kind>:<name> such as codex:zoe or claude:<session>').describe('Where David s…` | — | `src/capability.ts:124` |
-| `turn` | `z.string().trim().min(1).max(200).describe('A reference to the conversation turn the quote came from (a message id, timestamp or line).')` | — | `src/capability.ts:131` |
+| `quote` | `z.string().max(1000).refine((q) => wordCount(q) >= ON_WORD_MIN_WORDS, { message: `quote: David's own words, verbatim, at least ${ON_WORD_MI… → src/capability.wordCount, src/capability.ON_WORD_MIN_WORDS` | — | `src/capability.ts:118` |
+| `channel` | `z.string().regex(/^(phone\|[a-z][\w-]*:[\w.@-]+)$/, 'phone, or <kind>:<name> such as codex:zoe or claude:<session>').describe('Where David s…` | — | `src/capability.ts:125` |
+| `turn` | `z.string().trim().min(1).max(200).describe('A reference to the conversation turn the quote came from (a message id, timestamp or line).')` | — | `src/capability.ts:132` |
 
-### `src/capability.OnWordStamp` — zod-object — `src/capability.ts:150-157`
+### `src/capability.OnWordStamp` — zod-object — `src/capability.ts:151-158`
 
 What a change made on David's word carries, kept in its history. `by` is the principal, `onWordOf` is fixed.
 
-*aliases* `OnWordStamp` `src/capability.ts:158`
+*aliases* `OnWordStamp` `src/capability.ts:159`
 
 | field | type | default | at |
 |---|---|---|---|
-| `by` | `z.string()` | — | `src/capability.ts:151` |
-| `onWordOf` | `z.literal('david')` | — | `src/capability.ts:152` |
-| `quote` | `z.string()` | — | `src/capability.ts:153` |
-| `channel` | `z.string()` | — | `src/capability.ts:154` |
-| `turn` | `z.string()` | — | `src/capability.ts:155` |
-| `at` | `z.string()` | — | `src/capability.ts:156` |
+| `by` | `z.string()` | — | `src/capability.ts:152` |
+| `onWordOf` | `z.literal('david')` | — | `src/capability.ts:153` |
+| `quote` | `z.string()` | — | `src/capability.ts:154` |
+| `channel` | `z.string()` | — | `src/capability.ts:155` |
+| `turn` | `z.string()` | — | `src/capability.ts:156` |
+| `at` | `z.string()` | — | `src/capability.ts:157` |
 
-### `src/capability.CapabilityDataFile` — zod-object — `src/capability.ts:184-187`
+### `src/capability.CapabilityDataFile` — zod-object — `src/capability.ts:185-188`
 
 A file a capability reads or writes (RPC Map step 3). `path` may hold `<placeholders>`; optional on every contract.
 
-*aliases* `CapabilityDataFile` `src/capability.ts:188`
+*aliases* `CapabilityDataFile` `src/capability.ts:189`
 
 | field | type | default | at |
 |---|---|---|---|
-| `path` | `z.string()` | — | `src/capability.ts:185` |
-| `access` | `z.enum(['read', 'write'])` | — | `src/capability.ts:186` |
+| `path` | `z.string()` | — | `src/capability.ts:186` |
+| `access` | `z.enum(['read', 'write'])` | — | `src/capability.ts:187` |
 
-### `src/capability.CapabilityEvent` — zod-object — `src/capability.ts:191-195`
+### `src/capability.CapabilityEvent` — zod-object — `src/capability.ts:192-196`
 
 An event a capability causes (a socket message, a file others watch). Optional on every contract.
 
-*aliases* `CapabilityEvent` `src/capability.ts:196`
+*aliases* `CapabilityEvent` `src/capability.ts:197`
 
 | field | type | default | at |
 |---|---|---|---|
-| `name` | `z.string()` | — | `src/capability.ts:192` |
-| `channel` | `z.string().optional()` | — | `src/capability.ts:193` |
-| `purpose` | `z.string().optional()` | — | `src/capability.ts:194` |
+| `name` | `z.string()` | — | `src/capability.ts:193` |
+| `channel` | `z.string().optional()` | — | `src/capability.ts:194` |
+| `purpose` | `z.string().optional()` | — | `src/capability.ts:195` |
 
-### `src/capability.CapabilityContract` — type — `src/capability.ts:198-226`
+### `src/capability.CapabilityContract` — type — `src/capability.ts:199-227`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:199` |  |
-| `description` | `string` | — | `src/capability.ts:200` |  |
-| `input` | `I` | — | `src/capability.ts:201` |  |
-| `output` | `O` | — | `src/capability.ts:202` |  |
-| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:203` |  |
-| `idempotent` | `boolean` | — | `src/capability.ts:204` |  |
-| `confirmationRequired` | `boolean` | — | `src/capability.ts:206` | The UI asks a person before calling it. Metadata only — the fence is `humanOnly`. |
-| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:207` |  |
-| `failureModes` | `readonly string[]` | — | `src/capability.ts:209` | The refusals this capability can make on top of the ones any call can. |
-| `principals` | `readonly PrincipalKind[] → src/capability.PrincipalKind` | — | `src/capability.ts:211` | Who may call it. A human-only capability allows `human` alone. |
-| `humanOnly` | `HumanOnlyPolicy<z.infer<I>> → src/capability.HumanOnlyPolicy, output (../core/index.cjs)` | — | `src/capability.ts:216` | ★ The permission policy. `true` (human) or `false` (agent) as ever; `'agent-on-word'` (an agent needs `onWord`); |
-| `dataFiles` | `?: readonly CapabilityDataFile[] → src/capability.CapabilityDataFile` | — | `src/capability.ts:218` | Files it reads / writes, for the global map. Documentation only; absent = not established. |
-| `events` | `?: readonly CapabilityEvent[] → src/capability.CapabilityEvent` | — | `src/capability.ts:220` | Events it causes, for the global map. Documentation only. |
-| `logSafe` | `?: readonly string[]` | — | `src/capability.ts:225` | Input fields whose values may be recorded in the event history (`x-log-safe` in the manifest). Ids only; absent = |
+| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:200` |  |
+| `description` | `string` | — | `src/capability.ts:201` |  |
+| `input` | `I` | — | `src/capability.ts:202` |  |
+| `output` | `O` | — | `src/capability.ts:203` |  |
+| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:204` |  |
+| `idempotent` | `boolean` | — | `src/capability.ts:205` |  |
+| `confirmationRequired` | `boolean` | — | `src/capability.ts:207` | The UI asks a person before calling it. Metadata only — the fence is `humanOnly`. |
+| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:208` |  |
+| `failureModes` | `readonly string[]` | — | `src/capability.ts:210` | The refusals this capability can make on top of the ones any call can. |
+| `principals` | `readonly PrincipalKind[] → src/capability.PrincipalKind` | — | `src/capability.ts:212` | Who may call it. A human-only capability allows `human` alone. |
+| `humanOnly` | `HumanOnlyPolicy<z.infer<I>> → src/capability.HumanOnlyPolicy, output (../core/index.cjs)` | — | `src/capability.ts:217` | ★ The permission policy. `true` (human) or `false` (agent) as ever; `'agent-on-word'` (an agent needs `onWord`); |
+| `dataFiles` | `?: readonly CapabilityDataFile[] → src/capability.CapabilityDataFile` | — | `src/capability.ts:219` | Files it reads / writes, for the global map. Documentation only; absent = not established. |
+| `events` | `?: readonly CapabilityEvent[] → src/capability.CapabilityEvent` | — | `src/capability.ts:221` | Events it causes, for the global map. Documentation only. |
+| `logSafe` | `?: readonly string[]` | — | `src/capability.ts:226` | Input fields whose values may be recorded in the event history (`x-log-safe` in the manifest). Ids only; absent = |
 
-### `src/capability.Authorization` — type-union on `ok` — `src/capability.ts:287-289`
+### `src/capability.Authorization` — type-union on `ok` — `src/capability.ts:288-290`
 
 The result of `authorize`: the caller's kind, or a `forbidden` refusal with typed details.
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `true` | `{ ok: true; kind: PrincipalKind; permission: PermissionState; onWord?: OnWord }` | — | `src/capability.ts:288` |
-| `false` | `{ ok: false; refusal: Refusal }` | — | `src/capability.ts:289` |
+| `true` | `{ ok: true; kind: PrincipalKind; permission: PermissionState; onWord?: OnWord }` | — | `src/capability.ts:289` |
+| `false` | `{ ok: false; refusal: Refusal }` | — | `src/capability.ts:290` |
 
-### `src/capability.Authorization[ok=true]` — type — `src/capability.ts:288`
-
-| field | type | default | at |
-|---|---|---|---|
-| `ok` | `true` | — | `src/capability.ts:288` |
-| `kind` | `PrincipalKind → src/capability.PrincipalKind` | — | `src/capability.ts:288` |
-| `permission` | `PermissionState → src/capability.PermissionState` | — | `src/capability.ts:288` |
-| `onWord` | `?: OnWord → src/capability.OnWord` | — | `src/capability.ts:288` |
-
-### `src/capability.Authorization[ok=false]` — type — `src/capability.ts:289`
+### `src/capability.Authorization[ok=true]` — type — `src/capability.ts:289`
 
 | field | type | default | at |
 |---|---|---|---|
-| `ok` | `false` | — | `src/capability.ts:289` |
-| `refusal` | `Refusal → src/failure-codes.Refusal` | — | `src/capability.ts:289` |
+| `ok` | `true` | — | `src/capability.ts:289` |
+| `kind` | `PrincipalKind → src/capability.PrincipalKind` | — | `src/capability.ts:289` |
+| `permission` | `PermissionState → src/capability.PermissionState` | — | `src/capability.ts:289` |
+| `onWord` | `?: OnWord → src/capability.OnWord` | — | `src/capability.ts:289` |
 
-### `src/capability.CapabilityMeta` — zod-object — `src/capability.ts:378-402`
+### `src/capability.Authorization[ok=false]` — type — `src/capability.ts:290`
+
+| field | type | default | at |
+|---|---|---|---|
+| `ok` | `false` | — | `src/capability.ts:290` |
+| `refusal` | `Refusal → src/failure-codes.Refusal` | — | `src/capability.ts:290` |
+
+### `src/capability.CapabilityMeta` — zod-object — `src/capability.ts:379-403`
 
 One capability as data, for `GET …/capabilities`, a CLI's `list` and the OpenRPC generator.
 
-*aliases* `CapabilityMeta` `src/capability.ts:403`
+*aliases* `CapabilityMeta` `src/capability.ts:404`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `name` | `z.string()` | — | `src/capability.ts:379` |  |
-| `family` | `z.string()` | — | `src/capability.ts:380` |  |
-| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:381` |  |
-| `description` | `z.string()` | — | `src/capability.ts:382` |  |
-| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:383` |  |
-| `idempotent` | `z.boolean()` | — | `src/capability.ts:384` |  |
-| `confirmationRequired` | `z.boolean()` | — | `src/capability.ts:385` |  |
-| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:386` |  |
-| `failureModes` | `z.array(z.string())` | — | `src/capability.ts:387` |  |
-| `principals` | `z.array(PrincipalKind) → src/capability.PrincipalKind` | — | `src/capability.ts:388` |  |
-| `humanOnly` | `z.union([z.boolean(), z.object({ when: z.string(), state: PermissionState.optional() })]) → src/capability.PermissionState` | — | `src/capability.ts:390` | `true`, `false`, or the note saying which inputs are human-only (`state` says if they are agent-on-word instead). |
-| `permission` | `z.union([PermissionState, z.literal('by-input')]) → src/capability.PermissionState` | — | `src/capability.ts:395` | The three states: human · agent · agent-on-word, or `by-input` when it depends on the fields sent. |
-| `required` | `z.array(z.string())` | — | `src/capability.ts:396` |  |
-| `dataFiles` | `z.array(CapabilityDataFile).optional() → src/capability.CapabilityDataFile` | — | `src/capability.ts:397` |  |
-| `events` | `z.array(CapabilityEvent).optional() → src/capability.CapabilityEvent` | — | `src/capability.ts:398` |  |
-| `logSafe` | `z.array(z.string()).optional()` | — | `src/capability.ts:399` |  |
-| `input` | `z.unknown()` | — | `src/capability.ts:400` |  |
-| `output` | `z.unknown()` | — | `src/capability.ts:401` |  |
+| `name` | `z.string()` | — | `src/capability.ts:380` |  |
+| `family` | `z.string()` | — | `src/capability.ts:381` |  |
+| `kind` | `CapabilityKind → src/capability.CapabilityKind` | — | `src/capability.ts:382` |  |
+| `description` | `z.string()` | — | `src/capability.ts:383` |  |
+| `sideEffects` | `SideEffects → src/capability.SideEffects` | — | `src/capability.ts:384` |  |
+| `idempotent` | `z.boolean()` | — | `src/capability.ts:385` |  |
+| `confirmationRequired` | `z.boolean()` | — | `src/capability.ts:386` |  |
+| `expectedDuration` | `ExpectedDuration → src/capability.ExpectedDuration` | — | `src/capability.ts:387` |  |
+| `failureModes` | `z.array(z.string())` | — | `src/capability.ts:388` |  |
+| `principals` | `z.array(PrincipalKind) → src/capability.PrincipalKind` | — | `src/capability.ts:389` |  |
+| `humanOnly` | `z.union([z.boolean(), z.object({ when: z.string(), state: PermissionState.optional() })]) → src/capability.PermissionState` | — | `src/capability.ts:391` | `true`, `false`, or the note saying which inputs are human-only (`state` says if they are agent-on-word instead). |
+| `permission` | `z.union([PermissionState, z.literal('by-input')]) → src/capability.PermissionState` | — | `src/capability.ts:396` | The three states: human · agent · agent-on-word, or `by-input` when it depends on the fields sent. |
+| `required` | `z.array(z.string())` | — | `src/capability.ts:397` |  |
+| `dataFiles` | `z.array(CapabilityDataFile).optional() → src/capability.CapabilityDataFile` | — | `src/capability.ts:398` |  |
+| `events` | `z.array(CapabilityEvent).optional() → src/capability.CapabilityEvent` | — | `src/capability.ts:399` |  |
+| `logSafe` | `z.array(z.string()).optional()` | — | `src/capability.ts:400` |  |
+| `input` | `z.unknown()` | — | `src/capability.ts:401` |  |
+| `output` | `z.unknown()` | — | `src/capability.ts:402` |  |
 
-### `src/capability.CapabilityMeta.humanOnly` — zod-union — `src/capability.ts:390`
+### `src/capability.CapabilityMeta.humanOnly` — zod-union — `src/capability.ts:391`
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `boolean` | `z.boolean()` | — | `src/capability.ts:391` |
-| `object` | `z.object({ when: z.string(), state: PermissionState.optional() }) → src/capability.PermissionState` | — | `src/capability.ts:392` |
+| `boolean` | `z.boolean()` | — | `src/capability.ts:392` |
+| `object` | `z.object({ when: z.string(), state: PermissionState.optional() }) → src/capability.PermissionState` | — | `src/capability.ts:393` |
 
-### `src/capability.CapabilityMeta.humanOnly[1]` — zod-object — `src/capability.ts:392`
+### `src/capability.CapabilityMeta.humanOnly[1]` — zod-object — `src/capability.ts:393`
 
 | field | type | default | at |
 |---|---|---|---|
-| `when` | `z.string()` | — | `src/capability.ts:392` |
-| `state` | `PermissionState.optional() → src/capability.PermissionState` | — | `src/capability.ts:392` |
+| `when` | `z.string()` | — | `src/capability.ts:393` |
+| `state` | `PermissionState.optional() → src/capability.PermissionState` | — | `src/capability.ts:393` |
 
-### `src/capability.CapabilityMeta.permission` — zod-union — `src/capability.ts:395`
+### `src/capability.CapabilityMeta.permission` — zod-union — `src/capability.ts:396`
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `PermissionState` | `PermissionState → src/capability.PermissionState` | — | `src/capability.ts:395` |
-| `by-input` | `z.literal('by-input')` | — | `src/capability.ts:395` |
+| `PermissionState` | `PermissionState → src/capability.PermissionState` | — | `src/capability.ts:396` |
+| `by-input` | `z.literal('by-input')` | — | `src/capability.ts:396` |
 
 ### `src/classify.ProjectEntry` — zod-object — `src/classify.ts:174-187`
 
@@ -2816,156 +2816,156 @@ One picture: interleaved R, G, B samples, 0..max.
 | `size` | `?: number` | — | `src/colour/regions.ts:170` | Patch size as a fraction of the frame's width and height. |
 | `occupied` | `?: (rect: ColourRect) => boolean → src/colour/regions.ColourRect` | — | `src/colour/regions.ts:172` | True where a rectangle must not be taken (a person, a face) on any frame. |
 
-### `src/colour/report.Lab` — zod-scalar — `src/colour/report.ts:26`
+### `src/colour/report.Lab` — zod-scalar — `src/colour/report.ts:32`
 
 `z.tuple([z.number(), z.number(), z.number()])`
 
-### `src/colour/report.ColourRegionValue` — zod-object — `src/colour/report.ts:28-39`
+### `src/colour/report.ColourRegionValue` — zod-object — `src/colour/report.ts:34-45`
 
-*aliases* `ColourRegionValue` `src/colour/report.ts:40`
-
-| field | type | default | at | note |
-|---|---|---|---|---|
-| `lab` | `Lab → src/colour/report.Lab` | — | `src/colour/report.ts:30` | Median over the sampled frames of each frame's median L*, a*, b*. |
-| `chroma` | `z.number()` | — | `src/colour/report.ts:31` |  |
-| `hue` | `z.number()` | — | `src/colour/report.ts:32` |  |
-| `frames` | `z.number().int().min(1)` | — | `src/colour/report.ts:34` | Frames it was measured on. |
-| `pixels` | `z.number().int().min(1)` | — | `src/colour/report.ts:36` | Pixels per frame (median). |
-| `spread` | `z.number()` | — | `src/colour/report.ts:38` | The largest ΔE00 between any two frames. |
-
-### `src/colour/report.ColourItem` — zod-object — `src/colour/report.ts:42-54`
-
-*aliases* `ColourItem` `src/colour/report.ts:55`
+*aliases* `ColourRegionValue` `src/colour/report.ts:46`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `id` | `z.string()` | — | `src/colour/report.ts:44` | `<region>.<metric>`, or `exposure`, `clipped`. Stable: a screen can key on it. |
-| `region` | `ColourRegionName.nullable() → src/colour/report.ColourRegionName` | — | `src/colour/report.ts:45` |  |
-| `metric` | `z.enum(['delta-e', 'hue', 'lightness', 'chroma', 'clipped-rise', 'exposure'])` | — | `src/colour/report.ts:46` |  |
-| `value` | `z.number().nullable()` | — | `src/colour/report.ts:48` | The measured number the limit applies to (a difference for delta-e, hue, lightness and clipped-rise). |
-| `target` | `z.number().nullable()` | — | `src/colour/report.ts:50` | What the reference has, where a reference gives one. |
-| `limit` | `z.number().nullable()` | — | `src/colour/report.ts:51` |  |
-| `status` | `z.enum(['pass', 'fail', 'not-measured'])` | — | `src/colour/report.ts:52` |  |
-| `note` | `z.string().optional()` | — | `src/colour/report.ts:53` |  |
+| `lab` | `Lab → src/colour/report.Lab` | — | `src/colour/report.ts:36` | Median over the sampled frames of each frame's median L*, a*, b*. |
+| `chroma` | `z.number()` | — | `src/colour/report.ts:37` |  |
+| `hue` | `z.number()` | — | `src/colour/report.ts:38` |  |
+| `frames` | `z.number().int().min(1)` | — | `src/colour/report.ts:40` | Frames it was measured on. |
+| `pixels` | `z.number().int().min(1)` | — | `src/colour/report.ts:42` | Pixels per frame (median). |
+| `spread` | `z.number()` | — | `src/colour/report.ts:44` | The largest ΔE00 between any two frames. |
 
-### `src/colour/report.ColourFrameMeasure` — zod-object — `src/colour/report.ts:63-74`
+### `src/colour/report.ColourItem` — zod-object — `src/colour/report.ts:48-60`
 
-*aliases* `ColourFrameMeasure` `src/colour/report.ts:75`
+*aliases* `ColourItem` `src/colour/report.ts:61`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `at` | `z.number()` | — | `src/colour/report.ts:65` | Seconds into the video. |
-| `stats` | `FrameStats → src/colour/regions.FrameStats` | — | `src/colour/report.ts:66` |  |
-| `ungradedClippedPct` | `z.number()` | — | `src/colour/report.ts:68` | The same frame converted by the colour rule alone (no recipe). |
-| `regions` | `z.strictObject({ skin: Lab.nullable(), background: Lab.nullable(), neutral: Lab.nullable() }) → src/colour/report.Lab` | — | `src/colour/report.ts:69` |  |
+| `id` | `z.string()` | — | `src/colour/report.ts:50` | `<region>.<metric>`, or `exposure`, `clipped`. Stable: a screen can key on it. |
+| `region` | `ColourRegionName.nullable() → src/colour/report.ColourRegionName` | — | `src/colour/report.ts:51` |  |
+| `metric` | `z.enum(['delta-e', 'hue', 'lightness', 'chroma', 'clipped-rise', 'exposure'])` | — | `src/colour/report.ts:52` |  |
+| `value` | `z.number().nullable()` | — | `src/colour/report.ts:54` | The measured number the limit applies to (a difference for delta-e, hue, lightness and clipped-rise). |
+| `target` | `z.number().nullable()` | — | `src/colour/report.ts:56` | What the reference has, where a reference gives one. |
+| `limit` | `z.number().nullable()` | — | `src/colour/report.ts:57` |  |
+| `status` | `z.enum(['pass', 'fail', 'not-measured'])` | — | `src/colour/report.ts:58` |  |
+| `note` | `z.string().optional()` | — | `src/colour/report.ts:59` |  |
 
-### `src/colour/report.ColourFrameMeasure.regions` — zod-object — `src/colour/report.ts:69`
+### `src/colour/report.ColourFrameMeasure` — zod-object — `src/colour/report.ts:69-80`
 
-| field | type | default | at |
-|---|---|---|---|
-| `skin` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:70` |
-| `background` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:71` |
-| `neutral` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:72` |
-
-### `src/colour/report.ClippedShare` — zod-object — `src/colour/report.ts:77-84`
-
-*aliases* `ClippedShare` `src/colour/report.ts:85`
+*aliases* `ColourFrameMeasure` `src/colour/report.ts:81`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `pct` | `z.number()` | — | `src/colour/report.ts:78` |  |
-| `ungradedPct` | `z.number()` | — | `src/colour/report.ts:79` |  |
-| `against` | `z.enum(['reference', 'ungraded'])` | — | `src/colour/report.ts:81` | What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`. |
-| `baselinePct` | `z.number()` | — | `src/colour/report.ts:82` |  |
-| `risePoints` | `z.number()` | — | `src/colour/report.ts:83` |  |
+| `at` | `z.number()` | — | `src/colour/report.ts:71` | Seconds into the video. |
+| `stats` | `FrameStats → src/colour/regions.FrameStats` | — | `src/colour/report.ts:72` |  |
+| `ungradedClippedPct` | `z.number()` | — | `src/colour/report.ts:74` | The same frame converted by the colour rule alone (no recipe). |
+| `regions` | `z.strictObject({ skin: Lab.nullable(), background: Lab.nullable(), neutral: Lab.nullable() }) → src/colour/report.Lab` | — | `src/colour/report.ts:75` |  |
 
-### `src/colour/report.ColourMeasureReport` — zod-object — `src/colour/report.ts:98-135`
+### `src/colour/report.ColourFrameMeasure.regions` — zod-object — `src/colour/report.ts:75`
 
-*aliases* `ColourMeasureReport` `src/colour/report.ts:136`
+| field | type | default | at |
+|---|---|---|---|
+| `skin` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:76` |
+| `background` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:77` |
+| `neutral` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:78` |
+
+### `src/colour/report.ClippedShare` — zod-object — `src/colour/report.ts:83-90`
+
+*aliases* `ClippedShare` `src/colour/report.ts:91`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `version` | `z.literal(1)` | — | `src/colour/report.ts:99` |  |
-| `kind` | `z.literal('colour-measure')` | — | `src/colour/report.ts:100` |  |
-| `input` | `z.string()` | — | `src/colour/report.ts:101` |  |
-| `profile` | `ColourProfile → src/colour/recipe.ColourProfile` | — | `src/colour/report.ts:102` |  |
-| `primaries` | `ColourPrimaries → src/colour/lab.ColourPrimaries` | — | `src/colour/report.ts:104` | The converter's working primaries: where exposure and white balance act. |
-| `recipePath` | `z.string().nullable()` | — | `src/colour/report.ts:105` |  |
-| `recipe` | `ColourRecipe.nullable() → src/colour/recipe.ColourRecipe` | — | `src/colour/report.ts:106` |  |
-| `reference` | `z.string().nullable()` | — | `src/colour/report.ts:108` | Path of the report measured against, or null (this one can then serve as a reference). |
-| `face` | `z.boolean()` | — | `src/colour/report.ts:110` | false: the caller said there is no person, so skin is not an item. |
-| `regions` | `z.strictObject({ skin: z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable(), background: z.strictObject({… → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:111` |  |
-| `frames` | `z.array(ColourFrameMeasure).min(1) → src/colour/report.ColourFrameMeasure` | — | `src/colour/report.ts:116` |  |
-| `values` | `z.strictObject({ skin: ColourRegionValue.nullable(), background: ColourRegionValue.nullable(), neutral: ColourRegionValue.nullable() }) → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:117` |  |
-| `clipped` | `ClippedShare → src/colour/report.ClippedShare` | — | `src/colour/report.ts:127` | Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when |
-| `luma` | `z.strictObject({ p1: z.number(), p50: z.number(), p99: z.number() })` | — | `src/colour/report.ts:128` |  |
-| `items` | `z.array(ColourItem) → src/colour/report.ColourItem` | — | `src/colour/report.ts:129` |  |
-| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:131` | pass: every item passed. fail: one failed. not-measured: none failed but something was not measured. |
-| `worstDeltaE` | `z.number().nullable()` | — | `src/colour/report.ts:133` | The largest ΔE00 to the target over the measured regions; null when none had a target. |
-| `flags` | `z.array(z.string())` | — | `src/colour/report.ts:134` |  |
+| `pct` | `z.number()` | — | `src/colour/report.ts:84` |  |
+| `ungradedPct` | `z.number()` | — | `src/colour/report.ts:85` |  |
+| `against` | `z.enum(['reference', 'ungraded'])` | — | `src/colour/report.ts:87` | What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`. |
+| `baselinePct` | `z.number()` | — | `src/colour/report.ts:88` |  |
+| `risePoints` | `z.number()` | — | `src/colour/report.ts:89` |  |
 
-### `src/colour/report.ColourMeasureReport.regions` — zod-object — `src/colour/report.ts:111`
+### `src/colour/report.ColourMeasureReport` — zod-object — `src/colour/report.ts:104-141`
 
-| field | type | default | at |
-|---|---|---|---|
-| `skin` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:112` |
-| `background` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:113` |
-| `neutral` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:114` |
-
-### `src/colour/report.ColourMeasureReport.regions.skin` — zod-object — `src/colour/report.ts:112`
-
-| field | type | default | at |
-|---|---|---|---|
-| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:112` |
-| `rect` | `ColourRect.nullable() → src/colour/regions.ColourRect` | — | `src/colour/report.ts:112` |
-
-### `src/colour/report.ColourMeasureReport.regions.background` — zod-object — `src/colour/report.ts:113`
-
-| field | type | default | at |
-|---|---|---|---|
-| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:113` |
-| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:113` |
-
-### `src/colour/report.ColourMeasureReport.regions.neutral` — zod-object — `src/colour/report.ts:114`
-
-| field | type | default | at |
-|---|---|---|---|
-| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:114` |
-| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:114` |
-
-### `src/colour/report.ColourMeasureReport.values` — zod-object — `src/colour/report.ts:117`
-
-| field | type | default | at |
-|---|---|---|---|
-| `skin` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:118` |
-| `background` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:119` |
-| `neutral` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:120` |
-
-### `src/colour/report.ColourMeasureReport.luma` — zod-object — `src/colour/report.ts:128`
-
-| field | type | default | at |
-|---|---|---|---|
-| `p1` | `z.number()` | — | `src/colour/report.ts:128` |
-| `p50` | `z.number()` | — | `src/colour/report.ts:128` |
-| `p99` | `z.number()` | — | `src/colour/report.ts:128` |
-
-### `src/colour/report.JudgeColourOptions` — type — `src/colour/report.ts:158-167`
+*aliases* `ColourMeasureReport` `src/colour/report.ts:142`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `values` | `ColourValues → src/colour/report.ColourValues` | — | `src/colour/report.ts:159` |  |
-| `target` | `ColourValues \| null → src/colour/report.ColourValues` | — | `src/colour/report.ts:161` | The reference's values, or null when there is no reference. |
-| `face` | `boolean` | — | `src/colour/report.ts:163` | Whether a person is expected in the picture. |
-| `neutral` | `boolean` | — | `src/colour/report.ts:165` | Whether a neutral patch was named (here or on the reference). |
-| `clippedRisePoints` | `number` | — | `src/colour/report.ts:166` |  |
+| `version` | `z.literal(1)` | — | `src/colour/report.ts:105` |  |
+| `kind` | `z.literal('colour-measure')` | — | `src/colour/report.ts:106` |  |
+| `input` | `z.string()` | — | `src/colour/report.ts:107` |  |
+| `profile` | `ColourProfile → src/colour/recipe.ColourProfile` | — | `src/colour/report.ts:108` |  |
+| `primaries` | `ColourPrimaries → src/colour/lab.ColourPrimaries` | — | `src/colour/report.ts:110` | The converter's working primaries: where exposure and white balance act. |
+| `recipePath` | `z.string().nullable()` | — | `src/colour/report.ts:111` |  |
+| `recipe` | `ColourRecipe.nullable() → src/colour/recipe.ColourRecipe` | — | `src/colour/report.ts:112` |  |
+| `reference` | `z.string().nullable()` | — | `src/colour/report.ts:114` | Path of the report measured against, or null (this one can then serve as a reference). |
+| `face` | `z.boolean()` | — | `src/colour/report.ts:116` | false: the caller said there is no person, so skin is not an item. |
+| `regions` | `z.strictObject({ skin: z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable(), background: z.strictObject({… → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:117` |  |
+| `frames` | `z.array(ColourFrameMeasure).min(1) → src/colour/report.ColourFrameMeasure` | — | `src/colour/report.ts:122` |  |
+| `values` | `z.strictObject({ skin: ColourRegionValue.nullable(), background: ColourRegionValue.nullable(), neutral: ColourRegionValue.nullable() }) → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:123` |  |
+| `clipped` | `ClippedShare → src/colour/report.ClippedShare` | — | `src/colour/report.ts:133` | Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when |
+| `luma` | `z.strictObject({ p1: z.number(), p50: z.number(), p99: z.number() })` | — | `src/colour/report.ts:134` |  |
+| `items` | `z.array(ColourItem) → src/colour/report.ColourItem` | — | `src/colour/report.ts:135` |  |
+| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:137` | pass: every item passed. fail: one failed. not-measured: none failed but something was not measured. |
+| `worstDeltaE` | `z.number().nullable()` | — | `src/colour/report.ts:139` | The largest ΔE00 to the target over the measured regions; null when none had a target. |
+| `flags` | `z.array(z.string())` | — | `src/colour/report.ts:140` |  |
 
-### `src/colour/report.JudgedColour` — type — `src/colour/report.ts:169-173`
+### `src/colour/report.ColourMeasureReport.regions` — zod-object — `src/colour/report.ts:117`
 
 | field | type | default | at |
 |---|---|---|---|
-| `items` | `ColourItem[] → src/colour/report.ColourItem` | — | `src/colour/report.ts:170` |
-| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:171` |
-| `worstDeltaE` | `number \| null` | — | `src/colour/report.ts:172` |
+| `skin` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:118` |
+| `background` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:119` |
+| `neutral` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:120` |
+
+### `src/colour/report.ColourMeasureReport.regions.skin` — zod-object — `src/colour/report.ts:118`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:118` |
+| `rect` | `ColourRect.nullable() → src/colour/regions.ColourRect` | — | `src/colour/report.ts:118` |
+
+### `src/colour/report.ColourMeasureReport.regions.background` — zod-object — `src/colour/report.ts:119`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:119` |
+| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:119` |
+
+### `src/colour/report.ColourMeasureReport.regions.neutral` — zod-object — `src/colour/report.ts:120`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:120` |
+| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:120` |
+
+### `src/colour/report.ColourMeasureReport.values` — zod-object — `src/colour/report.ts:123`
+
+| field | type | default | at |
+|---|---|---|---|
+| `skin` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:124` |
+| `background` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:125` |
+| `neutral` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:126` |
+
+### `src/colour/report.ColourMeasureReport.luma` — zod-object — `src/colour/report.ts:134`
+
+| field | type | default | at |
+|---|---|---|---|
+| `p1` | `z.number()` | — | `src/colour/report.ts:134` |
+| `p50` | `z.number()` | — | `src/colour/report.ts:134` |
+| `p99` | `z.number()` | — | `src/colour/report.ts:134` |
+
+### `src/colour/report.JudgeColourOptions` — type — `src/colour/report.ts:164-173`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `values` | `ColourValues → src/colour/report.ColourValues` | — | `src/colour/report.ts:165` |  |
+| `target` | `ColourValues \| null → src/colour/report.ColourValues` | — | `src/colour/report.ts:167` | The reference's values, or null when there is no reference. |
+| `face` | `boolean` | — | `src/colour/report.ts:169` | Whether a person is expected in the picture. |
+| `neutral` | `boolean` | — | `src/colour/report.ts:171` | Whether a neutral patch was named (here or on the reference). |
+| `clippedRisePoints` | `number` | — | `src/colour/report.ts:172` |  |
+
+### `src/colour/report.JudgedColour` — type — `src/colour/report.ts:175-179`
+
+| field | type | default | at |
+|---|---|---|---|
+| `items` | `ColourItem[] → src/colour/report.ColourItem` | — | `src/colour/report.ts:176` |
+| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:177` |
+| `worstDeltaE` | `number \| null` | — | `src/colour/report.ts:178` |
 
 ### `src/control-file.ControlFile` — zod-object — `src/control-file.ts:18-29`
 
@@ -4642,7 +4642,7 @@ What the manifest says about a verb, beyond what may be recorded of it.
 | `toolsFile` | `string` | — | `src/mcp-server.ts:47` |  |
 | `skillDir` | `string` | — | `src/mcp-server.ts:48` |  |
 | `controlFile` | `string` | — | `src/mcp-server.ts:49` |  |
-| `principal` | `?: string` | — | `src/mcp-server.ts:51` | Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name is refused. |
+| `principal` | `?: string` | — | `src/mcp-server.ts:51` | Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name and `app:<name>` are refused. |
 | `logFile` | `?: string` | — | `src/mcp-server.ts:53` | One JSON line per frame in and out; the door's token is never written. |
 | `notRunning` | `string` | — | `src/mcp-server.ts:55` | What a call answers when the app is not running. |
 | `timeoutMs` | `?: number` | — | `src/mcp-server.ts:57` | How long a call to the app may take. Default 120 s. |
@@ -4662,12 +4662,12 @@ What the manifest says about a verb, beyond what may be recorded of it.
 | `structuredContent` | `?: unknown` | — | `src/mcp-server.ts:85` |
 | `isError` | `?: boolean` | — | `src/mcp-server.ts:86` |
 
-### `src/mcp-server.StdioOptions` — type — `src/mcp-server.ts:467`
+### `src/mcp-server.StdioOptions` — type — `src/mcp-server.ts:469`
 
 | field | type | default | at |
 |---|---|---|---|
-| `input` | `?: Readable → Readable (node:stream)` | — | `src/mcp-server.ts:467` |
-| `output` | `?: Writable → Writable (node:stream)` | — | `src/mcp-server.ts:467` |
+| `input` | `?: Readable → Readable (node:stream)` | — | `src/mcp-server.ts:469` |
+| `output` | `?: Writable → Writable (node:stream)` | — | `src/mcp-server.ts:469` |
 
 ### `src/mcp-tools.McpTool` — zod-object — `src/mcp-tools.ts:9-22`
 
@@ -6131,59 +6131,59 @@ What a person or agent last re-read the prose against: each mentioned verb's con
 | `toolsFile` | `?: string` | — | `src/skill-source.ts:88` | Where the generated tool list goes; absent = no tool list is built or checked. |
 | `provenShapes` | `?: string[]` | — | `src/skill-source.ts:89` |  |
 
-### `src/skill-source.Line` — type — `src/skill-source.ts:296`
+### `src/skill-source.Line` — type — `src/skill-source.ts:298`
 
 | field | type | default | at |
 |---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:296` |
-| `line` | `number` | — | `src/skill-source.ts:296` |
-| `text` | `string` | — | `src/skill-source.ts:296` |
+| `file` | `string` | — | `src/skill-source.ts:298` |
+| `line` | `number` | — | `src/skill-source.ts:298` |
+| `text` | `string` | — | `src/skill-source.ts:298` |
 
-### `src/skill-source.Example` — type — `src/skill-source.ts:297`
-
-| field | type | default | at |
-|---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:297` |
-| `line` | `number` | — | `src/skill-source.ts:297` |
-| `lines` | `string[]` | — | `src/skill-source.ts:297` |
-
-### `src/skill-source.Prose` — type — `src/skill-source.ts:298`
+### `src/skill-source.Example` — type — `src/skill-source.ts:299`
 
 | field | type | default | at |
 |---|---|---|---|
-| `lines` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:298` |
-| `spans` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:298` |
-| `examples` | `Example[] → src/skill-source.Example` | — | `src/skill-source.ts:298` |
+| `file` | `string` | — | `src/skill-source.ts:299` |
+| `line` | `number` | — | `src/skill-source.ts:299` |
+| `lines` | `string[]` | — | `src/skill-source.ts:299` |
 
-### `src/skill-source.Mention` — type — `src/skill-source.ts:344`
-
-| field | type | default | at |
-|---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:344` |
-| `line` | `number` | — | `src/skill-source.ts:344` |
-
-### `src/skill-source.Reading` — type — `src/skill-source.ts:345`
+### `src/skill-source.Prose` — type — `src/skill-source.ts:300`
 
 | field | type | default | at |
 |---|---|---|---|
-| `problems` | `SkillProblem[] → src/skill-source.SkillProblem` | — | `src/skill-source.ts:345` |
-| `mentions` | `Map<string, Mention> → src/skill-source.Mention` | — | `src/skill-source.ts:345` |
+| `lines` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:300` |
+| `spans` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:300` |
+| `examples` | `Example[] → src/skill-source.Example` | — | `src/skill-source.ts:300` |
 
-### `src/skill-source.StaleStamp` — zod-object — `src/skill-source.ts:464-471`
+### `src/skill-source.Mention` — type — `src/skill-source.ts:346`
+
+| field | type | default | at |
+|---|---|---|---|
+| `file` | `string` | — | `src/skill-source.ts:346` |
+| `line` | `number` | — | `src/skill-source.ts:346` |
+
+### `src/skill-source.Reading` — type — `src/skill-source.ts:347`
+
+| field | type | default | at |
+|---|---|---|---|
+| `problems` | `SkillProblem[] → src/skill-source.SkillProblem` | — | `src/skill-source.ts:347` |
+| `mentions` | `Map<string, Mention> → src/skill-source.Mention` | — | `src/skill-source.ts:347` |
+
+### `src/skill-source.StaleStamp` — zod-object — `src/skill-source.ts:466-473`
 
 A verb the prose mentions whose contract is not the one the prose was last read against.
 
-*aliases* `StaleStamp` `src/skill-source.ts:472`
+*aliases* `StaleStamp` `src/skill-source.ts:474`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `verb` | `z.string()` | — | `src/skill-source.ts:465` |  |
-| `file` | `z.string()` | — | `src/skill-source.ts:466` |  |
-| `line` | `z.number().int()` | — | `src/skill-source.ts:467` |  |
-| `old` | `z.string().nullable()` | — | `src/skill-source.ts:469` | The contract as last stamped; null when the verb was never stamped. |
-| `new` | `z.string()` | — | `src/skill-source.ts:470` |  |
+| `verb` | `z.string()` | — | `src/skill-source.ts:467` |  |
+| `file` | `z.string()` | — | `src/skill-source.ts:468` |  |
+| `line` | `z.number().int()` | — | `src/skill-source.ts:469` |  |
+| `old` | `z.string().nullable()` | — | `src/skill-source.ts:471` | The contract as last stamped; null when the verb was never stamped. |
+| `new` | `z.string()` | — | `src/skill-source.ts:472` |  |
 
-### `src/skill-source.ProvenShapes[]` — zod-scalar — `src/skill-source.ts:637`
+### `src/skill-source.ProvenShapes[]` — zod-scalar — `src/skill-source.ts:639`
 
 `z.array(z.string())`
 
@@ -7132,11 +7132,11 @@ The census found these top-level declarations and the extractor did not mirror t
 | family | count | declarations |
 |---|---|---|
 | array constant | 16 | `src/brand-folders.BRAND_PACK_FILES` `src/brand-folders.ts:57`<br>`src/brand-folders.BRAND_SETTINGS_FOLDERS` `src/brand-folders.ts:30`<br>`src/colour/fallback.SDR709_ENCODE_ARGS` `src/colour/fallback.ts:238`<br>`src/colour/grade.BRADFORD` `src/colour/grade.ts:25`<br>`src/colour/lab.D65` `src/colour/lab.ts:19`<br>`src/gitignore-rules.GITIGNORE_BASE` `src/gitignore-rules.ts:55`<br>`src/guide-doc.GUIDE_DOC_TYPES` `src/guide-doc.ts:28`<br>`src/guide-doc.GUIDE_META_KEYS` `src/guide-doc.ts:60`<br>`src/identity.DEFAULT_LANGUAGES` `src/identity.ts:29`<br>`src/log-safe.USUAL_ID_PARAMS` `src/log-safe.ts:19`<br>`src/mcp-server.MCP_HANDSHAKE_VERSIONS` `src/mcp-server.ts:24`<br>`src/note-record.NOTE_REFUSALS` `src/note-record.ts:476`<br>`src/publish.PUBLISH_PIECES` `src/publish.ts:33`<br>`src/publish.READY_STATES` `src/publish.ts:68`<br>`src/publish.SUGGESTION_STATES` `src/publish.ts:70`<br>`src/transport.FORWARD_SPEEDS` `src/transport.ts:25` |
-| object constant | 16 | `src/capability.onWordInput` `src/capability.ts:143`<br>`src/classify.LAYOUT_DIRS` `src/classify.ts:344`<br>`src/classify.SET_DIRS` `src/classify.ts:324`<br>`src/colour/grade.CLAMPS` `src/colour/grade.ts:32`<br>`src/colour/loop.STOP_RULE` `src/colour/loop.ts:17`<br>`src/colour/recipe.IDENTITY_GRADE` `src/colour/recipe.ts:23`<br>`src/colour/report.COLOUR_LIMITS` `src/colour/report.ts:11`<br>`src/failure-codes.FAILURE_CODE_RANGE` `src/failure-codes.ts:31`<br>`src/failure-codes.JSONRPC_CODES` `src/failure-codes.ts:22`<br>`src/guide-doc.GUIDE_TYPE_ALIASES` `src/guide-doc.ts:33`<br>`src/help.HELP_SCREENS` `src/help.ts:36`<br>`src/lifecycle.LIFECYCLE_CAPABILITIES` `src/lifecycle.ts:48`<br>`src/open-args.OPEN_ENV` `src/open-args.ts:47`<br>`src/renders.FOLDER_HEAVY` `src/renders.ts:47`<br>`src/resources.EMPTY_RESOURCES` `src/resources.ts:127`<br>`src/words.EMPTY_WORDS` `src/words.ts:151` |
+| object constant | 16 | `src/capability.onWordInput` `src/capability.ts:144`<br>`src/classify.LAYOUT_DIRS` `src/classify.ts:344`<br>`src/classify.SET_DIRS` `src/classify.ts:324`<br>`src/colour/grade.CLAMPS` `src/colour/grade.ts:32`<br>`src/colour/loop.STOP_RULE` `src/colour/loop.ts:17`<br>`src/colour/recipe.IDENTITY_GRADE` `src/colour/recipe.ts:23`<br>`src/colour/report.COLOUR_LIMITS` `src/colour/report.ts:14`<br>`src/failure-codes.FAILURE_CODE_RANGE` `src/failure-codes.ts:31`<br>`src/failure-codes.JSONRPC_CODES` `src/failure-codes.ts:22`<br>`src/guide-doc.GUIDE_TYPE_ALIASES` `src/guide-doc.ts:33`<br>`src/help.HELP_SCREENS` `src/help.ts:36`<br>`src/lifecycle.LIFECYCLE_CAPABILITIES` `src/lifecycle.ts:48`<br>`src/open-args.OPEN_ENV` `src/open-args.ts:47`<br>`src/renders.FOLDER_HEAVY` `src/renders.ts:47`<br>`src/resources.EMPTY_RESOURCES` `src/resources.ts:127`<br>`src/words.EMPTY_WORDS` `src/words.ts:151` |
 | class | 10 | `src/failure-codes.CapabilityRefusal` `src/failure-codes.ts:175`<br>`src/groups.RuleError` `src/groups.ts:483`<br>`src/mcp-server.RpcError` `src/mcp-server.ts:72`<br>`src/mcp-server.Unparseable` `src/mcp-server.ts:68`<br>`src/publish.NoFinalVideo` `src/publish.ts:819`<br>`src/resources.ResourceNotFound` `src/resources.ts:381`<br>`src/results.FliCoreError` `src/results.ts:25`<br>`src/usage.UsageTelemetry` `src/usage.ts:45`<br>`src/youtube.YouTubeApiError` `src/youtube.ts:220`<br>`src/youtube.YouTubeReader` `src/youtube.ts:236` |
 | const built by a call (helper or non-zod call) | 8 | `src/brand-folders.BRAND_PACK_USER_CONFIG` `src/brand-folders.ts:59`<br>`src/failure-codes.SUITE_FAILURE_CODES` `src/failure-codes.ts:34`<br>`src/failure-codes.SUITE_REFUSAL_DETAILS` `src/failure-codes.ts:168`<br>`src/gitignore-rules.GitignorePattern` `src/gitignore-rules.ts:32`<br>`src/groups.GROUP_CAPABILITIES` `src/groups.ts:536`<br>`src/publish.AUDIO_TREATMENTS` `src/publish.ts:187`<br>`src/resources.CORE_KINDS` `src/resources.ts:195`<br>`src/series.SERIES_CAPABILITIES` `src/series.ts:257` |
-| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 8 | `src/colour/report.ColourValues` `src/colour/report.ts:156`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/mcp-server.Params` `src/mcp-server.ts:82`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/skill-files.Frontmatter` `src/skill-files.ts:42`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
-| generic type alias | 5 | `src/capability.ContractInput` `src/capability.ts:228`<br>`src/capability.HumanOnlyPolicy` `src/capability.ts:106`<br>`src/estate.Scanned` `src/estate.ts:29`<br>`src/results.ReadFileResult` `src/results.ts:22`<br>`src/results.ValidFile` `src/results.ts:16` |
+| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 8 | `src/colour/report.ColourValues` `src/colour/report.ts:162`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/mcp-server.Params` `src/mcp-server.ts:82`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/skill-files.Frontmatter` `src/skill-files.ts:42`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
+| generic type alias | 5 | `src/capability.ContractInput` `src/capability.ts:229`<br>`src/capability.HumanOnlyPolicy` `src/capability.ts:107`<br>`src/estate.Scanned` `src/estate.ts:29`<br>`src/results.ReadFileResult` `src/results.ts:22`<br>`src/results.ValidFile` `src/results.ts:16` |
 | tuple / array type | 4 | `src/colour/lab.Matrix` `src/colour/lab.ts:12`<br>`src/colour/lab.Triple` `src/colour/lab.ts:11`<br>`src/colour/lab.Xy` `src/colour/lab.ts:14`<br>`src/colour/regions.FramePoint` `src/colour/regions.ts:22` |
 | union of named or mixed types | 4 | `src/announce.AnnounceOwner` `src/announce.ts:13`<br>`src/gitignore-rules.BlockLocation` `src/gitignore-rules.ts:206`<br>`src/manifest-index.ObserverManifest` `src/manifest-index.ts:11`<br>`src/wire.WireHeaders` `src/wire.ts:18` |
 | alias of another type (`X = Y`) | 2 | `src/colour/regions.Mask` `src/colour/regions.ts:33`<br>`src/event-schema.ToolEvent` `src/event-schema.ts:121` |
@@ -7156,7 +7156,7 @@ These are refactors of the **application**, not of this mirror. Each one convert
 5. `src/describe.ts:217` — REFACTOR: `type` is a closed set enforced only by control flow at src/describe.ts:217. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
 6. `src/fs-utils.ts:44` — REFACTOR (minor): `NO_HARD_LINKS` at src/fs-utils.ts:44 names the set but does not type it. A z.enum or `as const` + `typeof NO_HARD_LINKS[number]` would make a wrong value a static error rather than a runtime miss.
 7. `src/mcp-server.ts:105-112` — REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:105 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.
-8. `src/mcp-server.ts:360` — REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:360. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
+8. `src/mcp-server.ts:362` — REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:362. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
 9. `src/publish.ts:216` — REFACTOR (minor): `LIVE` at src/publish.ts:216 names the set but does not type it. A z.enum or `as const` + `typeof LIVE[number]` would make a wrong value a static error rather than a runtime miss.
 10. `src/publisher.ts:63` — REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:63 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.
 11. `src/publisher.ts:100` — REFACTOR (minor): `NOT_THERE` at src/publisher.ts:100 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.

@@ -47,7 +47,7 @@ export type McpServerOptions = {
   toolsFile: string;
   skillDir: string;
   controlFile: string;
-  /** Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name is refused. */
+  /** Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name and `app:<name>` are refused. */
   principal?: string;
   /** One JSON line per frame in and out; the door's token is never written. */
   logFile?: string;
@@ -122,7 +122,9 @@ export function createMcpServer(o: McpServerOptions): McpServer {
   const env = o.env ?? process.env;
   const principal = env['FLI_PRINCIPAL'] || o.principal || MCP_DEFAULT_PRINCIPAL;
   const kind = principalKind(principal);
-  if (kind === null || kind === 'human') {
+  // `app:<name>` is refused too: it is one of our own apps calling for a person, and some doors let it do what an agent
+  // may not (FliTools' overwrite). Whoever drives an adapter is an agent.
+  if (kind === null || kind === 'human' || principal.startsWith('app:')) {
     throw new Error(
       `"${principal}" may not call through an MCP adapter: name an agent (agent:<name>[@<rig>]).`,
     );

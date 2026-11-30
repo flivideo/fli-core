@@ -5,6 +5,7 @@ import { displayRgbToLab, type Triple } from '../src/colour/lab.js';
 import { proposeColour } from '../src/colour/loop.js';
 import { IDENTITY_GRADE, type ColourRecipe, type TechnicalGrade } from '../src/colour/recipe.js';
 import {
+  COLOUR_LIMITS,
   ColourMeasureReport,
   clippedShare,
   judgeColour,
@@ -251,5 +252,11 @@ describe('the clipped limit', () => {
     // No reference: as before, against the same clip ungraded.
     expect(clippedShare(3.4, 0.5, null)).toMatchObject({ against: 'ungraded', baselinePct: 0.5 });
     expect(clippedShare(3.4, 0.5, null).risePoints).toBeCloseTo(2.9, 10);
+  });
+});
+
+describe('the steadiness limit', () => {
+  it('is a measured ceiling per region (FliTools docs/colour-measure.md)', () => {
+    expect(COLOUR_LIMITS.steadySpread).toEqual({ skin: 5, background: 4, neutral: 1 });
   });
 });

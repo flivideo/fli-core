@@ -16,8 +16,9 @@ import { logSafeProblem } from './log-safe.js';
 
 /**
  * Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`,
- * an OpenRig seat; the whole string is the identity), `app:<name>` (one of our own apps' background callers; fenced
- * as an agent), or `cli`.
+ * an OpenRig seat; the whole string is the identity), `app:<name>` (one of our own apps calling by itself or on a
+ * person's behalf; `authorize` fences it as an agent, and an app's own seam may open a named input to it, as FliTools
+ * does for `overwrite`), or `cli`.
  */
 export const PrincipalKind = z.enum(['human', 'agent', 'cli']);
 export type PrincipalKind = z.infer<typeof PrincipalKind>;

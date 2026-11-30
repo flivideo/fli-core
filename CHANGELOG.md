@@ -20,9 +20,19 @@ way` (text and `structuredContent`; its own wording for agent-on-word), `fli-ski
 - The adapter takes the RPC route from the manifest (`servers[0].url`) and the app's address from the control file's
   `url` (`port` when there is none).
 - `fli-skill hooks` (`setupHooks`): `.githooks` for this checkout only, for an app's `prepare`.
+- The adapter calls as an agent only: a person's name and `app:<name>` are refused at start.
 - No MCP prompts (example prompts) are served, on purpose.
 - Dev dependency `@modelcontextprotocol/client` (tests only: an independent reading of the adapter's frames). Runtime
   dependencies are still zod alone.
+
+## v0.49.1 — 2026-11-30
+
+The colour steadiness ceiling, calibrated on footage (FliTools `docs/colour-measure.md`).
+
+### Changed
+
+- `COLOUR_LIMITS.steadySpread` is a ceiling per region, `{ skin: 5, background: 4, neutral: 1 }`, in place of the one
+  number `1`. A reader of the old number reads the region's. Only `unsteady` flags change; no pass limit does.
 
 ## v0.49.0 — 2026-11-29
 

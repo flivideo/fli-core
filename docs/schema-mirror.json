@@ -703,14 +703,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 23
+            "line": 24
           },
           "name": "PrincipalKind"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 22
+        "line": 23
       },
       "authority": "`z.enum` `PrincipalKind` - a single declaring symbol",
       "doc": "Who is calling, by kind. The principal NAME is `human` or `human:<surface>`, `agent:<name>` (or `agent:<seat>@<rig>`,",
@@ -720,21 +720,21 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 22
+            "line": 23
           },
           "value": "human"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 22
+            "line": 23
           },
           "value": "agent"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 22
+            "line": 23
           },
           "value": "cli"
         }
@@ -745,14 +745,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 61
+            "line": 62
           },
           "name": "CapabilityKind"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 60
+        "line": 61
       },
       "authority": "`z.enum` `CapabilityKind` - a single declaring symbol",
       "grade": "declared",
@@ -761,28 +761,28 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 60
+            "line": 61
           },
           "value": "query"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 60
+            "line": 61
           },
           "value": "command"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 60
+            "line": 61
           },
           "value": "task"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 60
+            "line": 61
           },
           "value": "event"
         }
@@ -793,15 +793,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 70
+            "line": 71
           },
           "name": "SideEffects"
         }
       ],
       "anchor": {
-        "end_line": 69,
+        "end_line": 70,
         "file": "src/capability.ts",
-        "line": 64
+        "line": 65
       },
       "authority": "`z.enum` `SideEffects` - a single declaring symbol",
       "doc": "What calling it does to the world: nothing, an edit that can be taken back, one that cannot, or something outside.",
@@ -811,28 +811,28 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 65
+            "line": 66
           },
           "value": "read-only"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 66
+            "line": 67
           },
           "value": "reversible-write"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 67
+            "line": 68
           },
           "value": "destructive"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 68
+            "line": 69
           },
           "value": "external-side-effect"
         }
@@ -843,14 +843,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 73
+            "line": 74
           },
           "name": "ExpectedDuration"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 72
+        "line": 73
       },
       "authority": "`z.enum` `ExpectedDuration` - a single declaring symbol",
       "grade": "declared",
@@ -859,14 +859,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 72
+            "line": 73
           },
           "value": "fast"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 72
+            "line": 73
           },
           "value": "slow"
         }
@@ -875,7 +875,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 88
+        "line": 89
       },
       "authority": "literal union type of `state` - a single declaring symbol",
       "doc": "What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`).",
@@ -885,14 +885,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 88
+            "line": 89
           },
           "value": "human"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 88
+            "line": 89
           },
           "value": "agent-on-word"
         }
@@ -903,14 +903,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 103
+            "line": 104
           },
           "name": "PermissionState"
         }
       ],
       "anchor": {
         "file": "src/capability.ts",
-        "line": 102
+        "line": 103
       },
       "authority": "`z.enum` `PermissionState` - a single declaring symbol",
       "doc": "THE THREE STATES (David, 22 Nov 2026: \"agents refused, agents allowed, agents with the human in the loop\").",
@@ -920,21 +920,21 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 102
+            "line": 103
           },
           "value": "human"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 102
+            "line": 103
           },
           "value": "agent"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 102
+            "line": 103
           },
           "value": "agent-on-word"
         }
@@ -943,7 +943,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 186
+        "line": 187
       },
       "authority": "`z.enum` `access` - a single declaring symbol",
       "grade": "declared",
@@ -952,14 +952,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 186
+            "line": 187
           },
           "value": "read"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 186
+            "line": 187
           },
           "value": "write"
         }
@@ -967,9 +967,9 @@
     },
     {
       "anchor": {
-        "end_line": 289,
+        "end_line": 290,
         "file": "src/capability.ts",
-        "line": 287
+        "line": 288
       },
       "authority": "the `ok` discriminator of union type `Authorization` - each value declared by a literal type in one variant",
       "grade": "declared",
@@ -978,14 +978,14 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 288
+            "line": 289
           },
           "value": "true"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 289
+            "line": 290
           },
           "value": "false"
         }
@@ -1812,14 +1812,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 24
+            "line": 30
           },
           "name": "ColourRegionName"
         }
       ],
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 23
+        "line": 29
       },
       "authority": "`z.enum` `ColourRegionName` - a single declaring symbol",
       "grade": "declared",
@@ -1828,21 +1828,21 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 23
+            "line": 29
           },
           "value": "skin"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 23
+            "line": 29
           },
           "value": "background"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 23
+            "line": 29
           },
           "value": "neutral"
         }
@@ -1851,7 +1851,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 46
+        "line": 52
       },
       "authority": "`z.enum` `metric` - a single declaring symbol",
       "grade": "declared",
@@ -1860,42 +1860,42 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "delta-e"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "hue"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "lightness"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "chroma"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "clipped-rise"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "exposure"
         }
@@ -1904,7 +1904,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 52
+        "line": 58
       },
       "authority": "`z.enum` `status` - a single declaring symbol",
       "grade": "declared",
@@ -1913,21 +1913,21 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "value": "pass"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "value": "fail"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "value": "not-measured"
         }
@@ -1938,14 +1938,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 58
+            "line": 64
           },
           "name": "ColourVerdict"
         }
       ],
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 57
+        "line": 63
       },
       "authority": "`z.enum` `ColourVerdict` - a single declaring symbol",
       "grade": "declared",
@@ -1954,21 +1954,21 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 57
+            "line": 63
           },
           "value": "pass"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 57
+            "line": 63
           },
           "value": "fail"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 57
+            "line": 63
           },
           "value": "not-measured"
         }
@@ -1979,14 +1979,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 61
+            "line": 67
           },
           "name": "ColourRegionSource"
         }
       ],
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 60
+        "line": 66
       },
       "authority": "`z.enum` `ColourRegionSource` - a single declaring symbol",
       "grade": "declared",
@@ -1995,28 +1995,28 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "vision"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "auto"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "given"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "reference"
         }
@@ -2025,7 +2025,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 81
+        "line": 87
       },
       "authority": "`z.enum` `against` - a single declaring symbol",
       "grade": "declared",
@@ -2034,14 +2034,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 81
+            "line": 87
           },
           "value": "reference"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 81
+            "line": 87
           },
           "value": "ungraded"
         }
@@ -4044,59 +4044,59 @@
     {
       "anchor": {
         "file": "src/mcp-server.ts",
-        "line": 360
+        "line": 362
       },
       "authority": "`switch` on `method` - its type is not a literal union, no enum, no z.enum",
-      "finding": "REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:360. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.",
+      "finding": "REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:362. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.",
       "grade": "derived",
       "id": "src/mcp-server.method (switch)",
       "members": [
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 361
+            "line": 363
           },
           "value": "server/discover"
         },
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 370
+            "line": 372
           },
           "value": "tools/list"
         },
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 372
+            "line": 374
           },
           "value": "tools/call"
         },
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 374
+            "line": 376
           },
           "value": "skills/list"
         },
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 376
+            "line": 378
           },
           "value": "skills/get"
         },
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 381
+            "line": 383
           },
           "value": "resources/list"
         },
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 389
+            "line": 391
           },
           "value": "resources/read"
         }
@@ -6905,10 +6905,10 @@
     {
       "anchor": {
         "file": "src/mcp-server.ts",
-        "line": 360
+        "line": 362
       },
       "kind": "refactor_required",
-      "message": "REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:360. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.",
+      "message": "REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:362. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.",
       "target": "src/mcp-server.method (switch)"
     },
     {
@@ -6957,7 +6957,7 @@
       "target": "src/skill-files.NOT_SERVED"
     }
   ],
-  "generated": "2026-11-30T12:51:56+00:00",
+  "generated": "2026-11-30T14:59:42+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -8601,15 +8601,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 31
+            "line": 32
           },
           "name": "PrincipalName"
         }
       ],
       "anchor": {
-        "end_line": 30,
+        "end_line": 31,
         "file": "src/capability.ts",
-        "line": 25
+        "line": 26
       },
       "bases": [],
       "doc": null,
@@ -8622,9 +8622,9 @@
     },
     {
       "anchor": {
-        "end_line": 78,
+        "end_line": 79,
         "file": "src/capability.ts",
-        "line": 76
+        "line": 77
       },
       "bases": [],
       "doc": "Capability names are `family.verb` (`project.create`, `app.stop`, `system.quit`).",
@@ -8637,9 +8637,9 @@
     },
     {
       "anchor": {
-        "end_line": 89,
+        "end_line": 90,
         "file": "src/capability.ts",
-        "line": 84
+        "line": 85
       },
       "bases": [],
       "doc": "Human-only by input: the capability is open to agents, except when the input asks for the part only a person may",
@@ -8648,7 +8648,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 85
+            "line": 86
           },
           "default": null,
           "name": "when",
@@ -8657,7 +8657,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 86
+            "line": 87
           },
           "default": null,
           "name": "note",
@@ -8666,7 +8666,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 88
+            "line": 89
           },
           "default": null,
           "doc": "What a call `when` picks out is: `human` (default, an agent is refused) or `agent-on-word` (an agent needs `onWord`).",
@@ -8683,15 +8683,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 140
+            "line": 141
           },
           "name": "OnWord"
         }
       ],
       "anchor": {
-        "end_line": 139,
+        "end_line": 140,
         "file": "src/capability.ts",
-        "line": 116
+        "line": 117
       },
       "bases": [],
       "doc": "The block an agent carries on an `agent-on-word` call. A verb that takes it declares `onWord: OnWord.optional()` in",
@@ -8700,7 +8700,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 117
+            "line": 118
           },
           "default": null,
           "name": "quote",
@@ -8709,7 +8709,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 124
+            "line": 125
           },
           "default": null,
           "name": "channel",
@@ -8718,7 +8718,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 131
+            "line": 132
           },
           "default": null,
           "name": "turn",
@@ -8734,15 +8734,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 158
+            "line": 159
           },
           "name": "OnWordStamp"
         }
       ],
       "anchor": {
-        "end_line": 157,
+        "end_line": 158,
         "file": "src/capability.ts",
-        "line": 150
+        "line": 151
       },
       "bases": [],
       "doc": "What a change made on David's word carries, kept in its history. `by` is the principal, `onWordOf` is fixed.",
@@ -8751,7 +8751,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 151
+            "line": 152
           },
           "default": null,
           "name": "by",
@@ -8760,7 +8760,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 152
+            "line": 153
           },
           "default": null,
           "name": "onWordOf",
@@ -8769,7 +8769,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 153
+            "line": 154
           },
           "default": null,
           "name": "quote",
@@ -8778,7 +8778,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 154
+            "line": 155
           },
           "default": null,
           "name": "channel",
@@ -8787,7 +8787,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 155
+            "line": 156
           },
           "default": null,
           "name": "turn",
@@ -8796,7 +8796,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 156
+            "line": 157
           },
           "default": null,
           "name": "at",
@@ -8812,15 +8812,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 188
+            "line": 189
           },
           "name": "CapabilityDataFile"
         }
       ],
       "anchor": {
-        "end_line": 187,
+        "end_line": 188,
         "file": "src/capability.ts",
-        "line": 184
+        "line": 185
       },
       "bases": [],
       "doc": "A file a capability reads or writes (RPC Map step 3). `path` may hold `<placeholders>`; optional on every contract.",
@@ -8829,7 +8829,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 185
+            "line": 186
           },
           "default": null,
           "name": "path",
@@ -8838,7 +8838,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 186
+            "line": 187
           },
           "default": null,
           "name": "access",
@@ -8854,15 +8854,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 196
+            "line": 197
           },
           "name": "CapabilityEvent"
         }
       ],
       "anchor": {
-        "end_line": 195,
+        "end_line": 196,
         "file": "src/capability.ts",
-        "line": 191
+        "line": 192
       },
       "bases": [],
       "doc": "An event a capability causes (a socket message, a file others watch). Optional on every contract.",
@@ -8871,7 +8871,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 192
+            "line": 193
           },
           "default": null,
           "name": "name",
@@ -8880,7 +8880,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 193
+            "line": 194
           },
           "default": null,
           "name": "channel",
@@ -8889,7 +8889,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 194
+            "line": 195
           },
           "default": null,
           "name": "purpose",
@@ -8902,9 +8902,9 @@
     },
     {
       "anchor": {
-        "end_line": 226,
+        "end_line": 227,
         "file": "src/capability.ts",
-        "line": 198
+        "line": 199
       },
       "bases": [],
       "doc": null,
@@ -8913,7 +8913,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 199
+            "line": 200
           },
           "default": null,
           "name": "kind",
@@ -8922,7 +8922,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 200
+            "line": 201
           },
           "default": null,
           "name": "description",
@@ -8931,7 +8931,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 201
+            "line": 202
           },
           "default": null,
           "name": "input",
@@ -8940,7 +8940,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 202
+            "line": 203
           },
           "default": null,
           "name": "output",
@@ -8949,7 +8949,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 203
+            "line": 204
           },
           "default": null,
           "name": "sideEffects",
@@ -8958,7 +8958,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 204
+            "line": 205
           },
           "default": null,
           "name": "idempotent",
@@ -8967,7 +8967,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 206
+            "line": 207
           },
           "default": null,
           "doc": "The UI asks a person before calling it. Metadata only \u2014 the fence is `humanOnly`.",
@@ -8977,7 +8977,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 207
+            "line": 208
           },
           "default": null,
           "name": "expectedDuration",
@@ -8986,7 +8986,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 209
+            "line": 210
           },
           "default": null,
           "doc": "The refusals this capability can make on top of the ones any call can.",
@@ -8996,7 +8996,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 211
+            "line": 212
           },
           "default": null,
           "doc": "Who may call it. A human-only capability allows `human` alone.",
@@ -9006,7 +9006,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 216
+            "line": 217
           },
           "default": null,
           "doc": "\u2605 The permission policy. `true` (human) or `false` (agent) as ever; `'agent-on-word'` (an agent needs `onWord`);",
@@ -9016,7 +9016,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 218
+            "line": 219
           },
           "default": null,
           "doc": "Files it reads / writes, for the global map. Documentation only; absent = not established.",
@@ -9026,7 +9026,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 220
+            "line": 221
           },
           "default": null,
           "doc": "Events it causes, for the global map. Documentation only.",
@@ -9036,7 +9036,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 225
+            "line": 226
           },
           "default": null,
           "doc": "Input fields whose values may be recorded in the event history (`x-log-safe` in the manifest). Ids only; absent =",
@@ -9050,9 +9050,9 @@
     },
     {
       "anchor": {
-        "end_line": 289,
+        "end_line": 290,
         "file": "src/capability.ts",
-        "line": 287
+        "line": 288
       },
       "bases": [],
       "doc": "The result of `authorize`: the caller's kind, or a `forbidden` refusal with typed details.",
@@ -9061,7 +9061,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 288
+            "line": 289
           },
           "default": null,
           "name": "true",
@@ -9070,7 +9070,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 289
+            "line": 290
           },
           "default": null,
           "name": "false",
@@ -9080,56 +9080,6 @@
       "grade": "declared",
       "id": "src/capability.Authorization",
       "kind": "type-union on `ok`"
-    },
-    {
-      "anchor": {
-        "file": "src/capability.ts",
-        "line": 288
-      },
-      "bases": [],
-      "doc": null,
-      "exported": true,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/capability.ts",
-            "line": 288
-          },
-          "default": null,
-          "name": "ok",
-          "type": "true"
-        },
-        {
-          "anchor": {
-            "file": "src/capability.ts",
-            "line": 288
-          },
-          "default": null,
-          "name": "kind",
-          "type": "PrincipalKind \u2192 src/capability.PrincipalKind"
-        },
-        {
-          "anchor": {
-            "file": "src/capability.ts",
-            "line": 288
-          },
-          "default": null,
-          "name": "permission",
-          "type": "PermissionState \u2192 src/capability.PermissionState"
-        },
-        {
-          "anchor": {
-            "file": "src/capability.ts",
-            "line": 288
-          },
-          "default": null,
-          "name": "onWord",
-          "type": "?: OnWord \u2192 src/capability.OnWord"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/capability.Authorization[ok=true]",
-      "kind": "type"
     },
     {
       "anchor": {
@@ -9147,12 +9097,62 @@
           },
           "default": null,
           "name": "ok",
-          "type": "false"
+          "type": "true"
         },
         {
           "anchor": {
             "file": "src/capability.ts",
             "line": 289
+          },
+          "default": null,
+          "name": "kind",
+          "type": "PrincipalKind \u2192 src/capability.PrincipalKind"
+        },
+        {
+          "anchor": {
+            "file": "src/capability.ts",
+            "line": 289
+          },
+          "default": null,
+          "name": "permission",
+          "type": "PermissionState \u2192 src/capability.PermissionState"
+        },
+        {
+          "anchor": {
+            "file": "src/capability.ts",
+            "line": 289
+          },
+          "default": null,
+          "name": "onWord",
+          "type": "?: OnWord \u2192 src/capability.OnWord"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/capability.Authorization[ok=true]",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/capability.ts",
+        "line": 290
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/capability.ts",
+            "line": 290
+          },
+          "default": null,
+          "name": "ok",
+          "type": "false"
+        },
+        {
+          "anchor": {
+            "file": "src/capability.ts",
+            "line": 290
           },
           "default": null,
           "name": "refusal",
@@ -9168,15 +9168,15 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 403
+            "line": 404
           },
           "name": "CapabilityMeta"
         }
       ],
       "anchor": {
-        "end_line": 402,
+        "end_line": 403,
         "file": "src/capability.ts",
-        "line": 378
+        "line": 379
       },
       "bases": [],
       "doc": "One capability as data, for `GET \u2026/capabilities`, a CLI's `list` and the OpenRPC generator.",
@@ -9185,7 +9185,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 379
+            "line": 380
           },
           "default": null,
           "name": "name",
@@ -9194,7 +9194,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 380
+            "line": 381
           },
           "default": null,
           "name": "family",
@@ -9203,7 +9203,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 381
+            "line": 382
           },
           "default": null,
           "name": "kind",
@@ -9212,7 +9212,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 382
+            "line": 383
           },
           "default": null,
           "name": "description",
@@ -9221,7 +9221,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 383
+            "line": 384
           },
           "default": null,
           "name": "sideEffects",
@@ -9230,7 +9230,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 384
+            "line": 385
           },
           "default": null,
           "name": "idempotent",
@@ -9239,7 +9239,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 385
+            "line": 386
           },
           "default": null,
           "name": "confirmationRequired",
@@ -9248,7 +9248,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 386
+            "line": 387
           },
           "default": null,
           "name": "expectedDuration",
@@ -9257,7 +9257,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 387
+            "line": 388
           },
           "default": null,
           "name": "failureModes",
@@ -9266,7 +9266,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 388
+            "line": 389
           },
           "default": null,
           "name": "principals",
@@ -9275,7 +9275,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 390
+            "line": 391
           },
           "default": null,
           "doc": "`true`, `false`, or the note saying which inputs are human-only (`state` says if they are agent-on-word instead).",
@@ -9285,7 +9285,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 395
+            "line": 396
           },
           "default": null,
           "doc": "The three states: human \u00b7 agent \u00b7 agent-on-word, or `by-input` when it depends on the fields sent.",
@@ -9295,7 +9295,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 396
+            "line": 397
           },
           "default": null,
           "name": "required",
@@ -9304,7 +9304,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 397
+            "line": 398
           },
           "default": null,
           "name": "dataFiles",
@@ -9313,7 +9313,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 398
+            "line": 399
           },
           "default": null,
           "name": "events",
@@ -9322,7 +9322,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 399
+            "line": 400
           },
           "default": null,
           "name": "logSafe",
@@ -9331,7 +9331,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 400
+            "line": 401
           },
           "default": null,
           "name": "input",
@@ -9340,7 +9340,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 401
+            "line": 402
           },
           "default": null,
           "name": "output",
@@ -9354,7 +9354,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 390
+        "line": 391
       },
       "bases": [],
       "doc": null,
@@ -9362,7 +9362,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 391
+            "line": 392
           },
           "default": null,
           "name": "boolean",
@@ -9371,7 +9371,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 392
+            "line": 393
           },
           "default": null,
           "name": "object",
@@ -9385,7 +9385,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 392
+        "line": 393
       },
       "bases": [],
       "doc": null,
@@ -9393,7 +9393,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 392
+            "line": 393
           },
           "default": null,
           "name": "when",
@@ -9402,7 +9402,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 392
+            "line": 393
           },
           "default": null,
           "name": "state",
@@ -9416,7 +9416,7 @@
     {
       "anchor": {
         "file": "src/capability.ts",
-        "line": 395
+        "line": 396
       },
       "bases": [],
       "doc": null,
@@ -9424,7 +9424,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 395
+            "line": 396
           },
           "default": null,
           "name": "PermissionState",
@@ -9433,7 +9433,7 @@
         {
           "anchor": {
             "file": "src/capability.ts",
-            "line": 395
+            "line": 396
           },
           "default": null,
           "name": "by-input",
@@ -10827,7 +10827,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 26
+        "line": 32
       },
       "bases": [],
       "doc": null,
@@ -10843,15 +10843,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 40
+            "line": 46
           },
           "name": "ColourRegionValue"
         }
       ],
       "anchor": {
-        "end_line": 39,
+        "end_line": 45,
         "file": "src/colour/report.ts",
-        "line": 28
+        "line": 34
       },
       "bases": [],
       "doc": null,
@@ -10860,7 +10860,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 30
+            "line": 36
           },
           "default": null,
           "doc": "Median over the sampled frames of each frame's median L*, a*, b*.",
@@ -10870,7 +10870,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 31
+            "line": 37
           },
           "default": null,
           "name": "chroma",
@@ -10879,7 +10879,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 32
+            "line": 38
           },
           "default": null,
           "name": "hue",
@@ -10888,7 +10888,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 34
+            "line": 40
           },
           "default": null,
           "doc": "Frames it was measured on.",
@@ -10898,7 +10898,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 36
+            "line": 42
           },
           "default": null,
           "doc": "Pixels per frame (median).",
@@ -10908,7 +10908,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 38
+            "line": 44
           },
           "default": null,
           "doc": "The largest \u0394E00 between any two frames.",
@@ -10925,15 +10925,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 55
+            "line": 61
           },
           "name": "ColourItem"
         }
       ],
       "anchor": {
-        "end_line": 54,
+        "end_line": 60,
         "file": "src/colour/report.ts",
-        "line": 42
+        "line": 48
       },
       "bases": [],
       "doc": null,
@@ -10942,7 +10942,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 44
+            "line": 50
           },
           "default": null,
           "doc": "`<region>.<metric>`, or `exposure`, `clipped`. Stable: a screen can key on it.",
@@ -10952,7 +10952,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 45
+            "line": 51
           },
           "default": null,
           "name": "region",
@@ -10961,7 +10961,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "default": null,
           "name": "metric",
@@ -10970,7 +10970,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 48
+            "line": 54
           },
           "default": null,
           "doc": "The measured number the limit applies to (a difference for delta-e, hue, lightness and clipped-rise).",
@@ -10980,7 +10980,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 50
+            "line": 56
           },
           "default": null,
           "doc": "What the reference has, where a reference gives one.",
@@ -10990,7 +10990,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 51
+            "line": 57
           },
           "default": null,
           "name": "limit",
@@ -10999,7 +10999,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "default": null,
           "name": "status",
@@ -11008,7 +11008,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 53
+            "line": 59
           },
           "default": null,
           "name": "note",
@@ -11024,15 +11024,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 75
+            "line": 81
           },
           "name": "ColourFrameMeasure"
         }
       ],
       "anchor": {
-        "end_line": 74,
+        "end_line": 80,
         "file": "src/colour/report.ts",
-        "line": 63
+        "line": 69
       },
       "bases": [],
       "doc": null,
@@ -11041,7 +11041,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 65
+            "line": 71
           },
           "default": null,
           "doc": "Seconds into the video.",
@@ -11051,7 +11051,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 66
+            "line": 72
           },
           "default": null,
           "name": "stats",
@@ -11060,7 +11060,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 68
+            "line": 74
           },
           "default": null,
           "doc": "The same frame converted by the colour rule alone (no recipe).",
@@ -11070,7 +11070,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 69
+            "line": 75
           },
           "default": null,
           "name": "regions",
@@ -11084,7 +11084,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 69
+        "line": 75
       },
       "bases": [],
       "doc": null,
@@ -11092,7 +11092,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 70
+            "line": 76
           },
           "default": null,
           "name": "skin",
@@ -11101,7 +11101,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 71
+            "line": 77
           },
           "default": null,
           "name": "background",
@@ -11110,7 +11110,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 72
+            "line": 78
           },
           "default": null,
           "name": "neutral",
@@ -11126,15 +11126,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 85
+            "line": 91
           },
           "name": "ClippedShare"
         }
       ],
       "anchor": {
-        "end_line": 84,
+        "end_line": 90,
         "file": "src/colour/report.ts",
-        "line": 77
+        "line": 83
       },
       "bases": [],
       "doc": null,
@@ -11143,7 +11143,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 78
+            "line": 84
           },
           "default": null,
           "name": "pct",
@@ -11152,7 +11152,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 79
+            "line": 85
           },
           "default": null,
           "name": "ungradedPct",
@@ -11161,7 +11161,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 81
+            "line": 87
           },
           "default": null,
           "doc": "What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`.",
@@ -11171,7 +11171,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 82
+            "line": 88
           },
           "default": null,
           "name": "baselinePct",
@@ -11180,7 +11180,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 83
+            "line": 89
           },
           "default": null,
           "name": "risePoints",
@@ -11196,15 +11196,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 136
+            "line": 142
           },
           "name": "ColourMeasureReport"
         }
       ],
       "anchor": {
-        "end_line": 135,
+        "end_line": 141,
         "file": "src/colour/report.ts",
-        "line": 98
+        "line": 104
       },
       "bases": [],
       "doc": null,
@@ -11213,7 +11213,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 99
+            "line": 105
           },
           "default": null,
           "name": "version",
@@ -11222,7 +11222,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 100
+            "line": 106
           },
           "default": null,
           "name": "kind",
@@ -11231,7 +11231,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 101
+            "line": 107
           },
           "default": null,
           "name": "input",
@@ -11240,7 +11240,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 102
+            "line": 108
           },
           "default": null,
           "name": "profile",
@@ -11249,7 +11249,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 104
+            "line": 110
           },
           "default": null,
           "doc": "The converter's working primaries: where exposure and white balance act.",
@@ -11259,7 +11259,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 105
+            "line": 111
           },
           "default": null,
           "name": "recipePath",
@@ -11268,7 +11268,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 106
+            "line": 112
           },
           "default": null,
           "name": "recipe",
@@ -11277,7 +11277,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 108
+            "line": 114
           },
           "default": null,
           "doc": "Path of the report measured against, or null (this one can then serve as a reference).",
@@ -11287,7 +11287,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 110
+            "line": 116
           },
           "default": null,
           "doc": "false: the caller said there is no person, so skin is not an item.",
@@ -11297,7 +11297,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 111
+            "line": 117
           },
           "default": null,
           "name": "regions",
@@ -11306,7 +11306,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 116
+            "line": 122
           },
           "default": null,
           "name": "frames",
@@ -11315,7 +11315,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 117
+            "line": 123
           },
           "default": null,
           "name": "values",
@@ -11324,7 +11324,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 127
+            "line": 133
           },
           "default": null,
           "doc": "Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when",
@@ -11334,7 +11334,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "luma",
@@ -11343,7 +11343,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 129
+            "line": 135
           },
           "default": null,
           "name": "items",
@@ -11352,7 +11352,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 131
+            "line": 137
           },
           "default": null,
           "doc": "pass: every item passed. fail: one failed. not-measured: none failed but something was not measured.",
@@ -11362,7 +11362,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 133
+            "line": 139
           },
           "default": null,
           "doc": "The largest \u0394E00 to the target over the measured regions; null when none had a target.",
@@ -11372,7 +11372,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 134
+            "line": 140
           },
           "default": null,
           "name": "flags",
@@ -11381,139 +11381,6 @@
       ],
       "grade": "declared",
       "id": "src/colour/report.ColourMeasureReport",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 111
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 112
-          },
-          "default": null,
-          "name": "skin",
-          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 113
-          },
-          "default": null,
-          "name": "background",
-          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 114
-          },
-          "default": null,
-          "name": "neutral",
-          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 112
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 112
-          },
-          "default": null,
-          "name": "source",
-          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 112
-          },
-          "default": null,
-          "name": "rect",
-          "type": "ColourRect.nullable() \u2192 src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions.skin",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 113
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 113
-          },
-          "default": null,
-          "name": "source",
-          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 113
-          },
-          "default": null,
-          "name": "rect",
-          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions.background",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 114
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 114
-          },
-          "default": null,
-          "name": "source",
-          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 114
-          },
-          "default": null,
-          "name": "rect",
-          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions.neutral",
       "kind": "zod-object"
     },
     {
@@ -11531,7 +11398,7 @@
           },
           "default": null,
           "name": "skin",
-          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
         },
         {
           "anchor": {
@@ -11540,12 +11407,145 @@
           },
           "default": null,
           "name": "background",
-          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
             "line": 120
+          },
+          "default": null,
+          "name": "neutral",
+          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 118
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 118
+          },
+          "default": null,
+          "name": "source",
+          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 118
+          },
+          "default": null,
+          "name": "rect",
+          "type": "ColourRect.nullable() \u2192 src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions.skin",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 119
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 119
+          },
+          "default": null,
+          "name": "source",
+          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 119
+          },
+          "default": null,
+          "name": "rect",
+          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions.background",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 120
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 120
+          },
+          "default": null,
+          "name": "source",
+          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 120
+          },
+          "default": null,
+          "name": "rect",
+          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions.neutral",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 123
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 124
+          },
+          "default": null,
+          "name": "skin",
+          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 125
+          },
+          "default": null,
+          "name": "background",
+          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 126
           },
           "default": null,
           "name": "neutral",
@@ -11559,7 +11559,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 128
+        "line": 134
       },
       "bases": [],
       "doc": null,
@@ -11567,7 +11567,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "p1",
@@ -11576,7 +11576,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "p50",
@@ -11585,7 +11585,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "p99",
@@ -11598,9 +11598,9 @@
     },
     {
       "anchor": {
-        "end_line": 167,
+        "end_line": 173,
         "file": "src/colour/report.ts",
-        "line": 158
+        "line": 164
       },
       "bases": [],
       "doc": null,
@@ -11609,7 +11609,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 159
+            "line": 165
           },
           "default": null,
           "name": "values",
@@ -11618,7 +11618,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 161
+            "line": 167
           },
           "default": null,
           "doc": "The reference's values, or null when there is no reference.",
@@ -11628,7 +11628,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 163
+            "line": 169
           },
           "default": null,
           "doc": "Whether a person is expected in the picture.",
@@ -11638,7 +11638,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 165
+            "line": 171
           },
           "default": null,
           "doc": "Whether a neutral patch was named (here or on the reference).",
@@ -11648,7 +11648,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 166
+            "line": 172
           },
           "default": null,
           "name": "clippedRisePoints",
@@ -11661,9 +11661,9 @@
     },
     {
       "anchor": {
-        "end_line": 173,
+        "end_line": 179,
         "file": "src/colour/report.ts",
-        "line": 169
+        "line": 175
       },
       "bases": [],
       "doc": null,
@@ -11672,7 +11672,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 170
+            "line": 176
           },
           "default": null,
           "name": "items",
@@ -11681,7 +11681,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 171
+            "line": 177
           },
           "default": null,
           "name": "verdict",
@@ -11690,7 +11690,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 172
+            "line": 178
           },
           "default": null,
           "name": "worstDeltaE",
@@ -20645,7 +20645,7 @@
             "line": 51
           },
           "default": null,
-          "doc": "Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name is refused.",
+          "doc": "Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name and `app:<name>` are refused.",
           "name": "principal",
           "type": "?: string"
         },
@@ -20764,7 +20764,7 @@
     {
       "anchor": {
         "file": "src/mcp-server.ts",
-        "line": 467
+        "line": 469
       },
       "bases": [],
       "doc": null,
@@ -20773,7 +20773,7 @@
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 467
+            "line": 469
           },
           "default": null,
           "name": "input",
@@ -20782,7 +20782,7 @@
         {
           "anchor": {
             "file": "src/mcp-server.ts",
-            "line": 467
+            "line": 469
           },
           "default": null,
           "name": "output",
@@ -28534,7 +28534,7 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 296
+        "line": 298
       },
       "bases": [],
       "doc": null,
@@ -28543,7 +28543,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 296
+            "line": 298
           },
           "default": null,
           "name": "file",
@@ -28552,7 +28552,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 296
+            "line": 298
           },
           "default": null,
           "name": "line",
@@ -28561,7 +28561,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 296
+            "line": 298
           },
           "default": null,
           "name": "text",
@@ -28575,7 +28575,7 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 297
+        "line": 299
       },
       "bases": [],
       "doc": null,
@@ -28584,7 +28584,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 297
+            "line": 299
           },
           "default": null,
           "name": "file",
@@ -28593,7 +28593,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 297
+            "line": 299
           },
           "default": null,
           "name": "line",
@@ -28602,7 +28602,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 297
+            "line": 299
           },
           "default": null,
           "name": "lines",
@@ -28616,7 +28616,7 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 298
+        "line": 300
       },
       "bases": [],
       "doc": null,
@@ -28625,7 +28625,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 298
+            "line": 300
           },
           "default": null,
           "name": "lines",
@@ -28634,7 +28634,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 298
+            "line": 300
           },
           "default": null,
           "name": "spans",
@@ -28643,7 +28643,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 298
+            "line": 300
           },
           "default": null,
           "name": "examples",
@@ -28657,7 +28657,7 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 344
+        "line": 346
       },
       "bases": [],
       "doc": null,
@@ -28666,7 +28666,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 344
+            "line": 346
           },
           "default": null,
           "name": "file",
@@ -28675,7 +28675,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 344
+            "line": 346
           },
           "default": null,
           "name": "line",
@@ -28689,7 +28689,7 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 345
+        "line": 347
       },
       "bases": [],
       "doc": null,
@@ -28698,7 +28698,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 345
+            "line": 347
           },
           "default": null,
           "name": "problems",
@@ -28707,7 +28707,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 345
+            "line": 347
           },
           "default": null,
           "name": "mentions",
@@ -28723,15 +28723,15 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 472
+            "line": 474
           },
           "name": "StaleStamp"
         }
       ],
       "anchor": {
-        "end_line": 471,
+        "end_line": 473,
         "file": "src/skill-source.ts",
-        "line": 464
+        "line": 466
       },
       "bases": [],
       "doc": "A verb the prose mentions whose contract is not the one the prose was last read against.",
@@ -28740,7 +28740,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 465
+            "line": 467
           },
           "default": null,
           "name": "verb",
@@ -28749,7 +28749,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 466
+            "line": 468
           },
           "default": null,
           "name": "file",
@@ -28758,7 +28758,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 467
+            "line": 469
           },
           "default": null,
           "name": "line",
@@ -28767,7 +28767,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 469
+            "line": 471
           },
           "default": null,
           "doc": "The contract as last stamped; null when the verb was never stamped.",
@@ -28777,7 +28777,7 @@
         {
           "anchor": {
             "file": "src/skill-source.ts",
-            "line": 470
+            "line": 472
           },
           "default": null,
           "name": "new",
@@ -28791,7 +28791,7 @@
     {
       "anchor": {
         "file": "src/skill-source.ts",
-        "line": 637
+        "line": 639
       },
       "bases": [],
       "doc": null,
@@ -33655,7 +33655,7 @@
     }
   ],
   "target": {
-    "commit": "209079e6a74d8fb7eda824329ed0512bb0edc77d",
+    "commit": "510bbb2ebc0d747675aeb7e92e63e2f58ddd5404",
     "root": "..",
     "stack": "typescript"
   },
@@ -33700,7 +33700,7 @@
       "census": true,
       "family": "generic type alias",
       "looked_at": [
-        "src/capability.ts:228"
+        "src/capability.ts:229"
       ],
       "reason": "declared but not read: generic type alias. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/capability.ContractInput` - declared but not read"
@@ -33709,7 +33709,7 @@
       "census": true,
       "family": "generic type alias",
       "looked_at": [
-        "src/capability.ts:106"
+        "src/capability.ts:107"
       ],
       "reason": "declared but not read: generic type alias. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/capability.HumanOnlyPolicy` - declared but not read"
@@ -33718,7 +33718,7 @@
       "census": true,
       "family": "object constant",
       "looked_at": [
-        "src/capability.ts:143"
+        "src/capability.ts:144"
       ],
       "reason": "declared but not read: object constant. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/capability.onWordInput` - declared but not read"
@@ -33853,7 +33853,7 @@
       "census": true,
       "family": "object constant",
       "looked_at": [
-        "src/colour/report.ts:11"
+        "src/colour/report.ts:14"
       ],
       "reason": "declared but not read: object constant. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/colour/report.COLOUR_LIMITS` - declared but not read"
@@ -33862,7 +33862,7 @@
       "census": true,
       "family": "utility-type alias (`Pick` / `Omit` / `Record` / generic instance)",
       "looked_at": [
-        "src/colour/report.ts:156"
+        "src/colour/report.ts:162"
       ],
       "reason": "declared but not read: utility-type alias (`Pick` / `Omit` / `Record` / generic instance). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/colour/report.ColourValues` - declared but not read"

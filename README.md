@@ -89,7 +89,7 @@ steps, or wrong value types in an example. Facts about one verb belong in its co
 **The adapter** is spoken to over stdio, in both protocol eras: per-request `_meta` (2026-07-28: tools and the skill)
 and `initialize` (2025-06-18 and earlier: tools only). It calls the running app's RPC door as `agent:mcp`: the route is the path in the manifest's `servers[0].url`, the
 address the control file's `url` (its `port` when it writes no `url`)
-(`FLI_PRINCIPAL` overrides; a person's name is refused), so the app's seam keeps the ★ fence and records the call. It
+(`FLI_PRINCIPAL` overrides; a person's name and `app:<name>` are refused), so the app's seam keeps the ★ fence and records the call. It
 never starts the app. A `forbidden` answer carries a stop instruction (`MCP_STOP_PERSON_ONLY`, or
 `MCP_STOP_ON_WORD` for an agent-on-word verb) in its text and in `structuredContent` (`stop: true`). Environment: `FLI_MCP_LOG`, `FLI_PRINCIPAL`, `FLI_MCP_INTERACTION=none` (no forced prompt).
 

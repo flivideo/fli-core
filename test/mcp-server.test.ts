@@ -345,7 +345,7 @@ describe('tools/call through the app’s door', () => {
     );
     await call(server, 'settings_get');
     expect(door.seen[0]?.headers['x-fli-principal']).toBe('agent:builder@mcp');
-    for (const who of ['human', 'human:ui', 'david']) {
+    for (const who of ['human', 'human:ui', 'david', 'app:flicut', 'app:flitools-ui']) {
       expect(() => createMcpServer(options({ env: { FLI_PRINCIPAL: who } }))).toThrow(
         /may not call/,
       );
