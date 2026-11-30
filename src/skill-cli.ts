@@ -1,4 +1,5 @@
 import { errorMessage } from './fs-utils.js';
+import { setupHooks } from './hooks-setup.js';
 import {
   checkSkill,
   loadSkillProject,
@@ -17,7 +18,8 @@ export type SkillCliOptions = {
 
 const USAGE = `usage: fli-skill build            write the verb reference, the verb block in SKILL.md and the tool list
        fli-skill check            fail on any drift between the skill and the manifest
-       fli-skill stamp --verbs a,b  say the prose was re-read against exactly these changed verbs`;
+       fli-skill stamp --verbs a,b  say the prose was re-read against exactly these changed verbs
+       fli-skill hooks            turn on .githooks for this checkout only (for "prepare"; never fails)`;
 
 function verbsArgument(args: readonly string[]): string[] | null {
   const at = args.findIndex((a) => a === '--verbs' || a.startsWith('--verbs='));
@@ -34,6 +36,10 @@ function verbsArgument(args: readonly string[]): string[] | null {
 export function runSkillCli(argv: readonly string[], options: SkillCliOptions = {}): number {
   const out = options.out ?? ((line: string) => process.stdout.write(`${line}\n`));
   const [command, ...args] = argv;
+  if (command === 'hooks') {
+    out(`fli-skill: ${setupHooks(options.root ?? process.cwd()).message}`);
+    return 0;
+  }
   if (command !== 'build' && command !== 'check' && command !== 'stamp') {
     out(USAGE);
     return 2;

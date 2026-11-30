@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { ToolEvent } from './event-schema.js';
 import { inputFields } from './log-safe.js';
-import { MCP_PROTOCOL_VERSION, type McpServer } from './mcp-server.js';
+import { MCP_PROTOCOL_VERSION, type McpServer, MCP_STOP_PERSON_ONLY } from './mcp-server.js';
 import { indexManifest, indexTraits, type ObserverManifest } from './manifest-index.js';
 import { createPublisher } from './publisher.js';
 import { flushRollUps } from './rollup.js';
@@ -425,5 +425,8 @@ export async function assertMcpDrives(options: McpDriveOptions): Promise<void> {
   const refused = await recorded(humanOnlyCall.tool, humanOnlyCall.input);
   if (!refused.result.isError || !refused.said.startsWith('forbidden:')) {
     fail(`${humanOnlyCall.tool} was not refused forbidden: ${refused.said}`);
+  }
+  if (!refused.said.includes(MCP_STOP_PERSON_ONLY)) {
+    fail(`${humanOnlyCall.tool}: the refusal does not tell the agent to stop: ${refused.said}`);
   }
 }

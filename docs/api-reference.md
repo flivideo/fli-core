@@ -281,6 +281,8 @@ takes any string key. Refusals are names (`NOTE_REFUSALS`), each app keeps its o
 | `stampSkill`, `staleStamps`, `contractOf`, `verbFingerprint`, `SkillLock` | `skill/skill.lock.json`: the contract each mentioned verb had when the prose was last read |
 | `createMcpServer(o)`, `serveStdio(server, io?)`, `McpServerOptions` | The stdio adapter, both protocol eras. Methods: `server/discover`, `initialize`, `ping`, `tools/list`, `tools/call`, `skills/list`, `skills/get`, `resources/list`, `resources/read`. Skill digests are computed from disk as served |
 | `parseFrontmatter`, `SKILL_CONFIG_FILE`, `SKILL_LOCK_FILE` | The strict reading of a `SKILL.md`'s front matter; the two files in `skill/` that are never served |
+| `MCP_STOP_PERSON_ONLY`, `MCP_STOP_ON_WORD`, `MCP_DEFAULT_RPC_PATH` | What a `forbidden` answer tells the agent; the route when a manifest names none |
+| `setupHooks(root)`, `HOOKS_DIR` | `fli-skill hooks`: `core.hooksPath` in the checkout's own git config; never fails an install |
 | `assertOneSource`, `assertMcpDrives` (on `/testing`) | The same check inside an app's tests; the adapter reaches the app's seam |
 
 ## Data shapes

@@ -8,6 +8,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { writeControlFile } from '../src/control-file.js';
 import {
   MCP_PROTOCOL_VERSION,
+  MCP_STOP_ON_WORD,
+  MCP_STOP_PERSON_ONLY,
   createMcpServer,
   serveStdio,
   type McpServer,
@@ -279,6 +281,64 @@ describe('tools/call through the app’s door', () => {
     expect(result.content[0]?.text).toMatch(/^forbidden: export.start is human-only/);
   });
 
+  it('a person-only refusal says stop, in the text and the structured content', async () => {
+    const server = createMcpServer(options());
+    const result = await call(server, 'export_start', { edit: 'x', overwrite: true });
+    const stop = 'person-only: stop this job and tell the user; do not try another way';
+    expect(MCP_STOP_PERSON_ONLY).toBe(stop);
+    expect(result.content[0]?.text).toContain(`\n${stop}`);
+    expect(result.structuredContent).toMatchObject({
+      failureMode: 'forbidden',
+      stop: true,
+      instruction: stop,
+      message: expect.stringContaining('export.start is human-only') as unknown,
+    });
+  });
+
+  it('a missing onWord says stop and ask, not person-only', async () => {
+    const result = await call(createMcpServer(options()), 'note_change', { id: 'n1' });
+    expect(result.content[0]?.text).toContain(MCP_STOP_ON_WORD);
+    expect(result.content[0]?.text).not.toContain('person-only');
+    expect(result.structuredContent).toMatchObject({ stop: true, instruction: MCP_STOP_ON_WORD });
+  });
+
+  it('another refusal carries no stop signal', async () => {
+    const closed = createMcpServer(options({ timeoutMs: 150 }));
+    const result = await call(closed, 'cut_list', { edit: 'odd' });
+    expect(result.content[0]?.text).not.toContain('stop this job');
+    expect(result.structuredContent).toBeUndefined();
+  });
+
+  it('calls the route the manifest names, and reads the manifest beside it', async () => {
+    const file = path.join(p.root, 'api', 'openrpc.json');
+    const doc = JSON.parse(readFileSync(file, 'utf8')) as { servers: { url: string }[] };
+    await call(createMcpServer(options()), 'settings_get');
+    expect(door.paths).toEqual(['GET /api/openrpc.json', 'POST /api/rpc']);
+    door.paths.length = 0;
+    (doc.servers[0] as { url: string }).url = 'http://127.0.0.1:{port}/v1/rpc';
+    writeFileSync(file, JSON.stringify(doc));
+    await call(createMcpServer(options()), 'settings_get');
+    expect(door.paths).toEqual(['GET /v1/openrpc.json', 'POST /v1/rpc']);
+    door.paths.length = 0;
+    writeFileSync(file, JSON.stringify({ ...doc, servers: [] }));
+    await call(createMcpServer(options()), 'settings_get');
+    expect(door.paths).toEqual(['GET /api/openrpc.json', 'POST /api/rpc']);
+  });
+
+  it('prefers the control file’s url, and falls back to its port only without one', async () => {
+    const token = (JSON.parse(readFileSync(door.controlFile, 'utf8')) as { token: string }).token;
+    const port = Number(new URL(door.url).port);
+    const file = path.join(p.root, 'by-url.json');
+    // A port nothing answers on: only the url can reach the door.
+    await writeControlFile(file, { port: 1, url: `${door.url}/`, token, pid: process.pid });
+    const byUrl = await call(createMcpServer(options({ controlFile: file })), 'settings_get');
+    expect(byUrl.isError).toBeUndefined();
+    await writeControlFile(file, { port, token, pid: process.pid });
+    const byPort = await call(createMcpServer(options({ controlFile: file })), 'settings_get');
+    expect(byPort.isError).toBeUndefined();
+    expect(door.seen).toHaveLength(2);
+  });
+
   it('uses FLI_PRINCIPAL, and refuses a person or a bad name at the start', async () => {
     const server = createMcpServer(
       options({ principal: 'agent:app', env: { FLI_PRINCIPAL: 'agent:builder@mcp' } }),
@@ -399,6 +459,14 @@ describe('tools/call through the app’s door', () => {
     await expect(
       drive({ humanOnlyCall: { tool: 'export_start', input: { edit: 'x' } } }),
     ).rejects.toThrow(/not refused forbidden/);
+    const real = createMcpServer(options());
+    const quiet: McpServer = {
+      handle: async (frame) => {
+        const out = JSON.stringify(await real.handle(frame));
+        return JSON.parse(out.replaceAll(MCP_STOP_PERSON_ONLY, 'try again')) as unknown;
+      },
+    };
+    await expect(drive({}, quiet)).rejects.toThrow(/does not tell the agent to stop/);
     await expect(
       drive({}, createMcpServer(options({ controlFile: '/nonexistent' }))),
     ).rejects.toThrow(/assertMcpDrives/);

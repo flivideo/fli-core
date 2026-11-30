@@ -14,6 +14,13 @@ skill").
 - Bin `fli-skill build | check | stamp --verbs a,b`.
 - `@flivideo/core/testing`: `assertOneSource`, `assertMcpDrives`.
 - `templates/pre-push`.
+- A refusal ends the job: a `forbidden` answer says `person-only: stop this job and tell the user; do not try another
+way` (text and `structuredContent`; its own wording for agent-on-word), `fli-skill build` writes the same as the
+  first rule of every `SKILL.md`, and `assertMcpDrives` checks it.
+- The adapter takes the RPC route from the manifest (`servers[0].url`) and the app's address from the control file's
+  `url` (`port` when there is none).
+- `fli-skill hooks` (`setupHooks`): `.githooks` for this checkout only, for an app's `prepare`.
+- No MCP prompts (example prompts) are served, on purpose.
 - Dev dependency `@modelcontextprotocol/client` (tests only: an independent reading of the adapter's frames). Runtime
   dependencies are still zod alone.
 

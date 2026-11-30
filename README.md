@@ -68,10 +68,12 @@ checked.
    `{ "app": "flicut", "manifest": "api/openrpc.json", "toolsOut": "api/mcp-tools.json", "provenShapes": "api/mcp-proven-shapes.json" }`
    (also `notVerbs`, `foreignVerbs`, `allowRoutes`).
 2. `skill/SKILL.md`: front matter `name` (the app's) and `description`, no `allowed-tools` or `hooks`, and the two
-   lines `<!-- verbs:begin -->` and `<!-- verbs:end -->`.
+   lines `<!-- verbs:begin -->` and `<!-- verbs:end -->`. `build` writes the first rule itself, above your text: a
+   `forbidden` refusal ends the job.
 3. Scripts: `"skill:build": "fli-skill build"`, `"skill:check": "fli-skill check"`, `"skill:stamp": "fli-skill stamp"`.
 4. A test that calls `assertOneSource({ root })` from `@flivideo/core/testing`. This is the gate.
-5. The hook: copy `templates/pre-push` to `.githooks/pre-push`, then `git config core.hooksPath .githooks`.
+5. The hook: copy `templates/pre-push` to `.githooks/pre-push` and add `"prepare": "fli-skill hooks"`. `npm install`
+   then turns it on for that checkout only (`git config --worktree`), so there is nothing to unset by hand.
    `git push --no-verify` skips it, which is why step 4 matters.
 6. The adapter, about 15 lines: `serveStdio(createMcpServer({ … }))` from `@flivideo/core/mcp`, with
    `controlFile: controlFilePath('<app>')` and `logFile: process.env.FLI_MCP_LOG`.
@@ -85,9 +87,11 @@ Write another app's verb as `flitools:audio.clean`. After a mentioned verb chang
 steps, or wrong value types in an example. Facts about one verb belong in its contract description.
 
 **The adapter** is spoken to over stdio, in both protocol eras: per-request `_meta` (2026-07-28: tools and the skill)
-and `initialize` (2025-06-18 and earlier: tools only). It calls the running app's `POST /api/rpc` as `agent:mcp`
+and `initialize` (2025-06-18 and earlier: tools only). It calls the running app's RPC door as `agent:mcp`: the route is the path in the manifest's `servers[0].url`, the
+address the control file's `url` (its `port` when it writes no `url`)
 (`FLI_PRINCIPAL` overrides; a person's name is refused), so the app's seam keeps the ★ fence and records the call. It
-never starts the app. Environment: `FLI_MCP_LOG`, `FLI_PRINCIPAL`, `FLI_MCP_INTERACTION=none` (no forced prompt).
+never starts the app. A `forbidden` answer carries a stop instruction (`MCP_STOP_PERSON_ONLY`, or
+`MCP_STOP_ON_WORD` for an agent-on-word verb) in its text and in `structuredContent` (`stop: true`). Environment: `FLI_MCP_LOG`, `FLI_PRINCIPAL`, `FLI_MCP_INTERACTION=none` (no forced prompt).
 
 ## Events
 

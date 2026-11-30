@@ -10,8 +10,8 @@ import { callHeaders } from './wire.js';
 
 /**
  * An app's MCP face: a thin stdio adapter between Claude Code and the app's own door. It holds no logic of the app's:
- * the tool list and the skill are the committed files, and a tool call is one `POST /api/rpc` under an agent's name,
- * so the app's seam keeps the ★ fence and records the call.
+ * the tool list and the skill are the committed files, and a tool call is one JSON-RPC `POST` under an agent's name
+ * to the route the manifest names, so the app's seam keeps the ★ fence and records the call.
  *
  * Both protocol eras are spoken. The era is what the connection opened with: `initialize` (2025-06-18 and earlier,
  * tools only) or per-request `_meta` (2026-07-28, tools and the served skill). It is remembered for the life of the
@@ -25,6 +25,14 @@ export const MCP_HANDSHAKE_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 export const MCP_SKILLS_EXTENSION = 'io.modelcontextprotocol/skills';
 export const MCP_DEFAULT_PRINCIPAL = 'agent:mcp';
 export const MCP_CALL_TIMEOUT_MS = 120_000;
+/** The route assumed when a manifest names none. */
+export const MCP_DEFAULT_RPC_PATH = '/api/rpc';
+/** What a `forbidden` answer tells the agent: the refusal ends the job, not just the call. */
+export const MCP_STOP_PERSON_ONLY =
+  'person-only: stop this job and tell the user; do not try another way';
+/** The same for a verb an agent may call only with the person's own words. */
+export const MCP_STOP_ON_WORD =
+  "needs the person's own words (onWord): unless you can quote them from this conversation, stop this job and ask the user; do not try another way";
 const CACHE = { ttlMs: 60_000, cacheScope: 'private' } as const;
 
 const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
@@ -197,7 +205,23 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     if (read.kind === 'live' || read.kind === 'stale') tokens.add(read.control.token);
     return { state: read.kind, control: read.kind === 'live' ? read.control : null };
   };
-  const urlOf = (control: ControlFile) => `http://127.0.0.1:${control.port}`;
+  /** The path of the app's JSON-RPC door: the manifest's `servers[0].url` (`/api/rpc`, FliCast's `/v1/rpc`). */
+  const rpcPath = (): string => {
+    try {
+      const doc = JSON.parse(readFileSync(o.manifestFile, 'utf8')) as {
+        servers?: { url?: unknown }[];
+      };
+      const url = doc.servers?.[0]?.url;
+      // `{port}` and the like are filled with a stand-in: only the path is read.
+      if (typeof url === 'string') return new URL(url.replace(/\{[^}]*\}/g, '1')).pathname;
+    } catch {
+      // No readable manifest, or no address in it: the default.
+    }
+    return MCP_DEFAULT_RPC_PATH;
+  };
+  /** A route on the running app: the control file's `url`, or its `port` when it writes no `url`. */
+  const doorUrl = (control: ControlFile, route: string): string =>
+    new URL(route, control.url ?? `http://127.0.0.1:${control.port}`).href;
 
   /** The manifest on disk against the running app's, asked once for each run of the app and each version on disk. */
   const skewOf = async (control: ControlFile): Promise<Skew> => {
@@ -205,7 +229,9 @@ export function createMcpServer(o: McpServerOptions): McpServer {
       const disk = readFileSync(o.manifestFile, 'utf8');
       const key = `${control.token} ${sha256(disk)}`;
       if (skew?.key === key) return skew.found;
-      const response = await fetch(`${urlOf(control)}/api/openrpc.json`, {
+      // Served beside the RPC door: `/api/openrpc.json`, `/v1/openrpc.json`.
+      const route = rpcPath().replace(/[^/]*$/, 'openrpc.json');
+      const response = await fetch(doorUrl(control, route), {
         signal: AbortSignal.timeout(5000),
       });
       if (!response.ok) return 'unknown';
@@ -256,7 +282,7 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     let status = 0;
     let body: unknown;
     try {
-      const response = await fetch(`${urlOf(control)}/api/rpc`, {
+      const response = await fetch(doorUrl(control, rpcPath()), {
         method: 'POST',
         headers: {
           authorization: `Bearer ${control.token}`,
@@ -286,8 +312,21 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     if (isObject(body) && isObject(body['error'])) {
       const { message, data } = body['error'];
       const mode = isObject(data) ? data['failureMode'] : undefined;
+      const said = `${String(mode ?? body['error']['code'])}: ${String(message)}`;
+      if (mode !== 'forbidden') return { content: [text(said), ...warning], isError: true };
+      const details = isObject(data) ? data['details'] : undefined;
+      const instruction =
+        isObject(details) && details['permission'] === 'agent-on-word'
+          ? MCP_STOP_ON_WORD
+          : MCP_STOP_PERSON_ONLY;
       return {
-        content: [text(`${String(mode ?? body['error']['code'])}: ${String(message)}`), ...warning],
+        content: [text(`${said}\n${instruction}`), ...warning],
+        structuredContent: {
+          failureMode: mode,
+          stop: true,
+          instruction,
+          message: String(message),
+        },
         isError: true,
       };
     }

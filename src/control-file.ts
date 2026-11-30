@@ -17,6 +17,8 @@ import { atomicWrite, errorCode, errorMessage } from './fs-utils.js';
 
 export const ControlFile = z.looseObject({
   port: z.number().int().positive(),
+  /** The door's base address, where the app writes it (`http://127.0.0.1:<port>`); preferred over `port`. */
+  url: z.string().min(1).optional(),
   /** Bearer token for this run; a new one every launch. */
   token: z.string().min(16),
   /** The process serving the door. Optional only so older files still read; every writer sets it. */

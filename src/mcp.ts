@@ -4,6 +4,7 @@
 export * from './mcp-tools.js';
 export * from './mcp-server.js';
 export * from './skill-source.js';
+export * from './hooks-setup.js';
 export {
   SKILL_CONFIG_FILE,
   SKILL_LOCK_FILE,

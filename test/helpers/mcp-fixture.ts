@@ -169,6 +169,8 @@ export type Door = {
   seen: { method: string; headers: Record<string, unknown>; params: unknown }[];
   /** What `GET /api/openrpc.json` answers. */
   live: { doc: unknown };
+  /** Each request as `METHOD path`. */
+  paths: string[];
   close(): Promise<void>;
 };
 
@@ -184,18 +186,23 @@ export async function makeDoor(root: string): Promise<Door> {
   });
   const seen: Door['seen'] = [];
   const live = { doc: manifest() as unknown };
+  const paths: string[] = [];
   const server: Server = createServer((req, res) => {
     const send = (status: number, body: unknown) => {
       res.writeHead(status, { 'content-type': 'application/json' });
       res.end(typeof body === 'string' ? body : JSON.stringify(body));
     };
-    if (req.method === 'GET') return send(200, live.doc);
+    if (req.method === 'GET') {
+      paths.push(`GET ${req.url}`);
+      return send(200, live.doc);
+    }
     let raw = '';
     req.on('data', (c: Buffer) => (raw += c.toString()));
     req.on('end', () => {
       if (req.headers.authorization !== `Bearer ${TOKEN}`) return send(401, { error: 'no' });
       const body = JSON.parse(raw) as { method: string; params: { edit?: string } };
       seen.push({ method: body.method, headers: req.headers, params: body.params });
+      paths.push(`${req.method} ${req.url}`);
       if (body.params.edit === 'slow') return;
       if (body.params.edit === 'html') return send(500, '<html>');
       if (body.params.edit === 'odd') return send(200, { nothing: true });
@@ -225,6 +232,7 @@ export async function makeDoor(root: string): Promise<Door> {
     controlFile,
     events,
     seen,
+    paths,
     live,
     close: () =>
       new Promise((resolve) => {

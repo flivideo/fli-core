@@ -3,13 +3,13 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `f84915242992` · **generated** 2026-11-30T10:10:54+00:00
+- **commit** `356d2f94284f` · **generated** 2026-11-30T12:50:46+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 55 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
 | shapes | declared sets | derived sets | gaps | declared but not read | findings |
 |---|---|---|---|---|---|
-| 512 | 148 | 13 | 11 | 79 | 13 |
+| 513 | 148 | 13 | 11 | 79 | 13 |
 
 > **Read the gaps, the census and the never-read list before trusting the shape.** Derived sets have no declaring symbol and will drift silently. Gaps are things this mirror could not reach — they are not absences in the code.
 
@@ -31,7 +31,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/colour/recipe.ts` — `ColourXy` :7 · `WhiteBalance` :9 · `TechnicalGrade` :16 · `ColourProfile` (set) :25 · `ColourRound` :29 · `ColourDecision` (set) :39 · `ColourApproval` :42 · `ColourRecipe` :50
 - `src/colour/regions.ts` — `ColourRect` :9 · `RgbFrame` :25 · `FrameStats` :129 · `PickPatchOptions` :168
 - `src/colour/report.ts` — `ColourRegionName` (set) :23 · `Lab` :26 · `ColourRegionValue` :28 · `ColourItem` :42 · `ColourVerdict` (set) :57 · `ColourRegionSource` (set) :60 · `ColourFrameMeasure` :63 · `ClippedShare` :77 · `ColourMeasureReport` :98 · `JudgeColourOptions` :158 · `JudgedColour` :169
-- `src/control-file.ts` — `ControlFile` :18 · `ControlFileRead` :30 · `ControlFileOptions` :39
+- `src/control-file.ts` — `ControlFile` :18 · `ControlFileRead` :32 · `ControlFileOptions` :41
 - `src/conversations.ts` — `ConversationOptions` :37 · `LiveConversation` :47 · `ConversationList` :62 · `AT_PROMPT_STATUSES` (set) :94 · `SessionFile` :96 · `ConversationRefusal` (set) :207 · `SendResult` :217 · `SendOptions` :236 · `TranscriptRow` :347 · `ConversationMessage` :384 · `ConversationTail` :391
 - `src/describe.ts` — `DESCRIBE_SCHEMA` :21 · `CommandAccess` (set) :24 · `CommandInput` :27 · `CommandUsage` :36 · `DescribedCommand` :45 · `DataFileAccess` (set) :79 · `DescribedDataFile` :80 · `DescribedEvent` :88 · `DescribedSetting` :96 · `DescribedLink` :104 · `PartFacts` :107 · `DescribedPart` :122 · `DescribedApp` :135 · `DescribeDocument` :144 · `Json` :171 · `type (switch)` (set) :217 · `UsageRecord` :291 · `DescribePartOptions` :300 · `DescribeAppOptions` :310
 - `src/estate.ts` — `scanned()` :18 · `MemberProject` :32 · `OtherFolder` :42 · `ArchivedEntry` :54 · `ProjectListing` :67 · `ProjectFound` :191 · `ProjectAmbiguous` :197 · `ProjectNotAProject` :203 · `ProjectNotFound` :208 · `ProjectUnscanned` :209 · `ProjectRefusal` :217 · `ResolveProjectResult` :225 · `NextCodeResult` :282
@@ -44,6 +44,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/groups.ts` — `GroupMember` :37 · `GroupFile` :51 · `GroupHome` (set) :65 · `Group` :69 · `ReadGroupResult` :81 · `GroupListing` :93 · `GroupRefusalReason` (set) :230 · `GroupRefusal` :242 · `ChangeGroupResult` :251 · `ChangeGroupOptions` :257 · `GroupRef` :525 · `Changed` :526
 - `src/guide-doc.ts` — `GUIDE_SCHEMA` :20 · `GuideDocLevel` (set) :42 · `GuideDocAppliesTo` :44 · `GuideDocLayer` (set) :53 · `OptText` :75 · `GUIDE_REQUIRED` (set) :78 · `guideDocWith()` :90 · `ParsedGuide` :121 · `ParseGuideOptions` :147
 - `src/help.ts` — `HelpScreenId` (set) :9 · `HelpRow` :21 · `HelpGroup` :24 · `HelpScreen` :27
+- `src/hooks-setup.ts` — `HooksSetup` :16
 - `src/identity.ts` — `ProjectAspect` (set) :13 · `ProjectShape` (set) :23 · `ProjectLanguage` :28 · `ProjectIdentity` :31 · `Refused()` :57 · `WriteIdentityResult` :65 · `AdoptIdentityResult` :178 · `AdoptIdentityInput` :193
 - `src/lab-path.ts` — `PathSegment` :8 · `LabPathInput` :16 · `ResolvedLabPath` :84
 - `src/lifecycle.ts` — `LifecycleVerb` (set) :18 · `SystemStatus` :21 · `SystemQuitInput` :34 · `SystemQuitOutput` :40 · `AppScriptOpen` :84
@@ -52,7 +53,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/machine.ts` — `AbsolutePath` :7 · `MachineSettings` :12 · `ResolvedMachineSettings` :24 · `MachineSettingsOptions` :27 · `MachineSettingsResult` :32
 - `src/manifest-index.ts` — `Method` :20 · `VerbTraits` :72 · `Traits` :79
 - `src/map-page.ts` — `MapPageOptions` :14
-- `src/mcp-server.ts` — `MCP_PROTOCOL_VERSION` :22 · `META_VERSION` :30 · `McpServerOptions` :34 · `McpServer` :54 · `ToolResult` :75 · `CACHEABLE` (set) :97 · `Skew` (set) :111 · `method (switch)` (set) :321 · `StdioOptions` :428
+- `src/mcp-server.ts` — `MCP_PROTOCOL_VERSION` :22 · `META_VERSION` :38 · `McpServerOptions` :42 · `McpServer` :62 · `ToolResult` :83 · `CACHEABLE` (set) :105 · `Skew` (set) :119 · `method (switch)` (set) :360 · `StdioOptions` :467
 - `src/mcp-tools.ts` — `McpTool` :9 · `McpToolSet` :25 · `McpToolOptions` :39
 - `src/note-record.ts` — `NoteKind` (set) :30 · `NoteChannel` (set) :34 · `NoteStatus` (set) :38 · `LifeState` (set) :45 · `NoteScope` (set) :49 · `Name` :52 · `NoteTarget` :58 · `NoteWhere` :88 · `NoteProducer` :98 · `NoteLinks` :106 · `NoteForm` (set) :129 · `NoteExcerpt` :133 · `NoteRecord` :147 · `NoteInput` :194 · `ChangeInput` :211 · `SettleInput` :234 · `ResolveAskInput` :270 · `SnapshotOptions` :318 · `ChangeSnapshot` :325 · `NoteState` :411 · `NoteRefusal` (set) :484 · `NoteFilter` :488
 - `src/notes.ts` — `AddNoteResult` :44 · `AddNoteOptions` :57 · `NoteLineProblem` :292 · `NotesRead` :295 · `ScannedNote` :356 · `NotesScan` :365 · `ScanNotesOptions` :376
@@ -73,9 +74,9 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/rollup.ts` — `Window` :17 · `RollUp` :38
 - `src/series.ts` — `SeriesMember` :23 · `SeriesFile` :33 · `SeriesListing` :75 · `Refusal` :103 · `ChangeSeriesResult` :118 · `ChangeSeriesOptions` :124 · `SeriesRef` :243 · `Changed` :244
 - `src/serve.ts` — `ServeCaller` :100
-- `src/skill-cli.ts` — `SkillCliOptions` :13
+- `src/skill-cli.ts` — `SkillCliOptions` :14
 - `src/skill-files.ts` — `NOT_SERVED` (set) :13 · `SkillFileBytes` :15
-- `src/skill-source.ts` — `SkillRule` (set) :35 · `SkillProblem` :47 · `SkillLock` :56 · `SkillConfig` :63 · `SkillOptions` :78 · `Line` :257 · `Example` :258 · `Prose` :259 · `Mention` :304 · `Reading` :305 · `StaleStamp` :424 · `ProvenShapes[]` :596
+- `src/skill-source.ts` — `SkillRule` (set) :36 · `SkillProblem` :48 · `SkillLock` :57 · `SkillConfig` :64 · `SkillOptions` :79 · `Line` :295 · `Example` :296 · `Prose` :297 · `Mention` :343 · `Reading` :344 · `StaleStamp` :463 · `ProvenShapes[]` :636
 - `src/stamp.ts` — `Stamp` :9
 - `src/tell.ts` — `Name` :22 · `TellOpen` :25 · `TellPosition` :33 · `TellMoment` :40 · `TellSaid` :54 · `TellTo` :61 · `TellMessage` :68 · `TellOutcome` (set) :100 · `TellDelivery` :103 · `TellNoteOptions` :112 · `TellLineOptions` :164
 - `src/testing.ts` — `EventRecorder` :24 · `KitOptions` :38 · `KitReport` :50 · `DoorOptions` :121 · `DoorReport` :134 · `FailureOptions` :156 · `TroubleMode` (set) :275 · `TroubledService` :277 · `TroubleOptions` :296 · `McpDriveOptions` :362 · `McpReply` :372
@@ -108,10 +109,10 @@ These constructs are outside what this extractor reads **on every run, in every 
 
 ## Coverage census
 
-**781** top-level declarations counted = **676** mirrored + **26** listed as gaps + **79** declared but not read.
+**782** top-level declarations counted = **677** mirrored + **26** listed as gaps + **79** declared but not read.
 
 Counted: every top-level interface, enum, class and type alias (exported or not) and every exported constant, in the files in scope.
-Not counted, as not schema-bearing: 24 functions, 5 function types, 90 literal constants.
+Not counted, as not schema-bearing: 24 functions, 5 function types, 96 literal constants.
 
 | file | declared | mirrored | gaps | not read |
 |---|---|---|---|---|
@@ -579,16 +580,16 @@ The white balance method for a first correction. Default bradford.
 | `reference` | `src/colour/report.ts:81` |
 | `ungraded` | `src/colour/report.ts:81` |
 
-### `src/control-file.ControlFileRead.kind` — `src/control-file.ts:30-36`
+### `src/control-file.ControlFileRead.kind` — `src/control-file.ts:32-38`
 
 *the `kind` discriminator of `z.discriminatedUnion` `ControlFileRead` - each value declared by a `z.literal` in one variant*
 
 | value | declared at |
 |---|---|
-| `live` | `src/control-file.ts:31` |
-| `stale` | `src/control-file.ts:33` |
-| `absent` | `src/control-file.ts:34` |
-| `invalid` | `src/control-file.ts:35` |
+| `live` | `src/control-file.ts:33` |
+| `stale` | `src/control-file.ts:35` |
+| `absent` | `src/control-file.ts:36` |
+| `invalid` | `src/control-file.ts:37` |
 
 ### `src/conversations.ConversationRefusal` — `src/conversations.ts:207-214`
 
@@ -1120,15 +1121,15 @@ The one locked read-modify-write behind a brand-level list file (a series, a gro
 | `file` | `src/machine.ts:36` |
 | `default` | `src/machine.ts:36` |
 
-### `src/mcp-server.Skew` — `src/mcp-server.ts:111`
+### `src/mcp-server.Skew` — `src/mcp-server.ts:119`
 
 *literal union type alias `Skew` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `same` | `src/mcp-server.ts:111` |
-| `differs` | `src/mcp-server.ts:111` |
-| `unknown` | `src/mcp-server.ts:111` |
+| `same` | `src/mcp-server.ts:119` |
+| `differs` | `src/mcp-server.ts:119` |
+| `unknown` | `src/mcp-server.ts:119` |
 
 ### `src/mcp-tools.McpToolOptions.interaction` — `src/mcp-tools.ts:43`
 
@@ -1620,24 +1621,24 @@ How candidates of a kind are chosen: `one` — at most one `chosen` per video; `
 | `no-login` | `src/serve.ts:108` |
 | `not-listed` | `src/serve.ts:108` |
 
-### `src/skill-source.SkillRule` — `src/skill-source.ts:35-44`
+### `src/skill-source.SkillRule` — `src/skill-source.ts:36-45`
 
 One source for a served skill: the manifest. The verb reference, the tool list and one block of `SKILL.md` are
 
 *`z.enum` `SkillRule` - a single declaring symbol*
 
-*aliases* `SkillRule` `src/skill-source.ts:45`
+*aliases* `SkillRule` `src/skill-source.ts:46`
 
 | value | declared at |
 |---|---|
-| `generated-stale` | `src/skill-source.ts:36` |
-| `unknown-verb` | `src/skill-source.ts:37` |
-| `alias-used` | `src/skill-source.ts:38` |
-| `bad-example` | `src/skill-source.ts:39` |
-| `raw-route` | `src/skill-source.ts:40` |
-| `stamp-stale` | `src/skill-source.ts:41` |
-| `frontmatter` | `src/skill-source.ts:42` |
-| `too-big` | `src/skill-source.ts:43` |
+| `generated-stale` | `src/skill-source.ts:37` |
+| `unknown-verb` | `src/skill-source.ts:38` |
+| `alias-used` | `src/skill-source.ts:39` |
+| `bad-example` | `src/skill-source.ts:40` |
+| `raw-route` | `src/skill-source.ts:41` |
+| `stamp-stale` | `src/skill-source.ts:42` |
+| `frontmatter` | `src/skill-source.ts:43` |
+| `too-big` | `src/skill-source.ts:44` |
 
 ### `src/tell.TellOutcome` — `src/tell.ts:100`
 
@@ -1967,36 +1968,36 @@ Each set below was read out of the real authority — control flow, membership t
 
 > **REFACTOR (minor): `NO_HARD_LINKS` at src/fs-utils.ts:44 names the set but does not type it. A z.enum or `as const` + `typeof NO_HARD_LINKS[number]` would make a wrong value a static error rather than a runtime miss.**
 
-### `src/mcp-server.CACHEABLE` — `src/mcp-server.ts:97-104`
+### `src/mcp-server.CACHEABLE` — `src/mcp-server.ts:105-112`
 
 *module constant `CACHEABLE` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it*
 
 | value | read from |
 |---|---|
-| `server/discover` | `src/mcp-server.ts:98` |
-| `tools/list` | `src/mcp-server.ts:99` |
-| `skills/list` | `src/mcp-server.ts:100` |
-| `skills/get` | `src/mcp-server.ts:101` |
-| `resources/list` | `src/mcp-server.ts:102` |
-| `resources/read` | `src/mcp-server.ts:103` |
+| `server/discover` | `src/mcp-server.ts:106` |
+| `tools/list` | `src/mcp-server.ts:107` |
+| `skills/list` | `src/mcp-server.ts:108` |
+| `skills/get` | `src/mcp-server.ts:109` |
+| `resources/list` | `src/mcp-server.ts:110` |
+| `resources/read` | `src/mcp-server.ts:111` |
 
-> **REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:97 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.**
+> **REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:105 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.**
 
-### `src/mcp-server.method (switch)` — `src/mcp-server.ts:321`
+### `src/mcp-server.method (switch)` — `src/mcp-server.ts:360`
 
 *`switch` on `method` - its type is not a literal union, no enum, no z.enum*
 
 | value | read from |
 |---|---|
-| `server/discover` | `src/mcp-server.ts:322` |
-| `tools/list` | `src/mcp-server.ts:331` |
-| `tools/call` | `src/mcp-server.ts:333` |
-| `skills/list` | `src/mcp-server.ts:335` |
-| `skills/get` | `src/mcp-server.ts:337` |
-| `resources/list` | `src/mcp-server.ts:342` |
-| `resources/read` | `src/mcp-server.ts:350` |
+| `server/discover` | `src/mcp-server.ts:361` |
+| `tools/list` | `src/mcp-server.ts:370` |
+| `tools/call` | `src/mcp-server.ts:372` |
+| `skills/list` | `src/mcp-server.ts:374` |
+| `skills/get` | `src/mcp-server.ts:376` |
+| `resources/list` | `src/mcp-server.ts:381` |
+| `resources/read` | `src/mcp-server.ts:389` |
 
-> **REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:321. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.**
+> **REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:360. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.**
 
 ### `src/publish.LIVE` — `src/publish.ts:216`
 
@@ -2068,7 +2069,7 @@ Each set below was read out of the real authority — control flow, membership t
 | `src/gitignore-rules.GITIGNORE_BASE_VERSION` | `2` | `src/gitignore-rules.ts:19` |
 | `src/guide-doc.GUIDE_SCHEMA` | `storypilot.guide/1` | `src/guide-doc.ts:20` |
 | `src/mcp-server.MCP_PROTOCOL_VERSION` | `2026-07-28` | `src/mcp-server.ts:22` |
-| `src/mcp-server.META_VERSION` | `io.modelcontextprotocol/protocolVersion` | `src/mcp-server.ts:30` |
+| `src/mcp-server.META_VERSION` | `io.modelcontextprotocol/protocolVersion` | `src/mcp-server.ts:38` |
 | `src/usage.USAGE_SCHEMA` | `usage/1` | `src/usage.ts:20` |
 
 > These are what the **code** says. This mirror does not read the data on disk, so a disagreement between the two is still invisible here.
@@ -2966,67 +2967,68 @@ One picture: interleaved R, G, B samples, 0..max.
 | `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:171` |
 | `worstDeltaE` | `number \| null` | — | `src/colour/report.ts:172` |
 
-### `src/control-file.ControlFile` — zod-object — `src/control-file.ts:18-27`
+### `src/control-file.ControlFile` — zod-object — `src/control-file.ts:18-29`
 
 Control-file discovery (agent-drivable step 2, David 2026-09-23): a running app publishes where its door is and the
 
-*aliases* `ControlFile` `src/control-file.ts:28`
+*aliases* `ControlFile` `src/control-file.ts:30`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
 | `port` | `z.number().int().positive()` | — | `src/control-file.ts:19` |  |
-| `token` | `z.string().min(16)` | — | `src/control-file.ts:21` | Bearer token for this run; a new one every launch. |
-| `pid` | `z.number().int().positive().optional()` | — | `src/control-file.ts:23` | The process serving the door. Optional only so older files still read; every writer sets it. |
-| `startedAt` | `z.iso.datetime().optional()` | — | `src/control-file.ts:24` |  |
-| `version` | `z.string().optional()` | — | `src/control-file.ts:26` | The app's version, for a caller that must know what it is talking to. |
+| `url` | `z.string().min(1).optional()` | — | `src/control-file.ts:21` | The door's base address, where the app writes it (`http://127.0.0.1:<port>`); preferred over `port`. |
+| `token` | `z.string().min(16)` | — | `src/control-file.ts:23` | Bearer token for this run; a new one every launch. |
+| `pid` | `z.number().int().positive().optional()` | — | `src/control-file.ts:25` | The process serving the door. Optional only so older files still read; every writer sets it. |
+| `startedAt` | `z.iso.datetime().optional()` | — | `src/control-file.ts:26` |  |
+| `version` | `z.string().optional()` | — | `src/control-file.ts:28` | The app's version, for a caller that must know what it is talking to. |
 
-### `src/control-file.ControlFileRead` — zod-discriminated-union on `kind` — `src/control-file.ts:30-36`
+### `src/control-file.ControlFileRead` — zod-discriminated-union on `kind` — `src/control-file.ts:32-38`
 
-*aliases* `ControlFileRead` `src/control-file.ts:37`
+*aliases* `ControlFileRead` `src/control-file.ts:39`
 
 | variant | shape | default | at |
 |---|---|---|---|
-| `live` | `z.object({ kind: z.literal('live'), path: z.string(), control: ControlFile }) → src/control-file.ControlFile` | — | `src/control-file.ts:31` |
-| `stale` | `z.object({ kind: z.literal('stale'), path: z.string(), control: ControlFile }) → src/control-file.ControlFile` | — | `src/control-file.ts:33` |
-| `absent` | `z.object({ kind: z.literal('absent'), path: z.string() })` | — | `src/control-file.ts:34` |
-| `invalid` | `z.object({ kind: z.literal('invalid'), path: z.string(), message: z.string() })` | — | `src/control-file.ts:35` |
+| `live` | `z.object({ kind: z.literal('live'), path: z.string(), control: ControlFile }) → src/control-file.ControlFile` | — | `src/control-file.ts:33` |
+| `stale` | `z.object({ kind: z.literal('stale'), path: z.string(), control: ControlFile }) → src/control-file.ControlFile` | — | `src/control-file.ts:35` |
+| `absent` | `z.object({ kind: z.literal('absent'), path: z.string() })` | — | `src/control-file.ts:36` |
+| `invalid` | `z.object({ kind: z.literal('invalid'), path: z.string(), message: z.string() })` | — | `src/control-file.ts:37` |
 
-### `src/control-file.ControlFileRead[kind=live]` — zod-object — `src/control-file.ts:31`
-
-| field | type | default | at |
-|---|---|---|---|
-| `kind` | `z.literal('live')` | — | `src/control-file.ts:31` |
-| `path` | `z.string()` | — | `src/control-file.ts:31` |
-| `control` | `ControlFile → src/control-file.ControlFile` | — | `src/control-file.ts:31` |
-
-### `src/control-file.ControlFileRead[kind=stale]` — zod-object — `src/control-file.ts:33`
+### `src/control-file.ControlFileRead[kind=live]` — zod-object — `src/control-file.ts:33`
 
 | field | type | default | at |
 |---|---|---|---|
-| `kind` | `z.literal('stale')` | — | `src/control-file.ts:33` |
+| `kind` | `z.literal('live')` | — | `src/control-file.ts:33` |
 | `path` | `z.string()` | — | `src/control-file.ts:33` |
 | `control` | `ControlFile → src/control-file.ControlFile` | — | `src/control-file.ts:33` |
 
-### `src/control-file.ControlFileRead[kind=absent]` — zod-object — `src/control-file.ts:34`
+### `src/control-file.ControlFileRead[kind=stale]` — zod-object — `src/control-file.ts:35`
 
 | field | type | default | at |
 |---|---|---|---|
-| `kind` | `z.literal('absent')` | — | `src/control-file.ts:34` |
-| `path` | `z.string()` | — | `src/control-file.ts:34` |
-
-### `src/control-file.ControlFileRead[kind=invalid]` — zod-object — `src/control-file.ts:35`
-
-| field | type | default | at |
-|---|---|---|---|
-| `kind` | `z.literal('invalid')` | — | `src/control-file.ts:35` |
+| `kind` | `z.literal('stale')` | — | `src/control-file.ts:35` |
 | `path` | `z.string()` | — | `src/control-file.ts:35` |
-| `message` | `z.string()` | — | `src/control-file.ts:35` |
+| `control` | `ControlFile → src/control-file.ControlFile` | — | `src/control-file.ts:35` |
 
-### `src/control-file.ControlFileOptions` — interface — `src/control-file.ts:39-42`
+### `src/control-file.ControlFileRead[kind=absent]` — zod-object — `src/control-file.ts:36`
+
+| field | type | default | at |
+|---|---|---|---|
+| `kind` | `z.literal('absent')` | — | `src/control-file.ts:36` |
+| `path` | `z.string()` | — | `src/control-file.ts:36` |
+
+### `src/control-file.ControlFileRead[kind=invalid]` — zod-object — `src/control-file.ts:37`
+
+| field | type | default | at |
+|---|---|---|---|
+| `kind` | `z.literal('invalid')` | — | `src/control-file.ts:37` |
+| `path` | `z.string()` | — | `src/control-file.ts:37` |
+| `message` | `z.string()` | — | `src/control-file.ts:37` |
+
+### `src/control-file.ControlFileOptions` — interface — `src/control-file.ts:41-44`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `home` | `?: string` | — | `src/control-file.ts:41` | Defaults to `os.homedir()`; tests pass a temp home. |
+| `home` | `?: string` | — | `src/control-file.ts:43` | Defaults to `os.homedir()`; tests pass a temp home. |
 
 ### `src/conversations.ConversationOptions` — interface — `src/conversations.ts:37-45`
 
@@ -4290,6 +4292,13 @@ One row of the sheet: the key(s) and what they do.
 | `title` | `z.string()` | — | `src/help.ts:27` |
 | `groups` | `z.array(HelpGroup) → src/help.HelpGroup` | — | `src/help.ts:27` |
 
+### `src/hooks-setup.HooksSetup` — type — `src/hooks-setup.ts:16`
+
+| field | type | default | at |
+|---|---|---|---|
+| `installed` | `boolean` | — | `src/hooks-setup.ts:16` |
+| `message` | `string` | — | `src/hooks-setup.ts:16` |
+
 ### `src/identity.ProjectLanguage` — zod-scalar — `src/identity.ts:28`
 
 A spoken language, as a lower-case ISO 639-1 code (`en`, `th`).
@@ -4622,43 +4631,43 @@ What the manifest says about a verb, beyond what may be recorded of it.
 | `snapshot` | `?: DescribeDocument → src/describe.DescribeDocument` | — | `src/map-page.ts:24` | A saved copy of the document to show instead of fetching one (a snapshot page). |
 | `consoleHref` | `?: string` | — | `src/map-page.ts:26` | A link to the full console, for writes. |
 
-### `src/mcp-server.McpServerOptions` — type — `src/mcp-server.ts:34-52`
+### `src/mcp-server.McpServerOptions` — type — `src/mcp-server.ts:42-60`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `app` | `string` | — | `src/mcp-server.ts:35` |  |
-| `title` | `string` | — | `src/mcp-server.ts:36` |  |
-| `version` | `string` | — | `src/mcp-server.ts:37` |  |
-| `manifestFile` | `string` | — | `src/mcp-server.ts:38` |  |
-| `toolsFile` | `string` | — | `src/mcp-server.ts:39` |  |
-| `skillDir` | `string` | — | `src/mcp-server.ts:40` |  |
-| `controlFile` | `string` | — | `src/mcp-server.ts:41` |  |
-| `principal` | `?: string` | — | `src/mcp-server.ts:43` | Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name is refused. |
-| `logFile` | `?: string` | — | `src/mcp-server.ts:45` | One JSON line per frame in and out; the door's token is never written. |
-| `notRunning` | `string` | — | `src/mcp-server.ts:47` | What a call answers when the app is not running. |
-| `timeoutMs` | `?: number` | — | `src/mcp-server.ts:49` | How long a call to the app may take. Default 120 s. |
-| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/mcp-server.ts:51` | The environment read for `FLI_PRINCIPAL` and `FLI_MCP_INTERACTION`. Default `process.env`. |
+| `app` | `string` | — | `src/mcp-server.ts:43` |  |
+| `title` | `string` | — | `src/mcp-server.ts:44` |  |
+| `version` | `string` | — | `src/mcp-server.ts:45` |  |
+| `manifestFile` | `string` | — | `src/mcp-server.ts:46` |  |
+| `toolsFile` | `string` | — | `src/mcp-server.ts:47` |  |
+| `skillDir` | `string` | — | `src/mcp-server.ts:48` |  |
+| `controlFile` | `string` | — | `src/mcp-server.ts:49` |  |
+| `principal` | `?: string` | — | `src/mcp-server.ts:51` | Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name is refused. |
+| `logFile` | `?: string` | — | `src/mcp-server.ts:53` | One JSON line per frame in and out; the door's token is never written. |
+| `notRunning` | `string` | — | `src/mcp-server.ts:55` | What a call answers when the app is not running. |
+| `timeoutMs` | `?: number` | — | `src/mcp-server.ts:57` | How long a call to the app may take. Default 120 s. |
+| `env` | `?: Readonly<Record<string, string \| undefined>>` | — | `src/mcp-server.ts:59` | The environment read for `FLI_PRINCIPAL` and `FLI_MCP_INTERACTION`. Default `process.env`. |
 
-### `src/mcp-server.McpServer` — type — `src/mcp-server.ts:54-57`
+### `src/mcp-server.McpServer` — type — `src/mcp-server.ts:62-65`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `handle` | `(frame: unknown): Promise<unknown>` | — | `src/mcp-server.ts:56` | One parsed frame in; its answer, or null when none is due (a notification, a client's reply). |
+| `handle` | `(frame: unknown): Promise<unknown>` | — | `src/mcp-server.ts:64` | One parsed frame in; its answer, or null when none is due (a notification, a client's reply). |
 
-### `src/mcp-server.ToolResult` — type — `src/mcp-server.ts:75-79`
-
-| field | type | default | at |
-|---|---|---|---|
-| `content` | `{ type: 'text'; text: string }[]` | — | `src/mcp-server.ts:76` |
-| `structuredContent` | `?: unknown` | — | `src/mcp-server.ts:77` |
-| `isError` | `?: boolean` | — | `src/mcp-server.ts:78` |
-
-### `src/mcp-server.StdioOptions` — type — `src/mcp-server.ts:428`
+### `src/mcp-server.ToolResult` — type — `src/mcp-server.ts:83-87`
 
 | field | type | default | at |
 |---|---|---|---|
-| `input` | `?: Readable → Readable (node:stream)` | — | `src/mcp-server.ts:428` |
-| `output` | `?: Writable → Writable (node:stream)` | — | `src/mcp-server.ts:428` |
+| `content` | `{ type: 'text'; text: string }[]` | — | `src/mcp-server.ts:84` |
+| `structuredContent` | `?: unknown` | — | `src/mcp-server.ts:85` |
+| `isError` | `?: boolean` | — | `src/mcp-server.ts:86` |
+
+### `src/mcp-server.StdioOptions` — type — `src/mcp-server.ts:467`
+
+| field | type | default | at |
+|---|---|---|---|
+| `input` | `?: Readable → Readable (node:stream)` | — | `src/mcp-server.ts:467` |
+| `output` | `?: Writable → Writable (node:stream)` | — | `src/mcp-server.ts:467` |
 
 ### `src/mcp-tools.McpTool` — zod-object — `src/mcp-tools.ts:9-22`
 
@@ -6055,14 +6064,14 @@ Open a location in Finder (David 2026-09-24, folder access — "Open in Finder" 
 | `login` | `?: string` | — | `src/serve.ts:110` |
 | `ip` | `string` | — | `src/serve.ts:111` |
 
-### `src/skill-cli.SkillCliOptions` — type — `src/skill-cli.ts:13-16`
+### `src/skill-cli.SkillCliOptions` — type — `src/skill-cli.ts:14-17`
 
 The `fli-skill` command, run from an app's repository root.
 
 | field | type | default | at |
 |---|---|---|---|
-| `root` | `?: string` | — | `src/skill-cli.ts:14` |
-| `out` | `?: (line: string) => void` | — | `src/skill-cli.ts:15` |
+| `root` | `?: string` | — | `src/skill-cli.ts:15` |
+| `out` | `?: (line: string) => void` | — | `src/skill-cli.ts:16` |
 
 ### `src/skill-files.SkillFileBytes` — type — `src/skill-files.ts:15-19`
 
@@ -6071,110 +6080,110 @@ The `fli-skill` command, run from an app's repository root.
 | `path` | `string` | — | `src/skill-files.ts:17` | Path inside the skill folder, with `/`. |
 | `bytes` | `Buffer → Buffer (@types/node)` | — | `src/skill-files.ts:18` |  |
 
-### `src/skill-source.SkillProblem` — zod-object — `src/skill-source.ts:47-52`
+### `src/skill-source.SkillProblem` — zod-object — `src/skill-source.ts:48-53`
 
-*aliases* `SkillProblem` `src/skill-source.ts:53`
+*aliases* `SkillProblem` `src/skill-source.ts:54`
 
 | field | type | default | at |
 |---|---|---|---|
-| `file` | `z.string()` | — | `src/skill-source.ts:48` |
-| `line` | `z.number().int().positive()` | — | `src/skill-source.ts:49` |
-| `rule` | `SkillRule → src/skill-source.SkillRule` | — | `src/skill-source.ts:50` |
-| `message` | `z.string()` | — | `src/skill-source.ts:51` |
+| `file` | `z.string()` | — | `src/skill-source.ts:49` |
+| `line` | `z.number().int().positive()` | — | `src/skill-source.ts:50` |
+| `rule` | `SkillRule → src/skill-source.SkillRule` | — | `src/skill-source.ts:51` |
+| `message` | `z.string()` | — | `src/skill-source.ts:52` |
 
-### `src/skill-source.SkillLock` — zod-object — `src/skill-source.ts:56-59`
+### `src/skill-source.SkillLock` — zod-object — `src/skill-source.ts:57-60`
 
 What a person or agent last re-read the prose against: each mentioned verb's contract, and its fingerprint.
 
-*aliases* `SkillLock` `src/skill-source.ts:60`
+*aliases* `SkillLock` `src/skill-source.ts:61`
 
 | field | type | default | at |
 |---|---|---|---|
-| `schema` | `z.literal('skill-lock/1')` | — | `src/skill-source.ts:57` |
-| `verbs` | `z.record(z.string(), z.object({ fingerprint: z.string(), contract: z.unknown() }))` | — | `src/skill-source.ts:58` |
+| `schema` | `z.literal('skill-lock/1')` | — | `src/skill-source.ts:58` |
+| `verbs` | `z.record(z.string(), z.object({ fingerprint: z.string(), contract: z.unknown() }))` | — | `src/skill-source.ts:59` |
 
-### `src/skill-source.SkillConfig` — zod-object — `src/skill-source.ts:63-75`
+### `src/skill-source.SkillConfig` — zod-object — `src/skill-source.ts:64-76`
 
 `skill/skill.config.json`. Paths are relative to the app's repository root.
 
-*aliases* `SkillConfig` `src/skill-source.ts:76`
+*aliases* `SkillConfig` `src/skill-source.ts:77`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `app` | `z.string().regex(/^[a-z][a-z0-9-]*$/)` | — | `src/skill-source.ts:64` |  |
-| `manifest` | `z.string()` | — | `src/skill-source.ts:65` |  |
-| `toolsOut` | `z.string()` | — | `src/skill-source.ts:66` |  |
-| `provenShapes` | `z.string().optional()` | — | `src/skill-source.ts:68` | A JSON list of verbs whose result shape a test proved. |
-| `notVerbs` | `z.array(z.string()).default([])` | `[]` | `src/skill-source.ts:70` | Backticked `family.name` words that are not verbs, such as `settings.json`. |
-| `foreignVerbs` | `z.record(z.string(), z.array(z.string())).default({})` | `{}` | `src/skill-source.ts:72` | Other apps' verbs written without their app prefix. Prefer `flitools:audio.clean` in the prose. |
-| `allowRoutes` | `z.array(z.string()).default([])` | `[]` | `src/skill-source.ts:74` | Web routes the prose may name although the manifest cannot vouch for them. |
+| `app` | `z.string().regex(/^[a-z][a-z0-9-]*$/)` | — | `src/skill-source.ts:65` |  |
+| `manifest` | `z.string()` | — | `src/skill-source.ts:66` |  |
+| `toolsOut` | `z.string()` | — | `src/skill-source.ts:67` |  |
+| `provenShapes` | `z.string().optional()` | — | `src/skill-source.ts:69` | A JSON list of verbs whose result shape a test proved. |
+| `notVerbs` | `z.array(z.string()).default([])` | `[]` | `src/skill-source.ts:71` | Backticked `family.name` words that are not verbs, such as `settings.json`. |
+| `foreignVerbs` | `z.record(z.string(), z.array(z.string())).default({})` | `{}` | `src/skill-source.ts:73` | Other apps' verbs written without their app prefix. Prefer `flitools:audio.clean` in the prose. |
+| `allowRoutes` | `z.array(z.string()).default([])` | `[]` | `src/skill-source.ts:75` | Web routes the prose may name although the manifest cannot vouch for them. |
 
-### `src/skill-source.SkillOptions` — type — `src/skill-source.ts:78-89`
+### `src/skill-source.SkillOptions` — type — `src/skill-source.ts:79-90`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `app` | `string` | — | `src/skill-source.ts:79` |  |
-| `manifest` | `OpenRpcDocument → src/openrpc.OpenRpcDocument` | — | `src/skill-source.ts:80` |  |
-| `dir` | `string` | — | `src/skill-source.ts:82` | The skill folder. |
-| `notVerbs` | `?: string[]` | — | `src/skill-source.ts:83` |  |
-| `foreignVerbs` | `?: Record<string, string[]>` | — | `src/skill-source.ts:84` |  |
-| `allowRoutes` | `?: string[]` | — | `src/skill-source.ts:85` |  |
-| `toolsFile` | `?: string` | — | `src/skill-source.ts:87` | Where the generated tool list goes; absent = no tool list is built or checked. |
-| `provenShapes` | `?: string[]` | — | `src/skill-source.ts:88` |  |
+| `app` | `string` | — | `src/skill-source.ts:80` |  |
+| `manifest` | `OpenRpcDocument → src/openrpc.OpenRpcDocument` | — | `src/skill-source.ts:81` |  |
+| `dir` | `string` | — | `src/skill-source.ts:83` | The skill folder. |
+| `notVerbs` | `?: string[]` | — | `src/skill-source.ts:84` |  |
+| `foreignVerbs` | `?: Record<string, string[]>` | — | `src/skill-source.ts:85` |  |
+| `allowRoutes` | `?: string[]` | — | `src/skill-source.ts:86` |  |
+| `toolsFile` | `?: string` | — | `src/skill-source.ts:88` | Where the generated tool list goes; absent = no tool list is built or checked. |
+| `provenShapes` | `?: string[]` | — | `src/skill-source.ts:89` |  |
 
-### `src/skill-source.Line` — type — `src/skill-source.ts:257`
-
-| field | type | default | at |
-|---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:257` |
-| `line` | `number` | — | `src/skill-source.ts:257` |
-| `text` | `string` | — | `src/skill-source.ts:257` |
-
-### `src/skill-source.Example` — type — `src/skill-source.ts:258`
+### `src/skill-source.Line` — type — `src/skill-source.ts:295`
 
 | field | type | default | at |
 |---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:258` |
-| `line` | `number` | — | `src/skill-source.ts:258` |
-| `lines` | `string[]` | — | `src/skill-source.ts:258` |
+| `file` | `string` | — | `src/skill-source.ts:295` |
+| `line` | `number` | — | `src/skill-source.ts:295` |
+| `text` | `string` | — | `src/skill-source.ts:295` |
 
-### `src/skill-source.Prose` — type — `src/skill-source.ts:259`
-
-| field | type | default | at |
-|---|---|---|---|
-| `lines` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:259` |
-| `spans` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:259` |
-| `examples` | `Example[] → src/skill-source.Example` | — | `src/skill-source.ts:259` |
-
-### `src/skill-source.Mention` — type — `src/skill-source.ts:304`
+### `src/skill-source.Example` — type — `src/skill-source.ts:296`
 
 | field | type | default | at |
 |---|---|---|---|
-| `file` | `string` | — | `src/skill-source.ts:304` |
-| `line` | `number` | — | `src/skill-source.ts:304` |
+| `file` | `string` | — | `src/skill-source.ts:296` |
+| `line` | `number` | — | `src/skill-source.ts:296` |
+| `lines` | `string[]` | — | `src/skill-source.ts:296` |
 
-### `src/skill-source.Reading` — type — `src/skill-source.ts:305`
+### `src/skill-source.Prose` — type — `src/skill-source.ts:297`
 
 | field | type | default | at |
 |---|---|---|---|
-| `problems` | `SkillProblem[] → src/skill-source.SkillProblem` | — | `src/skill-source.ts:305` |
-| `mentions` | `Map<string, Mention> → src/skill-source.Mention` | — | `src/skill-source.ts:305` |
+| `lines` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:297` |
+| `spans` | `Line[] → src/skill-source.Line` | — | `src/skill-source.ts:297` |
+| `examples` | `Example[] → src/skill-source.Example` | — | `src/skill-source.ts:297` |
 
-### `src/skill-source.StaleStamp` — zod-object — `src/skill-source.ts:424-431`
+### `src/skill-source.Mention` — type — `src/skill-source.ts:343`
+
+| field | type | default | at |
+|---|---|---|---|
+| `file` | `string` | — | `src/skill-source.ts:343` |
+| `line` | `number` | — | `src/skill-source.ts:343` |
+
+### `src/skill-source.Reading` — type — `src/skill-source.ts:344`
+
+| field | type | default | at |
+|---|---|---|---|
+| `problems` | `SkillProblem[] → src/skill-source.SkillProblem` | — | `src/skill-source.ts:344` |
+| `mentions` | `Map<string, Mention> → src/skill-source.Mention` | — | `src/skill-source.ts:344` |
+
+### `src/skill-source.StaleStamp` — zod-object — `src/skill-source.ts:463-470`
 
 A verb the prose mentions whose contract is not the one the prose was last read against.
 
-*aliases* `StaleStamp` `src/skill-source.ts:432`
+*aliases* `StaleStamp` `src/skill-source.ts:471`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `verb` | `z.string()` | — | `src/skill-source.ts:425` |  |
-| `file` | `z.string()` | — | `src/skill-source.ts:426` |  |
-| `line` | `z.number().int()` | — | `src/skill-source.ts:427` |  |
-| `old` | `z.string().nullable()` | — | `src/skill-source.ts:429` | The contract as last stamped; null when the verb was never stamped. |
-| `new` | `z.string()` | — | `src/skill-source.ts:430` |  |
+| `verb` | `z.string()` | — | `src/skill-source.ts:464` |  |
+| `file` | `z.string()` | — | `src/skill-source.ts:465` |  |
+| `line` | `z.number().int()` | — | `src/skill-source.ts:466` |  |
+| `old` | `z.string().nullable()` | — | `src/skill-source.ts:468` | The contract as last stamped; null when the verb was never stamped. |
+| `new` | `z.string()` | — | `src/skill-source.ts:469` |  |
 
-### `src/skill-source.ProvenShapes[]` — zod-scalar — `src/skill-source.ts:596`
+### `src/skill-source.ProvenShapes[]` — zod-scalar — `src/skill-source.ts:636`
 
 `z.array(z.string())`
 
@@ -7124,9 +7133,9 @@ The census found these top-level declarations and the extractor did not mirror t
 |---|---|---|
 | array constant | 16 | `src/brand-folders.BRAND_PACK_FILES` `src/brand-folders.ts:57`<br>`src/brand-folders.BRAND_SETTINGS_FOLDERS` `src/brand-folders.ts:30`<br>`src/colour/fallback.SDR709_ENCODE_ARGS` `src/colour/fallback.ts:238`<br>`src/colour/grade.BRADFORD` `src/colour/grade.ts:25`<br>`src/colour/lab.D65` `src/colour/lab.ts:19`<br>`src/gitignore-rules.GITIGNORE_BASE` `src/gitignore-rules.ts:55`<br>`src/guide-doc.GUIDE_DOC_TYPES` `src/guide-doc.ts:28`<br>`src/guide-doc.GUIDE_META_KEYS` `src/guide-doc.ts:60`<br>`src/identity.DEFAULT_LANGUAGES` `src/identity.ts:29`<br>`src/log-safe.USUAL_ID_PARAMS` `src/log-safe.ts:19`<br>`src/mcp-server.MCP_HANDSHAKE_VERSIONS` `src/mcp-server.ts:24`<br>`src/note-record.NOTE_REFUSALS` `src/note-record.ts:476`<br>`src/publish.PUBLISH_PIECES` `src/publish.ts:33`<br>`src/publish.READY_STATES` `src/publish.ts:68`<br>`src/publish.SUGGESTION_STATES` `src/publish.ts:70`<br>`src/transport.FORWARD_SPEEDS` `src/transport.ts:25` |
 | object constant | 16 | `src/capability.onWordInput` `src/capability.ts:143`<br>`src/classify.LAYOUT_DIRS` `src/classify.ts:344`<br>`src/classify.SET_DIRS` `src/classify.ts:324`<br>`src/colour/grade.CLAMPS` `src/colour/grade.ts:32`<br>`src/colour/loop.STOP_RULE` `src/colour/loop.ts:17`<br>`src/colour/recipe.IDENTITY_GRADE` `src/colour/recipe.ts:23`<br>`src/colour/report.COLOUR_LIMITS` `src/colour/report.ts:11`<br>`src/failure-codes.FAILURE_CODE_RANGE` `src/failure-codes.ts:31`<br>`src/failure-codes.JSONRPC_CODES` `src/failure-codes.ts:22`<br>`src/guide-doc.GUIDE_TYPE_ALIASES` `src/guide-doc.ts:33`<br>`src/help.HELP_SCREENS` `src/help.ts:36`<br>`src/lifecycle.LIFECYCLE_CAPABILITIES` `src/lifecycle.ts:48`<br>`src/open-args.OPEN_ENV` `src/open-args.ts:47`<br>`src/renders.FOLDER_HEAVY` `src/renders.ts:47`<br>`src/resources.EMPTY_RESOURCES` `src/resources.ts:127`<br>`src/words.EMPTY_WORDS` `src/words.ts:151` |
-| class | 10 | `src/failure-codes.CapabilityRefusal` `src/failure-codes.ts:175`<br>`src/groups.RuleError` `src/groups.ts:483`<br>`src/mcp-server.RpcError` `src/mcp-server.ts:64`<br>`src/mcp-server.Unparseable` `src/mcp-server.ts:60`<br>`src/publish.NoFinalVideo` `src/publish.ts:819`<br>`src/resources.ResourceNotFound` `src/resources.ts:381`<br>`src/results.FliCoreError` `src/results.ts:25`<br>`src/usage.UsageTelemetry` `src/usage.ts:45`<br>`src/youtube.YouTubeApiError` `src/youtube.ts:220`<br>`src/youtube.YouTubeReader` `src/youtube.ts:236` |
+| class | 10 | `src/failure-codes.CapabilityRefusal` `src/failure-codes.ts:175`<br>`src/groups.RuleError` `src/groups.ts:483`<br>`src/mcp-server.RpcError` `src/mcp-server.ts:72`<br>`src/mcp-server.Unparseable` `src/mcp-server.ts:68`<br>`src/publish.NoFinalVideo` `src/publish.ts:819`<br>`src/resources.ResourceNotFound` `src/resources.ts:381`<br>`src/results.FliCoreError` `src/results.ts:25`<br>`src/usage.UsageTelemetry` `src/usage.ts:45`<br>`src/youtube.YouTubeApiError` `src/youtube.ts:220`<br>`src/youtube.YouTubeReader` `src/youtube.ts:236` |
 | const built by a call (helper or non-zod call) | 8 | `src/brand-folders.BRAND_PACK_USER_CONFIG` `src/brand-folders.ts:59`<br>`src/failure-codes.SUITE_FAILURE_CODES` `src/failure-codes.ts:34`<br>`src/failure-codes.SUITE_REFUSAL_DETAILS` `src/failure-codes.ts:168`<br>`src/gitignore-rules.GitignorePattern` `src/gitignore-rules.ts:32`<br>`src/groups.GROUP_CAPABILITIES` `src/groups.ts:536`<br>`src/publish.AUDIO_TREATMENTS` `src/publish.ts:187`<br>`src/resources.CORE_KINDS` `src/resources.ts:195`<br>`src/series.SERIES_CAPABILITIES` `src/series.ts:257` |
-| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 8 | `src/colour/report.ColourValues` `src/colour/report.ts:156`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/mcp-server.Params` `src/mcp-server.ts:74`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/skill-files.Frontmatter` `src/skill-files.ts:42`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
+| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 8 | `src/colour/report.ColourValues` `src/colour/report.ts:156`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/mcp-server.Params` `src/mcp-server.ts:82`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/skill-files.Frontmatter` `src/skill-files.ts:42`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
 | generic type alias | 5 | `src/capability.ContractInput` `src/capability.ts:228`<br>`src/capability.HumanOnlyPolicy` `src/capability.ts:106`<br>`src/estate.Scanned` `src/estate.ts:29`<br>`src/results.ReadFileResult` `src/results.ts:22`<br>`src/results.ValidFile` `src/results.ts:16` |
 | tuple / array type | 4 | `src/colour/lab.Matrix` `src/colour/lab.ts:12`<br>`src/colour/lab.Triple` `src/colour/lab.ts:11`<br>`src/colour/lab.Xy` `src/colour/lab.ts:14`<br>`src/colour/regions.FramePoint` `src/colour/regions.ts:22` |
 | union of named or mixed types | 4 | `src/announce.AnnounceOwner` `src/announce.ts:13`<br>`src/gitignore-rules.BlockLocation` `src/gitignore-rules.ts:206`<br>`src/manifest-index.ObserverManifest` `src/manifest-index.ts:11`<br>`src/wire.WireHeaders` `src/wire.ts:18` |
@@ -7146,8 +7155,8 @@ These are refactors of the **application**, not of this mirror. Each one convert
 4. `src/conversations.ts:94` — REFACTOR (minor): `AT_PROMPT_STATUSES` at src/conversations.ts:94 names the set but does not type it. A z.enum or `as const` + `typeof AT_PROMPT_STATUSES[number]` would make a wrong value a static error rather than a runtime miss.
 5. `src/describe.ts:217` — REFACTOR: `type` is a closed set enforced only by control flow at src/describe.ts:217. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
 6. `src/fs-utils.ts:44` — REFACTOR (minor): `NO_HARD_LINKS` at src/fs-utils.ts:44 names the set but does not type it. A z.enum or `as const` + `typeof NO_HARD_LINKS[number]` would make a wrong value a static error rather than a runtime miss.
-7. `src/mcp-server.ts:97-104` — REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:97 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.
-8. `src/mcp-server.ts:321` — REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:321. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
+7. `src/mcp-server.ts:105-112` — REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:105 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.
+8. `src/mcp-server.ts:360` — REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:360. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.
 9. `src/publish.ts:216` — REFACTOR (minor): `LIVE` at src/publish.ts:216 names the set but does not type it. A z.enum or `as const` + `typeof LIVE[number]` would make a wrong value a static error rather than a runtime miss.
 10. `src/publisher.ts:63` — REFACTOR (minor): `LOOPBACK_HOSTS` at src/publisher.ts:63 names the set but does not type it. A z.enum or `as const` + `typeof LOOPBACK_HOSTS[number]` would make a wrong value a static error rather than a runtime miss.
 11. `src/publisher.ts:100` — REFACTOR (minor): `NOT_THERE` at src/publisher.ts:100 names the set but does not type it. A z.enum or `as const` + `typeof NOT_THERE[number]` would make a wrong value a static error rather than a runtime miss.

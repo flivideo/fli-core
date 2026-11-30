@@ -7,8 +7,12 @@ import { mcpToolName, mcpToolsText, toMcpTools } from '../src/mcp-tools.js';
 import { openRpcText, toOpenRpc, type OpenRpcDocument } from '../src/openrpc.js';
 import { runSkillCli } from '../src/skill-cli.js';
 import { parseFrontmatter } from '../src/skill-files.js';
+import { MCP_STOP_PERSON_ONLY } from '../src/mcp-server.js';
 import {
+  BLOCK_BEGIN,
   GENERATED_MARK,
+  STOP_BEGIN,
+  STOP_END,
   buildSkill,
   checkSkill,
   loadSkillProject,
@@ -282,6 +286,44 @@ describe('build', () => {
     const without = { ...p.options };
     delete without.toolsFile;
     expect(Object.keys(buildSkill(without)).some((k) => k.endsWith('.json'))).toBe(false);
+  });
+});
+
+describe('the first rule of a served skill', () => {
+  const read = (p: Project) => readFileSync(skillPath(p), 'utf8');
+
+  it('is written by build above every hand-written line, once', () => {
+    const p = project();
+    const text = read(p);
+    expect(text).toContain(`# Demo\n\n${STOP_BEGIN}\n## First rule: a refusal ends the job\n`);
+    expect(text).toContain(MCP_STOP_PERSON_ONLY);
+    expect(text.indexOf(STOP_END)).toBeLessThan(text.indexOf(BLOCK_BEGIN));
+    expect(text.split(STOP_BEGIN)).toHaveLength(2);
+    expect(writeSkill(p.options)).toEqual([]);
+  });
+
+  it('is put back when removed, edited or moved, and the check says so until then', () => {
+    const p = project();
+    const good = read(p);
+    const block = good.slice(good.indexOf(STOP_BEGIN), good.indexOf(STOP_END) + STOP_END.length);
+    for (const bad of [
+      good.replace(`${block}\n\n`, ''),
+      good.replace('stop this job', 'carry on'),
+      `${good.replace(`${block}\n\n`, '')}\n${block}\n`,
+    ]) {
+      writeFileSync(skillPath(p), bad);
+      expect(found(p).map((x) => x.rule)).toContain('generated-stale');
+      writeSkill(p.options);
+      expect(read(p).indexOf(STOP_BEGIN)).toBe(good.indexOf(STOP_BEGIN));
+      expect(read(p).split(STOP_BEGIN)).toHaveLength(2);
+      expect(found(p)).toEqual([]);
+    }
+  });
+
+  it('sits after the front matter when there is no title', () => {
+    const p = project(SKILL.replace('# Demo\n\n', ''));
+    expect(read(p)).toContain(`---\n\n${STOP_BEGIN}\n`);
+    expect(found(p)).toEqual([]);
   });
 });
 
