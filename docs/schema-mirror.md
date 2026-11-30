@@ -3,7 +3,7 @@
 > Generated from the code, not written about it. Do not hand-edit — every line below is anchored to a `file:line` and is re-derived on every run. `verify_mirror.py` fails when this page no longer matches its JSON. To record a gap the extractor cannot find, use `docs/schema-mirror.known-gaps.json`.
 
 - **stack** `typescript` · **extractor** `extract_typescript.py`
-- **commit** `32a856d5f52e` · **generated** 2026-11-29T06:58:48+00:00
+- **commit** `409870b2488a` · **generated** 2026-11-30T10:14:55+00:00
 - **scope** include `*.ts`, `*.tsx` · exclude `*.test.ts`, `*.test.tsx`, `*.spec.ts`, `*.spec.tsx`, `*.stories.tsx`, `*.config.ts`, `*/test/*`, `*/tests/*`, `*/__tests__/*`, `*/e2e/*`, `*/__mocks__/*`, `*/fixtures/*`, `*.d.ts`, `*/dist/*`, `*/build/*`, `*/out/*`
 - **zod bound** in 53 file(s) by a direct import, 0 through a re-export, 0 by call shape only
 
@@ -30,7 +30,7 @@ Top-level entries by file, with the line each is declared on. Search the page fo
 - `src/colour/loop.ts` — `ColourReason` :24 · `ColourPrediction` :32 · `ColourProposal` :41 · `ProposeColourOptions` :52 · `Pair` :60
 - `src/colour/recipe.ts` — `ColourXy` :7 · `WhiteBalance` :9 · `TechnicalGrade` :16 · `ColourProfile` (set) :25 · `ColourRound` :29 · `ColourDecision` (set) :39 · `ColourApproval` :42 · `ColourRecipe` :50
 - `src/colour/regions.ts` — `ColourRect` :9 · `RgbFrame` :25 · `FrameStats` :129 · `PickPatchOptions` :168
-- `src/colour/report.ts` — `ColourRegionName` (set) :23 · `Lab` :26 · `ColourRegionValue` :28 · `ColourItem` :42 · `ColourVerdict` (set) :57 · `ColourRegionSource` (set) :60 · `ColourFrameMeasure` :63 · `ClippedShare` :77 · `ColourMeasureReport` :98 · `JudgeColourOptions` :158 · `JudgedColour` :169
+- `src/colour/report.ts` — `ColourRegionName` (set) :29 · `Lab` :32 · `ColourRegionValue` :34 · `ColourItem` :48 · `ColourVerdict` (set) :63 · `ColourRegionSource` (set) :66 · `ColourFrameMeasure` :69 · `ClippedShare` :83 · `ColourMeasureReport` :104 · `JudgeColourOptions` :164 · `JudgedColour` :175
 - `src/control-file.ts` — `ControlFile` :18 · `ControlFileRead` :30 · `ControlFileOptions` :39
 - `src/conversations.ts` — `ConversationOptions` :37 · `LiveConversation` :47 · `ConversationList` :62 · `AT_PROMPT_STATUSES` (set) :94 · `SessionFile` :96 · `ConversationRefusal` (set) :207 · `SendResult` :217 · `SendOptions` :236 · `TranscriptRow` :347 · `ConversationMessage` :384 · `ConversationTail` :391
 - `src/describe.ts` — `DESCRIBE_SCHEMA` :21 · `CommandAccess` (set) :24 · `CommandInput` :27 · `CommandUsage` :36 · `DescribedCommand` :45 · `DataFileAccess` (set) :79 · `DescribedDataFile` :80 · `DescribedEvent` :88 · `DescribedSetting` :96 · `DescribedLink` :104 · `PartFacts` :107 · `DescribedPart` :122 · `DescribedApp` :135 · `DescribeDocument` :144 · `Json` :171 · `type (switch)` (set) :217 · `UsageRecord` :291 · `DescribePartOptions` :300 · `DescribeAppOptions` :310
@@ -502,74 +502,74 @@ The white balance method for a first correction. Default bradford.
 | `proposed` | `src/colour/recipe.ts:65` |
 | `approved` | `src/colour/recipe.ts:65` |
 
-### `src/colour/report.ColourRegionName` — `src/colour/report.ts:23`
+### `src/colour/report.ColourRegionName` — `src/colour/report.ts:29`
 
 *`z.enum` `ColourRegionName` - a single declaring symbol*
 
-*aliases* `ColourRegionName` `src/colour/report.ts:24`
+*aliases* `ColourRegionName` `src/colour/report.ts:30`
 
 | value | declared at |
 |---|---|
-| `skin` | `src/colour/report.ts:23` |
-| `background` | `src/colour/report.ts:23` |
-| `neutral` | `src/colour/report.ts:23` |
+| `skin` | `src/colour/report.ts:29` |
+| `background` | `src/colour/report.ts:29` |
+| `neutral` | `src/colour/report.ts:29` |
 
-### `src/colour/report.ColourItem.metric` — `src/colour/report.ts:46`
+### `src/colour/report.ColourItem.metric` — `src/colour/report.ts:52`
 
 *`z.enum` `metric` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `delta-e` | `src/colour/report.ts:46` |
-| `hue` | `src/colour/report.ts:46` |
-| `lightness` | `src/colour/report.ts:46` |
-| `chroma` | `src/colour/report.ts:46` |
-| `clipped-rise` | `src/colour/report.ts:46` |
-| `exposure` | `src/colour/report.ts:46` |
+| `delta-e` | `src/colour/report.ts:52` |
+| `hue` | `src/colour/report.ts:52` |
+| `lightness` | `src/colour/report.ts:52` |
+| `chroma` | `src/colour/report.ts:52` |
+| `clipped-rise` | `src/colour/report.ts:52` |
+| `exposure` | `src/colour/report.ts:52` |
 
-### `src/colour/report.ColourItem.status` — `src/colour/report.ts:52`
+### `src/colour/report.ColourItem.status` — `src/colour/report.ts:58`
 
 *`z.enum` `status` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `pass` | `src/colour/report.ts:52` |
-| `fail` | `src/colour/report.ts:52` |
-| `not-measured` | `src/colour/report.ts:52` |
+| `pass` | `src/colour/report.ts:58` |
+| `fail` | `src/colour/report.ts:58` |
+| `not-measured` | `src/colour/report.ts:58` |
 
-### `src/colour/report.ColourVerdict` — `src/colour/report.ts:57`
+### `src/colour/report.ColourVerdict` — `src/colour/report.ts:63`
 
 *`z.enum` `ColourVerdict` - a single declaring symbol*
 
-*aliases* `ColourVerdict` `src/colour/report.ts:58`
+*aliases* `ColourVerdict` `src/colour/report.ts:64`
 
 | value | declared at |
 |---|---|
-| `pass` | `src/colour/report.ts:57` |
-| `fail` | `src/colour/report.ts:57` |
-| `not-measured` | `src/colour/report.ts:57` |
+| `pass` | `src/colour/report.ts:63` |
+| `fail` | `src/colour/report.ts:63` |
+| `not-measured` | `src/colour/report.ts:63` |
 
-### `src/colour/report.ColourRegionSource` — `src/colour/report.ts:60`
+### `src/colour/report.ColourRegionSource` — `src/colour/report.ts:66`
 
 *`z.enum` `ColourRegionSource` - a single declaring symbol*
 
-*aliases* `ColourRegionSource` `src/colour/report.ts:61`
+*aliases* `ColourRegionSource` `src/colour/report.ts:67`
 
 | value | declared at |
 |---|---|
-| `vision` | `src/colour/report.ts:60` |
-| `auto` | `src/colour/report.ts:60` |
-| `given` | `src/colour/report.ts:60` |
-| `reference` | `src/colour/report.ts:60` |
+| `vision` | `src/colour/report.ts:66` |
+| `auto` | `src/colour/report.ts:66` |
+| `given` | `src/colour/report.ts:66` |
+| `reference` | `src/colour/report.ts:66` |
 
-### `src/colour/report.ClippedShare.against` — `src/colour/report.ts:81`
+### `src/colour/report.ClippedShare.against` — `src/colour/report.ts:87`
 
 *`z.enum` `against` - a single declaring symbol*
 
 | value | declared at |
 |---|---|
-| `reference` | `src/colour/report.ts:81` |
-| `ungraded` | `src/colour/report.ts:81` |
+| `reference` | `src/colour/report.ts:87` |
+| `ungraded` | `src/colour/report.ts:87` |
 
 ### `src/control-file.ControlFileRead.kind` — `src/control-file.ts:30-36`
 
@@ -2723,156 +2723,156 @@ One picture: interleaved R, G, B samples, 0..max.
 | `size` | `?: number` | — | `src/colour/regions.ts:170` | Patch size as a fraction of the frame's width and height. |
 | `occupied` | `?: (rect: ColourRect) => boolean → src/colour/regions.ColourRect` | — | `src/colour/regions.ts:172` | True where a rectangle must not be taken (a person, a face) on any frame. |
 
-### `src/colour/report.Lab` — zod-scalar — `src/colour/report.ts:26`
+### `src/colour/report.Lab` — zod-scalar — `src/colour/report.ts:32`
 
 `z.tuple([z.number(), z.number(), z.number()])`
 
-### `src/colour/report.ColourRegionValue` — zod-object — `src/colour/report.ts:28-39`
+### `src/colour/report.ColourRegionValue` — zod-object — `src/colour/report.ts:34-45`
 
-*aliases* `ColourRegionValue` `src/colour/report.ts:40`
-
-| field | type | default | at | note |
-|---|---|---|---|---|
-| `lab` | `Lab → src/colour/report.Lab` | — | `src/colour/report.ts:30` | Median over the sampled frames of each frame's median L*, a*, b*. |
-| `chroma` | `z.number()` | — | `src/colour/report.ts:31` |  |
-| `hue` | `z.number()` | — | `src/colour/report.ts:32` |  |
-| `frames` | `z.number().int().min(1)` | — | `src/colour/report.ts:34` | Frames it was measured on. |
-| `pixels` | `z.number().int().min(1)` | — | `src/colour/report.ts:36` | Pixels per frame (median). |
-| `spread` | `z.number()` | — | `src/colour/report.ts:38` | The largest ΔE00 between any two frames. |
-
-### `src/colour/report.ColourItem` — zod-object — `src/colour/report.ts:42-54`
-
-*aliases* `ColourItem` `src/colour/report.ts:55`
+*aliases* `ColourRegionValue` `src/colour/report.ts:46`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `id` | `z.string()` | — | `src/colour/report.ts:44` | `<region>.<metric>`, or `exposure`, `clipped`. Stable: a screen can key on it. |
-| `region` | `ColourRegionName.nullable() → src/colour/report.ColourRegionName` | — | `src/colour/report.ts:45` |  |
-| `metric` | `z.enum(['delta-e', 'hue', 'lightness', 'chroma', 'clipped-rise', 'exposure'])` | — | `src/colour/report.ts:46` |  |
-| `value` | `z.number().nullable()` | — | `src/colour/report.ts:48` | The measured number the limit applies to (a difference for delta-e, hue, lightness and clipped-rise). |
-| `target` | `z.number().nullable()` | — | `src/colour/report.ts:50` | What the reference has, where a reference gives one. |
-| `limit` | `z.number().nullable()` | — | `src/colour/report.ts:51` |  |
-| `status` | `z.enum(['pass', 'fail', 'not-measured'])` | — | `src/colour/report.ts:52` |  |
-| `note` | `z.string().optional()` | — | `src/colour/report.ts:53` |  |
+| `lab` | `Lab → src/colour/report.Lab` | — | `src/colour/report.ts:36` | Median over the sampled frames of each frame's median L*, a*, b*. |
+| `chroma` | `z.number()` | — | `src/colour/report.ts:37` |  |
+| `hue` | `z.number()` | — | `src/colour/report.ts:38` |  |
+| `frames` | `z.number().int().min(1)` | — | `src/colour/report.ts:40` | Frames it was measured on. |
+| `pixels` | `z.number().int().min(1)` | — | `src/colour/report.ts:42` | Pixels per frame (median). |
+| `spread` | `z.number()` | — | `src/colour/report.ts:44` | The largest ΔE00 between any two frames. |
 
-### `src/colour/report.ColourFrameMeasure` — zod-object — `src/colour/report.ts:63-74`
+### `src/colour/report.ColourItem` — zod-object — `src/colour/report.ts:48-60`
 
-*aliases* `ColourFrameMeasure` `src/colour/report.ts:75`
+*aliases* `ColourItem` `src/colour/report.ts:61`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `at` | `z.number()` | — | `src/colour/report.ts:65` | Seconds into the video. |
-| `stats` | `FrameStats → src/colour/regions.FrameStats` | — | `src/colour/report.ts:66` |  |
-| `ungradedClippedPct` | `z.number()` | — | `src/colour/report.ts:68` | The same frame converted by the colour rule alone (no recipe). |
-| `regions` | `z.strictObject({ skin: Lab.nullable(), background: Lab.nullable(), neutral: Lab.nullable() }) → src/colour/report.Lab` | — | `src/colour/report.ts:69` |  |
+| `id` | `z.string()` | — | `src/colour/report.ts:50` | `<region>.<metric>`, or `exposure`, `clipped`. Stable: a screen can key on it. |
+| `region` | `ColourRegionName.nullable() → src/colour/report.ColourRegionName` | — | `src/colour/report.ts:51` |  |
+| `metric` | `z.enum(['delta-e', 'hue', 'lightness', 'chroma', 'clipped-rise', 'exposure'])` | — | `src/colour/report.ts:52` |  |
+| `value` | `z.number().nullable()` | — | `src/colour/report.ts:54` | The measured number the limit applies to (a difference for delta-e, hue, lightness and clipped-rise). |
+| `target` | `z.number().nullable()` | — | `src/colour/report.ts:56` | What the reference has, where a reference gives one. |
+| `limit` | `z.number().nullable()` | — | `src/colour/report.ts:57` |  |
+| `status` | `z.enum(['pass', 'fail', 'not-measured'])` | — | `src/colour/report.ts:58` |  |
+| `note` | `z.string().optional()` | — | `src/colour/report.ts:59` |  |
 
-### `src/colour/report.ColourFrameMeasure.regions` — zod-object — `src/colour/report.ts:69`
+### `src/colour/report.ColourFrameMeasure` — zod-object — `src/colour/report.ts:69-80`
 
-| field | type | default | at |
-|---|---|---|---|
-| `skin` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:70` |
-| `background` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:71` |
-| `neutral` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:72` |
-
-### `src/colour/report.ClippedShare` — zod-object — `src/colour/report.ts:77-84`
-
-*aliases* `ClippedShare` `src/colour/report.ts:85`
+*aliases* `ColourFrameMeasure` `src/colour/report.ts:81`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `pct` | `z.number()` | — | `src/colour/report.ts:78` |  |
-| `ungradedPct` | `z.number()` | — | `src/colour/report.ts:79` |  |
-| `against` | `z.enum(['reference', 'ungraded'])` | — | `src/colour/report.ts:81` | What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`. |
-| `baselinePct` | `z.number()` | — | `src/colour/report.ts:82` |  |
-| `risePoints` | `z.number()` | — | `src/colour/report.ts:83` |  |
+| `at` | `z.number()` | — | `src/colour/report.ts:71` | Seconds into the video. |
+| `stats` | `FrameStats → src/colour/regions.FrameStats` | — | `src/colour/report.ts:72` |  |
+| `ungradedClippedPct` | `z.number()` | — | `src/colour/report.ts:74` | The same frame converted by the colour rule alone (no recipe). |
+| `regions` | `z.strictObject({ skin: Lab.nullable(), background: Lab.nullable(), neutral: Lab.nullable() }) → src/colour/report.Lab` | — | `src/colour/report.ts:75` |  |
 
-### `src/colour/report.ColourMeasureReport` — zod-object — `src/colour/report.ts:98-135`
+### `src/colour/report.ColourFrameMeasure.regions` — zod-object — `src/colour/report.ts:75`
 
-*aliases* `ColourMeasureReport` `src/colour/report.ts:136`
+| field | type | default | at |
+|---|---|---|---|
+| `skin` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:76` |
+| `background` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:77` |
+| `neutral` | `Lab.nullable() → src/colour/report.Lab` | — | `src/colour/report.ts:78` |
+
+### `src/colour/report.ClippedShare` — zod-object — `src/colour/report.ts:83-90`
+
+*aliases* `ClippedShare` `src/colour/report.ts:91`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `version` | `z.literal(1)` | — | `src/colour/report.ts:99` |  |
-| `kind` | `z.literal('colour-measure')` | — | `src/colour/report.ts:100` |  |
-| `input` | `z.string()` | — | `src/colour/report.ts:101` |  |
-| `profile` | `ColourProfile → src/colour/recipe.ColourProfile` | — | `src/colour/report.ts:102` |  |
-| `primaries` | `ColourPrimaries → src/colour/lab.ColourPrimaries` | — | `src/colour/report.ts:104` | The converter's working primaries: where exposure and white balance act. |
-| `recipePath` | `z.string().nullable()` | — | `src/colour/report.ts:105` |  |
-| `recipe` | `ColourRecipe.nullable() → src/colour/recipe.ColourRecipe` | — | `src/colour/report.ts:106` |  |
-| `reference` | `z.string().nullable()` | — | `src/colour/report.ts:108` | Path of the report measured against, or null (this one can then serve as a reference). |
-| `face` | `z.boolean()` | — | `src/colour/report.ts:110` | false: the caller said there is no person, so skin is not an item. |
-| `regions` | `z.strictObject({ skin: z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable(), background: z.strictObject({… → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:111` |  |
-| `frames` | `z.array(ColourFrameMeasure).min(1) → src/colour/report.ColourFrameMeasure` | — | `src/colour/report.ts:116` |  |
-| `values` | `z.strictObject({ skin: ColourRegionValue.nullable(), background: ColourRegionValue.nullable(), neutral: ColourRegionValue.nullable() }) → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:117` |  |
-| `clipped` | `ClippedShare → src/colour/report.ClippedShare` | — | `src/colour/report.ts:127` | Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when |
-| `luma` | `z.strictObject({ p1: z.number(), p50: z.number(), p99: z.number() })` | — | `src/colour/report.ts:128` |  |
-| `items` | `z.array(ColourItem) → src/colour/report.ColourItem` | — | `src/colour/report.ts:129` |  |
-| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:131` | pass: every item passed. fail: one failed. not-measured: none failed but something was not measured. |
-| `worstDeltaE` | `z.number().nullable()` | — | `src/colour/report.ts:133` | The largest ΔE00 to the target over the measured regions; null when none had a target. |
-| `flags` | `z.array(z.string())` | — | `src/colour/report.ts:134` |  |
+| `pct` | `z.number()` | — | `src/colour/report.ts:84` |  |
+| `ungradedPct` | `z.number()` | — | `src/colour/report.ts:85` |  |
+| `against` | `z.enum(['reference', 'ungraded'])` | — | `src/colour/report.ts:87` | What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`. |
+| `baselinePct` | `z.number()` | — | `src/colour/report.ts:88` |  |
+| `risePoints` | `z.number()` | — | `src/colour/report.ts:89` |  |
 
-### `src/colour/report.ColourMeasureReport.regions` — zod-object — `src/colour/report.ts:111`
+### `src/colour/report.ColourMeasureReport` — zod-object — `src/colour/report.ts:104-141`
 
-| field | type | default | at |
-|---|---|---|---|
-| `skin` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:112` |
-| `background` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:113` |
-| `neutral` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:114` |
-
-### `src/colour/report.ColourMeasureReport.regions.skin` — zod-object — `src/colour/report.ts:112`
-
-| field | type | default | at |
-|---|---|---|---|
-| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:112` |
-| `rect` | `ColourRect.nullable() → src/colour/regions.ColourRect` | — | `src/colour/report.ts:112` |
-
-### `src/colour/report.ColourMeasureReport.regions.background` — zod-object — `src/colour/report.ts:113`
-
-| field | type | default | at |
-|---|---|---|---|
-| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:113` |
-| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:113` |
-
-### `src/colour/report.ColourMeasureReport.regions.neutral` — zod-object — `src/colour/report.ts:114`
-
-| field | type | default | at |
-|---|---|---|---|
-| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:114` |
-| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:114` |
-
-### `src/colour/report.ColourMeasureReport.values` — zod-object — `src/colour/report.ts:117`
-
-| field | type | default | at |
-|---|---|---|---|
-| `skin` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:118` |
-| `background` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:119` |
-| `neutral` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:120` |
-
-### `src/colour/report.ColourMeasureReport.luma` — zod-object — `src/colour/report.ts:128`
-
-| field | type | default | at |
-|---|---|---|---|
-| `p1` | `z.number()` | — | `src/colour/report.ts:128` |
-| `p50` | `z.number()` | — | `src/colour/report.ts:128` |
-| `p99` | `z.number()` | — | `src/colour/report.ts:128` |
-
-### `src/colour/report.JudgeColourOptions` — type — `src/colour/report.ts:158-167`
+*aliases* `ColourMeasureReport` `src/colour/report.ts:142`
 
 | field | type | default | at | note |
 |---|---|---|---|---|
-| `values` | `ColourValues → src/colour/report.ColourValues` | — | `src/colour/report.ts:159` |  |
-| `target` | `ColourValues \| null → src/colour/report.ColourValues` | — | `src/colour/report.ts:161` | The reference's values, or null when there is no reference. |
-| `face` | `boolean` | — | `src/colour/report.ts:163` | Whether a person is expected in the picture. |
-| `neutral` | `boolean` | — | `src/colour/report.ts:165` | Whether a neutral patch was named (here or on the reference). |
-| `clippedRisePoints` | `number` | — | `src/colour/report.ts:166` |  |
+| `version` | `z.literal(1)` | — | `src/colour/report.ts:105` |  |
+| `kind` | `z.literal('colour-measure')` | — | `src/colour/report.ts:106` |  |
+| `input` | `z.string()` | — | `src/colour/report.ts:107` |  |
+| `profile` | `ColourProfile → src/colour/recipe.ColourProfile` | — | `src/colour/report.ts:108` |  |
+| `primaries` | `ColourPrimaries → src/colour/lab.ColourPrimaries` | — | `src/colour/report.ts:110` | The converter's working primaries: where exposure and white balance act. |
+| `recipePath` | `z.string().nullable()` | — | `src/colour/report.ts:111` |  |
+| `recipe` | `ColourRecipe.nullable() → src/colour/recipe.ColourRecipe` | — | `src/colour/report.ts:112` |  |
+| `reference` | `z.string().nullable()` | — | `src/colour/report.ts:114` | Path of the report measured against, or null (this one can then serve as a reference). |
+| `face` | `z.boolean()` | — | `src/colour/report.ts:116` | false: the caller said there is no person, so skin is not an item. |
+| `regions` | `z.strictObject({ skin: z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable(), background: z.strictObject({… → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:117` |  |
+| `frames` | `z.array(ColourFrameMeasure).min(1) → src/colour/report.ColourFrameMeasure` | — | `src/colour/report.ts:122` |  |
+| `values` | `z.strictObject({ skin: ColourRegionValue.nullable(), background: ColourRegionValue.nullable(), neutral: ColourRegionValue.nullable() }) → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:123` |  |
+| `clipped` | `ClippedShare → src/colour/report.ClippedShare` | — | `src/colour/report.ts:133` | Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when |
+| `luma` | `z.strictObject({ p1: z.number(), p50: z.number(), p99: z.number() })` | — | `src/colour/report.ts:134` |  |
+| `items` | `z.array(ColourItem) → src/colour/report.ColourItem` | — | `src/colour/report.ts:135` |  |
+| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:137` | pass: every item passed. fail: one failed. not-measured: none failed but something was not measured. |
+| `worstDeltaE` | `z.number().nullable()` | — | `src/colour/report.ts:139` | The largest ΔE00 to the target over the measured regions; null when none had a target. |
+| `flags` | `z.array(z.string())` | — | `src/colour/report.ts:140` |  |
 
-### `src/colour/report.JudgedColour` — type — `src/colour/report.ts:169-173`
+### `src/colour/report.ColourMeasureReport.regions` — zod-object — `src/colour/report.ts:117`
 
 | field | type | default | at |
 |---|---|---|---|
-| `items` | `ColourItem[] → src/colour/report.ColourItem` | — | `src/colour/report.ts:170` |
-| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:171` |
-| `worstDeltaE` | `number \| null` | — | `src/colour/report.ts:172` |
+| `skin` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:118` |
+| `background` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:119` |
+| `neutral` | `z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() → src/colour/report.ColourRegionSource, src/colour/regions.ColourRect` | — | `src/colour/report.ts:120` |
+
+### `src/colour/report.ColourMeasureReport.regions.skin` — zod-object — `src/colour/report.ts:118`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:118` |
+| `rect` | `ColourRect.nullable() → src/colour/regions.ColourRect` | — | `src/colour/report.ts:118` |
+
+### `src/colour/report.ColourMeasureReport.regions.background` — zod-object — `src/colour/report.ts:119`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:119` |
+| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:119` |
+
+### `src/colour/report.ColourMeasureReport.regions.neutral` — zod-object — `src/colour/report.ts:120`
+
+| field | type | default | at |
+|---|---|---|---|
+| `source` | `ColourRegionSource → src/colour/report.ColourRegionSource` | — | `src/colour/report.ts:120` |
+| `rect` | `ColourRect → src/colour/regions.ColourRect` | — | `src/colour/report.ts:120` |
+
+### `src/colour/report.ColourMeasureReport.values` — zod-object — `src/colour/report.ts:123`
+
+| field | type | default | at |
+|---|---|---|---|
+| `skin` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:124` |
+| `background` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:125` |
+| `neutral` | `ColourRegionValue.nullable() → src/colour/report.ColourRegionValue` | — | `src/colour/report.ts:126` |
+
+### `src/colour/report.ColourMeasureReport.luma` — zod-object — `src/colour/report.ts:134`
+
+| field | type | default | at |
+|---|---|---|---|
+| `p1` | `z.number()` | — | `src/colour/report.ts:134` |
+| `p50` | `z.number()` | — | `src/colour/report.ts:134` |
+| `p99` | `z.number()` | — | `src/colour/report.ts:134` |
+
+### `src/colour/report.JudgeColourOptions` — type — `src/colour/report.ts:164-173`
+
+| field | type | default | at | note |
+|---|---|---|---|---|
+| `values` | `ColourValues → src/colour/report.ColourValues` | — | `src/colour/report.ts:165` |  |
+| `target` | `ColourValues \| null → src/colour/report.ColourValues` | — | `src/colour/report.ts:167` | The reference's values, or null when there is no reference. |
+| `face` | `boolean` | — | `src/colour/report.ts:169` | Whether a person is expected in the picture. |
+| `neutral` | `boolean` | — | `src/colour/report.ts:171` | Whether a neutral patch was named (here or on the reference). |
+| `clippedRisePoints` | `number` | — | `src/colour/report.ts:172` |  |
+
+### `src/colour/report.JudgedColour` — type — `src/colour/report.ts:175-179`
+
+| field | type | default | at |
+|---|---|---|---|
+| `items` | `ColourItem[] → src/colour/report.ColourItem` | — | `src/colour/report.ts:176` |
+| `verdict` | `ColourVerdict → src/colour/report.ColourVerdict` | — | `src/colour/report.ts:177` |
+| `worstDeltaE` | `number \| null` | — | `src/colour/report.ts:178` |
 
 ### `src/control-file.ControlFile` — zod-object — `src/control-file.ts:18-27`
 
@@ -6791,11 +6791,11 @@ The census found these top-level declarations and the extractor did not mirror t
 
 | family | count | declarations |
 |---|---|---|
-| object constant | 16 | `src/capability.onWordInput` `src/capability.ts:143`<br>`src/classify.LAYOUT_DIRS` `src/classify.ts:344`<br>`src/classify.SET_DIRS` `src/classify.ts:324`<br>`src/colour/grade.CLAMPS` `src/colour/grade.ts:32`<br>`src/colour/loop.STOP_RULE` `src/colour/loop.ts:17`<br>`src/colour/recipe.IDENTITY_GRADE` `src/colour/recipe.ts:23`<br>`src/colour/report.COLOUR_LIMITS` `src/colour/report.ts:11`<br>`src/failure-codes.FAILURE_CODE_RANGE` `src/failure-codes.ts:31`<br>`src/failure-codes.JSONRPC_CODES` `src/failure-codes.ts:22`<br>`src/guide-doc.GUIDE_TYPE_ALIASES` `src/guide-doc.ts:33`<br>`src/help.HELP_SCREENS` `src/help.ts:36`<br>`src/lifecycle.LIFECYCLE_CAPABILITIES` `src/lifecycle.ts:48`<br>`src/open-args.OPEN_ENV` `src/open-args.ts:47`<br>`src/renders.FOLDER_HEAVY` `src/renders.ts:47`<br>`src/resources.EMPTY_RESOURCES` `src/resources.ts:127`<br>`src/words.EMPTY_WORDS` `src/words.ts:151` |
+| object constant | 16 | `src/capability.onWordInput` `src/capability.ts:143`<br>`src/classify.LAYOUT_DIRS` `src/classify.ts:344`<br>`src/classify.SET_DIRS` `src/classify.ts:324`<br>`src/colour/grade.CLAMPS` `src/colour/grade.ts:32`<br>`src/colour/loop.STOP_RULE` `src/colour/loop.ts:17`<br>`src/colour/recipe.IDENTITY_GRADE` `src/colour/recipe.ts:23`<br>`src/colour/report.COLOUR_LIMITS` `src/colour/report.ts:14`<br>`src/failure-codes.FAILURE_CODE_RANGE` `src/failure-codes.ts:31`<br>`src/failure-codes.JSONRPC_CODES` `src/failure-codes.ts:22`<br>`src/guide-doc.GUIDE_TYPE_ALIASES` `src/guide-doc.ts:33`<br>`src/help.HELP_SCREENS` `src/help.ts:36`<br>`src/lifecycle.LIFECYCLE_CAPABILITIES` `src/lifecycle.ts:48`<br>`src/open-args.OPEN_ENV` `src/open-args.ts:47`<br>`src/renders.FOLDER_HEAVY` `src/renders.ts:47`<br>`src/resources.EMPTY_RESOURCES` `src/resources.ts:127`<br>`src/words.EMPTY_WORDS` `src/words.ts:151` |
 | array constant | 15 | `src/brand-folders.BRAND_PACK_FILES` `src/brand-folders.ts:57`<br>`src/brand-folders.BRAND_SETTINGS_FOLDERS` `src/brand-folders.ts:30`<br>`src/colour/fallback.SDR709_ENCODE_ARGS` `src/colour/fallback.ts:238`<br>`src/colour/grade.BRADFORD` `src/colour/grade.ts:25`<br>`src/colour/lab.D65` `src/colour/lab.ts:19`<br>`src/gitignore-rules.GITIGNORE_BASE` `src/gitignore-rules.ts:55`<br>`src/guide-doc.GUIDE_DOC_TYPES` `src/guide-doc.ts:28`<br>`src/guide-doc.GUIDE_META_KEYS` `src/guide-doc.ts:60`<br>`src/identity.DEFAULT_LANGUAGES` `src/identity.ts:29`<br>`src/log-safe.USUAL_ID_PARAMS` `src/log-safe.ts:19`<br>`src/note-record.NOTE_REFUSALS` `src/note-record.ts:476`<br>`src/publish.PUBLISH_PIECES` `src/publish.ts:33`<br>`src/publish.READY_STATES` `src/publish.ts:68`<br>`src/publish.SUGGESTION_STATES` `src/publish.ts:70`<br>`src/transport.FORWARD_SPEEDS` `src/transport.ts:25` |
 | class | 8 | `src/failure-codes.CapabilityRefusal` `src/failure-codes.ts:175`<br>`src/groups.RuleError` `src/groups.ts:483`<br>`src/publish.NoFinalVideo` `src/publish.ts:819`<br>`src/resources.ResourceNotFound` `src/resources.ts:381`<br>`src/results.FliCoreError` `src/results.ts:25`<br>`src/usage.UsageTelemetry` `src/usage.ts:45`<br>`src/youtube.YouTubeApiError` `src/youtube.ts:220`<br>`src/youtube.YouTubeReader` `src/youtube.ts:236` |
 | const built by a call (helper or non-zod call) | 8 | `src/brand-folders.BRAND_PACK_USER_CONFIG` `src/brand-folders.ts:59`<br>`src/failure-codes.SUITE_FAILURE_CODES` `src/failure-codes.ts:34`<br>`src/failure-codes.SUITE_REFUSAL_DETAILS` `src/failure-codes.ts:168`<br>`src/gitignore-rules.GitignorePattern` `src/gitignore-rules.ts:32`<br>`src/groups.GROUP_CAPABILITIES` `src/groups.ts:536`<br>`src/publish.AUDIO_TREATMENTS` `src/publish.ts:187`<br>`src/resources.CORE_KINDS` `src/resources.ts:195`<br>`src/series.SERIES_CAPABILITIES` `src/series.ts:257` |
-| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 6 | `src/colour/report.ColourValues` `src/colour/report.ts:156`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
+| utility-type alias (`Pick` / `Omit` / `Record` / generic instance) | 6 | `src/colour/report.ColourValues` `src/colour/report.ts:162`<br>`src/manifest-index.ManifestIndex` `src/manifest-index.ts:18`<br>`src/notes.Refused` `src/notes.ts:55`<br>`src/serve.ServeHeaders` `src/serve.ts:18`<br>`src/ui/remembered-speed.SpeedStorage` `src/ui/remembered-speed.ts:4`<br>`src/youtube.Thumbs` `src/youtube.ts:231` |
 | generic type alias | 5 | `src/capability.ContractInput` `src/capability.ts:228`<br>`src/capability.HumanOnlyPolicy` `src/capability.ts:106`<br>`src/estate.Scanned` `src/estate.ts:29`<br>`src/results.ReadFileResult` `src/results.ts:22`<br>`src/results.ValidFile` `src/results.ts:16` |
 | tuple / array type | 4 | `src/colour/lab.Matrix` `src/colour/lab.ts:12`<br>`src/colour/lab.Triple` `src/colour/lab.ts:11`<br>`src/colour/lab.Xy` `src/colour/lab.ts:14`<br>`src/colour/regions.FramePoint` `src/colour/regions.ts:22` |
 | union of named or mixed types | 4 | `src/announce.AnnounceOwner` `src/announce.ts:13`<br>`src/gitignore-rules.BlockLocation` `src/gitignore-rules.ts:206`<br>`src/manifest-index.ObserverManifest` `src/manifest-index.ts:11`<br>`src/wire.WireHeaders` `src/wire.ts:18` |

@@ -2,6 +2,15 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.49.1 — 2026-11-30
+
+The colour steadiness ceiling, calibrated on footage (FliTools `docs/colour-measure.md`).
+
+### Changed
+
+- `COLOUR_LIMITS.steadySpread` is a ceiling per region, `{ skin: 5, background: 4, neutral: 1 }`, in place of the one
+  number `1`. A reader of the old number reads the region's. Only `unsteady` flags change; no pass limit does.
+
 ## v0.49.0 — 2026-11-29
 
 Less event noise: on one Mac about 80% of events were polling reads, and about 3,000 calls were `agent:anonymous`

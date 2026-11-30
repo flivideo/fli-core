@@ -1770,14 +1770,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 24
+            "line": 30
           },
           "name": "ColourRegionName"
         }
       ],
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 23
+        "line": 29
       },
       "authority": "`z.enum` `ColourRegionName` - a single declaring symbol",
       "grade": "declared",
@@ -1786,21 +1786,21 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 23
+            "line": 29
           },
           "value": "skin"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 23
+            "line": 29
           },
           "value": "background"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 23
+            "line": 29
           },
           "value": "neutral"
         }
@@ -1809,7 +1809,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 46
+        "line": 52
       },
       "authority": "`z.enum` `metric` - a single declaring symbol",
       "grade": "declared",
@@ -1818,42 +1818,42 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "delta-e"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "hue"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "lightness"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "chroma"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "clipped-rise"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "value": "exposure"
         }
@@ -1862,7 +1862,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 52
+        "line": 58
       },
       "authority": "`z.enum` `status` - a single declaring symbol",
       "grade": "declared",
@@ -1871,21 +1871,21 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "value": "pass"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "value": "fail"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "value": "not-measured"
         }
@@ -1896,14 +1896,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 58
+            "line": 64
           },
           "name": "ColourVerdict"
         }
       ],
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 57
+        "line": 63
       },
       "authority": "`z.enum` `ColourVerdict` - a single declaring symbol",
       "grade": "declared",
@@ -1912,21 +1912,21 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 57
+            "line": 63
           },
           "value": "pass"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 57
+            "line": 63
           },
           "value": "fail"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 57
+            "line": 63
           },
           "value": "not-measured"
         }
@@ -1937,14 +1937,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 61
+            "line": 67
           },
           "name": "ColourRegionSource"
         }
       ],
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 60
+        "line": 66
       },
       "authority": "`z.enum` `ColourRegionSource` - a single declaring symbol",
       "grade": "declared",
@@ -1953,28 +1953,28 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "vision"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "auto"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "given"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 60
+            "line": 66
           },
           "value": "reference"
         }
@@ -1983,7 +1983,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 81
+        "line": 87
       },
       "authority": "`z.enum` `against` - a single declaring symbol",
       "grade": "declared",
@@ -1992,14 +1992,14 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 81
+            "line": 87
           },
           "value": "reference"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 81
+            "line": 87
           },
           "value": "ungraded"
         }
@@ -6609,7 +6609,7 @@
       "target": "src/recipe-paths.SKIP"
     }
   ],
-  "generated": "2026-11-29T06:58:48+00:00",
+  "generated": "2026-11-30T10:14:55+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -10479,7 +10479,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 26
+        "line": 32
       },
       "bases": [],
       "doc": null,
@@ -10495,15 +10495,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 40
+            "line": 46
           },
           "name": "ColourRegionValue"
         }
       ],
       "anchor": {
-        "end_line": 39,
+        "end_line": 45,
         "file": "src/colour/report.ts",
-        "line": 28
+        "line": 34
       },
       "bases": [],
       "doc": null,
@@ -10512,7 +10512,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 30
+            "line": 36
           },
           "default": null,
           "doc": "Median over the sampled frames of each frame's median L*, a*, b*.",
@@ -10522,7 +10522,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 31
+            "line": 37
           },
           "default": null,
           "name": "chroma",
@@ -10531,7 +10531,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 32
+            "line": 38
           },
           "default": null,
           "name": "hue",
@@ -10540,7 +10540,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 34
+            "line": 40
           },
           "default": null,
           "doc": "Frames it was measured on.",
@@ -10550,7 +10550,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 36
+            "line": 42
           },
           "default": null,
           "doc": "Pixels per frame (median).",
@@ -10560,7 +10560,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 38
+            "line": 44
           },
           "default": null,
           "doc": "The largest \u0394E00 between any two frames.",
@@ -10577,15 +10577,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 55
+            "line": 61
           },
           "name": "ColourItem"
         }
       ],
       "anchor": {
-        "end_line": 54,
+        "end_line": 60,
         "file": "src/colour/report.ts",
-        "line": 42
+        "line": 48
       },
       "bases": [],
       "doc": null,
@@ -10594,7 +10594,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 44
+            "line": 50
           },
           "default": null,
           "doc": "`<region>.<metric>`, or `exposure`, `clipped`. Stable: a screen can key on it.",
@@ -10604,7 +10604,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 45
+            "line": 51
           },
           "default": null,
           "name": "region",
@@ -10613,7 +10613,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 46
+            "line": 52
           },
           "default": null,
           "name": "metric",
@@ -10622,7 +10622,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 48
+            "line": 54
           },
           "default": null,
           "doc": "The measured number the limit applies to (a difference for delta-e, hue, lightness and clipped-rise).",
@@ -10632,7 +10632,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 50
+            "line": 56
           },
           "default": null,
           "doc": "What the reference has, where a reference gives one.",
@@ -10642,7 +10642,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 51
+            "line": 57
           },
           "default": null,
           "name": "limit",
@@ -10651,7 +10651,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 52
+            "line": 58
           },
           "default": null,
           "name": "status",
@@ -10660,7 +10660,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 53
+            "line": 59
           },
           "default": null,
           "name": "note",
@@ -10676,15 +10676,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 75
+            "line": 81
           },
           "name": "ColourFrameMeasure"
         }
       ],
       "anchor": {
-        "end_line": 74,
+        "end_line": 80,
         "file": "src/colour/report.ts",
-        "line": 63
+        "line": 69
       },
       "bases": [],
       "doc": null,
@@ -10693,7 +10693,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 65
+            "line": 71
           },
           "default": null,
           "doc": "Seconds into the video.",
@@ -10703,7 +10703,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 66
+            "line": 72
           },
           "default": null,
           "name": "stats",
@@ -10712,7 +10712,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 68
+            "line": 74
           },
           "default": null,
           "doc": "The same frame converted by the colour rule alone (no recipe).",
@@ -10722,7 +10722,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 69
+            "line": 75
           },
           "default": null,
           "name": "regions",
@@ -10736,7 +10736,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 69
+        "line": 75
       },
       "bases": [],
       "doc": null,
@@ -10744,7 +10744,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 70
+            "line": 76
           },
           "default": null,
           "name": "skin",
@@ -10753,7 +10753,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 71
+            "line": 77
           },
           "default": null,
           "name": "background",
@@ -10762,7 +10762,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 72
+            "line": 78
           },
           "default": null,
           "name": "neutral",
@@ -10778,15 +10778,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 85
+            "line": 91
           },
           "name": "ClippedShare"
         }
       ],
       "anchor": {
-        "end_line": 84,
+        "end_line": 90,
         "file": "src/colour/report.ts",
-        "line": 77
+        "line": 83
       },
       "bases": [],
       "doc": null,
@@ -10795,7 +10795,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 78
+            "line": 84
           },
           "default": null,
           "name": "pct",
@@ -10804,7 +10804,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 79
+            "line": 85
           },
           "default": null,
           "name": "ungradedPct",
@@ -10813,7 +10813,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 81
+            "line": 87
           },
           "default": null,
           "doc": "What the rise is measured from: the reference's `pct`, or this clip's `ungradedPct`.",
@@ -10823,7 +10823,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 82
+            "line": 88
           },
           "default": null,
           "name": "baselinePct",
@@ -10832,7 +10832,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 83
+            "line": 89
           },
           "default": null,
           "name": "risePoints",
@@ -10848,15 +10848,15 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 136
+            "line": 142
           },
           "name": "ColourMeasureReport"
         }
       ],
       "anchor": {
-        "end_line": 135,
+        "end_line": 141,
         "file": "src/colour/report.ts",
-        "line": 98
+        "line": 104
       },
       "bases": [],
       "doc": null,
@@ -10865,7 +10865,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 99
+            "line": 105
           },
           "default": null,
           "name": "version",
@@ -10874,7 +10874,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 100
+            "line": 106
           },
           "default": null,
           "name": "kind",
@@ -10883,7 +10883,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 101
+            "line": 107
           },
           "default": null,
           "name": "input",
@@ -10892,7 +10892,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 102
+            "line": 108
           },
           "default": null,
           "name": "profile",
@@ -10901,7 +10901,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 104
+            "line": 110
           },
           "default": null,
           "doc": "The converter's working primaries: where exposure and white balance act.",
@@ -10911,7 +10911,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 105
+            "line": 111
           },
           "default": null,
           "name": "recipePath",
@@ -10920,7 +10920,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 106
+            "line": 112
           },
           "default": null,
           "name": "recipe",
@@ -10929,7 +10929,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 108
+            "line": 114
           },
           "default": null,
           "doc": "Path of the report measured against, or null (this one can then serve as a reference).",
@@ -10939,7 +10939,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 110
+            "line": 116
           },
           "default": null,
           "doc": "false: the caller said there is no person, so skin is not an item.",
@@ -10949,7 +10949,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 111
+            "line": 117
           },
           "default": null,
           "name": "regions",
@@ -10958,7 +10958,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 116
+            "line": 122
           },
           "default": null,
           "name": "frames",
@@ -10967,7 +10967,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 117
+            "line": 123
           },
           "default": null,
           "name": "values",
@@ -10976,7 +10976,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 127
+            "line": 133
           },
           "default": null,
           "doc": "Clipped share (% of pixels with a channel at 254/255 or more). The rise is judged against the REFERENCE's share when",
@@ -10986,7 +10986,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "luma",
@@ -10995,7 +10995,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 129
+            "line": 135
           },
           "default": null,
           "name": "items",
@@ -11004,7 +11004,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 131
+            "line": 137
           },
           "default": null,
           "doc": "pass: every item passed. fail: one failed. not-measured: none failed but something was not measured.",
@@ -11014,7 +11014,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 133
+            "line": 139
           },
           "default": null,
           "doc": "The largest \u0394E00 to the target over the measured regions; null when none had a target.",
@@ -11024,7 +11024,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 134
+            "line": 140
           },
           "default": null,
           "name": "flags",
@@ -11033,139 +11033,6 @@
       ],
       "grade": "declared",
       "id": "src/colour/report.ColourMeasureReport",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 111
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 112
-          },
-          "default": null,
-          "name": "skin",
-          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 113
-          },
-          "default": null,
-          "name": "background",
-          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 114
-          },
-          "default": null,
-          "name": "neutral",
-          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 112
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 112
-          },
-          "default": null,
-          "name": "source",
-          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 112
-          },
-          "default": null,
-          "name": "rect",
-          "type": "ColourRect.nullable() \u2192 src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions.skin",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 113
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 113
-          },
-          "default": null,
-          "name": "source",
-          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 113
-          },
-          "default": null,
-          "name": "rect",
-          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions.background",
-      "kind": "zod-object"
-    },
-    {
-      "anchor": {
-        "file": "src/colour/report.ts",
-        "line": 114
-      },
-      "bases": [],
-      "doc": null,
-      "fields": [
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 114
-          },
-          "default": null,
-          "name": "source",
-          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
-        },
-        {
-          "anchor": {
-            "file": "src/colour/report.ts",
-            "line": 114
-          },
-          "default": null,
-          "name": "rect",
-          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
-        }
-      ],
-      "grade": "declared",
-      "id": "src/colour/report.ColourMeasureReport.regions.neutral",
       "kind": "zod-object"
     },
     {
@@ -11183,7 +11050,7 @@
           },
           "default": null,
           "name": "skin",
-          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect.nullable() }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
         },
         {
           "anchor": {
@@ -11192,12 +11059,145 @@
           },
           "default": null,
           "name": "background",
-          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
         },
         {
           "anchor": {
             "file": "src/colour/report.ts",
             "line": 120
+          },
+          "default": null,
+          "name": "neutral",
+          "type": "z.strictObject({ source: ColourRegionSource, rect: ColourRect }).nullable() \u2192 src/colour/report.ColourRegionSource, src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 118
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 118
+          },
+          "default": null,
+          "name": "source",
+          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 118
+          },
+          "default": null,
+          "name": "rect",
+          "type": "ColourRect.nullable() \u2192 src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions.skin",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 119
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 119
+          },
+          "default": null,
+          "name": "source",
+          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 119
+          },
+          "default": null,
+          "name": "rect",
+          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions.background",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 120
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 120
+          },
+          "default": null,
+          "name": "source",
+          "type": "ColourRegionSource \u2192 src/colour/report.ColourRegionSource"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 120
+          },
+          "default": null,
+          "name": "rect",
+          "type": "ColourRect \u2192 src/colour/regions.ColourRect"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/colour/report.ColourMeasureReport.regions.neutral",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/colour/report.ts",
+        "line": 123
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 124
+          },
+          "default": null,
+          "name": "skin",
+          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 125
+          },
+          "default": null,
+          "name": "background",
+          "type": "ColourRegionValue.nullable() \u2192 src/colour/report.ColourRegionValue"
+        },
+        {
+          "anchor": {
+            "file": "src/colour/report.ts",
+            "line": 126
           },
           "default": null,
           "name": "neutral",
@@ -11211,7 +11211,7 @@
     {
       "anchor": {
         "file": "src/colour/report.ts",
-        "line": 128
+        "line": 134
       },
       "bases": [],
       "doc": null,
@@ -11219,7 +11219,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "p1",
@@ -11228,7 +11228,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "p50",
@@ -11237,7 +11237,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 128
+            "line": 134
           },
           "default": null,
           "name": "p99",
@@ -11250,9 +11250,9 @@
     },
     {
       "anchor": {
-        "end_line": 167,
+        "end_line": 173,
         "file": "src/colour/report.ts",
-        "line": 158
+        "line": 164
       },
       "bases": [],
       "doc": null,
@@ -11261,7 +11261,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 159
+            "line": 165
           },
           "default": null,
           "name": "values",
@@ -11270,7 +11270,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 161
+            "line": 167
           },
           "default": null,
           "doc": "The reference's values, or null when there is no reference.",
@@ -11280,7 +11280,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 163
+            "line": 169
           },
           "default": null,
           "doc": "Whether a person is expected in the picture.",
@@ -11290,7 +11290,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 165
+            "line": 171
           },
           "default": null,
           "doc": "Whether a neutral patch was named (here or on the reference).",
@@ -11300,7 +11300,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 166
+            "line": 172
           },
           "default": null,
           "name": "clippedRisePoints",
@@ -11313,9 +11313,9 @@
     },
     {
       "anchor": {
-        "end_line": 173,
+        "end_line": 179,
         "file": "src/colour/report.ts",
-        "line": 169
+        "line": 175
       },
       "bases": [],
       "doc": null,
@@ -11324,7 +11324,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 170
+            "line": 176
           },
           "default": null,
           "name": "items",
@@ -11333,7 +11333,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 171
+            "line": 177
           },
           "default": null,
           "name": "verdict",
@@ -11342,7 +11342,7 @@
         {
           "anchor": {
             "file": "src/colour/report.ts",
-            "line": 172
+            "line": 178
           },
           "default": null,
           "name": "worstDeltaE",
@@ -31997,7 +31997,7 @@
     }
   ],
   "target": {
-    "commit": "32a856d5f52e309ba1ae5d41277da5a0388ccd2e",
+    "commit": "409870b2488a18dc5d21a8faaa9aef4c48f8b98e",
     "root": "..",
     "stack": "typescript"
   },
@@ -32195,7 +32195,7 @@
       "census": true,
       "family": "object constant",
       "looked_at": [
-        "src/colour/report.ts:11"
+        "src/colour/report.ts:14"
       ],
       "reason": "declared but not read: object constant. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/colour/report.COLOUR_LIMITS` - declared but not read"
@@ -32204,7 +32204,7 @@
       "census": true,
       "family": "utility-type alias (`Pick` / `Omit` / `Record` / generic instance)",
       "looked_at": [
-        "src/colour/report.ts:156"
+        "src/colour/report.ts:162"
       ],
       "reason": "declared but not read: utility-type alias (`Pick` / `Omit` / `Record` / generic instance). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/colour/report.ColourValues` - declared but not read"
