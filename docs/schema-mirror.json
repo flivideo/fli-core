@@ -1,6 +1,6 @@
 {
   "census": {
-    "declared": 745,
+    "declared": 781,
     "files": {
       "src/announce.ts": {
         "declared": 2,
@@ -254,6 +254,20 @@
         "not_read": 0,
         "not_schema_bearing": 0
       },
+      "src/mcp-server.ts": {
+        "declared": 9,
+        "gaps": 0,
+        "mirrored": 5,
+        "not_read": 4,
+        "not_schema_bearing": 4
+      },
+      "src/mcp-tools.ts": {
+        "declared": 6,
+        "gaps": 0,
+        "mirrored": 5,
+        "not_read": 1,
+        "not_schema_bearing": 5
+      },
       "src/note-record.ts": {
         "declared": 42,
         "gaps": 0,
@@ -387,6 +401,27 @@
         "not_read": 1,
         "not_schema_bearing": 0
       },
+      "src/skill-cli.ts": {
+        "declared": 1,
+        "gaps": 0,
+        "mirrored": 1,
+        "not_read": 0,
+        "not_schema_bearing": 0
+      },
+      "src/skill-files.ts": {
+        "declared": 2,
+        "gaps": 0,
+        "mirrored": 1,
+        "not_read": 1,
+        "not_schema_bearing": 3
+      },
+      "src/skill-source.ts": {
+        "declared": 16,
+        "gaps": 0,
+        "mirrored": 16,
+        "not_read": 0,
+        "not_schema_bearing": 5
+      },
       "src/stamp.ts": {
         "declared": 2,
         "gaps": 0,
@@ -402,9 +437,9 @@
         "not_schema_bearing": 4
       },
       "src/testing.ts": {
-        "declared": 9,
+        "declared": 11,
         "gaps": 0,
-        "mirrored": 9,
+        "mirrored": 11,
         "not_read": 0,
         "not_schema_bearing": 4
       },
@@ -480,13 +515,13 @@
       }
     },
     "gaps": 26,
-    "mirrored": 646,
-    "not_read": 73,
-    "not_schema_bearing": 102,
+    "mirrored": 676,
+    "not_read": 79,
+    "not_schema_bearing": 119,
     "not_schema_bearing_by_family": {
-      "function": 18,
+      "function": 24,
       "function type": 5,
-      "literal constant": 79
+      "literal constant": 90
     }
   },
   "closed_sets": [
@@ -3913,6 +3948,180 @@
       ]
     },
     {
+      "anchor": {
+        "end_line": 104,
+        "file": "src/mcp-server.ts",
+        "line": 97
+      },
+      "authority": "module constant `CACHEABLE` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it",
+      "finding": "REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:97 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.",
+      "grade": "derived",
+      "id": "src/mcp-server.CACHEABLE",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 98
+          },
+          "value": "server/discover"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 99
+          },
+          "value": "tools/list"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 100
+          },
+          "value": "skills/list"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 101
+          },
+          "value": "skills/get"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 102
+          },
+          "value": "resources/list"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 103
+          },
+          "value": "resources/read"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "file": "src/mcp-server.ts",
+        "line": 111
+      },
+      "authority": "literal union type alias `Skew` - a single declaring symbol",
+      "grade": "declared",
+      "id": "src/mcp-server.Skew",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 111
+          },
+          "value": "same"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 111
+          },
+          "value": "differs"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 111
+          },
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "file": "src/mcp-server.ts",
+        "line": 321
+      },
+      "authority": "`switch` on `method` - its type is not a literal union, no enum, no z.enum",
+      "finding": "REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:321. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.",
+      "grade": "derived",
+      "id": "src/mcp-server.method (switch)",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 322
+          },
+          "value": "server/discover"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 331
+          },
+          "value": "tools/list"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 333
+          },
+          "value": "tools/call"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 335
+          },
+          "value": "skills/list"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 337
+          },
+          "value": "skills/get"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 342
+          },
+          "value": "resources/list"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 350
+          },
+          "value": "resources/read"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "file": "src/mcp-tools.ts",
+        "line": 43
+      },
+      "authority": "literal union type of `interaction` - a single declaring symbol",
+      "doc": "`confirmation-required` (default): verbs the manifest marks so prompt on every call. `none`: never.",
+      "grade": "declared",
+      "id": "src/mcp-tools.McpToolOptions.interaction",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 43
+          },
+          "value": "confirmation-required"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 43
+          },
+          "value": "none"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "anchor": {
@@ -5692,6 +5901,110 @@
       ]
     },
     {
+      "anchor": {
+        "file": "src/skill-files.ts",
+        "line": 13
+      },
+      "authority": "module constant `NOT_SERVED` used in a `.has()` test - one place to change, but no z.enum or literal union, so nothing checks a value against it",
+      "finding": "REFACTOR (minor): `NOT_SERVED` at src/skill-files.ts:13 names the set but does not type it. A z.enum or `as const` + `typeof NOT_SERVED[number]` would make a wrong value a static error rather than a runtime miss.",
+      "grade": "derived",
+      "id": "src/skill-files.NOT_SERVED",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/skill-files.ts",
+            "line": 11
+          },
+          "value": "skill.config.json"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-files.ts",
+            "line": 12
+          },
+          "value": "skill.lock.json"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 45
+          },
+          "name": "SkillRule"
+        }
+      ],
+      "anchor": {
+        "end_line": 44,
+        "file": "src/skill-source.ts",
+        "line": 35
+      },
+      "authority": "`z.enum` `SkillRule` - a single declaring symbol",
+      "doc": "One source for a served skill: the manifest. The verb reference, the tool list and one block of `SKILL.md` are",
+      "grade": "declared",
+      "id": "src/skill-source.SkillRule",
+      "members": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 36
+          },
+          "value": "generated-stale"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 37
+          },
+          "value": "unknown-verb"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 38
+          },
+          "value": "alias-used"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 39
+          },
+          "value": "bad-example"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 40
+          },
+          "value": "raw-route"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 41
+          },
+          "value": "stamp-stale"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 42
+          },
+          "value": "frontmatter"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 43
+          },
+          "value": "too-big"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "anchor": {
@@ -5761,7 +6074,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 273
+        "line": 275
       },
       "authority": "literal union type alias `TroubleMode` - a single declaring symbol",
       "grade": "declared",
@@ -5770,21 +6083,21 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 273
+            "line": 275
           },
           "value": "down"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 273
+            "line": 275
           },
           "value": "slow"
         },
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 273
+            "line": 275
           },
           "value": "error"
         }
@@ -6574,6 +6887,25 @@
     },
     {
       "anchor": {
+        "end_line": 104,
+        "file": "src/mcp-server.ts",
+        "line": 97
+      },
+      "kind": "refactor_required",
+      "message": "REFACTOR (minor): `CACHEABLE` at src/mcp-server.ts:97 names the set but does not type it. A z.enum or `as const` + `typeof CACHEABLE[number]` would make a wrong value a static error rather than a runtime miss.",
+      "target": "src/mcp-server.CACHEABLE"
+    },
+    {
+      "anchor": {
+        "file": "src/mcp-server.ts",
+        "line": 321
+      },
+      "kind": "refactor_required",
+      "message": "REFACTOR: `method` is a closed set enforced only by control flow at src/mcp-server.ts:321. Declare it once (a z.enum or a literal union type) and type the subject with it; until then this section is DERIVED and will drift silently.",
+      "target": "src/mcp-server.method (switch)"
+    },
+    {
+      "anchor": {
         "file": "src/publish.ts",
         "line": 216
       },
@@ -6607,9 +6939,18 @@
       "kind": "refactor_required",
       "message": "REFACTOR (minor): `SKIP` at src/recipe-paths.ts:77 names the set but does not type it. A z.enum or `as const` + `typeof SKIP[number]` would make a wrong value a static error rather than a runtime miss.",
       "target": "src/recipe-paths.SKIP"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-files.ts",
+        "line": 13
+      },
+      "kind": "refactor_required",
+      "message": "REFACTOR (minor): `NOT_SERVED` at src/skill-files.ts:13 names the set but does not type it. A z.enum or `as const` + `typeof NOT_SERVED[number]` would make a wrong value a static error rather than a runtime miss.",
+      "target": "src/skill-files.NOT_SERVED"
     }
   ],
-  "generated": "2026-11-29T06:58:48+00:00",
+  "generated": "2026-11-30T10:10:54+00:00",
   "ignored_derived": [],
   "mirror_version": 1,
   "never_read": [
@@ -20154,6 +20495,473 @@
     },
     {
       "anchor": {
+        "file": "src/mcp-server.ts",
+        "line": 22
+      },
+      "fields": [],
+      "grade": "declared",
+      "id": "src/mcp-server.MCP_PROTOCOL_VERSION",
+      "kind": "constant",
+      "note": "declared in code; compare against what is actually on disk",
+      "value": "2026-07-28"
+    },
+    {
+      "anchor": {
+        "file": "src/mcp-server.ts",
+        "line": 30
+      },
+      "fields": [],
+      "grade": "declared",
+      "id": "src/mcp-server.META_VERSION",
+      "kind": "constant",
+      "note": "declared in code; compare against what is actually on disk",
+      "value": "io.modelcontextprotocol/protocolVersion"
+    },
+    {
+      "anchor": {
+        "end_line": 52,
+        "file": "src/mcp-server.ts",
+        "line": 34
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 35
+          },
+          "default": null,
+          "name": "app",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 36
+          },
+          "default": null,
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 37
+          },
+          "default": null,
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 38
+          },
+          "default": null,
+          "name": "manifestFile",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 39
+          },
+          "default": null,
+          "name": "toolsFile",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 40
+          },
+          "default": null,
+          "name": "skillDir",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 41
+          },
+          "default": null,
+          "name": "controlFile",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 43
+          },
+          "default": null,
+          "doc": "Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name is refused.",
+          "name": "principal",
+          "type": "?: string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 45
+          },
+          "default": null,
+          "doc": "One JSON line per frame in and out; the door's token is never written.",
+          "name": "logFile",
+          "type": "?: string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 47
+          },
+          "default": null,
+          "doc": "What a call answers when the app is not running.",
+          "name": "notRunning",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 49
+          },
+          "default": null,
+          "doc": "How long a call to the app may take. Default 120 s.",
+          "name": "timeoutMs",
+          "type": "?: number"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 51
+          },
+          "default": null,
+          "doc": "The environment read for `FLI_PRINCIPAL` and `FLI_MCP_INTERACTION`. Default `process.env`.",
+          "name": "env",
+          "type": "?: Readonly<Record<string, string | undefined>>"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-server.McpServerOptions",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "end_line": 57,
+        "file": "src/mcp-server.ts",
+        "line": 54
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 56
+          },
+          "default": null,
+          "doc": "One parsed frame in; its answer, or null when none is due (a notification, a client's reply).",
+          "name": "handle",
+          "type": "(frame: unknown): Promise<unknown>"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-server.McpServer",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "end_line": 79,
+        "file": "src/mcp-server.ts",
+        "line": 75
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 76
+          },
+          "default": null,
+          "name": "content",
+          "type": "{ type: 'text'; text: string }[]"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 77
+          },
+          "default": null,
+          "name": "structuredContent",
+          "type": "?: unknown"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 78
+          },
+          "default": null,
+          "name": "isError",
+          "type": "?: boolean"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-server.ToolResult",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/mcp-server.ts",
+        "line": 428
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 428
+          },
+          "default": null,
+          "name": "input",
+          "type": "?: Readable \u2192 Readable (node:stream)"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-server.ts",
+            "line": 428
+          },
+          "default": null,
+          "name": "output",
+          "type": "?: Writable \u2192 Writable (node:stream)"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-server.StdioOptions",
+      "kind": "type"
+    },
+    {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 23
+          },
+          "name": "McpTool"
+        }
+      ],
+      "anchor": {
+        "end_line": 22,
+        "file": "src/mcp-tools.ts",
+        "line": 9
+      },
+      "bases": [],
+      "doc": "MCP tools generated from an app's manifest (`api/openrpc.json`), one tool per verb. The manifest is the input, not",
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 10
+          },
+          "default": null,
+          "name": "name",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 11
+          },
+          "default": null,
+          "name": "description",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 12
+          },
+          "default": null,
+          "name": "inputSchema",
+          "type": "z.record(z.string(), z.unknown())"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 13
+          },
+          "default": null,
+          "name": "outputSchema",
+          "type": "z.record(z.string(), z.unknown()).optional()"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 14
+          },
+          "default": null,
+          "name": "annotations",
+          "type": "z.object({ readOnlyHint: z.boolean().optional(), destructiveHint: z.boolean().optional(), idempotentHint: z.boolean().optional() }).optiona\u2026"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 21
+          },
+          "default": null,
+          "name": "_meta",
+          "type": "z.record(z.string(), z.unknown()).optional()"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-tools.McpTool",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/mcp-tools.ts",
+        "line": 14
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 16
+          },
+          "default": null,
+          "name": "readOnlyHint",
+          "type": "z.boolean().optional()"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 17
+          },
+          "default": null,
+          "name": "destructiveHint",
+          "type": "z.boolean().optional()"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 18
+          },
+          "default": null,
+          "name": "idempotentHint",
+          "type": "z.boolean().optional()"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-tools.McpTool.annotations",
+      "kind": "zod-object"
+    },
+    {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 32
+          },
+          "name": "McpToolSet"
+        }
+      ],
+      "anchor": {
+        "end_line": 31,
+        "file": "src/mcp-tools.ts",
+        "line": 25
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 26
+          },
+          "default": null,
+          "name": "tools",
+          "type": "z.array(McpTool) \u2192 src/mcp-tools.McpTool"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 28
+          },
+          "default": null,
+          "doc": "Tool name \u2192 verb name.",
+          "name": "verbOf",
+          "type": "z.record(z.string(), z.string())"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 30
+          },
+          "default": null,
+          "doc": "Tool names that change nothing.",
+          "name": "readOnly",
+          "type": "z.array(z.string())"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-tools.McpToolSet",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "end_line": 46,
+        "file": "src/mcp-tools.ts",
+        "line": 39
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 41
+          },
+          "default": null,
+          "doc": "The app's server name, `flicut`.",
+          "name": "app",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 43
+          },
+          "default": null,
+          "doc": "`confirmation-required` (default): verbs the manifest marks so prompt on every call. `none`: never.",
+          "name": "interaction",
+          "type": "?: 'confirmation-required' | 'none'"
+        },
+        {
+          "anchor": {
+            "file": "src/mcp-tools.ts",
+            "line": 45
+          },
+          "default": null,
+          "doc": "Verbs whose real answer a test has checked against the manifest's result shape. Only they get `outputSchema`.",
+          "name": "provenShapes",
+          "type": "?: readonly string[]"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/mcp-tools.McpToolOptions",
+      "kind": "type"
+    },
+    {
+      "anchor": {
         "file": "src/note-record.ts",
         "line": 52
       },
@@ -27326,6 +28134,626 @@
       "kind": "type"
     },
     {
+      "anchor": {
+        "end_line": 16,
+        "file": "src/skill-cli.ts",
+        "line": 13
+      },
+      "bases": [],
+      "doc": "The `fli-skill` command, run from an app's repository root.",
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-cli.ts",
+            "line": 14
+          },
+          "default": null,
+          "name": "root",
+          "type": "?: string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-cli.ts",
+            "line": 15
+          },
+          "default": null,
+          "name": "out",
+          "type": "?: (line: string) => void"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-cli.SkillCliOptions",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "end_line": 19,
+        "file": "src/skill-files.ts",
+        "line": 15
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-files.ts",
+            "line": 17
+          },
+          "default": null,
+          "doc": "Path inside the skill folder, with `/`.",
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-files.ts",
+            "line": 18
+          },
+          "default": null,
+          "name": "bytes",
+          "type": "Buffer \u2192 Buffer (@types/node)"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-files.SkillFileBytes",
+      "kind": "type"
+    },
+    {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 53
+          },
+          "name": "SkillProblem"
+        }
+      ],
+      "anchor": {
+        "end_line": 52,
+        "file": "src/skill-source.ts",
+        "line": 47
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 48
+          },
+          "default": null,
+          "name": "file",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 49
+          },
+          "default": null,
+          "name": "line",
+          "type": "z.number().int().positive()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 50
+          },
+          "default": null,
+          "name": "rule",
+          "type": "SkillRule \u2192 src/skill-source.SkillRule"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 51
+          },
+          "default": null,
+          "name": "message",
+          "type": "z.string()"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.SkillProblem",
+      "kind": "zod-object"
+    },
+    {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 60
+          },
+          "name": "SkillLock"
+        }
+      ],
+      "anchor": {
+        "end_line": 59,
+        "file": "src/skill-source.ts",
+        "line": 56
+      },
+      "bases": [],
+      "doc": "What a person or agent last re-read the prose against: each mentioned verb's contract, and its fingerprint.",
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 57
+          },
+          "default": null,
+          "name": "schema",
+          "type": "z.literal('skill-lock/1')"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 58
+          },
+          "default": null,
+          "name": "verbs",
+          "type": "z.record(z.string(), z.object({ fingerprint: z.string(), contract: z.unknown() }))"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.SkillLock",
+      "kind": "zod-object"
+    },
+    {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 76
+          },
+          "name": "SkillConfig"
+        }
+      ],
+      "anchor": {
+        "end_line": 75,
+        "file": "src/skill-source.ts",
+        "line": 63
+      },
+      "bases": [],
+      "doc": "`skill/skill.config.json`. Paths are relative to the app's repository root.",
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 64
+          },
+          "default": null,
+          "name": "app",
+          "type": "z.string().regex(/^[a-z][a-z0-9-]*$/)"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 65
+          },
+          "default": null,
+          "name": "manifest",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 66
+          },
+          "default": null,
+          "name": "toolsOut",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 68
+          },
+          "default": null,
+          "doc": "A JSON list of verbs whose result shape a test proved.",
+          "name": "provenShapes",
+          "type": "z.string().optional()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 70
+          },
+          "default": "[]",
+          "doc": "Backticked `family.name` words that are not verbs, such as `settings.json`.",
+          "name": "notVerbs",
+          "type": "z.array(z.string()).default([])"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 72
+          },
+          "default": "{}",
+          "doc": "Other apps' verbs written without their app prefix. Prefer `flitools:audio.clean` in the prose.",
+          "name": "foreignVerbs",
+          "type": "z.record(z.string(), z.array(z.string())).default({})"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 74
+          },
+          "default": "[]",
+          "doc": "Web routes the prose may name although the manifest cannot vouch for them.",
+          "name": "allowRoutes",
+          "type": "z.array(z.string()).default([])"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.SkillConfig",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "end_line": 89,
+        "file": "src/skill-source.ts",
+        "line": 78
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 79
+          },
+          "default": null,
+          "name": "app",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 80
+          },
+          "default": null,
+          "name": "manifest",
+          "type": "OpenRpcDocument \u2192 src/openrpc.OpenRpcDocument"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 82
+          },
+          "default": null,
+          "doc": "The skill folder.",
+          "name": "dir",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 83
+          },
+          "default": null,
+          "name": "notVerbs",
+          "type": "?: string[]"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 84
+          },
+          "default": null,
+          "name": "foreignVerbs",
+          "type": "?: Record<string, string[]>"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 85
+          },
+          "default": null,
+          "name": "allowRoutes",
+          "type": "?: string[]"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 87
+          },
+          "default": null,
+          "doc": "Where the generated tool list goes; absent = no tool list is built or checked.",
+          "name": "toolsFile",
+          "type": "?: string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 88
+          },
+          "default": null,
+          "name": "provenShapes",
+          "type": "?: string[]"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.SkillOptions",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-source.ts",
+        "line": 257
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 257
+          },
+          "default": null,
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 257
+          },
+          "default": null,
+          "name": "line",
+          "type": "number"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 257
+          },
+          "default": null,
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.Line",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-source.ts",
+        "line": 258
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 258
+          },
+          "default": null,
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 258
+          },
+          "default": null,
+          "name": "line",
+          "type": "number"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 258
+          },
+          "default": null,
+          "name": "lines",
+          "type": "string[]"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.Example",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-source.ts",
+        "line": 259
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 259
+          },
+          "default": null,
+          "name": "lines",
+          "type": "Line[] \u2192 src/skill-source.Line"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 259
+          },
+          "default": null,
+          "name": "spans",
+          "type": "Line[] \u2192 src/skill-source.Line"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 259
+          },
+          "default": null,
+          "name": "examples",
+          "type": "Example[] \u2192 src/skill-source.Example"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.Prose",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-source.ts",
+        "line": 304
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 304
+          },
+          "default": null,
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 304
+          },
+          "default": null,
+          "name": "line",
+          "type": "number"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.Mention",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-source.ts",
+        "line": 305
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 305
+          },
+          "default": null,
+          "name": "problems",
+          "type": "SkillProblem[] \u2192 src/skill-source.SkillProblem"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 305
+          },
+          "default": null,
+          "name": "mentions",
+          "type": "Map<string, Mention> \u2192 src/skill-source.Mention"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.Reading",
+      "kind": "type"
+    },
+    {
+      "aliases": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 432
+          },
+          "name": "StaleStamp"
+        }
+      ],
+      "anchor": {
+        "end_line": 431,
+        "file": "src/skill-source.ts",
+        "line": 424
+      },
+      "bases": [],
+      "doc": "A verb the prose mentions whose contract is not the one the prose was last read against.",
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 425
+          },
+          "default": null,
+          "name": "verb",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 426
+          },
+          "default": null,
+          "name": "file",
+          "type": "z.string()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 427
+          },
+          "default": null,
+          "name": "line",
+          "type": "z.number().int()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 429
+          },
+          "default": null,
+          "doc": "The contract as last stamped; null when the verb was never stamped.",
+          "name": "old",
+          "type": "z.string().nullable()"
+        },
+        {
+          "anchor": {
+            "file": "src/skill-source.ts",
+            "line": 430
+          },
+          "default": null,
+          "name": "new",
+          "type": "z.string()"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/skill-source.StaleStamp",
+      "kind": "zod-object"
+    },
+    {
+      "anchor": {
+        "file": "src/skill-source.ts",
+        "line": 596
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [],
+      "grade": "declared",
+      "id": "src/skill-source.ProvenShapes[]",
+      "kind": "zod-scalar",
+      "value": "z.array(z.string())"
+    },
+    {
       "aliases": [
         {
           "anchor": {
@@ -27940,9 +29368,9 @@
     },
     {
       "anchor": {
-        "end_line": 26,
+        "end_line": 28,
         "file": "src/testing.ts",
-        "line": 22
+        "line": 24
       },
       "bases": [],
       "doc": null,
@@ -27951,7 +29379,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 24
+            "line": 26
           },
           "default": null,
           "doc": "Give this to the app's observer as `publish`.",
@@ -27961,7 +29389,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 25
+            "line": 27
           },
           "default": null,
           "name": "events",
@@ -27974,9 +29402,9 @@
     },
     {
       "anchor": {
-        "end_line": 46,
+        "end_line": 48,
         "file": "src/testing.ts",
-        "line": 36
+        "line": 38
       },
       "bases": [],
       "doc": null,
@@ -27985,7 +29413,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 37
+            "line": 39
           },
           "default": null,
           "name": "manifest",
@@ -27994,7 +29422,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 38
+            "line": 40
           },
           "default": null,
           "name": "recorder",
@@ -28003,7 +29431,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 39
+            "line": 41
           },
           "default": null,
           "name": "callThroughSeam",
@@ -28012,7 +29440,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 41
+            "line": 43
           },
           "default": null,
           "doc": "The caller the app refuses. Default `probe!`.",
@@ -28022,7 +29450,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 43
+            "line": 45
           },
           "default": null,
           "doc": "A caller the app accepts. Default `human:ui`.",
@@ -28032,7 +29460,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 45
+            "line": 47
           },
           "default": null,
           "doc": "How long to wait for one call before moving on (its event must be there already). Default 2 s.",
@@ -28047,7 +29475,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 48
+        "line": 50
       },
       "bases": [],
       "doc": null,
@@ -28056,7 +29484,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 48
+            "line": 50
           },
           "default": null,
           "name": "verbs",
@@ -28065,7 +29493,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 48
+            "line": 50
           },
           "default": null,
           "name": "events",
@@ -28078,9 +29506,9 @@
     },
     {
       "anchor": {
-        "end_line": 130,
+        "end_line": 132,
         "file": "src/testing.ts",
-        "line": 119
+        "line": 121
       },
       "bases": [],
       "doc": null,
@@ -28089,7 +29517,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 120
+            "line": 122
           },
           "default": null,
           "name": "recorder",
@@ -28098,7 +29526,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 125
+            "line": 127
           },
           "default": null,
           "doc": "Each way into the app (RPC, REST, CLI, window), as one real call of `verb` through it, in this process so the",
@@ -28108,7 +29536,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 127
+            "line": 129
           },
           "default": null,
           "doc": "A harmless verb that every door can call.",
@@ -28118,7 +29546,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 129
+            "line": 131
           },
           "default": null,
           "doc": "How long to wait for one call before moving on. Default 2 s.",
@@ -28133,7 +29561,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 132
+        "line": 134
       },
       "bases": [],
       "doc": null,
@@ -28142,7 +29570,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 132
+            "line": 134
           },
           "default": null,
           "name": "doors",
@@ -28151,7 +29579,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 132
+            "line": 134
           },
           "default": null,
           "name": "events",
@@ -28164,9 +29592,9 @@
     },
     {
       "anchor": {
-        "end_line": 167,
+        "end_line": 169,
         "file": "src/testing.ts",
-        "line": 154
+        "line": 156
       },
       "bases": [],
       "doc": null,
@@ -28175,7 +29603,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 155
+            "line": 157
           },
           "default": null,
           "name": "manifest",
@@ -28184,7 +29612,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 156
+            "line": 158
           },
           "default": null,
           "name": "recorder",
@@ -28193,7 +29621,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 158
+            "line": 160
           },
           "default": null,
           "doc": "The app's seam, with the handler of `verb` stubbed to throw.",
@@ -28203,7 +29631,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 160
+            "line": 162
           },
           "default": null,
           "doc": "A read: declared `read-only`, not a task.",
@@ -28213,7 +29641,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 162
+            "line": 164
           },
           "default": null,
           "doc": "Input the seam accepts, so that the call gets as far as the handler. Default `{}`.",
@@ -28223,7 +29651,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 164
+            "line": 166
           },
           "default": null,
           "doc": "A caller the app accepts. Default `human:ui`.",
@@ -28233,7 +29661,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 166
+            "line": 168
           },
           "default": null,
           "doc": "How long to wait for the call before moving on. Default 2 s.",
@@ -28248,7 +29676,7 @@
     {
       "anchor": {
         "file": "src/testing.ts",
-        "line": 275
+        "line": 277
       },
       "bases": [],
       "doc": null,
@@ -28257,7 +29685,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 275
+            "line": 277
           },
           "default": null,
           "name": "url",
@@ -28266,7 +29694,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 275
+            "line": 277
           },
           "default": null,
           "name": "close",
@@ -28279,9 +29707,9 @@
     },
     {
       "anchor": {
-        "end_line": 304,
+        "end_line": 306,
         "file": "src/testing.ts",
-        "line": 294
+        "line": 296
       },
       "bases": [],
       "doc": null,
@@ -28290,7 +29718,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 296
+            "line": 298
           },
           "default": null,
           "doc": "Build the app's seam with this publisher, as the app wires it.",
@@ -28300,7 +29728,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 298
+            "line": 300
           },
           "default": null,
           "doc": "A harmless verb to call.",
@@ -28310,7 +29738,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 299
+            "line": 301
           },
           "default": null,
           "name": "input",
@@ -28319,7 +29747,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 300
+            "line": 302
           },
           "default": null,
           "name": "principal",
@@ -28328,7 +29756,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 301
+            "line": 303
           },
           "default": null,
           "name": "calls",
@@ -28337,7 +29765,7 @@
         {
           "anchor": {
             "file": "src/testing.ts",
-            "line": 303
+            "line": 305
           },
           "default": null,
           "doc": "How much longer the whole run may take than with publishing doing nothing. Default 500 ms.",
@@ -28348,6 +29776,187 @@
       "grade": "declared",
       "id": "src/testing.TroubleOptions",
       "kind": "interface"
+    },
+    {
+      "anchor": {
+        "end_line": 370,
+        "file": "src/testing.ts",
+        "line": 362
+      },
+      "bases": [],
+      "doc": null,
+      "exported": true,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 364
+          },
+          "default": null,
+          "doc": "The app's adapter, pointed at its real door in this process, so the recorder sees the calls.",
+          "name": "server",
+          "type": "McpServer \u2192 src/mcp-server.McpServer"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 366
+          },
+          "default": null,
+          "doc": "A read verb that takes no input.",
+          "name": "readVerb",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 368
+          },
+          "default": null,
+          "doc": "A call only a person may make.",
+          "name": "humanOnlyCall",
+          "type": "{ tool: string; input: Record<string, unknown> }"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 369
+          },
+          "default": null,
+          "name": "recorder",
+          "type": "EventRecorder \u2192 src/testing.EventRecorder"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.McpDriveOptions",
+      "kind": "interface"
+    },
+    {
+      "anchor": {
+        "file": "src/testing.ts",
+        "line": 368
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 368
+          },
+          "default": null,
+          "name": "tool",
+          "type": "string"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 368
+          },
+          "default": null,
+          "name": "input",
+          "type": "Record<string, unknown>"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.McpDriveOptions.humanOnlyCall",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "end_line": 379,
+        "file": "src/testing.ts",
+        "line": 372
+      },
+      "bases": [],
+      "doc": null,
+      "exported": false,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 373
+          },
+          "default": null,
+          "name": "result",
+          "type": "?: { tools?: { name: string }[]; content?: { text: string }[]; isError?: boolean; }"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 378
+          },
+          "default": null,
+          "name": "error",
+          "type": "?: { message: string }"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.McpReply",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "end_line": 377,
+        "file": "src/testing.ts",
+        "line": 373
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 374
+          },
+          "default": null,
+          "name": "tools",
+          "type": "?: { name: string }[]"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 375
+          },
+          "default": null,
+          "name": "content",
+          "type": "?: { text: string }[]"
+        },
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 376
+          },
+          "default": null,
+          "name": "isError",
+          "type": "?: boolean"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.McpReply.result",
+      "kind": "type"
+    },
+    {
+      "anchor": {
+        "file": "src/testing.ts",
+        "line": 378
+      },
+      "bases": [],
+      "doc": null,
+      "fields": [
+        {
+          "anchor": {
+            "file": "src/testing.ts",
+            "line": 378
+          },
+          "default": null,
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "grade": "declared",
+      "id": "src/testing.McpReply.error",
+      "kind": "type"
     },
     {
       "aliases": [
@@ -31997,7 +33606,7 @@
     }
   ],
   "target": {
-    "commit": "32a856d5f52e309ba1ae5d41277da5a0388ccd2e",
+    "commit": "f84915242992623516f15451595bd11772236ae8",
     "root": "..",
     "stack": "typescript"
   },
@@ -32438,6 +34047,51 @@
       "census": true,
       "family": "array constant",
       "looked_at": [
+        "src/mcp-server.ts:24"
+      ],
+      "reason": "declared but not read: array constant. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
+      "subject": "`src/mcp-server.MCP_HANDSHAKE_VERSIONS` - declared but not read"
+    },
+    {
+      "census": true,
+      "family": "utility-type alias (`Pick` / `Omit` / `Record` / generic instance)",
+      "looked_at": [
+        "src/mcp-server.ts:74"
+      ],
+      "reason": "declared but not read: utility-type alias (`Pick` / `Omit` / `Record` / generic instance). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
+      "subject": "`src/mcp-server.Params` - declared but not read"
+    },
+    {
+      "census": true,
+      "family": "class",
+      "looked_at": [
+        "src/mcp-server.ts:64"
+      ],
+      "reason": "declared but not read: class. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
+      "subject": "`src/mcp-server.RpcError` - declared but not read"
+    },
+    {
+      "census": true,
+      "family": "class",
+      "looked_at": [
+        "src/mcp-server.ts:60"
+      ],
+      "reason": "declared but not read: class. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
+      "subject": "`src/mcp-server.Unparseable` - declared but not read"
+    },
+    {
+      "census": true,
+      "family": "derived type (`keyof typeof`, indexed access, `typeof`)",
+      "looked_at": [
+        "src/mcp-tools.ts:49"
+      ],
+      "reason": "declared but not read: derived type (`keyof typeof`, indexed access, `typeof`). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
+      "subject": "`src/mcp-tools.ManifestMethod` - declared but not read"
+    },
+    {
+      "census": true,
+      "family": "array constant",
+      "looked_at": [
         "src/note-record.ts:476"
       ],
       "reason": "declared but not read: array constant. The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
@@ -32586,6 +34240,15 @@
       ],
       "reason": "declared but not read: utility-type alias (`Pick` / `Omit` / `Record` / generic instance). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
       "subject": "`src/serve.ServeHeaders` - declared but not read"
+    },
+    {
+      "census": true,
+      "family": "utility-type alias (`Pick` / `Omit` / `Record` / generic instance)",
+      "looked_at": [
+        "src/skill-files.ts:42"
+      ],
+      "reason": "declared but not read: utility-type alias (`Pick` / `Omit` / `Record` / generic instance). The extractor saw the declaration and did not mirror it; nothing else about it appears on this page.",
+      "subject": "`src/skill-files.Frontmatter` - declared but not read"
     },
     {
       "census": true,
@@ -32753,7 +34416,7 @@
   ],
   "zod_detection": {
     "call-shape": 0,
-    "import": 53,
+    "import": 55,
     "re-export": 0
   }
 }
