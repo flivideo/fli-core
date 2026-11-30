@@ -104,6 +104,8 @@ const STOP_BLOCK = [
   '',
   'That ends the whole job, not only that call. Another way means any of these: the same verb without the refused',
   'input, a sibling verb, a command line, a file edit, another app. Say what was refused and why, then wait.',
+  '',
+  'Asked to force (force, overwrite, or any person-only input): say so and stop; never drop the input and do it anyway.',
   STOP_END,
 ];
 
