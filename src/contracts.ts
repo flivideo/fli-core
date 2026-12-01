@@ -94,6 +94,12 @@ export {
   CapabilityDataFile,
   CapabilityEvent,
   CapabilityName,
+  CallOption,
+  KebabCapabilityName,
+  aliasesOf,
+  nonKebabNames,
+  verbResolver,
+  type DefineCapabilitiesOptions,
   ExpectedDuration,
   ON_WORD_MIN_WORDS,
   OnWord,
@@ -165,7 +171,9 @@ export {
   JsonRpcRequest,
   OpenRpcDocument,
   OpenRpcServer,
+  X_RESULT_SHAPE,
   answerJsonRpc,
+  resultValueSchema,
   openRpcText,
   toOpenRpc,
   type CallAnswer,
@@ -278,3 +286,41 @@ export {
   readCallIds,
   type WireHeaders,
 } from './wire.js';
+
+// ── The door standard (v0.51.0): who is calling, refusals before the seam, rpc.discover, long jobs. ──
+
+export {
+  ANONYMOUS_PRINCIPAL,
+  decidePrincipal,
+  type DecidePrincipalOptions,
+  type PrincipalDecision,
+  type PrincipalProof,
+} from './principal.js';
+
+export {
+  doorRefusal,
+  kebabFailureMode,
+  type DoorRefusal,
+  type DoorRefusalOptions,
+} from './refusal.js';
+
+export {
+  DISCOVER_CAPABILITIES,
+  DISCOVER_VERB,
+  DiscoverOutput,
+  discoverHandlers,
+} from './discover.js';
+
+export {
+  LONG_JOB_ENDED,
+  LONG_JOB_MAX_WAIT_MS,
+  LongJob,
+  LongJobCancelInput,
+  LongJobCancelOutput,
+  LongJobListInput,
+  LongJobListOutput,
+  LongJobRunId,
+  LongJobStarted,
+  LongJobState,
+  LongJobStatusInput,
+} from './long-job.js';
