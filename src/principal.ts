@@ -36,15 +36,32 @@ export type DecidePrincipalOptions = {
   proof?: PrincipalProof;
 };
 
+/** An allow-list: a caller of this module that is not type-checked must not get a person by sending an odd value. */
+function checkedProof(proof: PrincipalProof | undefined): PrincipalProof {
+  if (proof?.kind === 'screen-token' || proof?.kind === 'own-window') return proof;
+  if (
+    proof?.kind === 'tailscale' &&
+    typeof proof.login === 'string' &&
+    proof.login.trim() !== '' &&
+    typeof proof.name === 'string'
+  ) {
+    return proof;
+  }
+  return { kind: 'none' };
+}
+
 /**
  * The one decision.
  *  - Tailscale proof: `human:<first name>` of that login. The header is never read (Serve's word beats the caller's).
  *  - Screen token or own window: no name is `human:ui`; any valid name sent is taken (a page may speak as an agent).
  *  - No proof: no name is `agent:anonymous`; `agent:*` (with `@<rig>`), `app:*` and `cli` are taken; a person is refused.
- *  - A name that is not a principal name (or sent twice, or over 200 characters) is refused, proof or not.
+ *  - A name that is not a principal name (or over 200 characters) is refused, proof or not. A header sent twice reaches
+ *    Node joined by ", " and is refused as such; given as an array, only its first value is read, by the same rules.
+ *  - Only the three proofs above count. Anything else (`{}`, an unknown or mistyped `kind`, a Tailscale proof with no
+ *    login) is no proof.
  */
 export function decidePrincipal(options: DecidePrincipalOptions = {}): PrincipalDecision {
-  const proof = options.proof ?? { kind: 'none' };
+  const proof = checkedProof(options.proof);
   if (proof.kind === 'tailscale') {
     return { ok: true, principal: servePrincipalOf(proof), proof: proof.kind };
   }
