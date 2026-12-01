@@ -116,6 +116,27 @@ describe('D7: decidePrincipal', () => {
     });
   });
 
+  it('counts only the listed proofs: a malformed one is none', () => {
+    const odd = (proof: unknown, value?: string) => claim(value, proof as PrincipalProof);
+    const anonymous = { ok: true, principal: 'agent:anonymous', proof: 'none' };
+    expect(odd({})).toMatchObject(anonymous);
+    expect(odd({ kind: undefined }, 'human:admin')).toMatchObject({
+      ok: false,
+      refusal: { failureMode: 'forbidden' },
+    });
+    expect(odd({ kind: 'None' })).toMatchObject(anonymous);
+    for (const proof of [
+      null,
+      { kind: 'screen' },
+      { kind: 'tailscale' },
+      { kind: 'tailscale', login: ' ', name: 'Jan' },
+      { kind: 'tailscale', login: 'jan@example.com' },
+    ]) {
+      expect(odd(proof)).toMatchObject(anonymous);
+      expect(odd(proof, 'human:ui')).toMatchObject({ ok: false });
+    }
+  });
+
   it('names a Tailscale caller from the login, whatever the header says', () => {
     const proof = { kind: 'tailscale' as const, login: 'jan@example.com', name: 'Jan Smith' };
     expect(claim('human:david', proof)).toMatchObject({ principal: 'human:jan' });
@@ -192,6 +213,18 @@ describe('D3: aliases and kebab', () => {
       publish: (e) => events.push(e),
     }).called('a.c', {}, 'agent:a');
     expect(events[0]?.tool).toBe('a.c');
+  });
+
+  it('refuses a document in which two verbs claim one alias', () => {
+    const manifest = {
+      methods: [
+        { name: 'a.b', 'x-aliases': ['a.x'] },
+        { name: 'a.c', 'x-aliases': ['a.x'] },
+      ],
+    };
+    expect(() => createObserver({ owner: 'toy', manifest, publish: () => {} })).toThrow(
+      'claimed by both',
+    );
   });
 
   it('is strict for new names once an app gives its grandfathered list', () => {
