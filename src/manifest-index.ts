@@ -74,16 +74,19 @@ const Aliased = z.looseObject({
 });
 
 /**
- * Old name → verb, as the manifest says (a contract's `aliases`, a document's `x-aliases`). An old name that is also a
- * verb is ignored in a document: the verb of that name is the one called.
+ * Old name → verb, as the manifest says (a contract's `aliases`, a document's `x-aliases`). An old name two verbs claim
+ * throws, either way. An old name that is also a verb is ignored in a document: the verb of that name is the one called.
  */
 export function indexAliases(manifest: ObserverManifest): Record<string, string> {
   if (!isDocument(manifest)) return aliasesOf(manifest);
   const methods = manifest.methods.map((raw) => Aliased.parse(raw));
   const names = new Set(methods.map((m) => m.name));
-  return Object.fromEntries(
-    methods.flatMap((m) =>
-      (m['x-aliases'] ?? []).filter((old) => !names.has(old)).map((old) => [old, m.name]),
+  return aliasesOf(
+    Object.fromEntries(
+      methods.map((m) => [
+        m.name,
+        { aliases: (m['x-aliases'] ?? []).filter((old) => !names.has(old)) },
+      ]),
     ),
   );
 }
