@@ -78,6 +78,68 @@ export const CapabilityName = z
   .string()
   .regex(/^[a-z][a-z0-9-]*(\.[a-z][a-zA-Z0-9-]*)+$/, 'family.verb');
 
+/** What a NEW capability name looks like: `family.verb`, deeper dots allowed, `words-with-dashes` in every part. */
+export const KebabCapabilityName = z
+  .string()
+  .regex(/^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$/, 'family.verb in kebab');
+
+/**
+ * The names that are not kebab and not on the grandfathered list: what an app must rename (keeping the old name in
+ * `aliases`). Aliases themselves are old names and are never checked.
+ */
+export function nonKebabNames(
+  names: Iterable<string>,
+  grandfathered: readonly string[] = [],
+): string[] {
+  const kept = new Set(grandfathered);
+  return [...names].filter((n) => !kept.has(n) && !KebabCapabilityName.safeParse(n).success);
+}
+
+/**
+ * Old name → the verb that answers it, from a contract set's `aliases`. Throws when an old name is also a verb, or two
+ * verbs claim it: a caller must never reach a different verb than the one it named.
+ */
+export function aliasesOf(
+  set: Readonly<Record<string, { aliases?: readonly string[] }>>,
+): Record<string, string> {
+  const found = new Map<string, string>();
+  for (const [name, contract] of Object.entries(set)) {
+    for (const old of contract.aliases ?? []) {
+      if (old === '') throw new Error(`${name}: an alias may not be empty`);
+      if (Object.hasOwn(set, old)) {
+        throw new Error(`${name}: the alias "${old}" is also the name of a verb`);
+      }
+      const other = found.get(old);
+      if (other !== undefined) {
+        throw new Error(`The alias "${old}" is claimed by both ${other} and ${name}`);
+      }
+      found.set(old, name);
+    }
+  }
+  return Object.fromEntries(found);
+}
+
+/**
+ * For the seam: the verb a called name means. A verb's own name is itself, an old name becomes the new one, anything
+ * else comes back as it was (the seam then refuses it as unknown). Call it first, then record, fence and dispatch the
+ * answer.
+ */
+export function verbResolver(
+  set: Readonly<Record<string, { aliases?: readonly string[] }>>,
+): (name: string) => string {
+  const old = aliasesOf(set);
+  return (name) => (Object.hasOwn(old, name) ? (old[name] as string) : name);
+}
+
+/**
+ * The options a call may carry beside its inputs: `dryRun` (answer what would happen, change nothing), `because` (why
+ * the caller is doing it), `idempotencyKey` (a repeat with the same key is not done twice) and `expectVersion` (refuse
+ * if the thing has moved on). A contract declares the ones its seam honours; the manifest says so (`x-call-options`).
+ * Declaring is a promise only: core does not read, strip or enforce them.
+ */
+export const CallOption = z.enum(['dryRun', 'because', 'idempotencyKey', 'expectVersion']);
+export type CallOption = z.infer<typeof CallOption>;
+
 /**
  * Human-only by input: the capability is open to agents, except when the input asks for the part only a person may
  * do (`project.migrate-layout` is a dry run for anyone; `{ apply: true }` is a person's). `note` says which, for docs.
@@ -224,6 +286,10 @@ export type CapabilityContract<I extends z.ZodType = z.ZodType, O extends z.ZodT
    * nothing. A name that looks like a secret is refused.
    */
   logSafe?: readonly string[];
+  /** Old names this verb still answers to (`x-aliases` in the manifest). Resolve them with `verbResolver`. */
+  aliases?: readonly string[];
+  /** The call options this verb's seam honours (`x-call-options` in the manifest). */
+  options?: readonly CallOption[];
 };
 
 type ContractInput<I extends z.ZodType, O extends z.ZodType> = Omit<
@@ -248,6 +314,7 @@ export function defineCapability<I extends z.ZodType, O extends z.ZodType>(
   }
   const unsafe = logSafeProblem(contract.input, contract.logSafe ?? []);
   if (unsafe) throw new Error(`${contract.description}: ${unsafe}`);
+  for (const option of contract.options ?? []) CallOption.parse(option);
   return {
     ...contract,
     expectedDuration: contract.expectedDuration ?? 'fast',
@@ -256,10 +323,33 @@ export function defineCapability<I extends z.ZodType, O extends z.ZodType>(
   };
 }
 
-/** Check a whole set's names once, where it is declared. Returns the set unchanged. */
-export function defineCapabilities<S extends Record<string, CapabilityContract>>(set: S): S {
+export type DefineCapabilitiesOptions = {
+  /**
+   * The names that were camelCase before the kebab rule and have not been renamed yet. Passing it (even `[]`) makes the
+   * rule strict: any other name that is not kebab throws. Without it such a name only warns.
+   */
+  grandfathered?: readonly string[];
+};
+
+/**
+ * Check a whole set's names once, where it is declared. Returns the set unchanged. A name must be `family.verb`; a new
+ * name must also be kebab (see `grandfathered`). An `aliases` clash throws.
+ */
+export function defineCapabilities<S extends Record<string, CapabilityContract>>(
+  set: S,
+  options: DefineCapabilitiesOptions = {},
+): S {
   const bad = Object.keys(set).filter((name) => !CapabilityName.safeParse(name).success);
   if (bad.length > 0) throw new Error(`Capability names must be family.verb: ${bad.join(', ')}`);
+  aliasesOf(set);
+  const camel = nonKebabNames(Object.keys(set), options.grandfathered);
+  if (camel.length > 0) {
+    const said = `Capability names must be kebab (words-with-dashes): ${camel.join(', ')}`;
+    if (options.grandfathered) throw new Error(said);
+    console.warn(
+      `${said}. Rename each and list the old name in its \`aliases\`; until then pass them as \`grandfathered\`.`,
+    );
+  }
   return set;
 }
 
@@ -398,6 +488,8 @@ export const CapabilityMeta = z.object({
   dataFiles: z.array(CapabilityDataFile).optional(),
   events: z.array(CapabilityEvent).optional(),
   logSafe: z.array(z.string()).optional(),
+  aliases: z.array(z.string()).optional(),
+  options: z.array(CallOption).optional(),
   input: z.unknown(),
   output: z.unknown(),
 });
@@ -407,6 +499,8 @@ export const familyOf = (name: string): string => name.split('.')[0] ?? name;
 
 /** The set as data, with JSON Schemas for input and output, sorted by name. */
 export function describeCapabilities(set: Record<string, CapabilityContract>): CapabilityMeta[] {
+  // Checked again here, for a set that never went through `defineCapabilities`.
+  aliasesOf(set);
   return Object.entries(set)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([name, c]) => {
@@ -441,6 +535,8 @@ export function describeCapabilities(set: Record<string, CapabilityContract>): C
           : {}),
         ...(c.events && c.events.length > 0 ? { events: c.events.map((e) => ({ ...e })) } : {}),
         ...(c.logSafe && c.logSafe.length > 0 ? { logSafe: [...c.logSafe] } : {}),
+        ...(c.aliases && c.aliases.length > 0 ? { aliases: [...c.aliases] } : {}),
+        ...(c.options && c.options.length > 0 ? { options: [...c.options] } : {}),
         input: z.toJSONSchema(c.input, { unrepresentable: 'any' }),
         output: z.toJSONSchema(c.output, { unrepresentable: 'any', io: 'output' }),
       };

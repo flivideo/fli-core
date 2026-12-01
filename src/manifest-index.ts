@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { authorize, principalKind, type CapabilityContract } from './capability.js';
+import { aliasesOf, authorize, principalKind, type CapabilityContract } from './capability.js';
 import { X_LOG_SAFE, inputFields, looksSecret } from './log-safe.js';
 
 /**
@@ -66,6 +66,26 @@ export function indexManifest(manifest: ObserverManifest): ManifestIndex {
     }
   }
   return index;
+}
+
+const Aliased = z.looseObject({
+  name: z.string(),
+  'x-aliases': z.array(z.string()).optional().catch(undefined),
+});
+
+/**
+ * Old name → verb, as the manifest says (a contract's `aliases`, a document's `x-aliases`). An old name that is also a
+ * verb is ignored in a document: the verb of that name is the one called.
+ */
+export function indexAliases(manifest: ObserverManifest): Record<string, string> {
+  if (!isDocument(manifest)) return aliasesOf(manifest);
+  const methods = manifest.methods.map((raw) => Aliased.parse(raw));
+  const names = new Set(methods.map((m) => m.name));
+  return Object.fromEntries(
+    methods.flatMap((m) =>
+      (m['x-aliases'] ?? []).filter((old) => !names.has(old)).map((old) => [old, m.name]),
+    ),
+  );
 }
 
 /** What the manifest says about a verb, beyond what may be recorded of it. */

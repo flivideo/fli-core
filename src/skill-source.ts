@@ -13,7 +13,7 @@ import {
   wholeInput,
   type ManifestMethod,
 } from './mcp-tools.js';
-import { OpenRpcDocument } from './openrpc.js';
+import { OpenRpcDocument, resultValueSchema } from './openrpc.js';
 import {
   SKILL_CONFIG_FILE,
   SKILL_LOCK_FILE,
@@ -436,7 +436,7 @@ export function contractOf(method: ManifestMethod): Record<string, unknown> {
       description: record(p)['summary'],
       schema: p.schema,
     })),
-    result: record(record(field(method, 'result'))['schema'])['x-value'],
+    result: resultValueSchema(method),
     humanOnly: method['x-human-only'],
     permission: field(method, 'x-permission'),
   };

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { OpenRpcDocument } from './openrpc.js';
+import { resultValueSchema, type OpenRpcDocument } from './openrpc.js';
 
 /**
  * MCP tools generated from an app's manifest (`api/openrpc.json`), one tool per verb. The manifest is the input, not
@@ -150,9 +150,7 @@ function inputSchemaOf(method: ManifestMethod): Record<string, unknown> {
 
 /** The manifest's result shape for a verb, when it is an object. */
 export function resultShapeOf(method: ManifestMethod): Record<string, unknown> | null {
-  const result = field(method, 'result');
-  const schema = isObject(result) ? result['schema'] : undefined;
-  const value = isObject(schema) ? schema['x-value'] : undefined;
+  const value = resultValueSchema(method);
   return isObject(value) && value['type'] === 'object' ? value : null;
 }
 

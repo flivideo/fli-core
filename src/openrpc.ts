@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   describeCapabilities,
+  type CallOption,
   type CapabilityContract,
   type CapabilityMeta,
 } from './capability.js';
@@ -65,7 +66,56 @@ export interface OpenRpcOptions {
   alwaysPossible?: readonly string[];
   /** Where the document came from, for `x-generated-by`. */
   generatedBy?: string;
+  /**
+   * What each method's `result.schema` describes. `value` (the standard): the bare value the door sends as JSON-RPC
+   * `result`. `envelope` (the default, as before v0.51.0): `{ ok, value }` with the value's schema under `x-value`.
+   * Read either with `resultValueSchema`.
+   */
+  result?: 'value' | 'envelope';
 }
+
+/** The marker on a method's `result` that says its schema is the bare value. */
+export const X_RESULT_SHAPE = 'x-shape';
+
+/**
+ * The schema of a verb's value, from a manifest method of either shape; undefined when the method says neither. A
+ * generator of your own that writes the bare shape must mark it: `result['x-shape'] = 'value'`.
+ */
+export function resultValueSchema(method: unknown): unknown {
+  const result = (method as { result?: unknown } | null | undefined)?.result;
+  if (typeof result !== 'object' || result === null) return undefined;
+  const { schema, [X_RESULT_SHAPE]: shape } = result as Record<string, unknown>;
+  if (shape === 'value') return schema;
+  return typeof schema === 'object' && schema !== null
+    ? (schema as Record<string, unknown>)['x-value']
+    : undefined;
+}
+
+const CALL_OPTIONS: Record<CallOption, { schema: object; description: string }> = {
+  dryRun: {
+    schema: { type: 'boolean' },
+    description: 'Answer what would happen and change nothing.',
+  },
+  because: { schema: { type: 'string' }, description: 'Why the caller is doing this.' },
+  idempotencyKey: {
+    schema: { type: 'string' },
+    description: 'A repeat with the same key is not done twice.',
+  },
+  expectVersion: {
+    schema: { type: ['integer', 'string'] },
+    description: 'Refuse if the thing being changed is no longer at this version.',
+  },
+};
+
+const resultOf = (shape: 'value' | 'envelope', value: unknown) =>
+  shape === 'value'
+    ? {
+        name: 'result',
+        description: 'The value, sent as JSON-RPC `result`. A refusal is a JSON-RPC `error`.',
+        schema: value,
+        [X_RESULT_SHAPE]: 'value',
+      }
+    : { ...ENVELOPE, schema: { ...ENVELOPE.schema, 'x-value': value } };
 
 const ENVELOPE = {
   name: 'result',
@@ -124,7 +174,7 @@ export function toOpenRpc(options: OpenRpcOptions): OpenRpcDocument {
       ],
       paramStructure: 'by-name',
       params: paramsOf(meta),
-      result: { ...ENVELOPE, schema: { ...ENVELOPE.schema, 'x-value': meta.output } },
+      result: resultOf(options.result ?? 'envelope', meta.output),
       errors: modes
         .map((mode) => ({
           code: failureCode(options.codes, mode),
@@ -147,6 +197,12 @@ export function toOpenRpc(options: OpenRpcOptions): OpenRpcDocument {
       'x-expected-duration': meta.expectedDuration,
       'x-failure-modes': meta.failureModes,
       'x-required': meta.required,
+      ...(meta.aliases ? { 'x-aliases': meta.aliases } : {}),
+      ...(meta.options
+        ? {
+            'x-call-options': meta.options.map((name) => ({ name, ...CALL_OPTIONS[name] })),
+          }
+        : {}),
     };
   });
   const fenced = methods.filter((m) => m['x-human-only'] !== false).length;

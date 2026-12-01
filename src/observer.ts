@@ -1,6 +1,7 @@
 import { PrincipalName } from './capability.js';
 import { MAX_FIELD_CHARS, ToolEvent, ownerId, type ToolEventIds } from './event-schema.js';
 import {
+  indexAliases,
   indexManifest,
   indexTraits,
   type ObserverManifest,
@@ -30,7 +31,10 @@ export interface ObserverOptions {
   manifest: ObserverManifest;
   /** Where events go. Default: the process's shared publisher, to this Mac's event service. */
   publish?: (event: ToolEvent) => void;
-  /** Old name → the manifest's name, for an app that still answers old names. */
+  /**
+   * Old name → the manifest's name, for an app that still answers old names. Aliases the manifest itself lists
+   * (`aliases` / `x-aliases`) need no entry here; an entry here wins.
+   */
   aliases?: Readonly<Record<string, string>>;
   now?: () => Date;
   /** How long identical reads are collected into one event. Default 60 s; `0` sends every read at once. */
@@ -130,10 +134,11 @@ function checkedIds(ids: ToolEventIds | undefined): ToolEventIds & { trace: stri
 
 /** Throws on a bad owner id or manifest, at start-up; `called` itself never throws. */
 export function createObserver(options: ObserverOptions): CallObserver {
-  const { owner, aliases = {}, now = () => new Date() } = options;
+  const { owner, now = () => new Date() } = options;
   if (typeof owner === 'string') ownerId.parse(owner);
   const index = indexManifest(options.manifest);
   const traits = indexTraits(options.manifest);
+  const aliases = { ...indexAliases(options.manifest), ...options.aliases };
   const rollUpMs = options.rollUpMs ?? ROLL_UP_MS;
   let publisher: Publisher | null = null;
   const publish =

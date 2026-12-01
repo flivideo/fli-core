@@ -1,9 +1,15 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { ToolEvent } from './event-schema.js';
+import { nonKebabNames } from './capability.js';
 import { inputFields } from './log-safe.js';
 import { MCP_PROTOCOL_VERSION, type McpServer, MCP_STOP_PERSON_ONLY } from './mcp-server.js';
-import { indexManifest, indexTraits, type ObserverManifest } from './manifest-index.js';
+import {
+  indexAliases,
+  indexManifest,
+  indexTraits,
+  type ObserverManifest,
+} from './manifest-index.js';
 import { createPublisher } from './publisher.js';
 import { flushRollUps } from './rollup.js';
 import { checkSkill, loadSkillProject, problemText } from './skill-source.js';
@@ -117,6 +123,51 @@ const principalsOf = (options: KitOptions): string[] => [
   options.principal ?? PROBE_PRINCIPAL,
   options.acceptedPrincipal ?? ACCEPTED_PRINCIPAL,
 ];
+
+/**
+ * Call every old name the manifest lists, through the real seam: each must publish exactly one event naming the NEW
+ * verb. A manifest with no aliases fails, so the check cannot pass by checking nothing.
+ */
+export async function assertAliasesResolve(options: KitOptions): Promise<KitReport> {
+  const { recorder, callThroughSeam, timeoutMs = 2000 } = options;
+  const aliases = Object.entries(indexAliases(options.manifest));
+  if (aliases.length === 0) throw new Error('assertAliasesResolve: the manifest has no aliases');
+  const principal = options.acceptedPrincipal ?? ACCEPTED_PRINCIPAL;
+  flushRollUps();
+  const start = recorder.events.length;
+  const problems: string[] = [];
+  for (const [old, name] of aliases) {
+    const before = recorder.events.length;
+    await settle(() => callThroughSeam(old, {}, principal), timeoutMs);
+    const problem = eventProblem(name, recorder.events.slice(before));
+    if (problem) problems.push(`${old} (now ${name}): ${problem}`);
+  }
+  if (problems.length > 0) {
+    throw new Error(`assertAliasesResolve:\n${listed(problems)}`);
+  }
+  return { verbs: aliases.length, events: recorder.events.length - start };
+}
+
+/**
+ * Every verb in the manifest is kebab, apart from the names still waiting for their rename (`grandfathered`). A
+ * grandfathered name that is gone or now kebab fails too, so the list only shrinks.
+ */
+export function assertKebabNames(options: {
+  manifest: ObserverManifest;
+  grandfathered?: readonly string[];
+}): void {
+  const names = [...indexManifest(options.manifest).keys()];
+  const kept = options.grandfathered ?? [];
+  const bad = nonKebabNames(names, kept);
+  if (bad.length > 0) {
+    throw new Error(`assertKebabNames: not kebab: ${bad.join(', ')}`);
+  }
+  const camel = new Set(nonKebabNames(names));
+  const stale = kept.filter((name) => !camel.has(name));
+  if (stale.length > 0) {
+    throw new Error(`assertKebabNames: take off the grandfathered list: ${stale.join(', ')}`);
+  }
+}
 
 export interface DoorOptions {
   recorder: EventRecorder;
