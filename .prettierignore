@@ -3,3 +3,6 @@ dist
 coverage
 package-lock.json
 docs
+
+# Frozen v0.50.0 output: compared byte for byte.
+test/fixtures-old-app/*.json
