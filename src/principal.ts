@@ -1,4 +1,4 @@
-import { PRINCIPAL_HEADER, PrincipalName, principalKind } from './capability.js';
+import { PRINCIPAL_HEADER, principalKind, type PrincipalName } from './capability.js';
 import { MAX_FIELD_CHARS } from './event-schema.js';
 import type { Refusal } from './failure-codes.js';
 import { servePrincipalOf } from './serve.js';
@@ -55,8 +55,9 @@ function checkedProof(proof: PrincipalProof | undefined): PrincipalProof {
  *  - Tailscale proof: `human:<first name>` of that login. The header is never read (Serve's word beats the caller's).
  *  - Screen token or own window: no name is `human:ui`; any valid name sent is taken (a page may speak as an agent).
  *  - No proof: no name is `agent:anonymous`; `agent:*` (with `@<rig>`), `app:*` and `cli` are taken; a person is refused.
- *  - A name that is not a principal name (or over 200 characters) is refused, proof or not. A header sent twice reaches
- *    Node joined by ", " and is refused as such; given as an array, only its first value is read, by the same rules.
+ *  - "A person needs proof" is checked first: without it, a name starting `human` is `forbidden`.
+ *  - Otherwise a name that is not a principal name (or over 200 characters) is `invalid-input`, proof or not. A header
+ *    sent twice reaches Node joined by ", " and is refused as such; given as an array, only its first value is read.
  *  - Only the three proofs above count. Anything else (`{}`, an unknown or mistyped `kind`, a Tailscale proof with no
  *    login) is no proof.
  */
@@ -70,23 +71,25 @@ export function decidePrincipal(options: DecidePrincipalOptions = {}): Principal
   if (claim === undefined || claim === '') {
     return { ok: true, principal: proven ? 'human:ui' : ANONYMOUS_PRINCIPAL, proof: proof.kind };
   }
-  if (claim.length > MAX_FIELD_CHARS || !PrincipalName.safeParse(claim).success) {
+  // Checked first.
+  if (!proven && claim.startsWith('human')) {
+    const shown = claim.slice(0, MAX_FIELD_CHARS);
+    return {
+      ok: false,
+      refusal: {
+        failureMode: 'forbidden',
+        message: `"${shown}" needs proof that a person is calling (this app's own screen or window, or a Tailscale login it lets in). An agent names itself agent:<name>.`,
+        details: { principal: shown },
+      },
+    };
+  }
+  if (principalKind(claim) === null) {
     return {
       ok: false,
       refusal: {
         failureMode: 'invalid-input',
         message: `${PRINCIPAL_HEADER} is not a caller's name: send agent:<name>, agent:<seat>@<rig>, app:<name> or cli.`,
         details: { header: PRINCIPAL_HEADER },
-      },
-    };
-  }
-  if (!proven && principalKind(claim) === 'human') {
-    return {
-      ok: false,
-      refusal: {
-        failureMode: 'forbidden',
-        message: `"${claim}" needs proof that a person is calling (this app's own screen or window, or a Tailscale login it lets in). An agent names itself agent:<name>.`,
-        details: { principal: claim },
       },
     };
   }

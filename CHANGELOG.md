@@ -2,6 +2,12 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.51.2 — 2026-12-01
+
+### Fixed
+
+- "A person needs proof" is checked first; `principalKind` refuses over-long names.
+
 ## v0.51.1 — 2026-12-01
 
 ### Changed

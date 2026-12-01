@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MAX_FIELD_CHARS } from './event-schema.js';
 import type { ForbiddenDetails, Refusal } from './failure-codes.js';
 import { logSafeProblem } from './log-safe.js';
 
@@ -34,9 +35,10 @@ export type PrincipalName = z.infer<typeof PrincipalName>;
 /** The header a caller names itself in, on every Fli door. */
 export const PRINCIPAL_HEADER = 'x-fli-principal';
 
-/** The kind of a principal name, or null when it is not one. */
+/** The kind of a principal name, or null when it is not one: malformed, or over 200 characters. */
 export function principalKind(name: string): PrincipalKind | null {
-  if (!PrincipalName.safeParse(name).success) return null;
+  // The shape first: it also answers for a caller that is not type-checked and sends no string.
+  if (!PrincipalName.safeParse(name).success || name.length > MAX_FIELD_CHARS) return null;
   if (name === 'cli') return 'cli';
   return name.startsWith('agent:') || name.startsWith('app:') ? 'agent' : 'human';
 }

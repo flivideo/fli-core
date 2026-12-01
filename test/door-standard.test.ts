@@ -12,6 +12,7 @@ import {
   answerJsonRpc,
   createObserver,
   decidePrincipal,
+  principalKind,
   defineCapabilities,
   defineCapability,
   describeCapabilities,
@@ -152,6 +153,25 @@ describe('D7: decidePrincipal', () => {
         });
       }
     }
+  });
+
+  it('refuses an over-long person: forbidden without proof, malformed with it, never a person', () => {
+    const long = `human:${'a'.repeat(200)}`;
+    expect(long).toHaveLength(206);
+    for (const name of [long, 'human:a b', 'human@x']) {
+      expect(claim(name)).toMatchObject({ ok: false, refusal: { failureMode: 'forbidden' } });
+      for (const kind of ['screen-token', 'own-window'] as const) {
+        expect(claim(name, { kind })).toMatchObject({
+          ok: false,
+          refusal: { failureMode: 'invalid-input' },
+        });
+      }
+      expect(principalKind(name)).toBeNull();
+    }
+    const refused = claim(long);
+    expect(!refused.ok && refused.refusal.details).toEqual({ principal: long.slice(0, 200) });
+    expect(principalKind(`human:${'a'.repeat(194)}`)).toBe('human');
+    expect(principalKind(`agent:${'a'.repeat(200)}`)).toBeNull();
   });
 
   it('reads the header from a fetch Headers or any casing', () => {
