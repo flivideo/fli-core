@@ -19,7 +19,8 @@ export type WireHeaders =
   | Readonly<Record<string, string | readonly string[] | undefined>>
   | { get(name: string): string | null };
 
-function headerOf(headers: WireHeaders, name: string): string | undefined {
+/** One header's value by its lower-case name, whatever form the headers are in. */
+export function headerOf(headers: WireHeaders, name: string): string | undefined {
   const get = (headers as { get?: unknown }).get;
   if (typeof get === 'function') {
     return (headers as { get(n: string): string | null }).get(name) ?? undefined;
