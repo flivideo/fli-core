@@ -2,6 +2,27 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.51.0 — 2026-12-01
+
+The door standard. Every item is opt-in: an app that only moves its pin gets the same manifest, tools, skill and events
+(README "The door standard" has the how-to-adopt lists).
+
+### Added
+
+- `decidePrincipal`, `ANONYMOUS_PRINCIPAL`: one caller-name rule; a person only with proof (D7).
+- Contract `aliases` → `x-aliases`; `verbResolver`, `aliasesOf`; the observer records the new name by itself (D3).
+- `KebabCapabilityName`, `nonKebabNames`; `defineCapabilities(set, { grandfathered })` is strict for new names (D3).
+- `toOpenRpc({ result: 'value' })`: the result schema is the bare value; `resultValueSchema` reads either shape (D2).
+- `rpc.discover`: `DISCOVER_CAPABILITIES`, `discoverHandlers` (D10).
+- `doorRefusal`, `kebabFailureMode`: refusals before the seam (D5).
+- Contract `options` → `x-call-options` (D4).
+- Long-job types and `docs/long-jobs.md` (D9).
+- `@flivideo/core/testing`: `assertAliasesResolve`, `assertKebabNames`.
+
+### Changed
+
+- `defineCapabilities` now warns (`console.warn`) on a name that is not kebab, when no `grandfathered` list is given.
+
 ## v0.50.0 — 2026-11-30
 
 One source for every verb, served over MCP. Nothing changes until an app adopts it (README "MCP tools and served

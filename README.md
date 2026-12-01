@@ -207,6 +207,43 @@ The kit calls each verb twice: as `probe!` (`principal`), which core's `authoriz
 `assertDoorEmits` covers only the doors it is given: name every one (RPC, REST, CLI, window). It does not read the
 source to find a handler reachable some other way.
 
+## The door standard (v0.51.0)
+
+Each item is adopted on its own. Moving the pin alone changes nothing but one warning for camelCase names.
+
+**Caller name (D7).** In every door, replace the app's own rule:
+
+1. Check the proof yourself (screen token, own window, `serveCallerOf`), then `decidePrincipal({ headers, proof })`.
+2. `ok: false` → `doorRefusal(decision.refusal)`. `ok: true` → pass `principal` to the seam.
+3. Delete any default such as `agent:http`, and any rule that believes a claimed person.
+
+**Aliases and kebab (D3).** For each camelCase verb:
+
+1. Rename it; add `aliases: ['old.name']` to the contract (own generator: write `x-aliases` on the method).
+2. First line of the seam: `name = resolve(name)`, with `const resolve = verbResolver(CAPABILITIES)`.
+3. Test with `assertAliasesResolve` (from the event test kit).
+4. Now: `defineCapabilities(set, { grandfathered: [names still camelCase] })`, and shrink the list as you rename.
+
+**Result shape (D2).**
+
+1. Find readers of `result.schema['x-value']` (tests too); change them to `resultValueSchema(method)`.
+2. Pass `result: 'value'` to `toOpenRpc`; regenerate the manifest. Skill stamps and tool lists do not change.
+3. Own generator: write the value's schema as `result.schema` and `result['x-shape'] = 'value'`.
+
+**rpc.discover (D10).** Spread `...DISCOVER_CAPABILITIES` into the set and `...discoverHandlers(() => DOC)` into the
+handlers; regenerate the manifest, tool list and skill.
+
+**Refusals before the seam (D5).**
+
+1. Bad token, bad caller name, host guard, wrong content type: send `doorRefusal(refusal)`'s `status` and `body`.
+2. Pass what callers read today as `keep`, e.g. `keep: { body: { ok: false }, error: { code: 'unauthorized' } }`.
+3. Pass `codes` (the app's table). Leave `record` out until David rules on recording these.
+
+**Call options (D4).** Add `options: ['dryRun', …]` to each contract whose seam honours them; regenerate. Core neither
+reads nor enforces them.
+
+**Long jobs (D9).** [docs/long-jobs.md](docs/long-jobs.md): use the types when a job verb is next touched.
+
 ## Docs
 
 | Read                                                             | For                                                                                    |
@@ -215,6 +252,8 @@ source to find a handler reachable some other way.
 | [docs/api-reference.md](docs/api-reference.md)                   | The exports by area                                                                    |
 | [docs/brand-settings-folders.md](docs/brand-settings-folders.md) | Which brand folders are settings, not projects                                         |
 | [docs/point-and-tell.md](docs/point-and-tell.md)                 | Marking a moment in an app and sending it to a live Claude conversation                |
+| [docs/long-jobs.md](docs/long-jobs.md)                           | The shape of a job that outlasts one call                                              |
+| [docs/door-standard-report.md](docs/door-standard-report.md)     | v0.51.0: each item, its test and its limits                                            |
 | [CHANGELOG.md](CHANGELOG.md)                                     | What changed in each release since v0.26.0                                             |
 
 ## Develop
