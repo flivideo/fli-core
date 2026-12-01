@@ -210,6 +210,7 @@ source to find a handler reachable some other way.
 ## The door standard (v0.51.0)
 
 Each item is adopted on its own. Moving the pin alone changes nothing but one warning for camelCase names.
+**Ends in v0.60.0:** `result` defaults to `'value'`, and a string `error.code` can no longer be kept.
 
 **Caller name (D7).** In every door, replace the app's own rule:
 

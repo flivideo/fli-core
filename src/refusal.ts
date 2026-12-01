@@ -44,7 +44,7 @@ export type DoorRefusalOptions = {
   codes?: Readonly<Record<string, number>>;
   /**
    * The app's old answer, kept beside the new: `body` is merged into the top level, `error` into `error`, and wins
-   * there (an old string `code` stays; the number is always in `error.data.code`). `jsonrpc` and
+   * there (until v0.60.0 an old string `code` stays; the number is always in `error.data.code`). `jsonrpc` and
    * `error.data.failureMode` cannot be replaced.
    */
   keep?: { body?: Record<string, unknown>; error?: Record<string, unknown> };

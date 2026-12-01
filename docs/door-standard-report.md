@@ -1,7 +1,7 @@
 # Door standard: fli-core v0.51.0 (1 Dec 2026)
 
 Branch `door-standard` from `16d6e79`. Not merged, not tagged. How to adopt each item: README "The door standard".
-**All items are opt-in.** Tests: `test/door-standard.test.ts` (new), `test/door-standard-compat.test.ts` (old-way app).
+**All items are opt-in** (the old result shape and a kept string `error.code` end in v0.60.0). Tests: `test/door-standard.test.ts` (new), `test/door-standard-compat.test.ts` (old-way app).
 
 | Item | Test (describe) | App changes to adopt | Limits |
 |---|---|---|---|
@@ -26,5 +26,5 @@ app compares its committed manifest byte for byte. To make it the default, chang
   events identical (FliHub: tools and reference throw on both). A one-off script, not in the suite.
 - Not done: no app was bumped, built or run; no app's own tests were run.
 
-**Gates:** 1157 tests pass, typecheck, lint. `format:check` still flags `src/publish.ts`, `test/publish.test.ts`
+**Gates:** 1159 tests pass, typecheck, lint. `format:check` still flags `src/publish.ts`, `test/publish.test.ts`
 (unformatted on `main`, left alone).

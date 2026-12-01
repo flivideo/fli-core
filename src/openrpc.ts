@@ -68,7 +68,7 @@ export interface OpenRpcOptions {
   generatedBy?: string;
   /**
    * What each method's `result.schema` describes. `value` (the standard): the bare value the door sends as JSON-RPC
-   * `result`. `envelope` (the default, as before v0.51.0): `{ ok, value }` with the value's schema under `x-value`.
+   * `result`. `envelope` (the default until v0.60.0): `{ ok, value }` with the value's schema under `x-value`.
    * Read either with `resultValueSchema`.
    */
   result?: 'value' | 'envelope';

@@ -7,6 +7,15 @@ Releases before v0.26.0 are described in their tag's commit message (`git log --
 The door standard. Every item is opt-in: an app that only moves its pin gets the same manifest, tools, skill and events
 (README "The door standard" has the how-to-adopt lists).
 
+### Ends in v0.60.0
+
+Both are here so apps can move one at a time. **In v0.60.0:**
+
+- `toOpenRpc`'s `result` defaults to `'value'`. Move readers to `resultValueSchema` and pass `result: 'value'` before
+  pinning it.
+- A string `error.code` can no longer be kept through `doorRefusal`'s `keep.error`: `error.code` is always the integer
+  JSON-RPC requires. Callers read `error.data.failureMode` before then.
+
 ### Added
 
 - `decidePrincipal`, `ANONYMOUS_PRINCIPAL`: one caller-name rule; a person only with proof (D7).
