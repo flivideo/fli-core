@@ -125,12 +125,17 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   not a task, and the call was not refused or failed. Everything else is `change`. The observer itself sees a caller
   the manifest's fence refuses (not a principal, a kind not allowed, a human-only verb); a refusal that depends on the
   input or on the app's own rules is known only through `refused` or `failed`.
-- **Roll-up:** reads with the same owner, verb, principal, safe params, `ids.user`, `ids.agent`, `ids.run` and
+- **Roll-up:** reads, and calls to a verb declared `kind: query` and `idempotent: true` whose side effects are
+  `reversible-write` or `external-side-effect` (a preview that writes a cache; the event stays a `change`), are rolled
+  up. Declare a query idempotent in one of those classes only if its effect is no worse than a cache write. Never
+  rolled up: `destructive` verbs, commands, tasks, and (outside reads) any verb with a person-only rule of any form.
+  Calls with the same owner, verb, principal, safe params, `ids.user`, `ids.agent`, `ids.run` and
   passed-in `ids.trace` within 60 s become one event: the first call's (its `t` and trace id) with `count`, `first` and
   `last`; one call alone has none of those three. Other inputs do not keep reads apart. A trace id the observer made
   does not either, and the later calls' ones are not kept; reads forwarded under different traces stay separate. It is
-  sent when the window closes, so history can show it after a later change. Changes, tasks, refusals and failures are
-  never collapsed and are sent at once. A failure takes its read out of the window; one reported after the window
+  sent when the window closes, so history can show it after a later change. All other changes, tasks, refusals and
+  failures are never collapsed and are sent at once. A failure takes its call out of the window (call `failed` for
+  these queries too); one reported after the window
   closed is sent again as a `change` (and stays in that count). A window does not keep every call, so after a failed
   read `last` can be the failed call's time (and after two, so can `first`). At most 500 windows are held (the oldest
   is sent early). `rollUpMs: 0` turns it off.

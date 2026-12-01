@@ -2,6 +2,14 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.51.1 — 2026-12-01
+
+### Changed
+
+- The observer also rolls up identical calls to a `query` declared `idempotent: true` whose side effects are
+  `reversible-write` or `external-side-effect` (FliEdit's `preview.*`). They stay `kind: change`, now with `count`,
+  `first` and `last`. Never destructive, person-only, command, task, refused or failed calls. Reads are unchanged.
+
 ## v0.51.0 — 2026-12-01
 
 The door standard. Every item is opt-in: an app that only moves its pin gets the same manifest, tools, skill and events

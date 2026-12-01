@@ -47,7 +47,7 @@ export const wireEventSchema = z.object({
   sourceId: droppedIfBad,
   /** Absent from an older emitter: treat as unknown, not as a read. */
   kind: eventKind.optional().catch(undefined),
-  /** How many identical reads this one event stands for; absent means 1. */
+  /** How many identical calls this one event stands for (reads, or an idempotent query's); absent means 1. */
   count: z.int().positive().optional().catch(undefined),
   /** When the first and last of those calls arrived; `t` equals `first`. */
   first: timestamp.optional().catch(undefined),

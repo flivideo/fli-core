@@ -1,15 +1,15 @@
 import type { ToolEvent } from './event-schema.js';
 
 /**
- * Identical reads become one event. A window opens at the first read of a key and closes `windowMs` later, on `flush`,
+ * Identical calls that may roll up (`manifest-index.ts`) become one event. A window opens at the first read of a key and closes `windowMs` later, on `flush`,
  * or when the process runs out of work; it then sends one event: the first call's, with `count`, `first` and `last`
- * when it stands for more than one. Only reads come here: everything else is sent at once by the observer.
+ * when it stands for more than one. Everything that may not roll up is sent at once by the observer.
  *
  * A window keeps no list of its calls, so a fast poller costs no memory: only the first event, the one after it (to
  * take its place if the first fails), the latest time and the count.
  */
 
-/** How long identical reads are collected. */
+/** How long identical calls are collected. */
 export const ROLL_UP_MS = 60_000;
 /** The most windows one observer holds; the oldest is sent early to make room. */
 export const MAX_OPEN_WINDOWS = 500;
@@ -36,7 +36,7 @@ export function flushRollUps(): void {
 }
 
 export type RollUp = {
-  /** Hold one read. `at` is when it arrived. Returns a way to take it out again and have it sent alone. */
+  /** Hold one call. `at` is when it arrived. Returns a way to take it out again and have it sent alone. */
   add(key: string, event: ToolEvent, at: number): () => ToolEvent;
   /** Send every open window now. */
   flush(): void;
@@ -67,7 +67,7 @@ export function createRollUp(windowMs: number, send: (event: ToolEvent) => void)
   const open = (key: string, at: number): Window => {
     if (windows.size >= MAX_OPEN_WINDOWS) close(windows.keys().next().value as string);
     const timer = setTimeout(() => close(key), windowMs);
-    // A held read must never keep the process alive; `beforeExit` sends it instead.
+    // A held call must never keep the process alive; `beforeExit` sends it instead.
     timer.unref();
     const window: Window = {
       openedAt: at,

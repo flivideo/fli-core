@@ -95,6 +95,11 @@ export function indexAliases(manifest: ObserverManifest): Record<string, string>
 export type VerbTraits = {
   /** Declared `read-only` and not a task. A verb that does not say is not a read. */
   read: boolean;
+  /**
+   * Whether identical calls may become one event: a read, or a `query` declared idempotent that writes no worse than a
+   * cache (`reversible-write`, `external-side-effect`) and that is not fenced to a person in any way.
+   */
+  rollsUp: boolean;
   /** Whether the manifest's own fence refuses this caller before any input is read. */
   refuses(principal: string): boolean;
 };
@@ -103,12 +108,35 @@ const Traits = z.looseObject({
   name: z.string(),
   'x-kind': z.unknown().optional(),
   'x-side-effects': z.unknown().optional(),
+  'x-idempotent': z.unknown().optional(),
   'x-principals': z.array(z.string()).optional().catch(undefined),
   'x-human-only': z.unknown().optional(),
+  'x-permission': z.unknown().optional(),
 });
 
 const isRead = (sideEffects: unknown, kind: unknown): boolean =>
   sideEffects === 'read-only' && kind !== 'task';
+
+/** Besides reads, what may roll up. Never `destructive`, and never a class this list does not name. */
+const REPEATABLE: readonly unknown[] = ['reversible-write', 'external-side-effect'];
+
+function rollsUp(verb: {
+  sideEffects: unknown;
+  kind: unknown;
+  idempotent: unknown;
+  humanOnly: unknown;
+  principals: readonly string[] | undefined;
+}): boolean {
+  if (isRead(verb.sideEffects, verb.kind)) return true;
+  return (
+    verb.kind === 'query' &&
+    verb.idempotent === true &&
+    REPEATABLE.includes(verb.sideEffects) &&
+    // Person-only always, by input, or without a person's word.
+    (verb.humanOnly === undefined || verb.humanOnly === false) &&
+    !verb.principals?.every((kind) => kind === 'human')
+  );
+}
 
 export function indexTraits(manifest: ObserverManifest): ReadonlyMap<string, VerbTraits> {
   const index = new Map<string, VerbTraits>();
@@ -118,6 +146,15 @@ export function indexTraits(manifest: ObserverManifest): ReadonlyMap<string, Ver
       const allowed = method['x-principals'];
       index.set(method.name, {
         read: isRead(method['x-side-effects'], method['x-kind']),
+        rollsUp: rollsUp({
+          sideEffects: method['x-side-effects'],
+          kind: method['x-kind'],
+          idempotent: method['x-idempotent'],
+          // A document says `agent-on-word` in `x-permission`; either saying "not open" is enough.
+          humanOnly:
+            (method['x-permission'] ?? 'agent') === 'agent' ? method['x-human-only'] : true,
+          principals: allowed,
+        }),
         refuses(principal) {
           const kind = principalKind(principal);
           if (kind === null) return true;
@@ -130,6 +167,7 @@ export function indexTraits(manifest: ObserverManifest): ReadonlyMap<string, Ver
     for (const [name, contract] of Object.entries(manifest)) {
       index.set(name, {
         read: isRead(contract.sideEffects, contract.kind),
+        rollsUp: rollsUp(contract),
         refuses(principal) {
           if (principalKind(principal) === null) return true;
           try {

@@ -328,6 +328,105 @@ describe('roll-up', () => {
   });
 });
 
+describe.each([
+  ['capability set', (set: Record<string, CapabilityContract>) => set],
+  [
+    'OpenRPC document',
+    (set: Record<string, CapabilityContract>) =>
+      toOpenRpc({
+        title: 'toy',
+        version: '1',
+        servers: [],
+        capabilities: set,
+        codes: { forbidden: -32001 },
+      }),
+  ],
+])('roll-up of idempotent queries, from a %s', (_name, build) => {
+  const preview = (extra: Partial<CapabilityContract> = {}) =>
+    verb({ sideEffects: 'external-side-effect', ...extra });
+  const PREVIEWS = defineCapabilities({
+    'preview.frame': preview(),
+    'preview.cache': preview({ sideEffects: 'reversible-write' }),
+    'preview.wipe': preview({ sideEffects: 'destructive' }),
+    'preview.once': preview({ idempotent: false }),
+    'preview.set': preview({ kind: 'command' }),
+    'preview.job': preview({ kind: 'task' }),
+    'preview.mine': preview({ humanOnly: true }),
+    'preview.person': preview({ principals: ['human'] }),
+    'preview.word': preview({ humanOnly: 'agent-on-word' }),
+    'preview.when': preview({ humanOnly: { when: () => false, note: 'sometimes' } }),
+  });
+  const setUp = () => rig({ manifest: build(PREVIEWS) });
+
+  it.each(['preview.frame', 'preview.cache'])('sends 50 %s as one counted change', (name) => {
+    const { observer, events } = setUp();
+    for (let i = 0; i < 50; i++) {
+      observer.called(name, { id: 'a' }, 'agent:joy');
+      vi.advanceTimersByTime(100);
+    }
+    expect(events).toEqual([]);
+    vi.advanceTimersByTime(60_000);
+    expect(events).toEqual([
+      expect.objectContaining({
+        tool: name,
+        kind: 'change',
+        count: 50,
+        first: at(0),
+        last: at(4900),
+      }),
+    ]);
+  });
+
+  it('keeps callers and safe params apart', () => {
+    const { observer, events } = setUp();
+    for (let i = 0; i < 2; i++) {
+      observer.called('preview.frame', { id: 'a' }, 'cli');
+      observer.called('preview.frame', { id: 'b' }, 'cli');
+      observer.called('preview.frame', { id: 'a' }, 'agent:joy');
+    }
+    vi.advanceTimersByTime(60_000);
+    expect(events.map((e) => e.count)).toEqual([2, 2, 2]);
+  });
+
+  it.each([
+    'preview.wipe',
+    'preview.once',
+    'preview.set',
+    'preview.job',
+    'preview.mine',
+    'preview.person',
+    'preview.word',
+    'preview.when',
+  ])('sends every %s at once, even from a person', (name) => {
+    const { observer, events } = setUp();
+    for (let i = 0; i < 50; i++) observer.called(name, {}, 'human:ui');
+    expect(events).toHaveLength(50);
+    expect(events.every((e) => e.kind === 'change' && e.count === undefined)).toBe(true);
+    observer.failed(observer.called(name, {}, 'human:ui'));
+    expect(events).toHaveLength(51);
+  });
+
+  it('sends each failure and refusal as its own event', () => {
+    const { observer, events } = setUp();
+    const calls = Array.from({ length: 5 }, () => observer.called('preview.frame', {}, 'cli'));
+    for (const ids of calls.slice(0, 3)) observer.failed(ids);
+    observer.refused('preview.frame', {}, 'cli');
+    observer.called('preview.frame', {}, 'probe!');
+    expect(events).toHaveLength(5);
+    expect(events.every((e) => e.kind === 'change' && e.count === undefined)).toBe(true);
+    expect(events.slice(0, 3).map((e) => e.ids)).toEqual(calls.slice(0, 3));
+    vi.advanceTimersByTime(60_000);
+    expect(events).toHaveLength(6);
+    expect(events[5]).toMatchObject({ count: 2 });
+  });
+
+  it('sends every call at once with roll-up off, and a failure only once', () => {
+    const { observer, events } = rig({ manifest: build(PREVIEWS), rollUpMs: 0 });
+    observer.failed(observer.called('preview.frame', {}, 'cli'));
+    expect(events).toHaveLength(1);
+  });
+});
+
 describe('the kit with roll-up on', () => {
   it('still proves one event per verb, through each door, with the service in trouble', async () => {
     const recorder = createRecorder();

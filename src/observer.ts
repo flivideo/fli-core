@@ -16,8 +16,9 @@ import { TRACE_ID, newTraceId } from './wire.js';
  * calls `observer.called` first in its seam, before it parses or fences the input, and from each door refusal that
  * happens before the seam. It records what was called, when and by whom; never a result.
  *
- * Each event says whether it is a `read` or a `change`. Identical reads are rolled up (`rollup.ts`); changes, tasks,
- * refusals and failures are sent one by one, at once.
+ * Each event says whether it is a `read` or a `change`. Identical reads, and identical calls to idempotent queries
+ * that only write a cache, are rolled up (`rollup.ts`); other changes, tasks, refusals and failures are sent one by
+ * one, at once.
  */
 
 /** The longest a recorded value may be, as JSON (a list); each string in it must also look like an id. */
@@ -37,7 +38,7 @@ export interface ObserverOptions {
    */
   aliases?: Readonly<Record<string, string>>;
   now?: () => Date;
-  /** How long identical reads are collected into one event. Default 60 s; `0` sends every read at once. */
+  /** How long identical calls that may roll up are collected into one event. Default 60 s; `0` sends every call at once. */
   rollUpMs?: number;
 }
 
@@ -62,13 +63,14 @@ export type CallObserver = {
     ids?: ToolEventIds,
   ): ToolEventIds & { trace: string };
   /**
-   * A call recorded with `called` was then refused or failed. Pass the very object `called` returned. A read still
-   * waiting in its window is taken out and sent alone as a `change`. A change was already sent, so nothing happens.
-   * A read whose window has closed is sent again, alone (it is also in that window's count). Never throws.
+   * A call recorded with `called` was then refused or failed. Pass the very object `called` returned. A call still
+   * waiting in its window is taken out and sent alone as a `change`. A change that was never held was already sent, so
+   * nothing happens. A held call whose window has closed is sent again, alone (it is also in that window's count).
+   * Never throws.
    */
   failed(ids: ToolEventIds): void;
   /**
-   * Send the reads this observer holds, then what the shared publisher holds (≤ 500 ms). Call it before a process
+   * Send the calls this observer holds, then what the shared publisher holds (≤ 500 ms). Call it before a process
    * exits or a service closes its history.
    */
   flush(ms?: number): Promise<boolean>;
@@ -158,8 +160,8 @@ export function createObserver(options: ObserverOptions): CallObserver {
     }
   };
   const rollUp = createRollUp(rollUpMs, send);
-  /** For each read held or sent: how to take it out of its window, by the ids object its caller was given. */
-  const reads = new WeakMap<ToolEventIds, () => ToolEvent>();
+  /** For each read, and each call held: how to take it out, by the ids object its caller was given. */
+  const held = new WeakMap<ToolEventIds, () => ToolEvent>();
 
   const record = (
     name: string,
@@ -180,7 +182,8 @@ export function createObserver(options: ObserverOptions): CallObserver {
       const params = safeParams(input, safe);
       const run = out.run ?? RUN_PARAMS.map((p) => params?.[p]).find(isRunId);
       if (run !== undefined) out.run = run;
-      const read = !refused && verb.read && !verb.refuses(principal);
+      const accepted = !refused && !verb.refuses(principal);
+      const read = accepted && verb.read;
       const at = now();
       const event = ToolEvent.parse({
         owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
@@ -192,12 +195,12 @@ export function createObserver(options: ObserverOptions): CallObserver {
         ids: { ...out },
         kind: read ? 'read' : 'change',
       });
-      if (!read || rollUpMs <= 0) {
-        if (read) reads.set(out, () => event);
+      if (!accepted || !verb.rollsUp || rollUpMs <= 0) {
+        if (read) held.set(out, () => event);
         send(event);
         return out;
       }
-      // Everything that makes two reads the same call. A trace id the caller passed in names a chain of calls, so two
+      // Everything that makes two calls the same call. A trace id the caller passed in names a chain of calls, so two
       // chains stay two events; one made here is new each time, so it is not part of the key.
       const inbound = out.trace === ids?.trace ? out.trace : null;
       const key = JSON.stringify([
@@ -210,7 +213,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         out.run ?? null,
         inbound,
       ]);
-      reads.set(out, rollUp.add(key, event, at.getTime()));
+      held.set(out, rollUp.add(key, event, at.getTime()));
     } catch {
       /* recording never costs a call */
     }
@@ -222,9 +225,9 @@ export function createObserver(options: ObserverOptions): CallObserver {
     refused: (name, input, principal, ids) => record(name, input, principal, ids, true),
     failed(ids) {
       try {
-        const take = reads.get(ids);
+        const take = held.get(ids);
         if (!take) return;
-        reads.delete(ids);
+        held.delete(ids);
         send({ ...take(), kind: 'change' });
       } catch {
         /* recording never costs a call */
