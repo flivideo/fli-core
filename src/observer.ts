@@ -193,7 +193,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
     principal: string,
     ids: ToolEventIds | undefined,
     refused: boolean,
-    outcome?: CallOutcome & { ms: number },
+    outcome?: CallOutcome & { ms?: number },
     /** The trace made before the call ran (`timed`): it is not one the caller passed in, so it does not split roll-ups. */
     made?: string,
   ): ToolEventIds & { trace: string } => {
@@ -225,7 +225,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         ...(outcome
           ? {
               ok: outcome.ok,
-              ms: Math.max(0, Math.round(outcome.ms)),
+              ...(outcome.ms === undefined ? {} : { ms: Math.max(0, Math.round(outcome.ms)) }),
               ...(!outcome.ok && outcomeError.safeParse(outcome.error).success
                 ? { error: outcome.error }
                 : {}),
@@ -259,7 +259,9 @@ export function createObserver(options: ObserverOptions): CallObserver {
 
   return {
     called: (name, input, principal, ids) => record(name, input, principal, ids, false),
-    refused: (name, input, principal, ids) => record(name, input, principal, ids, true),
+    // A refusal never ran, so it has no duration: `ok: false, error: 'forbidden'` and no `ms`.
+    refused: (name, input, principal, ids) =>
+      record(name, input, principal, ids, true, { ok: false, error: 'forbidden' }),
     async timed(name, input, principal, ids, run, judge) {
       const mine = checkedIds(ids);
       const started = performance.now();

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { GAP_TOOL_NAME } from './gap.js';
 import { resultValueSchema, type OpenRpcDocument } from './openrpc.js';
 
 /**
@@ -204,8 +205,14 @@ export function toMcpTools(doc: OpenRpcDocument, options: McpToolOptions): McpTo
         `${method.name}: the tool name ${full} is longer than ${MCP_NAME_LIMIT} characters`,
       );
     }
-    if (tool.name === statusToolName(options.app) || Object.hasOwn(verbOf, tool.name)) {
-      const other = verbOf[tool.name] ?? "the adapter's status tool";
+    if (
+      tool.name === statusToolName(options.app) ||
+      tool.name === GAP_TOOL_NAME ||
+      Object.hasOwn(verbOf, tool.name)
+    ) {
+      const other =
+        verbOf[tool.name] ??
+        (tool.name === GAP_TOOL_NAME ? "the adapter's gap tool" : "the adapter's status tool");
       throw new Error(`Tool name clash: ${method.name} and ${other} are both ${tool.name}`);
     }
     verbOf[tool.name] = method.name;

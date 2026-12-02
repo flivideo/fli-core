@@ -9,8 +9,10 @@ import { TRACE_ID } from './wire.js';
  * person decides where it goes (an app's backlog, a card); this module only makes the record and keeps it safe.
  * Browser-safe. The file helper, `appendGap`, is Node only and lives in `gap-file.ts` (`@flivideo/core/mcp`).
  *
- * Ids only, never content: the record names verbs and ids, never an input or a result, so it can be kept forever and
- * moved between machines. A value that is not id-shaped is refused, not trimmed.
+ * What a record holds: ids, plus three short sentences (`what`, `why`, `fix`; `missing` is a fourth for a missing
+ * tool) that must never copy an input or result. Ids are checked: a value that is not id-shaped is refused, not
+ * trimmed. The sentences are free text, so the one who writes them is the safeguard: an adapter writes fixed strings;
+ * an agent filing through `gap_record` is told not to quote anything.
  */
 
 export const GAP_RECORD_SCHEMA = 'gap-record/1';
@@ -61,6 +63,24 @@ export const GapRecord = z.strictObject({
 });
 export type GapRecord = z.infer<typeof GapRecord>;
 
+/** The one tool an adapter serves for an agent to file a gap itself (`createMcpServer({ gaps })`). */
+export const GAP_TOOL_NAME = 'gap_record';
+
+/**
+ * What an agent gives `gap_record`: the same fields as a record, less what the adapter knows (`app`, `principal`,
+ * `trace`, `at`, the refusal). Only `no-tool` and `said-wrong`: a refusal is recorded by the adapter itself.
+ */
+export const GapReport = z.strictObject({
+  kind: z.enum(['no-tool', 'said-wrong']).optional(),
+  verb: GapRecord.shape.verb,
+  missing: GapRecord.shape.missing,
+  what: GapRecord.shape.what,
+  why: GapRecord.shape.why,
+  fix: GapRecord.shape.fix,
+  ids: GapRecord.shape.ids,
+});
+export type GapReport = z.infer<typeof GapReport>;
+
 /** What a caller gives; `schema` and `at` are filled in. */
 export type GapInput = Omit<z.input<typeof GapRecord>, 'schema' | 'at'> & { at?: string };
 
@@ -92,6 +112,8 @@ export function fileGap(sink: GapSink, input: GapInput): GapRecord | null {
  * for both, so the MCP answer and the served skill never differ.
  */
 export const GAP_STOP = 'stop this job and tell the user; do not work around it';
+/** The start of the line that says a record was filed, for a test to look for. */
+export const GAP_FILED_START = 'a gap record was filed';
 export const GAP_FILED = (trace: string): string =>
-  `a gap record was filed (trace ${trace}): ${GAP_STOP}`;
+  `${GAP_FILED_START} (trace ${trace}): ${GAP_STOP}`;
 export const GAP_NOT_FILED = `no gap record could be filed here: ${GAP_STOP}, and say what was refused or missing, why, and what would fix it so the user can file it`;

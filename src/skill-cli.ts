@@ -1,14 +1,21 @@
+import path from 'node:path';
 import { errorMessage } from './fs-utils.js';
 import { setupHooks } from './hooks-setup.js';
 import {
   checkSkill,
   loadSkillProject,
+  skillsOf,
   problemText,
   stampSkill,
+  type SkillOptions,
   writeManifest,
   staleStamps,
   writeSkill,
 } from './skill-source.js';
+
+/** Every stale verb across the app's served skills, sorted, once each. */
+const staleVerbs = (project: SkillOptions): string[] =>
+  [...new Set(skillsOf(project).flatMap((skill) => staleStamps(skill).map((s) => s.verb)))].sort();
 
 /** The `fli-skill` command, run from an app's repository root. */
 
@@ -63,8 +70,7 @@ export function runSkillCli(argv: readonly string[], options: SkillCliOptions = 
       for (const problem of problems) out(problemText(problem));
       const stale = problems.filter((p) => p.rule === 'stamp-stale').length;
       if (stale > 0) {
-        const verbs = staleStamps(project).map((s) => s.verb);
-        out(`re-read the prose, then: fli-skill stamp --verbs ${verbs.join(',')}`);
+        out(`re-read the prose, then: fli-skill stamp --verbs ${staleVerbs(project).join(',')}`);
       }
       out(
         problems.length === 0
@@ -73,7 +79,12 @@ export function runSkillCli(argv: readonly string[], options: SkillCliOptions = 
       );
       return problems.length === 0 ? 0 : 1;
     }
-    const stale = staleStamps(project);
+    const stale = skillsOf(project).flatMap((skill, i) =>
+      staleStamps(skill).map((s) => ({
+        ...s,
+        file: i === 0 ? s.file : `${path.basename(skill.dir)}/${s.file}`,
+      })),
+    );
     for (const s of stale) {
       out(`\n=== ${s.verb} (${s.file}:${s.line})\n--- old`);
       out(s.old ?? '(never stamped)');
@@ -85,11 +96,20 @@ export function runSkillCli(argv: readonly string[], options: SkillCliOptions = 
       out(
         stale.length === 0
           ? 'Nothing is stale.'
-          : `\nNot stamped. Re-read the prose, then: fli-skill stamp --verbs ${stale.map((s) => s.verb).join(',')}`,
+          : `\nNot stamped. Re-read the prose, then: fli-skill stamp --verbs ${staleVerbs(project).join(',')}`,
       );
       return stale.length === 0 ? 0 : 1;
     }
-    stampSkill(project, verbs);
+    // Every stale verb must be named, across all the app's skills; each skill's lock takes its own.
+    const everyStale = staleVerbs(project);
+    if (everyStale.length === 0) throw new Error('Nothing is stale, so there is nothing to stamp.');
+    if (verbs.slice().sort().join(',') !== everyStale.join(',')) {
+      throw new Error(`Name exactly the stale verbs: --verbs ${everyStale.join(',')}`);
+    }
+    for (const skill of skillsOf(project)) {
+      const own = staleStamps(skill).map((s) => s.verb);
+      if (own.length > 0) stampSkill(skill, own);
+    }
     out(`\nstamped ${verbs.length} verb(s).`);
     return 0;
   } catch (error) {

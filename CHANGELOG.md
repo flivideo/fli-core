@@ -2,10 +2,36 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.53.0 — 2026-12-02
+
+The rest of the shared served-skills parts. A pin move alone changes only what is under "Changed".
+
+### Added
+
+- Several served skills from one app: `skill.config.json` `skills` (a name, a folder and optionally the verb `families` it
+  covers) and `createMcpServer({ extraSkills })`. `build`, `check` and `stamp` cover all; the tool list stays the app's one.
+- `handSkills` in `skill.config.json`: the drift check also reads hand-written skills (a plugin's `SKILL.md`) and fails an
+  unknown verb name, an old name or a bad `call` example in them (`unknown-verb`, `alias-used`, `bad-example`). A folder
+  that is not found fails `hand-skill`.
+- `gap_record`: with a gap sink, the adapter serves this tool; an agent files a `no-tool` or `said-wrong` gap through the
+  same schema and sink as the adapter's own. `GapReport`, `GAP_TOOL_NAME`. No verb may take the name.
+- `assertMcpDrives` also asserts the refusal's stop line, gap line and `structuredContent` (`stop`, `gap`), and drives
+  `gap_record` when it is served. New option `gapFiled`.
+
+### Changed
+
+- `observer.refused()` events carry `ok: false, error: 'forbidden'` (no `ms`: the call never ran). Anything that
+  asserted a refused event has none of these fields must change on a pin move.
+- A skill built with `"gaps": true` gains one more sentence: call `gap_record` for a missing capability. Run
+  `fli-skill build`.
+- `gap.ts` header: a record holds ids plus short sentences that must never copy an input or result.
+
 ## v0.52.0 — 2026-12-02
 
 The served-skills parts every app shares. All opt-in: an app that only moves its pin gets the same manifest, tools, skill and
-events, byte for byte, except that its MCP adapter's `forbidden` answer adds one line (no gap sink is set).
+events, byte for byte, except that its MCP adapter's `forbidden` answer adds one line (no gap sink is set), and an
+unknown tool's JSON-RPC error message, which was `Unknown tool: <name>`, now ends with the same gap line and its
+`error.data` carries `stop` and `gap`.
 
 ### Added
 

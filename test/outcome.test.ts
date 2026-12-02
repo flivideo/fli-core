@@ -174,13 +174,14 @@ describe('outcome events: ok, ms, error', () => {
     );
   });
 
-  it('called, refused and failed behave exactly as before and carry no outcome', () => {
+  it('called carries no outcome; refused says ok false, forbidden, and no duration', () => {
     const { observer, events } = rig();
     observer.called('project.set', { project: 'a01' }, 'agent:joy');
     observer.refused('project.set', { project: 'a01' }, 'agent:joy');
     expect(events.map((e) => [e.ok, e.ms, e.error])).toEqual([
       [undefined, undefined, undefined],
-      [undefined, undefined, undefined],
+      [false, undefined, 'forbidden'],
     ]);
+    expect(events[1]?.kind).toBe('change');
   });
 });
