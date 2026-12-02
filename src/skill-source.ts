@@ -72,6 +72,11 @@ export const SkillConfig = z.strictObject({
    * command for the whole chain, verb source → manifest → tools → skill.
    */
   manifestCommand: z.array(z.string().min(1)).min(1).optional(),
+  /**
+   * The app files gap records (`createMcpServer({ gaps })`): the served skill's first rule gains the gap sentence.
+   * Off by default, so an app that only moves its pin builds the same skill.
+   */
+  gaps: z.boolean().optional(),
   toolsOut: z.string(),
   /** A JSON list of verbs whose result shape a test proved. */
   provenShapes: z.string().optional(),
@@ -91,6 +96,8 @@ export type SkillOptions = {
   /** The committed manifest file; with `manifestCommand`, checked against what the command prints. */
   manifestFile?: string;
   manifestCommand?: string[];
+  /** The first rule also says a refusal or a missing tool is a gap (`skill.config.json` `gaps`). */
+  gaps?: boolean;
   manifest: OpenRpcDocument;
   /** The skill folder. */
   dir: string;
@@ -119,10 +126,14 @@ const STOP_BLOCK = [
   'input, a sibling verb, a command line, a file edit, another app. Say what was refused and why, then wait.',
   '',
   'Asked to force (force, overwrite, or any person-only input): say so and stop; never drop the input and do it anyway.',
+  STOP_END,
+];
+
+/** Added above the end mark for an app that files gap records (`"gaps": true`), so an old pin builds the same bytes. */
+const GAP_LINES = [
   '',
   'A refusal, or a tool this app does not have, is a gap, not a puzzle. The answer says whether a gap record was filed;',
   'either way tell the user what was refused or missing, why, and what would fix it, then wait.',
-  STOP_END,
 ];
 
 const SKILL_FILE_LIMIT = 100 * 1024;
@@ -233,7 +244,7 @@ function blockRange(
 const blank = (line: string | undefined): boolean => line !== undefined && line.trim() === '';
 
 /** `SKILL.md` with the stop rule where it belongs: after the front matter and the title, before everything else. */
-function withStopRule(lines: readonly string[]): string[] {
+function withStopRule(lines: readonly string[], gaps: boolean): string[] {
   const out = [...lines];
   const old = blockRange(out, STOP_BEGIN, STOP_END);
   if (old) out.splice(old.from, old.to - old.from + (blank(out[old.to + 1]) ? 2 : 1));
@@ -246,7 +257,8 @@ function withStopRule(lines: readonly string[]): string[] {
     while (blank(out[at])) at += 1;
   }
   const before = at > 0 && !blank(out[at - 1]) ? [''] : [];
-  out.splice(at, 0, ...before, ...STOP_BLOCK, '');
+  const block = gaps ? [...STOP_BLOCK.slice(0, -1), ...GAP_LINES, STOP_END] : STOP_BLOCK;
+  out.splice(at, 0, ...before, ...block, '');
   return out;
 }
 
@@ -266,7 +278,7 @@ export function buildSkill(o: SkillOptions): Record<string, string> {
     if (range) {
       lines.splice(range.from, range.to - range.from + 1, ...verbsBlock(o.manifest).split('\n'));
     }
-    out['SKILL.md'] = withStopRule(lines).join('\n');
+    out['SKILL.md'] = withStopRule(lines, o.gaps === true).join('\n');
   }
   if (o.toolsFile) {
     out[path.relative(o.dir, o.toolsFile)] = mcpToolsText(
@@ -726,6 +738,7 @@ export function loadSkillProject(root: string): SkillOptions {
     root: path.resolve(root),
     manifestFile: path.resolve(root, config.manifest),
     ...(config.manifestCommand ? { manifestCommand: config.manifestCommand } : {}),
+    ...(config.gaps ? { gaps: true } : {}),
     manifest,
     dir,
     notVerbs: config.notVerbs,

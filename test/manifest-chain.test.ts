@@ -82,3 +82,24 @@ describe('verb source → manifest → tools → skill, one command', () => {
     expect(run(p, 'check').code).toBe(0);
   });
 });
+
+describe('"gaps": true in skill.config.json', () => {
+  it('adds the gap sentence to the first rule; without it the skill is the same bytes as before', () => {
+    const plain = makeProject();
+    made.push(plain);
+    expect(readFileSync(path.join(plain.root, 'skill', 'SKILL.md'), 'utf8')).not.toContain(
+      'is a gap, not a puzzle',
+    );
+    const p = makeProject();
+    made.push(p);
+    const config = path.join(p.root, 'skill', 'skill.config.json');
+    const now = JSON.parse(readFileSync(config, 'utf8')) as Record<string, unknown>;
+    writeFileSync(config, JSON.stringify({ ...now, gaps: true }));
+    expect(run(p, 'check').text).toContain('generated-stale');
+    expect(run(p, 'build').code).toBe(0);
+    const text = readFileSync(path.join(p.root, 'skill', 'SKILL.md'), 'utf8');
+    expect(text).toContain('is a gap, not a puzzle');
+    expect(text.indexOf('is a gap, not a puzzle')).toBeLessThan(text.indexOf('<!-- stop:end -->'));
+    expect(run(p, 'check').text).not.toContain('generated-stale');
+  });
+});

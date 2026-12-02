@@ -4,9 +4,8 @@ Releases before v0.26.0 are described in their tag's commit message (`git log --
 
 ## v0.52.0 — 2026-12-02
 
-The served-skills parts every app shares. All opt-in: an app that only moves its pin behaves as before, except that
-`fli-skill build` adds one sentence to the served skill's first rule, so a served skill reads `generated-stale` until
-it is rebuilt.
+The served-skills parts every app shares. All opt-in: an app that only moves its pin gets the same manifest, tools, skill and
+events, byte for byte, except that its MCP adapter's `forbidden` answer adds one line (no gap sink is set).
 
 ### Added
 
@@ -20,7 +19,7 @@ it is rebuilt.
 
 ### Changed
 
-- The served skill's first rule (`<!-- stop:begin -->`) ends with the gap sentence.
+- `skill.config.json` `"gaps": true` adds the gap sentence to the served skill's first rule (off: same bytes as before).
 - The adapter keeps the trace id it sends with each call, so a gap record carries the id the app saw.
 
 ## v0.51.2 — 2026-12-01
