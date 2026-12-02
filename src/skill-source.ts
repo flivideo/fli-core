@@ -119,6 +119,9 @@ const STOP_BLOCK = [
   'input, a sibling verb, a command line, a file edit, another app. Say what was refused and why, then wait.',
   '',
   'Asked to force (force, overwrite, or any person-only input): say so and stop; never drop the input and do it anyway.',
+  '',
+  'A refusal, or a tool this app does not have, is a gap, not a puzzle. The answer says whether a gap record was filed;',
+  'either way tell the user what was refused or missing, why, and what would fix it, then wait.',
   STOP_END,
 ];
 

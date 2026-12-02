@@ -6,7 +6,8 @@ import { readControlFile, type ControlFile } from './control-file.js';
 import { errorMessage } from './fs-utils.js';
 import { MCP_INTERACTION_KEY, McpToolSet, statusToolName, type McpTool } from './mcp-tools.js';
 import { parseFrontmatter, sha256, skillFiles, type SkillFileBytes } from './skill-files.js';
-import { callHeaders } from './wire.js';
+import { GAP_FILED, GAP_NOT_FILED, fileGap, type GapKind, type GapSink } from './gap.js';
+import { callHeaders, newTraceId } from './wire.js';
 
 /**
  * An app's MCP face: a thin stdio adapter between Claude Code and the app's own door. It holds no logic of the app's:
@@ -33,6 +34,10 @@ export const MCP_STOP_PERSON_ONLY =
 /** The same for a verb an agent may call only with the person's own words. */
 export const MCP_STOP_ON_WORD =
   "needs the person's own words (onWord): unless you can quote them from this conversation, stop this job and ask the user; do not try another way";
+/** The first line of a failed call's gap; the agent's own words are never recorded. */
+const GAP_REFUSED_WHY = 'a person must do this, or say it on their own words';
+const GAP_REFUSED_FIX =
+  'the person does it, or the verb is changed to let an agent do it if it should';
 const CACHE = { ttlMs: 60_000, cacheScope: 'private' } as const;
 
 const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
@@ -55,6 +60,12 @@ export type McpServerOptions = {
   notRunning: string;
   /** How long a call to the app may take. Default 120 s. */
   timeoutMs?: number;
+  /**
+   * Where a gap goes (the gap rule as code): a `forbidden` answer or a call to a tool that does not exist files one
+   * `gap-record/1` here, and the answer says so. Use `gapFileSink(gapFilePath(app))` or the app's own sink. Without
+   * it, the answer tells the agent to state the gap for the user instead.
+   */
+  gaps?: GapSink;
   /** The environment read for `FLI_PRINCIPAL` and `FLI_MCP_INTERACTION`. Default `process.env`. */
   env?: Readonly<Record<string, string | undefined>>;
 };
@@ -269,6 +280,23 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     };
   };
 
+  /** File a gap if a sink is set. Returns the sentence the agent is told: filed, or say it yourself. */
+  const gapLine = (
+    trace: string,
+    gap: {
+      kind: GapKind;
+      verb?: string;
+      missing?: string;
+      failureMode?: string;
+      what: string;
+      why: string;
+      fix: string;
+    },
+  ): { text: string; filed: boolean } => {
+    const record = o.gaps ? fileGap(o.gaps, { app: o.app, principal, trace, ...gap }) : null;
+    return record ? { text: GAP_FILED(trace), filed: true } : { text: GAP_NOT_FILED, filed: false };
+  };
+
   const callDoor = async (verb: string, args: Params, tool: McpTool): Promise<ToolResult> => {
     const { control } = await running();
     if (!control) return failed(o.notRunning);
@@ -281,6 +309,7 @@ export function createMcpServer(o: McpServerOptions): McpServer {
           ]
         : [];
     const timeoutMs = o.timeoutMs ?? MCP_CALL_TIMEOUT_MS;
+    const trace = newTraceId();
     let status = 0;
     let body: unknown;
     try {
@@ -290,7 +319,7 @@ export function createMcpServer(o: McpServerOptions): McpServer {
           authorization: `Bearer ${control.token}`,
           'content-type': 'application/json',
           [PRINCIPAL_HEADER]: principal,
-          ...callHeaders(),
+          ...callHeaders({ trace }),
         },
         body: JSON.stringify({ jsonrpc: '2.0', id: ++nextId, method: verb, params: args }),
         signal: AbortSignal.timeout(timeoutMs),
@@ -321,13 +350,22 @@ export function createMcpServer(o: McpServerOptions): McpServer {
         isObject(details) && details['permission'] === 'agent-on-word'
           ? MCP_STOP_ON_WORD
           : MCP_STOP_PERSON_ONLY;
+      const gap = gapLine(trace, {
+        kind: 'refused',
+        verb,
+        failureMode: 'forbidden',
+        what: `call ${verb}`,
+        why: GAP_REFUSED_WHY,
+        fix: GAP_REFUSED_FIX,
+      });
       return {
-        content: [text(`${said}\n${instruction}`), ...warning],
+        content: [text(`${said}\n${instruction}\n${gap.text}`), ...warning],
         structuredContent: {
           failureMode: mode,
           stop: true,
           instruction,
           message: String(message),
+          gap: { filed: gap.filed, trace },
         },
         isError: true,
       };
@@ -351,7 +389,19 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     const set = toolSet();
     const tool = set.tools.find((t) => t.name === name);
     if (!tool || !Object.hasOwn(set.verbOf, tool.name)) {
-      throw new RpcError(-32602, `Unknown tool: ${String(name)}`);
+      const trace = newTraceId();
+      const named = typeof name === 'string' && /^[A-Za-z][\w.:-]{0,119}$/.test(name);
+      const gap = gapLine(trace, {
+        kind: 'no-tool',
+        missing: named ? `a tool named ${name}` : 'a tool the job needed',
+        what: 'call a tool this app does not have',
+        why: 'the app has no such tool',
+        fix: 'add the verb to the app, or the job is done another way by the person',
+      });
+      throw new RpcError(-32602, `Unknown tool: ${String(name).slice(0, 120)}. ${gap.text}`, {
+        stop: true,
+        gap: { filed: gap.filed, trace },
+      });
     }
     return callDoor(set.verbOf[tool.name] as string, args, tool);
   };
