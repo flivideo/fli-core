@@ -17,10 +17,17 @@
  *                 "method": "rpc.discover", "params": {} }]                // optional: the app's own harmless read
  *   --events       the event service's base address (FliTools' `eventsPort` on THIS Mac). Required.
  *   --apps         the list above (a file), or inline JSON.
- *   --wait-ms      how long to wait for the events to land (default 6000: reads are held briefly to roll up).
+ *   --wait-ms      how long to wait for the events to land (default 75000). Core rolls repeated reads up and sends
+ *                  them about 60 s later, so a harmless read's event arrives at roughly +60 s, not at once. It stops
+ *                  early once every app's event has shown.
+ *
+ * Token doors: an app that needs a token (FliStudio, FliCut) answers 401 to a call without one, and records the
+ * refusal as `agent:anonymous` with the trace id. That is the design, and is reported as "refused, recorded with
+ * trace", not as a failure. It does NOT prove the caller: give that app a `token` or `tokenFile` to see
+ * `agent:consistency-check` recorded.
  *   --json         machine-readable output.
  *
- * Exit code 0 when every app showed an event with the right caller and trace id, 1 otherwise.
+ * Exit code 0 when every app showed an event with the trace id (the right caller, or a recorded refusal), 1 otherwise.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -32,7 +39,7 @@ const value = (name) => {
 };
 const asJson = args.includes('--json');
 const CALLER = 'agent:consistency-check';
-const waitMs = Number(value('--wait-ms') ?? 6000);
+const waitMs = Number(value('--wait-ms') ?? 75000);
 
 const eventsBase = value('--events')?.replace(/\/events\/?$/, '').replace(/\/$/, '');
 const appsArg = value('--apps');
@@ -105,13 +112,17 @@ do {
 const rows = calls.map((c) => {
   const event = found.get(c.trace);
   const callerOk = event?.principal === CALLER;
+  const noToken = !tokenOf(list.find((e) => e.app === c.app));
+  // A token door refuses a call with no token (401) and records it as nobody, with the trace: by design.
+  const refused = Boolean(event) && c.http === 401 && noToken && event.principal === 'agent:anonymous';
   return {
     app: c.app,
     called: c.error ? `FAILED: ${c.error}` : `${c.method} → HTTP ${c.http}`,
     event: event ? `${event.owner} / ${event.tool} (seq ${event.seq})` : 'NO EVENT',
     caller: event ? (event.principal ?? '(none)') : '-',
     trace: event ? 'came through' : 'missing',
-    ok: Boolean(event) && callerOk,
+    refused,
+    ok: refused || (Boolean(event) && callerOk),
   };
 });
 
@@ -120,8 +131,12 @@ if (asJson) {
 } else {
   console.log(`Event history before the calls: ${before}; after: ${page.head}. Asked as ${CALLER}.\n`);
   for (const r of rows) {
-    console.log(`${r.ok ? 'OK ' : 'BAD'} ${r.app.padEnd(10)} ${r.called}\n      event:  ${r.event}\n      caller: ${r.caller}${r.ok ? '' : `   (wanted ${CALLER})`}\n      trace:  ${r.trace}`);
+    const tag = r.refused ? 'REF' : r.ok ? 'OK ' : 'BAD';
+    const note = r.refused ? '   (refused, recorded with trace; a token is needed to prove the caller)' : r.ok ? '' : `   (wanted ${CALLER})`;
+    console.log(`${tag} ${r.app.padEnd(10)} ${r.called}\n      event:  ${r.event}\n      caller: ${r.caller}${note}\n      trace:  ${r.trace}`);
   }
-  console.log(`\n${rows.filter((r) => r.ok).length} of ${rows.length} apps published an event with the right caller and trace id.`);
+  const proved = rows.filter((r) => r.ok && !r.refused).length;
+  const refusedN = rows.filter((r) => r.refused).length;
+  console.log(`\n${proved} of ${rows.length} apps published an event with the right caller and trace id; ${refusedN} refused without a token and recorded the refusal with the trace (caller not proven: give them a token).`);
 }
 process.exit(rows.every((r) => r.ok) ? 0 : 1);
