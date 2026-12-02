@@ -66,7 +66,10 @@ checked.
 
 1. `skill/skill.config.json`:
    `{ "app": "flicut", "manifest": "api/openrpc.json", "toolsOut": "api/mcp-tools.json", "provenShapes": "api/mcp-proven-shapes.json" }`
-   (also `notVerbs`, `foreignVerbs`, `allowRoutes`).
+   (also `notVerbs`, `foreignVerbs`, `allowRoutes`). Add `"manifestCommand": ["node", "scripts/manifest.mjs"]` (a program
+   that prints the manifest from the app's own verb source; no shell) and `fli-skill build` writes the manifest too,
+   and `fli-skill check` fails `manifest-stale` when the committed file differs: one command for the whole chain, so
+   `api:check` is no longer a separate step.
 2. `skill/SKILL.md`: front matter `name` (the app's) and `description`, no `allowed-tools` or `hooks`, and the two
    lines `<!-- verbs:begin -->` and `<!-- verbs:end -->`. `build` writes the first rule itself, above your text: a
    `forbidden` refusal ends the job.
@@ -78,7 +81,7 @@ checked.
 6. The adapter, about 15 lines: `serveStdio(createMcpServer({ … }))` from `@flivideo/core/mcp`, with
    `controlFile: controlFilePath('<app>')` and `logFile: process.env.FLI_MCP_LOG`.
 
-`check` fails on: `generated-stale`, `unknown-verb`, `alias-used`, `bad-example` (a ` ```call ` block: the verb, then
+`check` fails on: `manifest-stale`, `generated-stale`, `unknown-verb`, `alias-used`, `bad-example` (a ` ```call ` block: the verb, then
 its JSON input), `raw-route`, `stamp-stale`, `frontmatter`, `too-big`. The text rules read hand-written text only.
 Write another app's verb as `flitools:audio.clean`. After a mentioned verb changes, re-read the prose and run
 `fli-skill stamp --verbs a,b` (it prints the old and new contract first).

@@ -5,6 +5,7 @@ import {
   loadSkillProject,
   problemText,
   stampSkill,
+  writeManifest,
   staleStamps,
   writeSkill,
 } from './skill-source.js';
@@ -16,8 +17,9 @@ export type SkillCliOptions = {
   out?: (line: string) => void;
 };
 
-const USAGE = `usage: fli-skill build            write the verb reference, the verb block in SKILL.md and the tool list
-       fli-skill check            fail on any drift between the skill and the manifest
+const USAGE = `usage: fli-skill build            write the manifest (when skill.config.json has manifestCommand), the verb
+                              reference, the verb block in SKILL.md and the tool list
+       fli-skill check            fail on any drift: verb source → manifest → tools → skill
        fli-skill stamp --verbs a,b  say the prose was re-read against exactly these changed verbs
        fli-skill hooks            turn on .githooks for this checkout only (for "prepare"; never fails)`;
 
@@ -45,9 +47,13 @@ export function runSkillCli(argv: readonly string[], options: SkillCliOptions = 
     return 2;
   }
   try {
-    const project = loadSkillProject(options.root ?? process.cwd());
+    let project = loadSkillProject(options.root ?? process.cwd());
     if (command === 'build') {
+      const manifestChanged = project.manifestCommand ? writeManifest(project) : false;
+      // The skill and tools are built from the manifest just written, not the one read before.
+      if (manifestChanged) project = loadSkillProject(options.root ?? process.cwd());
       const changed = writeSkill(project);
+      if (manifestChanged) changed.unshift(project.manifestFile ?? 'manifest');
       for (const file of changed) out(`wrote ${file}`);
       out(`skill built: ${changed.length} file(s) changed.`);
       return 0;

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
@@ -35,6 +36,7 @@ import {
 
 export const SkillRule = z.enum([
   'generated-stale',
+  'manifest-stale',
   'unknown-verb',
   'alias-used',
   'bad-example',
@@ -64,6 +66,12 @@ export type SkillLock = z.infer<typeof SkillLock>;
 export const SkillConfig = z.strictObject({
   app: z.string().regex(/^[a-z][a-z0-9-]*$/),
   manifest: z.string(),
+  /**
+   * The command (program, then arguments; no shell) that prints the manifest from the app's own verb source. With it,
+   * `fli-skill build` writes the manifest and `check` fails when the committed file differs from what it prints: one
+   * command for the whole chain, verb source → manifest → tools → skill.
+   */
+  manifestCommand: z.array(z.string().min(1)).min(1).optional(),
   toolsOut: z.string(),
   /** A JSON list of verbs whose result shape a test proved. */
   provenShapes: z.string().optional(),
@@ -78,6 +86,11 @@ export type SkillConfig = z.infer<typeof SkillConfig>;
 
 export type SkillOptions = {
   app: string;
+  /** The app's repository root, where `manifestCommand` runs. */
+  root?: string;
+  /** The committed manifest file; with `manifestCommand`, checked against what the command prints. */
+  manifestFile?: string;
+  manifestCommand?: string[];
   manifest: OpenRpcDocument;
   /** The skill folder. */
   dir: string;
@@ -559,6 +572,37 @@ function frontmatterProblems(o: SkillOptions, add: (line: number, message: strin
   }
 }
 
+/** What the app's own generator prints for its manifest (the text to commit). Throws with the command's own words. */
+export function generatedManifest(o: SkillOptions): string {
+  const [program, ...args] = o.manifestCommand ?? [];
+  if (!program) throw new Error('no manifestCommand in skill.config.json');
+  try {
+    const text = execFileSync(program, args, {
+      cwd: o.root ?? process.cwd(),
+      encoding: 'utf8',
+      timeout: 120_000,
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    return text.endsWith('\n') ? text : `${text}\n`;
+  } catch (error) {
+    const said = String((error as { stderr?: unknown }).stderr ?? '').trim();
+    throw new Error(`manifestCommand (${program}) failed: ${said || (error as Error).message}`, {
+      cause: error,
+    });
+  }
+}
+
+/** Write the manifest the generator prints, if it differs. Returns true when the file changed. */
+export function writeManifest(o: SkillOptions): boolean {
+  if (!o.manifestFile) return false;
+  const text = generatedManifest(o);
+  if (readText(o.manifestFile) === text) return false;
+  mkdirSync(path.dirname(o.manifestFile), { recursive: true });
+  writeFileSync(o.manifestFile, text);
+  return true;
+}
+
 /** Every way the skill has drifted from the manifest. An empty list means it has not. */
 export function checkSkill(o: SkillOptions): SkillProblem[] {
   const prefix = path.basename(o.dir);
@@ -570,6 +614,26 @@ export function checkSkill(o: SkillOptions): SkillProblem[] {
   frontmatterProblems(o, (line, message) =>
     add(`${prefix}/SKILL.md`, line, 'frontmatter', message),
   );
+
+  if (o.manifestCommand && o.manifestFile) {
+    const shownManifest = path.relative(o.root ?? process.cwd(), o.manifestFile);
+    try {
+      const now = readText(o.manifestFile);
+      const text = generatedManifest(o);
+      if (now !== text) {
+        add(
+          shownManifest,
+          now === null ? 1 : firstDifference(now, text),
+          'manifest-stale',
+          now === null
+            ? 'missing: run fli-skill build'
+            : 'differs from what the verb source generates: run fli-skill build',
+        );
+      }
+    } catch (error) {
+      add(shownManifest, 1, 'manifest-stale', (error as Error).message);
+    }
+  }
 
   const built = buildSkill(o);
   const shown = (relative: string) => path.join(prefix, relative);
@@ -656,6 +720,9 @@ export function loadSkillProject(root: string): SkillOptions {
   OpenRpcDocument.parse(manifest);
   return {
     app: config.app,
+    root: path.resolve(root),
+    manifestFile: path.resolve(root, config.manifest),
+    ...(config.manifestCommand ? { manifestCommand: config.manifestCommand } : {}),
     manifest,
     dir,
     notVerbs: config.notVerbs,
