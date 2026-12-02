@@ -10,6 +10,7 @@ import {
   indexTraits,
   type ObserverManifest,
 } from './manifest-index.js';
+import { GAP_FILED_START, GAP_NOT_FILED, GAP_TOOL_NAME } from './gap.js';
 import { createPublisher } from './publisher.js';
 import { flushRollUps } from './rollup.js';
 import { checkSkill, loadSkillProject, problemText } from './skill-source.js';
@@ -418,12 +419,18 @@ export interface McpDriveOptions {
   /** A call only a person may make. */
   humanOnlyCall: { tool: string; input: Record<string, unknown> };
   recorder: EventRecorder;
+  /**
+   * Whether the adapter has a gap sink. `true`: the refusal and `gap_record` must file a record; `false`: they must say
+   * none could be filed. Left out, either is accepted, but the stop line and a gap line are always required.
+   */
+  gapFiled?: boolean;
 }
 
 type McpReply = {
   result?: {
     tools?: { name: string }[];
     content?: { text: string }[];
+    structuredContent?: { stop?: unknown; gap?: { filed?: unknown; trace?: unknown } };
     isError?: boolean;
   };
   error?: { message: string };
@@ -431,10 +438,12 @@ type McpReply = {
 
 /**
  * The adapter reaches the app's seam: a read answers and is recorded once under an agent's name, and a person's call is
- * refused `forbidden` there, not by the adapter.
+ * refused `forbidden` there, not by the adapter. The refusal also has to end the job: the answer says to stop, carries
+ * the gap line (filed, or none could be) and `structuredContent.stop`. If the adapter serves `gap_record`, a call to it
+ * has to answer the same way.
  */
 export async function assertMcpDrives(options: McpDriveOptions): Promise<void> {
-  const { server, readVerb, humanOnlyCall, recorder } = options;
+  const { server, readVerb, humanOnlyCall, recorder, gapFiled } = options;
   const fail = (why: string): never => {
     throw new Error(`assertMcpDrives: ${why}`);
   };
@@ -479,6 +488,31 @@ export async function assertMcpDrives(options: McpDriveOptions): Promise<void> {
   }
   if (!refused.said.includes(MCP_STOP_PERSON_ONLY)) {
     fail(`${humanOnlyCall.tool}: the refusal does not tell the agent to stop: ${refused.said}`);
+  }
+  const gapLine = (name: string, said: string, structured: McpReply['result']): void => {
+    const filed = said.includes(GAP_FILED_START);
+    const notFiled = said.includes(GAP_NOT_FILED);
+    if (!filed && !notFiled) fail(`${name}: the answer has no gap line: ${said}`);
+    if (gapFiled !== undefined && filed !== gapFiled) {
+      fail(`${name}: expected a gap record ${gapFiled ? 'filed' : 'not filed'}: ${said}`);
+    }
+    const sc = structured?.structuredContent;
+    if (sc?.stop !== true) return fail(`${name}: structuredContent.stop is not true`);
+    if (sc.gap?.filed !== filed || typeof sc.gap.trace !== 'string') {
+      fail(`${name}: structuredContent.gap does not match the gap line`);
+    }
+  };
+  gapLine(humanOnlyCall.tool, refused.said, refused.result);
+  if (names.includes(GAP_TOOL_NAME)) {
+    const said = await ask('tools/call', {
+      name: GAP_TOOL_NAME,
+      arguments: {
+        what: 'needed a capability the app has no tool for',
+        why: 'there is no tool for it',
+        fix: 'add the capability',
+      },
+    });
+    gapLine(GAP_TOOL_NAME, said.content?.[0]?.text ?? '', said);
   }
 }
 

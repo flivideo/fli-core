@@ -1,12 +1,21 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
+import { z } from 'zod';
 import type { Readable, Writable } from 'node:stream';
 import { PRINCIPAL_HEADER, principalKind } from './capability.js';
 import { readControlFile, type ControlFile } from './control-file.js';
 import { errorMessage } from './fs-utils.js';
 import { MCP_INTERACTION_KEY, McpToolSet, statusToolName, type McpTool } from './mcp-tools.js';
 import { parseFrontmatter, sha256, skillFiles, type SkillFileBytes } from './skill-files.js';
-import { GAP_FILED, GAP_NOT_FILED, fileGap, type GapKind, type GapSink } from './gap.js';
+import {
+  GAP_FILED,
+  GAP_NOT_FILED,
+  GAP_TOOL_NAME,
+  GapReport,
+  fileGap,
+  type GapKind,
+  type GapSink,
+} from './gap.js';
 import { callHeaders, newTraceId } from './wire.js';
 
 /**
@@ -51,6 +60,12 @@ export type McpServerOptions = {
   manifestFile: string;
   toolsFile: string;
   skillDir: string;
+  /**
+   * More served skills from the same server, each a folder with its own `SKILL.md` whose front matter `name` is the
+   * one given here (`skill://<name>/…`). The first skill is always `skillDir`, named for the app. One adapter, several
+   * how-tos: an app with parts that each need their own.
+   */
+  extraSkills?: { name: string; dir: string }[];
   controlFile: string;
   /** Who calls are from. Default `agent:mcp`; `FLI_PRINCIPAL` overrides. A person's name and `app:<name>` are refused. */
   principal?: string;
@@ -63,7 +78,8 @@ export type McpServerOptions = {
   /**
    * Where a gap goes (the gap rule as code): a `forbidden` answer or a call to a tool that does not exist files one
    * `gap-record/1` here, and the answer says so. Use `gapFileSink(gapFilePath(app))` or the app's own sink. Without
-   * it, the answer tells the agent to state the gap for the user instead.
+   * it, the answer tells the agent to state the gap for the user instead. With it, the adapter also serves the tool
+   * `gap_record`, for an agent to file a gap for a capability no tool covers.
    */
   gaps?: GapSink;
   /** The environment read for `FLI_PRINCIPAL` and `FLI_MCP_INTERACTION`. Default `process.env`. */
@@ -140,6 +156,14 @@ export function createMcpServer(o: McpServerOptions): McpServer {
       `"${principal}" may not call through an MCP adapter: name an agent (agent:<name>[@<rig>]).`,
     );
   }
+  const skills = [{ name: o.app, dir: o.skillDir }, ...(o.extraSkills ?? [])];
+  for (const skill of skills) {
+    if (!/^[a-z][a-z0-9-]*$/.test(skill.name))
+      throw new Error(`Invalid skill name "${skill.name}"`);
+  }
+  if (new Set(skills.map((k) => k.name)).size !== skills.length) {
+    throw new Error('Two served skills have the same name');
+  }
   const info = { name: o.app, title: o.title, version: o.version };
   const tokens = new Set<string>();
   let era: 'unopened' | 'handshake' | 'per-request' = 'unopened';
@@ -169,6 +193,16 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
   };
 
+  const gapTool: McpTool = {
+    name: GAP_TOOL_NAME,
+    description:
+      'File a gap when the job needs something this app has no tool for, or an answer was wrong. Then stop the job and tell the user: do not work around it. Write short plain sentences (what you needed, why you could not, what would fix it) and never copy an input, a path or a result into them.',
+    inputSchema: (({ $schema: _omit, ...rest }) => rest)(
+      z.toJSONSchema(GapReport, { io: 'input', target: 'draft-7' }),
+    ),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
+  };
+
   const listedTools = (): McpTool[] => {
     const tools = toolSet().tools.map((tool) => {
       if (env['FLI_MCP_INTERACTION'] !== 'none' || !tool._meta) return tool;
@@ -176,24 +210,24 @@ export function createMcpServer(o: McpServerOptions): McpServer {
       const bare = without(tool, '_meta');
       return (Object.keys(rest).length > 0 ? { ...bare, _meta: rest } : bare) as McpTool;
     });
-    return [...tools, statusTool];
+    return [...tools, statusTool, ...(o.gaps ? [gapTool] : [])];
   };
 
-  const fileUri = (relative: string) =>
-    `skill://${o.app}/${relative.split('/').map(encodeURIComponent).join('/')}`;
-  const skillUri = fileUri('SKILL.md');
+  const fileUri = (skill: string, relative: string) =>
+    `skill://${skill}/${relative.split('/').map(encodeURIComponent).join('/')}`;
+  const skillUri = (skill: { name: string }) => fileUri(skill.name, 'SKILL.md');
 
-  const served = (): SkillFileBytes[] => skillFiles(o.skillDir);
+  const served = (skill: { dir: string }): SkillFileBytes[] => skillFiles(skill.dir);
 
-  const skillEntry = () => {
-    const files = served();
+  const skillEntry = (skill: { name: string; dir: string }) => {
+    const files = served(skill);
     const main = files.find((f) => f.path === 'SKILL.md');
-    if (!main) throw new Error(`${o.skillDir} has no SKILL.md`);
+    if (!main) throw new Error(`${skill.dir} has no SKILL.md`);
     return {
-      uri: skillUri,
+      uri: skillUri(skill),
       frontmatter: parseFrontmatter(main.bytes.toString('utf8')),
       resources: files.map((f) => ({
-        uri: fileUri(f.path),
+        uri: fileUri(skill.name, f.path),
         digest: sha256(f.bytes),
         size: f.bytes.length,
       })),
@@ -201,8 +235,11 @@ export function createMcpServer(o: McpServerOptions): McpServer {
   };
 
   const readResource = (uri: unknown) => {
-    const file = served().find((f) => fileUri(f.path) === uri);
-    if (!file) throw new RpcError(-32602, `Unknown resource: ${String(uri)}`);
+    const found = skills
+      .flatMap((skill) => served(skill).map((f) => ({ skill, f })))
+      .find(({ skill, f }) => fileUri(skill.name, f.path) === uri);
+    if (!found) throw new RpcError(-32602, `Unknown resource: ${String(uri)}`);
+    const file = found.f;
     const asText = file.bytes.toString('utf8');
     const body = Buffer.from(asText, 'utf8').equals(file.bytes)
       ? { text: asText }
@@ -297,6 +334,28 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     return record ? { text: GAP_FILED(trace), filed: true } : { text: GAP_NOT_FILED, filed: false };
   };
 
+  /** The agent's own gap: checked as a record is, filed to the same sink, and answered with the stop line. */
+  const fileAgentGap = (args: Params): ToolResult => {
+    const report = GapReport.safeParse(args);
+    if (!report.success) {
+      const said = report.error.issues
+        .map((i) => `${i.path.join('.') || 'input'}: ${i.message}`)
+        .join('; ');
+      return failed(`${GAP_TOOL_NAME}: ${said}. ${GAP_NOT_FILED}`);
+    }
+    const trace = newTraceId();
+    const { kind: asked, ...rest } = report.data;
+    const record = o.gaps
+      ? fileGap(o.gaps, { app: o.app, principal, trace, kind: asked ?? 'no-tool', ...rest })
+      : null;
+    const line = record ? GAP_FILED(trace) : GAP_NOT_FILED;
+    return {
+      content: [text(line)],
+      structuredContent: { stop: true, gap: { filed: record !== null, trace } },
+      ...(record ? {} : { isError: true }),
+    };
+  };
+
   const callDoor = async (verb: string, args: Params, tool: McpTool): Promise<ToolResult> => {
     const { control } = await running();
     if (!control) return failed(o.notRunning);
@@ -386,6 +445,7 @@ export function createMcpServer(o: McpServerOptions): McpServer {
     const args = params['arguments'] ?? {};
     if (!isObject(args)) throw new RpcError(-32602, '"arguments" must be an object');
     if (name === statusTool.name) return status();
+    if (name === GAP_TOOL_NAME && o.gaps) return fileAgentGap(args);
     const set = toolSet();
     const tool = set.tools.find((t) => t.name === name);
     if (!tool || !Object.hasOwn(set.verbOf, tool.name)) {
@@ -424,19 +484,21 @@ export function createMcpServer(o: McpServerOptions): McpServer {
       case 'tools/call':
         return callTool(params);
       case 'skills/list':
-        return { skills: [skillEntry()] };
-      case 'skills/get':
-        if (params['uri'] !== skillUri) {
-          throw new RpcError(-32602, `Unknown skill: ${String(params['uri'])}`);
-        }
-        return { skill: skillEntry() };
+        return { skills: skills.map(skillEntry) };
+      case 'skills/get': {
+        const skill = skills.find((k) => skillUri(k) === params['uri']);
+        if (!skill) throw new RpcError(-32602, `Unknown skill: ${String(params['uri'])}`);
+        return { skill: skillEntry(skill) };
+      }
       case 'resources/list':
         return {
-          resources: served().map((f) => ({
-            uri: fileUri(f.path),
-            name: f.path,
-            mimeType: mimeOf(f.path),
-          })),
+          resources: skills.flatMap((skill) =>
+            served(skill).map((f) => ({
+              uri: fileUri(skill.name, f.path),
+              name: skills.length === 1 ? f.path : `${skill.name}/${f.path}`,
+              mimeType: mimeOf(f.path),
+            })),
+          ),
         };
       case 'resources/read':
         return readResource(params['uri']);

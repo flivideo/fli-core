@@ -82,7 +82,7 @@ checked.
    `controlFile: controlFilePath('<app>')` and `logFile: process.env.FLI_MCP_LOG`.
 
 `check` fails on: `manifest-stale`, `generated-stale`, `unknown-verb`, `alias-used`, `bad-example` (a ` ```call ` block: the verb, then
-its JSON input), `raw-route`, `stamp-stale`, `frontmatter`, `too-big`. The text rules read hand-written text only.
+its JSON input), `raw-route`, `stamp-stale`, `frontmatter`, `too-big`, `hand-skill`. The text rules read hand-written text only.
 Write another app's verb as `flitools:audio.clean`. After a mentioned verb changes, re-read the prose and run
 `fli-skill stamp --verbs a,b` (it prints the old and new contract first).
 
@@ -100,17 +100,26 @@ never starts the app. A `forbidden` answer carries a stop instruction (`MCP_STOP
 
 Each is opt-in and one import; an app that does nothing behaves as before.
 
-| Part                               | Import                                                         | Adopt                                                                                                                                                                                                               |
-| ---------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| One chain, one command             | `fli-skill`                                                    | Add `manifestCommand` to `skill/skill.config.json` (see above). `build` writes manifest, tools and skill; `check` and `assertOneSource` fail on any drift. The hook then needs only `skill:check`.                  |
-| Refusal stops the job, files a gap | `createMcpServer({ …, gaps })`                                 | Pass `gaps: gapFileSink(gapFilePath('<app>'))` (from `@flivideo/core/mcp`) or your own `GapSink`; set `"gaps": true` in `skill.config.json` and run `fli-skill build` so the served skill's first rule says it too. |
-| Gap record                         | `newGap`, `fileGap`, `GapRecord`; `appendGap` in `/mcp`        | Call `fileGap(sink, { app, kind, verb, what, why, fix, principal, trace, ids })` from anywhere an app finds a gap. Ids only; a value that is not id-shaped is refused.                                              |
-| Outcome events                     | `observer.timed(name, input, principal, ids, run, judge?)`     | Wrap the handler: the event is recorded after the answer with `ok`, `ms` and `error` (a failure-mode name). Old `called`/`refused`/`failed` are unchanged and carry no outcome.                                     |
-| Fixture kit                        | `createSampleProject`, `assertEveryVerbProven` from `/testing` | Point the app's brand root at `sample.brandRoot`; list a case for each agent-callable verb, or a written reason to skip it.                                                                                         |
+| Part                               | Import                                                         | Adopt                                                                                                                                                                                                                    |
+| ---------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| One chain, one command             | `fli-skill`                                                    | Add `manifestCommand` to `skill/skill.config.json` (see above). `build` writes manifest, tools and skill; `check` and `assertOneSource` fail on any drift. The hook then needs only `skill:check`.                       |
+| Refusal stops the job, files a gap | `createMcpServer({ …, gaps })`                                 | Pass `gaps: gapFileSink(gapFilePath('<app>'))` (from `@flivideo/core/mcp`) or your own `GapSink`; set `"gaps": true` in `skill.config.json` and run `fli-skill build` so the served skill's first rule says it too.      |
+| Gap record                         | `newGap`, `fileGap`, `GapRecord`; `appendGap` in `/mcp`        | Call `fileGap(sink, { app, kind, verb, what, why, fix, principal, trace, ids })` from anywhere an app finds a gap. Ids, plus short sentences that never copy an input or result; an id that is not id-shaped is refused. |
+| Outcome events                     | `observer.timed(name, input, principal, ids, run, judge?)`     | Wrap the handler: the event is recorded after the answer with `ok`, `ms` and `error` (a failure-mode name). Old `called`/`refused`/`failed` are unchanged and carry no outcome.                                          |
+| Fixture kit                        | `createSampleProject`, `assertEveryVerbProven` from `/testing` | Point the app's brand root at `sample.brandRoot`; list a case for each agent-callable verb, or a written reason to skip it.                                                                                              |
 
 **Gap record** (`gap-record/1`): `app`, `kind` (`refused` · `no-tool` · `said-wrong`), `verb` or `missing`, `failureMode`,
 `what`, `why`, `fix` (each one short line), `principal`, `trace`, `ids`. Where it lands is the app's choice: the sink is a
 function.
+
+## More served-skills parts (v0.53.0)
+
+| Part                           | Where                                       | Adopt                                                                                                                                                                                                                                                                                              |
+| ------------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Several skills, one server     | `skill.config.json` `skills`; `extraSkills` | `"skills": [{ "name": "storypilot", "dir": "skills/storypilot", "families": ["story"] }]`: each folder (outside `skill/`) holds a `SKILL.md` named for it. `build`, `check` and `stamp` cover all of them; pass `extraSkills: [{ name, dir }]` to `createMcpServer`. They share the one tool list. |
+| Drift check, hand-written ones | `skill.config.json` `handSkills`            | `"handSkills": ["../plugins/flicut/skills/flicut"]` (folders, relative to the app's root). `check` fails an unknown verb name, an old name or a bad example in them. Only those rules: recipes, routes and stamps stay theirs. A folder that is not there fails (`hand-skill`).                    |
+| `gap_record` tool              | `createMcpServer({ gaps })`                 | Served when a sink is set: an agent files a `no-tool` or `said-wrong` gap (what, why, fix, short sentences, no copied input) to the same sink; the answer says to stop. A verb may not take the name.                                                                                              |
+| Test kit asserts stop and gap  | `assertMcpDrives({ …, gapFiled? })`         | The refusal must carry the stop line, a gap line and `structuredContent.stop`; if `gap_record` is served it is driven too. `gapFiled: true / false` pins whether the sink is set.                                                                                                                  |
 
 ## Events
 

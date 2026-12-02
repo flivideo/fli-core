@@ -44,6 +44,7 @@ export const SkillRule = z.enum([
   'stamp-stale',
   'frontmatter',
   'too-big',
+  'hand-skill',
 ]);
 export type SkillRule = z.infer<typeof SkillRule>;
 
@@ -77,6 +78,26 @@ export const SkillConfig = z.strictObject({
    * Off by default, so an app that only moves its pin builds the same skill.
    */
   gaps: z.boolean().optional(),
+  /**
+   * More served skills from the same app (one adapter, `createMcpServer({ extraSkills })`). Each is a folder of its own
+   * (relative to the app's root) holding a `SKILL.md` named for it, with the same generated stop rule and a verb
+   * reference for the `families` it covers (all families when absent). Built, checked and stamped with the first.
+   */
+  skills: z
+    .array(
+      z.strictObject({
+        name: z.string().regex(/^[a-z][a-z0-9-]*$/),
+        dir: z.string().min(1),
+        families: z.array(z.string().min(1)).min(1).optional(),
+      }),
+    )
+    .default([]),
+  /**
+   * Hand-written skills outside the served ones (a plugin's `SKILL.md`, a folder relative to the app's root): checked
+   * for verb names that do not exist or are old names. A folder that is not there is a failure, not a pass: a check
+   * that cannot read what it checks must not look like success.
+   */
+  handSkills: z.array(z.string().min(1)).default([]),
   toolsOut: z.string(),
   /** A JSON list of verbs whose result shape a test proved. */
   provenShapes: z.string().optional(),
@@ -98,6 +119,10 @@ export type SkillOptions = {
   manifestCommand?: string[];
   /** The first rule also says a refusal or a missing tool is a gap (`skill.config.json` `gaps`). */
   gaps?: boolean;
+  /** The skill's own name, in its front matter and its URI: default the app's. */
+  name?: string;
+  /** Only these verb families get a reference file and a row in the verb table. Default: all. */
+  families?: string[];
   manifest: OpenRpcDocument;
   /** The skill folder. */
   dir: string;
@@ -106,6 +131,10 @@ export type SkillOptions = {
   allowRoutes?: string[];
   /** Where the generated tool list goes; absent = no tool list is built or checked. */
   toolsFile?: string;
+  /** The app's other served skills (`skill.config.json` `skills`), each built and checked as this one is. */
+  more?: SkillOptions[];
+  /** Hand-written skill folders checked for old or unknown verb names. */
+  handSkills?: string[];
   provenShapes?: string[];
 };
 
@@ -134,6 +163,8 @@ const GAP_LINES = [
   '',
   'A refusal, or a tool this app does not have, is a gap, not a puzzle. The answer says whether a gap record was filed;',
   'either way tell the user what was refused or missing, why, and what would fix it, then wait.',
+  'If the job needs something no tool here covers, call `gap_record` (what, why, fix: short plain sentences, nothing',
+  'copied from an input or a result), then stop. Never do the job another way.',
 ];
 
 const SKILL_FILE_LIMIT = 100 * 1024;
@@ -198,30 +229,34 @@ function verbSection(m: ManifestMethod): string {
   ].join('\n');
 }
 
-function families(doc: OpenRpcDocument): [string, ManifestMethod[]][] {
+function families(doc: OpenRpcDocument, only?: readonly string[]): [string, ManifestMethod[]][] {
   const found = new Map<string, ManifestMethod[]>();
   for (const m of [...doc.methods].sort((a, b) => byName(a.name, b.name))) {
     const family = familyOfMethod(m);
+    if (only && !only.includes(family)) continue;
     found.set(family, [...(found.get(family) ?? []), m]);
   }
   return [...found].sort(([a], [b]) => byName(a, b));
 }
 
 /** The verb reference, one file per family: path inside the skill folder → text. */
-export function renderVerbReference(doc: OpenRpcDocument): Record<string, string> {
+export function renderVerbReference(
+  doc: OpenRpcDocument,
+  only?: readonly string[],
+): Record<string, string> {
   return Object.fromEntries(
-    families(doc).map(([family, methods]) => [
+    families(doc, only).map(([family, methods]) => [
       `reference/${family}.md`,
       `${[GENERATED_MARK, `# The ${family} verbs`, '', methods.map(verbSection).join('\n\n')].join('\n')}\n`,
     ]),
   );
 }
 
-function verbsBlock(doc: OpenRpcDocument): string {
-  const all = families(doc);
+function verbsBlock(doc: OpenRpcDocument, only?: readonly string[]): string {
+  const all = families(doc, only);
   return [
     BLOCK_BEGIN,
-    `${doc.methods.length} verbs. The verb \`family.name\` is the tool \`family_name\`.`,
+    `${all.reduce((n, [, m]) => n + m.length, 0)} verbs. The verb \`family.name\` is the tool \`family_name\`.`,
     '',
     '| Family | Verbs | Reference |',
     '|---|--:|---|',
@@ -270,17 +305,22 @@ const readText = (file: string): string | null =>
  * stop rule first and its verb block refreshed (left out when it is missing) and the tool list.
  */
 export function buildSkill(o: SkillOptions): Record<string, string> {
-  const out: Record<string, string> = renderVerbReference(o.manifest);
+  const out: Record<string, string> = renderVerbReference(o.manifest, o.families);
   const skill = readText(path.join(o.dir, 'SKILL.md'));
   if (skill !== null) {
     const lines = skill.split('\n');
     const range = blockRange(lines);
     if (range) {
-      lines.splice(range.from, range.to - range.from + 1, ...verbsBlock(o.manifest).split('\n'));
+      lines.splice(
+        range.from,
+        range.to - range.from + 1,
+        ...verbsBlock(o.manifest, o.families).split('\n'),
+      );
     }
     out['SKILL.md'] = withStopRule(lines, o.gaps === true).join('\n');
   }
   if (o.toolsFile) {
+    // The tool list is the whole app's, built once with the first skill: a later skill adds none.
     out[path.relative(o.dir, o.toolsFile)] = mcpToolsText(
       toMcpTools(o.manifest, {
         app: o.app,
@@ -299,8 +339,20 @@ function orphans(files: SkillFileBytes[], built: Record<string, string>): string
     .map((f) => f.path);
 }
 
-/** Write what `buildSkill` makes, and remove generated files that are no longer made. Returns the paths changed. */
+/** The app's served skills: the first, then each of `more`. */
+export const skillsOf = (o: SkillOptions): SkillOptions[] => [o, ...(o.more ?? [])];
+
+/**
+ * Write what `buildSkill` makes, for this skill and the app's other served skills, and remove generated files that are
+ * no longer made. Returns the paths changed (a later skill's are prefixed with its folder's name).
+ */
 export function writeSkill(o: SkillOptions): string[] {
+  return skillsOf(o).flatMap((skill, i) =>
+    writeOne(skill).map((file) => (i === 0 ? file : `${path.basename(skill.dir)}/${file}`)),
+  );
+}
+
+function writeOne(o: SkillOptions): string[] {
   const built = buildSkill(o);
   const changed: string[] = [];
   for (const [relative, text] of Object.entries(built)) {
@@ -577,7 +629,8 @@ function frontmatterProblems(o: SkillOptions, add: (line: number, message: strin
   }
   const lineOf = (key: string) =>
     Math.max(text.split('\n').findIndex((l) => l.startsWith(`${key}:`)) + 1, 1);
-  if (front['name'] !== o.app) add(lineOf('name'), `"name" must be "${o.app}"`);
+  const named = o.name ?? o.app;
+  if (front['name'] !== named) add(lineOf('name'), `"name" must be "${named}"`);
   const description = front['description'];
   if (typeof description !== 'string' || description.trim() === '') {
     add(lineOf('description'), '"description" is missing');
@@ -618,8 +671,43 @@ export function writeManifest(o: SkillOptions): boolean {
   return true;
 }
 
-/** Every way the skill has drifted from the manifest. An empty list means it has not. */
+/**
+ * Every way the app's skills have drifted from the manifest. An empty list means they have not. Covers every served
+ * skill, and the hand-written ones the app lists (`handSkills`), which are held to fewer rules: a verb name must
+ * exist and must not be an old name (their recipes, routes and stamps are their own).
+ */
 export function checkSkill(o: SkillOptions): SkillProblem[] {
+  return [
+    ...skillsOf(o).flatMap(checkOne),
+    ...(o.handSkills ?? []).flatMap((folder) => checkHandSkill(o, folder)),
+  ];
+}
+
+const HAND_RULES: ReadonlySet<SkillRule> = new Set(['unknown-verb', 'alias-used', 'bad-example']);
+
+function checkHandSkill(o: SkillOptions, folder: string): SkillProblem[] {
+  const dir = path.resolve(o.root ?? process.cwd(), folder);
+  const shown = path.basename(dir);
+  if (!existsSync(dir)) {
+    return [
+      {
+        file: folder,
+        line: 1,
+        rule: 'hand-skill',
+        message: 'not found here, so it was not checked',
+      },
+    ];
+  }
+  const files = skillFiles(dir).filter((f) => f.path.endsWith('.md'));
+  if (!files.some((f) => f.path === 'SKILL.md')) {
+    return [
+      { file: `${shown}/SKILL.md`, line: 1, rule: 'hand-skill', message: 'SKILL.md is missing' },
+    ];
+  }
+  return readProse({ ...o, dir }, files, {}).problems.filter((p) => HAND_RULES.has(p.rule));
+}
+
+function checkOne(o: SkillOptions): SkillProblem[] {
   const prefix = path.basename(o.dir);
   const files = existsSync(o.dir) ? skillFiles(o.dir) : [];
   const problems: SkillProblem[] = [];
@@ -729,6 +817,14 @@ const readJson = (file: string): unknown => {
 export function loadSkillProject(root: string): SkillOptions {
   const dir = path.resolve(root, 'skill');
   const config = SkillConfig.parse(readJson(path.join(dir, SKILL_CONFIG_FILE)));
+  for (const skill of config.skills) {
+    const inside = path.relative(dir, path.resolve(root, skill.dir));
+    if (!inside.startsWith('..') && !path.isAbsolute(inside)) {
+      throw new Error(
+        `skills "${skill.name}": its folder must not be inside ${path.basename(dir)}/`,
+      );
+    }
+  }
   const proven = config.provenShapes ? path.resolve(root, config.provenShapes) : null;
   // Checked, then used as read: parsing would drop fields the schema does not name (a fence's `state`).
   const manifest = readJson(path.resolve(root, config.manifest)) as OpenRpcDocument;
@@ -741,6 +837,24 @@ export function loadSkillProject(root: string): SkillOptions {
     ...(config.gaps ? { gaps: true } : {}),
     manifest,
     dir,
+    ...(config.handSkills.length > 0 ? { handSkills: config.handSkills } : {}),
+    ...(config.skills.length > 0
+      ? {
+          more: config.skills.map((skill) => ({
+            app: config.app,
+            name: skill.name,
+            root: path.resolve(root),
+            ...(skill.families ? { families: skill.families } : {}),
+            ...(config.gaps ? { gaps: true } : {}),
+            manifest,
+            dir: path.resolve(root, skill.dir),
+            notVerbs: config.notVerbs,
+            foreignVerbs: config.foreignVerbs,
+            allowRoutes: config.allowRoutes,
+            provenShapes: [],
+          })),
+        }
+      : {}),
     notVerbs: config.notVerbs,
     foreignVerbs: config.foreignVerbs,
     allowRoutes: config.allowRoutes,
