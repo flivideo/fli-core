@@ -2,6 +2,27 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.52.0 — 2026-12-02
+
+The served-skills parts every app shares. All opt-in: an app that only moves its pin behaves as before, except that
+`fli-skill build` adds one sentence to the served skill's first rule, so a served skill reads `generated-stale` until
+it is rebuilt.
+
+### Added
+
+- `manifestCommand` in `skill.config.json`: `fli-skill build` writes the manifest from the app's verb source, and
+  `check` / `assertOneSource` fail `manifest-stale` when the committed file differs. One chain, one command.
+- `gap-record/1`: `GapRecord`, `newGap`, `fileGap`, `GAP_STOP`; `appendGap`, `gapFileSink`, `gapFilePath` (node, in `/mcp`).
+- `createMcpServer({ gaps })`: a `forbidden` answer, and a call to a tool that does not exist, file a gap record and tell
+  the agent to stop (`structuredContent.gap`, the answer's text, and `error.data` for an unknown tool).
+- Events carry `ok`, `ms` and `error` (a kebab failure mode); `observer.timed` records them after the answer.
+- `createSampleProject` and `assertEveryVerbProven` in `/testing`: prove state-dependent verbs against real files.
+
+### Changed
+
+- The served skill's first rule (`<!-- stop:begin -->`) ends with the gap sentence.
+- The adapter keeps the trace id it sends with each call, so a gap record carries the id the app saw.
+
 ## v0.51.2 — 2026-12-01
 
 ### Fixed

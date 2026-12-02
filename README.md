@@ -96,6 +96,22 @@ address the control file's `url` (its `port` when it writes no `url`)
 never starts the app. A `forbidden` answer carries a stop instruction (`MCP_STOP_PERSON_ONLY`, or
 `MCP_STOP_ON_WORD` for an agent-on-word verb) in its text and in `structuredContent` (`stop: true`). Environment: `FLI_MCP_LOG`, `FLI_PRINCIPAL`, `FLI_MCP_INTERACTION=none` (no forced prompt).
 
+## Served-skills parts (v0.52.0)
+
+Each is opt-in and one import; an app that does nothing behaves as before.
+
+| Part                               | Import                                                         | Adopt                                                                                                                                                                                              |
+| ---------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One chain, one command             | `fli-skill`                                                    | Add `manifestCommand` to `skill/skill.config.json` (see above). `build` writes manifest, tools and skill; `check` and `assertOneSource` fail on any drift. The hook then needs only `skill:check`. |
+| Refusal stops the job, files a gap | `createMcpServer({ …, gaps })`                                 | Pass `gaps: gapFileSink(gapFilePath('<app>'))` (from `@flivideo/core/mcp`) or your own `GapSink`. Then `fli-skill build` (the served skill's first rule gained the gap sentence).                  |
+| Gap record                         | `newGap`, `fileGap`, `GapRecord`; `appendGap` in `/mcp`        | Call `fileGap(sink, { app, kind, verb, what, why, fix, principal, trace, ids })` from anywhere an app finds a gap. Ids only; a value that is not id-shaped is refused.                             |
+| Outcome events                     | `observer.timed(name, input, principal, ids, run, judge?)`     | Wrap the handler: the event is recorded after the answer with `ok`, `ms` and `error` (a failure-mode name). Old `called`/`refused`/`failed` are unchanged and carry no outcome.                    |
+| Fixture kit                        | `createSampleProject`, `assertEveryVerbProven` from `/testing` | Point the app's brand root at `sample.brandRoot`; list a case for each agent-callable verb, or a written reason to skip it.                                                                        |
+
+**Gap record** (`gap-record/1`): `app`, `kind` (`refused` · `no-tool` · `said-wrong`), `verb` or `missing`, `failureMode`,
+`what`, `why`, `fix` (each one short line), `principal`, `trace`, `ids`. Where it lands is the app's choice: the sink is a
+function.
+
 ## Events
 
 Every call to an app's verbs is recorded (what, when, who), reads, polls and refusals included. The record is a

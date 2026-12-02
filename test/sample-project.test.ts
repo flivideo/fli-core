@@ -95,7 +95,7 @@ describe('assertEveryVerbProven', () => {
     const s = createSampleProject();
     try {
       const [first] = Object.keys(everyOther) as [string];
-      const { [first]: _dropped, ...rest } = everyOther;
+      const rest = Object.fromEntries(Object.entries(everyOther).filter(([k]) => k !== first));
       await expect(
         assertEveryVerbProven({
           manifest: doc,
