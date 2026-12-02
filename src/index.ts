@@ -804,6 +804,7 @@ export {
   headSchema,
   idsSchema,
   ownerAnnounceSchema,
+  outcomeError,
   ownerId,
   publishEventSchema,
   seqAtSchema,
@@ -837,6 +838,7 @@ export {
   MAX_PARAM_JSON_CHARS,
   createObserver,
   type CallObserver,
+  type CallOutcome,
   type ObserverOptions,
 } from './observer.js';
 export type { ObserverManifest } from './manifest-index.js';

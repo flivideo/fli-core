@@ -1,7 +1,7 @@
 /**
  * `tool-event/1` and `owner-announce/1`, copied from Tool Trail (`shared/src/schemas/toolEvent.ts` and `announce.ts`,
  * 29 Nov 2026). The shape is Tool Trail's contract: add optional fields only; a breaking change is `/2`.
- * Added since, all optional: `kind`, `count`, `first`, `last` (v0.49.0). A reader that does not know them strips them.
+ * Added since, all optional: `kind`, `count`, `first`, `last` (v0.49.0); `ok`, `ms`, `error` (the outcome, v0.52.0). A reader that does not know them strips them.
  * `ids.user` / `ids.agent` carry the original caller of a forwarded call, `ids.trace` one chain of calls.
  */
 import { z } from 'zod';
@@ -31,8 +31,11 @@ export const idsSchema = z.object({
 export const eventKind = z.enum(['read', 'change']);
 export type EventKind = z.infer<typeof eventKind>;
 
+/** How a call ended, in kebab (`forbidden`, `invalid-input`, `internal`): a name, never a message. */
+export const outcomeError = z.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
+
 /**
- * An event as it comes off the wire. Unknown keys (`ok`, `ms`, `error`, `result` …) are stripped.
+ * An event as it comes off the wire. Unknown keys (`result` …) are stripped.
  * `params` is NOT filtered here: only the safety filter decides what survives of it.
  */
 export const wireEventSchema = z.object({
@@ -52,6 +55,12 @@ export const wireEventSchema = z.object({
   /** When the first and last of those calls arrived; `t` equals `first`. */
   first: timestamp.optional().catch(undefined),
   last: timestamp.optional().catch(undefined),
+  /** How the call ended: it did what was asked (`true`) or was refused or failed (`false`). Absent: not known. */
+  ok: z.boolean().optional().catch(undefined),
+  /** How long the call took, in whole milliseconds, from arriving to its answer. A rolled-up event keeps its first call's. */
+  ms: z.int().nonnegative().max(86_400_000).optional().catch(undefined),
+  /** Why `ok` is false: the failure mode, in kebab. Never a message, so it can hold no content. */
+  error: outcomeError.optional().catch(undefined),
 });
 
 export type WireEvent = z.infer<typeof wireEventSchema>;

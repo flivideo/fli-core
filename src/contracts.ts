@@ -259,6 +259,7 @@ export {
   headSchema,
   idsSchema,
   ownerAnnounceSchema,
+  outcomeError,
   ownerId,
   publishEventSchema,
   seqAtSchema,
