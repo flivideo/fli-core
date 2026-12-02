@@ -1,5 +1,11 @@
 import { PrincipalName } from './capability.js';
-import { MAX_FIELD_CHARS, ToolEvent, ownerId, type ToolEventIds } from './event-schema.js';
+import {
+  MAX_FIELD_CHARS,
+  ToolEvent,
+  outcomeError,
+  ownerId,
+  type ToolEventIds,
+} from './event-schema.js';
 import {
   indexAliases,
   indexManifest,
@@ -42,6 +48,9 @@ export interface ObserverOptions {
   rollUpMs?: number;
 }
 
+/** How a call ended. `error` is a failure mode in kebab (`forbidden`), only read when `ok` is false. */
+export type CallOutcome = { ok: boolean; error?: string };
+
 export type CallObserver = {
   /**
    * Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not
@@ -53,6 +62,21 @@ export type CallObserver = {
     principal: string,
     ids?: ToolEventIds,
   ): ToolEventIds & { trace: string };
+  /**
+   * Run a call and record it with how it ended and how long it took (`ok`, `ms`, `error`), after it has answered.
+   * `run` gets the call's ids (for `callHeaders` when forwarding). `judge` reads the answer: return
+   * `{ ok: false, error: 'forbidden' }` for a refusal the app returns rather than throws; with no `judge`, any answer
+   * is ok. A throw is recorded `ok: false, error: 'internal'` and rethrown. A failed call is a `change`, sent at once.
+   * Recording never costs the call: its answer, or its throw, is the caller's own.
+   */
+  timed<T>(
+    name: string,
+    input: unknown,
+    principal: string,
+    ids: ToolEventIds | undefined,
+    run: (ids: ToolEventIds & { trace: string }) => T | Promise<T>,
+    judge?: (answer: T) => CallOutcome,
+  ): Promise<T>;
   /**
    * Record a call a door refused before the seam: `called`, but never a read, so it is sent at once and on its own.
    */
@@ -169,10 +193,14 @@ export function createObserver(options: ObserverOptions): CallObserver {
     principal: string,
     ids: ToolEventIds | undefined,
     refused: boolean,
+    outcome?: CallOutcome & { ms: number },
+    /** The trace made before the call ran (`timed`): it is not one the caller passed in, so it does not split roll-ups. */
+    made?: string,
   ): ToolEventIds & { trace: string } => {
     let out: ToolEventIds & { trace: string } = { trace: '' };
     try {
       out = checkedIds(ids);
+      if (made !== undefined) out.trace = made;
       const tool = Object.prototype.hasOwnProperty.call(aliases, name)
         ? (aliases[name] as string)
         : name;
@@ -182,7 +210,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
       const params = safeParams(input, safe);
       const run = out.run ?? RUN_PARAMS.map((p) => params?.[p]).find(isRunId);
       if (run !== undefined) out.run = run;
-      const accepted = !refused && !verb.refuses(principal);
+      const accepted = !refused && outcome?.ok !== false && !verb.refuses(principal);
       const read = accepted && verb.read;
       const at = now();
       const event = ToolEvent.parse({
@@ -194,6 +222,15 @@ export function createObserver(options: ObserverOptions): CallObserver {
         // A copy: what the caller does with its ids later does not change a held event.
         ids: { ...out },
         kind: read ? 'read' : 'change',
+        ...(outcome
+          ? {
+              ok: outcome.ok,
+              ms: Math.max(0, Math.round(outcome.ms)),
+              ...(!outcome.ok && outcomeError.safeParse(outcome.error).success
+                ? { error: outcome.error }
+                : {}),
+            }
+          : {}),
       });
       if (!accepted || !verb.rollsUp || rollUpMs <= 0) {
         if (read) held.set(out, () => event);
@@ -223,6 +260,35 @@ export function createObserver(options: ObserverOptions): CallObserver {
   return {
     called: (name, input, principal, ids) => record(name, input, principal, ids, false),
     refused: (name, input, principal, ids) => record(name, input, principal, ids, true),
+    async timed(name, input, principal, ids, run, judge) {
+      const mine = checkedIds(ids);
+      const started = performance.now();
+      let answer: Awaited<ReturnType<typeof run>>;
+      try {
+        answer = await run(mine);
+      } catch (error) {
+        const ms = performance.now() - started;
+        record(
+          name,
+          input,
+          principal,
+          ids,
+          false,
+          { ok: false, error: 'internal', ms },
+          mine.trace,
+        );
+        throw error;
+      }
+      const ms = performance.now() - started;
+      let outcome: CallOutcome = { ok: true };
+      try {
+        outcome = judge ? judge(answer) : outcome;
+      } catch {
+        /* a judge that fails leaves the call ok: recording never costs a call */
+      }
+      record(name, input, principal, ids, false, { ...outcome, ms }, mine.trace);
+      return answer;
+    },
     failed(ids) {
       try {
         const take = held.get(ids);

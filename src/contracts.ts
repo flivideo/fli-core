@@ -259,6 +259,7 @@ export {
   headSchema,
   idsSchema,
   ownerAnnounceSchema,
+  outcomeError,
   ownerId,
   publishEventSchema,
   seqAtSchema,
@@ -324,3 +325,16 @@ export {
   LongJobState,
   LongJobStatusInput,
 } from './long-job.js';
+
+export {
+  GAP_FILED,
+  GAP_NOT_FILED,
+  GAP_RECORD_SCHEMA,
+  GAP_STOP,
+  GapKind,
+  GapRecord,
+  fileGap,
+  newGap,
+  type GapInput,
+  type GapSink,
+} from './gap.js';

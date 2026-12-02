@@ -804,6 +804,7 @@ export {
   headSchema,
   idsSchema,
   ownerAnnounceSchema,
+  outcomeError,
   ownerId,
   publishEventSchema,
   seqAtSchema,
@@ -837,6 +838,7 @@ export {
   MAX_PARAM_JSON_CHARS,
   createObserver,
   type CallObserver,
+  type CallOutcome,
   type ObserverOptions,
 } from './observer.js';
 export type { ObserverManifest } from './manifest-index.js';
@@ -900,3 +902,16 @@ export {
   LongJobState,
   LongJobStatusInput,
 } from './long-job.js';
+
+export {
+  GAP_FILED,
+  GAP_NOT_FILED,
+  GAP_RECORD_SCHEMA,
+  GAP_STOP,
+  GapKind,
+  GapRecord,
+  fileGap,
+  newGap,
+  type GapInput,
+  type GapSink,
+} from './gap.js';

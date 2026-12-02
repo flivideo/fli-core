@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
@@ -35,6 +36,7 @@ import {
 
 export const SkillRule = z.enum([
   'generated-stale',
+  'manifest-stale',
   'unknown-verb',
   'alias-used',
   'bad-example',
@@ -64,6 +66,17 @@ export type SkillLock = z.infer<typeof SkillLock>;
 export const SkillConfig = z.strictObject({
   app: z.string().regex(/^[a-z][a-z0-9-]*$/),
   manifest: z.string(),
+  /**
+   * The command (program, then arguments; no shell) that prints the manifest from the app's own verb source. With it,
+   * `fli-skill build` writes the manifest and `check` fails when the committed file differs from what it prints: one
+   * command for the whole chain, verb source → manifest → tools → skill.
+   */
+  manifestCommand: z.array(z.string().min(1)).min(1).optional(),
+  /**
+   * The app files gap records (`createMcpServer({ gaps })`): the served skill's first rule gains the gap sentence.
+   * Off by default, so an app that only moves its pin builds the same skill.
+   */
+  gaps: z.boolean().optional(),
   toolsOut: z.string(),
   /** A JSON list of verbs whose result shape a test proved. */
   provenShapes: z.string().optional(),
@@ -78,6 +91,13 @@ export type SkillConfig = z.infer<typeof SkillConfig>;
 
 export type SkillOptions = {
   app: string;
+  /** The app's repository root, where `manifestCommand` runs. */
+  root?: string;
+  /** The committed manifest file; with `manifestCommand`, checked against what the command prints. */
+  manifestFile?: string;
+  manifestCommand?: string[];
+  /** The first rule also says a refusal or a missing tool is a gap (`skill.config.json` `gaps`). */
+  gaps?: boolean;
   manifest: OpenRpcDocument;
   /** The skill folder. */
   dir: string;
@@ -107,6 +127,13 @@ const STOP_BLOCK = [
   '',
   'Asked to force (force, overwrite, or any person-only input): say so and stop; never drop the input and do it anyway.',
   STOP_END,
+];
+
+/** Added above the end mark for an app that files gap records (`"gaps": true`), so an old pin builds the same bytes. */
+const GAP_LINES = [
+  '',
+  'A refusal, or a tool this app does not have, is a gap, not a puzzle. The answer says whether a gap record was filed;',
+  'either way tell the user what was refused or missing, why, and what would fix it, then wait.',
 ];
 
 const SKILL_FILE_LIMIT = 100 * 1024;
@@ -217,7 +244,7 @@ function blockRange(
 const blank = (line: string | undefined): boolean => line !== undefined && line.trim() === '';
 
 /** `SKILL.md` with the stop rule where it belongs: after the front matter and the title, before everything else. */
-function withStopRule(lines: readonly string[]): string[] {
+function withStopRule(lines: readonly string[], gaps: boolean): string[] {
   const out = [...lines];
   const old = blockRange(out, STOP_BEGIN, STOP_END);
   if (old) out.splice(old.from, old.to - old.from + (blank(out[old.to + 1]) ? 2 : 1));
@@ -230,7 +257,8 @@ function withStopRule(lines: readonly string[]): string[] {
     while (blank(out[at])) at += 1;
   }
   const before = at > 0 && !blank(out[at - 1]) ? [''] : [];
-  out.splice(at, 0, ...before, ...STOP_BLOCK, '');
+  const block = gaps ? [...STOP_BLOCK.slice(0, -1), ...GAP_LINES, STOP_END] : STOP_BLOCK;
+  out.splice(at, 0, ...before, ...block, '');
   return out;
 }
 
@@ -250,7 +278,7 @@ export function buildSkill(o: SkillOptions): Record<string, string> {
     if (range) {
       lines.splice(range.from, range.to - range.from + 1, ...verbsBlock(o.manifest).split('\n'));
     }
-    out['SKILL.md'] = withStopRule(lines).join('\n');
+    out['SKILL.md'] = withStopRule(lines, o.gaps === true).join('\n');
   }
   if (o.toolsFile) {
     out[path.relative(o.dir, o.toolsFile)] = mcpToolsText(
@@ -559,6 +587,37 @@ function frontmatterProblems(o: SkillOptions, add: (line: number, message: strin
   }
 }
 
+/** What the app's own generator prints for its manifest (the text to commit). Throws with the command's own words. */
+export function generatedManifest(o: SkillOptions): string {
+  const [program, ...args] = o.manifestCommand ?? [];
+  if (!program) throw new Error('no manifestCommand in skill.config.json');
+  try {
+    const text = execFileSync(program, args, {
+      cwd: o.root ?? process.cwd(),
+      encoding: 'utf8',
+      timeout: 120_000,
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    return text.endsWith('\n') ? text : `${text}\n`;
+  } catch (error) {
+    const said = String((error as { stderr?: unknown }).stderr ?? '').trim();
+    throw new Error(`manifestCommand (${program}) failed: ${said || (error as Error).message}`, {
+      cause: error,
+    });
+  }
+}
+
+/** Write the manifest the generator prints, if it differs. Returns true when the file changed. */
+export function writeManifest(o: SkillOptions): boolean {
+  if (!o.manifestFile) return false;
+  const text = generatedManifest(o);
+  if (readText(o.manifestFile) === text) return false;
+  mkdirSync(path.dirname(o.manifestFile), { recursive: true });
+  writeFileSync(o.manifestFile, text);
+  return true;
+}
+
 /** Every way the skill has drifted from the manifest. An empty list means it has not. */
 export function checkSkill(o: SkillOptions): SkillProblem[] {
   const prefix = path.basename(o.dir);
@@ -570,6 +629,26 @@ export function checkSkill(o: SkillOptions): SkillProblem[] {
   frontmatterProblems(o, (line, message) =>
     add(`${prefix}/SKILL.md`, line, 'frontmatter', message),
   );
+
+  if (o.manifestCommand && o.manifestFile) {
+    const shownManifest = path.relative(o.root ?? process.cwd(), o.manifestFile);
+    try {
+      const now = readText(o.manifestFile);
+      const text = generatedManifest(o);
+      if (now !== text) {
+        add(
+          shownManifest,
+          now === null ? 1 : firstDifference(now, text),
+          'manifest-stale',
+          now === null
+            ? 'missing: run fli-skill build'
+            : 'differs from what the verb source generates: run fli-skill build',
+        );
+      }
+    } catch (error) {
+      add(shownManifest, 1, 'manifest-stale', (error as Error).message);
+    }
+  }
 
   const built = buildSkill(o);
   const shown = (relative: string) => path.join(prefix, relative);
@@ -656,6 +735,10 @@ export function loadSkillProject(root: string): SkillOptions {
   OpenRpcDocument.parse(manifest);
   return {
     app: config.app,
+    root: path.resolve(root),
+    manifestFile: path.resolve(root, config.manifest),
+    ...(config.manifestCommand ? { manifestCommand: config.manifestCommand } : {}),
+    ...(config.gaps ? { gaps: true } : {}),
     manifest,
     dir,
     notVerbs: config.notVerbs,

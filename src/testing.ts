@@ -481,3 +481,5 @@ export async function assertMcpDrives(options: McpDriveOptions): Promise<void> {
     fail(`${humanOnlyCall.tool}: the refusal does not tell the agent to stop: ${refused.said}`);
   }
 }
+
+export * from './sample-project.js';
