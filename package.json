@@ -1,6 +1,6 @@
 {
   "name": "@flivideo/core",
-  "version": "0.53.0",
+  "version": "0.54.0",
   "description": "Shared video-project rules for the Fli apps: brands, project identity, layout, naming, lab paths and the open contract.",
   "license": "MIT",
   "repository": {
@@ -22,6 +22,10 @@
     "./ui": {
       "types": "./dist/ui/index.d.ts",
       "import": "./dist/ui/index.js"
+    },
+    "./selection": {
+      "types": "./dist/selection.d.ts",
+      "import": "./dist/selection.js"
     },
     "./serve": {
       "types": "./dist/serve.d.ts",
@@ -64,11 +68,13 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@modelcontextprotocol/client": "2.4.0",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^24.13.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.0.1",
     "eslint": "^10.10.0",
+    "jsdom": "^29.1.1",
     "prettier": "^3.9.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

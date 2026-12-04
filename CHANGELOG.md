@@ -2,6 +2,18 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.54.0 — 2026-12-04
+
+One shared selection feature for every app's window. A pin move alone changes nothing.
+
+### Added
+
+- `@flivideo/core/selection` (browser): `watchSelection(window, …)`: a click that ends a drag-selection never reaches the
+  app; copy on select (inputs and edit boxes left alone); the highlight reported as it comes and goes.
+  `selectionPointer` says it as Point and tell's `open` + `position` (unit `selection`).
+- The per-person setting: `SelectionSetting` (`/contracts` too), `readSelectionSetting` / `writeSelectionSetting`
+  over `~/.config/flivideo/selection.json`. No file means copy on select is on.
+
 ## v0.53.0 — 2026-12-02
 
 The rest of the shared served-skills parts. A pin move alone changes only what is under "Changed".

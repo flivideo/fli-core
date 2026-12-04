@@ -530,6 +530,14 @@ export {
   type TrackedWindow,
 } from './window-state.js';
 
+export { SELECTION_SETTING_DEFAULT, SelectionSetting } from './selection-shape.js';
+export {
+  readSelectionSetting,
+  selectionSettingPath,
+  writeSelectionSetting,
+  type SelectionSettingRead,
+} from './selection-setting.js';
+
 // ── The agent-drivable layer (v0.7.0, David 2026-09-23): one contract, one fence, one spec, one page. ──
 
 export {

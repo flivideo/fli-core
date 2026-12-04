@@ -238,6 +238,16 @@ A whole video an app made is named after **how it was made**, never "final" (R11
 | `brandSettingsVersion(file)`                                                   | sha256 (hex) of the file's bytes, for optimistic concurrency: hand back the version you loaded; a different one means the file changed elsewhere. Absent → `null`                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `takeLock(lock, waitMs, staleMs)`                                              | The suite's lock file (`wx` create, waits, breaks a stale lock), now exported                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
+## Selection (v0.54.0)
+
+One feature for every app's window; start it once, no screen is wired.
+
+| Export | What it does |
+| --- | --- |
+| `watchSelection(window, { copy, copyOnSelect, onSelection, within })` (`/selection`, browser) | A click that ends a drag-selection (or a Shift-click stretching one) never reaches the app. Newly highlighted words are copied if `copyOnSelect()` says so. `onSelection` reports the highlight as it comes and goes. Inputs and edit boxes are left alone. Returns the way to stop |
+| `selectionPointer(selected, page)` (`/selection`) | The highlight as Point and tell's `open` (nearest `data-note-target`, else the page) and `position` (`unit: 'selection'`, characters, a label with the words) |
+| `readSelectionSetting(home?)`, `writeSelectionSetting(setting, home?)`, `selectionSettingPath(home?)`, `SelectionSetting` | The per-person setting in `~/.config/flivideo/selection.json`; no file = copy on select on |
+
 ## Point and tell
 
 A person marks a moment in an app, says what's wrong and sends it to a live Claude conversation they choose. The message is saved on a

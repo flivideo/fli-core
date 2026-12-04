@@ -23,6 +23,8 @@ export { Recording, RecordingTag, parseRecording, recordingFileName } from './re
 
 export { Stamp, stampOf } from './stamp.js';
 
+export { SELECTION_SETTING_DEFAULT, SelectionSetting } from './selection-shape.js';
+
 export {
   NOTES_FILE,
   NOTE_ENTITY,
