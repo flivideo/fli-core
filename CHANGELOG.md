@@ -2,6 +2,16 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.55.0 — 2026-12-05
+
+A brand's spoken language is a named block. A pin move alone changes nothing.
+
+### Added
+
+- `BrandSettings.speech` (`BrandSpeech`): `{ language, particles? }`, loose so an app's own fields (Overlay Pilot's
+  `pauseGap`, `minLine`, `engine`, `copyLanguage`) are kept. Before this, a whole-file write of `fli.brand.json` stripped
+  the key, so a brand that speaks Thai lost its language on the next FliStudio write. Absent or `en` = English, as before.
+
 ## v0.54.0 — 2026-12-04
 
 One shared selection feature for every app's window. A pin move alone changes nothing.

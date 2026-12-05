@@ -151,6 +151,7 @@ export {
   BRAND_SETTINGS_FILE,
   BrandPublishSettings,
   BrandResearchSettings,
+  BrandSpeech,
   BrandSettings,
   BrandStudioDefaults,
   BrandYouTubeSettings,

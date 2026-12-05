@@ -80,6 +80,19 @@ export const BrandResearchSettings = z.object({
 });
 export type BrandResearchSettings = z.infer<typeof BrandResearchSettings>;
 
+/**
+ * The language a brand's videos are SPOKEN in (v0.55.0, brief brand-speech). `language` is a language code (`th`); absent
+ * block or `en` = English, as before. `particles` are the spoken line-endings that close an overlay line in languages with
+ * no spaces (th: นะคะ, ค่ะ). Loose on purpose: the apps add their own settings to it (FliStudio Overlay Pilot's `pauseGap`,
+ * `minLine`, `engine`, `copyLanguage`), and a whole-file write keeps them. Without this block, `BrandSettings` stripped
+ * `speech` on every read-modify-write.
+ */
+export const BrandSpeech = z.looseObject({
+  language: z.string().min(2),
+  particles: z.array(z.string().min(1)).optional(),
+});
+export type BrandSpeech = z.infer<typeof BrandSpeech>;
+
 export const BrandSettings = z.object({
   schema: z.literal(1),
   brand: z.string().min(1),
@@ -101,6 +114,8 @@ export const BrandSettings = z.object({
   studioDefaults: BrandStudioDefaults.optional(),
   /** Which research sources the brand allows. */
   research: BrandResearchSettings.optional(),
+  /** The language the brand's videos are spoken in, and its line-ending particles. */
+  speech: BrandSpeech.optional(),
 });
 export type BrandSettings = z.infer<typeof BrandSettings>;
 
