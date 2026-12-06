@@ -20,6 +20,16 @@ import { Stamp, stampOf } from './stamp.js';
  * of rules either way. Corrections made in an edit stay in the edit — nothing here ever rewrites a transcript.
  */
 
+/** The suite's default fillers per language (fillers.ts, browser-safe): the base the word store's `fillers` add to. */
+export {
+  DEFAULT_FILLERS,
+  FillerLang,
+  defaultFillers,
+  fillerBare,
+  isDefaultFiller,
+  type DefaultFillerOptions,
+} from './fillers.js';
+
 export const WORDS_FILE = 'fli.words.json';
 
 export const WordLevel = z.enum(['global', 'brand', 'project']);
