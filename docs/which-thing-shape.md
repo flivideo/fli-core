@@ -1,6 +1,6 @@
 # Naming "the thing": which shape to use when
 
-fli-core has two shapes for "the thing" a note or a message is about. Both stay (David's call, 6 Dec 2026, from the shared-drift review). They answer different questions, so pick by the question.
+fli-core has two shapes for "the thing" a note or a message is about. Both stay (decided 6 Dec 2026, from the shared-drift review). They answer different questions, so pick by the question.
 
 | Shape | Where | Use it when | Example |
 |---|---|---|---|
