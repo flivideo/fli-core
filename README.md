@@ -57,7 +57,8 @@ Each area is described, with its exports and the version it arrived in, in
 - **Per-project data**: the word store, video resources, the Publish rules, groups and series, renders, `.gitignore`
   rules, fli-notes, brand settings.
 - **Selection**: one select-to-copy and select-is-not-click feature for every app's window, with its setting.
-- **Clients**: FliTools' transcript queue, a read-side mirror of a brand's YouTube channel.
+- **Clients**: the whole FliTools client (`flitoolsCall` finds the door and calls any verb; `submitAndWait`, `waitForJob` and `runJob` submit a job and poll it to the end; the transcript queue is one use of it), and a read-side mirror of a brand's YouTube channel. Look here before writing another FliTools client.
+- **Naming the thing**: two shapes, pick one: see [docs/which-thing-shape.md](docs/which-thing-shape.md).
 
 ## MCP tools and served skill (one source)
 
