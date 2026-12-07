@@ -2,6 +2,24 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## Unreleased (for v0.56.0)
+
+Six schemas are now also on the browser-safe entry. Additive: nothing renamed or removed; a pin move alone changes
+nothing.
+
+### Added
+
+- `@flivideo/core/contracts` exports `Resource`, `YouTubeChannel`, `YouTubePlaylist`, `YouTubeVideo`,
+  `YouTubeSyncRecord` and `BrandYouTubeSettings`: the same schema objects the node entry exports (they now live in
+  `resource-shape.ts`, `youtube-shape.ts` and `brand-youtube-shape.ts`, which import no `node:*`, like
+  `selection-shape.ts`). Why: an app extension's contracts load in a browser and may use only this entry, so a contract
+  that answers with a resource or a mirrored YouTube record could not be written there.
+
+### Internal
+
+- `VIDEO_FOLDER_PATTERN` moved into `project-folder.ts` so `resource-shape.ts` can use it. Still exported from the node
+  entry only, under the same name.
+
 ## v0.55.0 — 2026-12-05
 
 A brand's spoken language is a named block. A pin move alone changes nothing.

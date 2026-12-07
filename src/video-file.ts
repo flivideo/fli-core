@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { KebabSlug } from './project-folder.js';
+import { KebabSlug, VIDEO_FOLDER_PATTERN } from './project-folder.js';
 import { LEGACY_FOLDERS } from './classify.js';
 import { parseOrThrow } from './results.js';
 
@@ -120,8 +120,7 @@ export const VideoFolder = z.object({
 });
 export type VideoFolder = z.infer<typeof VideoFolder>;
 
-/** A video folder name: a kebab-case name (`flivideo-tour`). Read only inside `videos/`. */
-export const VIDEO_FOLDER_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export { VIDEO_FOLDER_PATTERN } from './project-folder.js';
 
 /** The same rule as a string schema, for contexts that carry the folder name (`OpenContext.video`). */
 export const VideoFolderName = z

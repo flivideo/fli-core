@@ -25,6 +25,17 @@ export { Stamp, stampOf } from './stamp.js';
 
 export { SELECTION_SETTING_DEFAULT, SelectionSetting } from './selection-shape.js';
 
+// Browser-safe shapes for contracts that load in a browser (v0.56.0): the files' readers and writers stay on the node
+// entry; these are the same schema objects it exports.
+export {
+  YouTubeChannel,
+  YouTubePlaylist,
+  YouTubeSyncRecord,
+  YouTubeVideo,
+} from './youtube-shape.js';
+export { Resource } from './resource-shape.js';
+export { BrandYouTubeSettings } from './brand-youtube-shape.js';
+
 export {
   NOTES_FILE,
   NOTE_ENTITY,

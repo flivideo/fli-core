@@ -29,3 +29,9 @@ export function projectFolderName(folder: ProjectFolder): string {
   const { code, slug } = parseOrThrow(ProjectFolder, folder, 'project folder');
   return `${code}-${slug}`;
 }
+
+/**
+ * A video folder name: a kebab-case name (`flivideo-tour`). Read only inside `videos/`. Here (browser-safe) since v0.56.0, so
+ * resource-shape.ts can use it; video-file.ts re-exports it.
+ */
+export const VIDEO_FOLDER_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
