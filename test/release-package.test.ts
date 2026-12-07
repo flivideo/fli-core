@@ -60,7 +60,7 @@ describe('the release tarball', () => {
   it('ships no prepare script, and is otherwise the repo package.json', () => {
     const packed = packedJson();
     expect(packed.scripts.prepare).toBeUndefined();
-    expect(pkg.scripts.prepare).toBe('npm run build');
+    expect(pkg.scripts.prepare).toBe('npm run build && node dist/bin/fli-skill.js hooks');
     const rest = Object.fromEntries(
       Object.entries(pkg.scripts).filter(([name]) => name !== 'prepare'),
     );

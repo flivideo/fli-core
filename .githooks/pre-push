@@ -1,10 +1,9 @@
 #!/bin/sh
-# fli-core's own pre-push gate: a push is refused unless typecheck, lint and test pass.
-# Turn it on once per clone: git config core.hooksPath .githooks
-# `git push --no-verify` skips it; CI (.github/workflows/ci.yml) runs the same three on every push.
+# fli-core's own pre-push gate: the fast check only, so nobody is tempted to skip it (AS-02b, 8 Dec 2026).
+# A push is refused unless the typecheck passes (about 15 s). Lint and the full suite run in CI
+# (.github/workflows/ci.yml) on every push and pull request; the merge gate reads that result.
+# Turned on by `npm install` ("prepare" runs `fli-skill hooks`, this checkout only).
 set -e
-# Git runs hooks with GIT_DIR and friends set; the tests build their own temp repos, so clear them first.
+# Git runs hooks with GIT_DIR and friends set; clear them so nothing below writes to the wrong repository.
 unset $(git rev-parse --local-env-vars)
 npm run --silent typecheck
-npm run --silent lint
-npm test --silent

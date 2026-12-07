@@ -301,14 +301,16 @@ reads nor enforces them.
 npm install && npm test && npm run typecheck && npm run lint && npm run build
 ```
 
-Turn on the pre-push gate once per clone (it runs typecheck, lint and test; CI runs the same three on every push and
-pull request):
+`npm install` turns on the pre-push gate for that checkout (`prepare` builds, then runs `fli-skill hooks`). The hook
+runs the typecheck only, so it stays fast; CI runs typecheck, lint and test on every push and pull request, and the merge
+gate reads that result. On a clone made before this, or to turn it on by hand:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-The hook is never installed from `prepare`: a failure there would break every app's install of fli-core.
+The released tarball ships no `prepare`, so an app's install of fli-core never runs it, and `fli-skill hooks` never
+fails an install.
 
 `test/export-surface.json` lists every name each entry point exports. Removing, renaming or adding an export fails the
 tests until that list is changed on purpose in the same commit.
