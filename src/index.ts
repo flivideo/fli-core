@@ -701,6 +701,8 @@ export {
   type FliToolsAnswer,
   type FliToolsEndpoint,
   type FliToolsJobFamily,
+  type FliToolsUnavailableCause,
+  type SubmitAndWaitOptions,
   type WaitForJobOptions,
   type FliToolsOptions,
   type TranscribeOptions,

@@ -43,10 +43,31 @@ export const TranscriptFound = z.looseObject({
 });
 export type TranscriptFound = z.infer<typeof TranscriptFound>;
 
+/**
+ * Why FliTools could not be asked: `not-running` (no live door: no control file, a stale one, or unreadable),
+ * `timeout` (no answer within `requestTimeoutMs`), `no-answer` (connection refused or reset), `not-json` (it answered, but
+ * not with JSON), `no-door` (a 404 at /api/rpc: something answers there, but not a FliTools JSON-RPC door).
+ */
+export type FliToolsUnavailableCause =
+  'not-running' | 'timeout' | 'no-answer' | 'not-json' | 'no-door';
+
 export type FliToolsAnswer<T> =
   | { kind: 'ok'; value: T }
-  | { kind: 'refused'; failureMode: string; message: string; details?: unknown }
-  | { kind: 'unavailable'; reason: string };
+  | {
+      kind: 'refused';
+      failureMode: string;
+      message: string;
+      details?: unknown;
+      /** Set when FliTools answered an HTTP error status with no JSON-RPC error in the body. */
+      httpStatus?: number;
+    }
+  | {
+      kind: 'unavailable';
+      reason: string;
+      cause?: FliToolsUnavailableCause;
+      /** The transport's own error text (`fetch failed`, `ECONNREFUSED …`), for a caller writing its own line. */
+      detail?: string;
+    };
 
 export interface FliToolsOptions {
   /** The calling app; FliTools records it and scopes its queue by it. Sent as `agent:<app>`. */
@@ -75,6 +96,15 @@ export interface FliToolsOptions {
   ids?: ToolEventIds;
   /** Who made that call (its principal), when `ids` names no earlier caller. */
   onBehalfOf?: string;
+  /**
+   * The whole `x-fli-principal` to send, when the caller is not `agent:<app>`: a Fli app calling for its person
+   * (`app:flicut`, which FliTools lets clean a render in place) or one of its timers (`app:flicut-transcribe`).
+   */
+  principal?: string;
+  /** More headers on every call, e.g. the app's own `forwardHeaders()` for its call scope. */
+  headers?: Record<string, string>;
+  /** Injected so a test can stand in for the network. Default: the global `fetch`. */
+  fetch?: typeof fetch;
 }
 
 export interface TranscribeOptions extends FliToolsOptions {
@@ -96,7 +126,10 @@ const trimmed = (url: string) => url.trim().replace(/\/+$/, '');
 /** Find FliTools: the shared URL when one is set, else the local control file. Never throws. */
 export async function flitoolsEndpoint(
   options: Pick<FliToolsOptions, 'url' | 'controlFile' | 'home'>,
-): Promise<{ kind: 'ok'; endpoint: FliToolsEndpoint } | { kind: 'unavailable'; reason: string }> {
+): Promise<
+  | { kind: 'ok'; endpoint: FliToolsEndpoint }
+  | { kind: 'unavailable'; reason: string; cause: FliToolsUnavailableCause }
+> {
   if (options.url !== undefined && options.url.trim() !== '') {
     return { kind: 'ok', endpoint: { base: trimmed(options.url), token: null, remote: true } };
   }
@@ -110,7 +143,7 @@ export async function flitoolsEndpoint(
       stale: 'FliTools is not running (its control file names a process that is gone)',
       invalid: 'FliTools’ control file is unreadable',
     }[read.kind];
-    return { kind: 'unavailable', reason: `${why}: ${file}` };
+    return { kind: 'unavailable', reason: `${why}: ${file}`, cause: 'not-running' };
   }
   const { port, token } = read.control;
   return {
@@ -133,32 +166,67 @@ export async function flitoolsCall(
   const found = await flitoolsEndpoint(options);
   if (found.kind !== 'ok') return found;
   const { base, token, remote } = found.endpoint;
+  const where = remote
+    ? `The shared FliTools at ${base}`
+    : `FliTools on ${base.replace('http://127.0.0.1:', 'port ')}`;
   let body: {
     result?: unknown;
     error?: { message?: string; data?: { failureMode?: string; details?: unknown } };
   };
+  let res: Response;
   try {
-    const res = await fetch(`${base}/api/rpc`, {
+    res = await (options.fetch ?? fetch)(`${base}/api/rpc`, {
       method: 'POST',
       headers: {
+        ...options.headers,
         'content-type': 'application/json',
         ...(token ? { authorization: `Bearer ${token}` } : {}),
-        [PRINCIPAL_HEADER]: `agent:${options.app}`,
+        [PRINCIPAL_HEADER]: options.principal ?? `agent:${options.app}`,
         ...(options.ids ? callHeaders(options.ids, options.onBehalfOf) : {}),
       },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+      // The local door carries its token: never follow a redirect with it (a loopback FliTools never redirects).
+      ...(token ? { redirect: 'error' as const } : {}),
       signal: AbortSignal.timeout(
         options.requestTimeoutMs ?? options.timeoutMs ?? REQUEST_TIMEOUT_MS,
       ),
     });
-    body = (await res.json()) as typeof body;
+    if (res.status === 404) {
+      return {
+        kind: 'unavailable',
+        reason: `${where} has no /api/rpc.`,
+        cause: 'no-door',
+      };
+    }
   } catch (error) {
     const why = error instanceof Error ? error.message : String(error);
+    const timedOut = error instanceof Error && error.name === 'TimeoutError';
     return {
       kind: 'unavailable',
       reason: remote
         ? `The shared FliTools at ${base} did not answer: ${why}`
         : `FliTools did not answer on ${base.replace('http://127.0.0.1:', 'port ')}: ${why}`,
+      cause: timedOut ? 'timeout' : 'no-answer',
+      detail: why,
+    };
+  }
+  try {
+    body = (await res.json()) as typeof body;
+  } catch (error) {
+    const why = error instanceof Error ? error.message : String(error);
+    if (error instanceof Error && error.name === 'TimeoutError') {
+      return {
+        kind: 'unavailable',
+        reason: `${where} stopped answering: ${why}`,
+        cause: 'timeout',
+        detail: why,
+      };
+    }
+    return {
+      kind: 'unavailable',
+      reason: `${where} answered ${res.status}, not JSON.`,
+      cause: 'not-json',
+      detail: why,
     };
   }
   if (body.error) {
@@ -168,6 +236,14 @@ export async function flitoolsCall(
       failureMode: data?.failureMode ?? 'internal',
       message: body.error.message ?? 'FliTools refused.',
       ...(data?.details === undefined ? {} : { details: data.details }),
+    };
+  }
+  if (!res.ok) {
+    return {
+      kind: 'refused',
+      failureMode: 'internal',
+      message: `FliTools answered ${res.status}.`,
+      httpStatus: res.status,
     };
   }
   return { kind: 'ok', value: body.result };
@@ -265,6 +341,8 @@ export type FliToolsJobFamily = keyof typeof FLITOOLS_JOB_FAMILIES;
 export interface WaitForJobOptions extends FliToolsOptions {
   /** Poll gap. Default 1000. */
   pollMs?: number;
+  /** The `x-fli-principal` for the status polls (an app's own timer, e.g. `app:flicut-audio`). Default: `principal`. */
+  pollPrincipal?: string;
   /**
    * The whole-job deadline: give up after this long and say so plainly. Default 45 minutes (one job at a time; a long
    * file takes minutes). Each submit and poll is still limited by `requestTimeoutMs` (default 10 s).
@@ -287,6 +365,16 @@ function perCall(options: WaitForJobOptions): FliToolsOptions {
   return call;
 }
 
+export interface SubmitAndWaitOptions extends WaitForJobOptions {
+  /**
+   * FliTools keeps most job queues in memory: after it restarts, a status poll is refused `job-not-found`. Set, the
+   * job is submitted once more (a finished result answers at once from FliTools' cache); a second loss is the refusal.
+   */
+  resubmitIfForgotten?: boolean;
+  /** Called with each submit's answer (the first, and a resubmit): which FliTools job this is. */
+  onSubmit?: (job: FliToolsJobBase) => void;
+}
+
 /**
  * Submit a job and wait for it: call `submit`, poll `status` with the job's id until it is done. Never throws.
  * `ok` → the finished job. `refused` → FliTools said no (its own failureMode), or the job `failed`
@@ -297,19 +385,28 @@ export async function submitAndWait<T extends FliToolsJobBase = FliToolsJobBase>
   submit: string,
   params: Record<string, unknown>,
   status: string,
-  options: WaitForJobOptions,
+  options: SubmitAndWaitOptions,
 ): Promise<FliToolsAnswer<T>> {
-  const started = await flitoolsCall(submit, params, perCall(options));
-  if (started.kind !== 'ok') return started;
-  const first = FliToolsJobBase.safeParse(started.value);
-  if (!first.success) {
-    return {
-      kind: 'refused',
-      failureMode: 'internal',
-      message: `FliTools answered ${submit} outside its contract: ${first.error.message}`,
-    };
+  for (let attempt = 0; ; attempt++) {
+    const started = await flitoolsCall(submit, params, perCall(options));
+    if (started.kind !== 'ok') return started;
+    const first = FliToolsJobBase.safeParse(started.value);
+    if (!first.success) {
+      return {
+        kind: 'refused',
+        failureMode: 'internal',
+        message: `FliTools answered ${submit} outside its contract: ${first.error.message}`,
+      };
+    }
+    options.onSubmit?.(first.data);
+    // A job reused from FliTools' cache comes back done at once, as the job view without its result (transcribe.run
+    // wait:false): read it from the status verb, or a good result reads as an empty one.
+    const view = started.value as T & { result?: unknown };
+    const trusted = view.status === 'done' && view.result === undefined ? undefined : view;
+    const answer = await waitForJob<T>(status, first.data.id, options, trusted);
+    const forgotten = answer.kind === 'refused' && answer.failureMode === 'job-not-found';
+    if (!forgotten || !options.resubmitIfForgotten || attempt > 0) return answer;
   }
-  return waitForJob<T>(status, first.data.id, options, started.value as T);
 }
 
 /** Poll an existing job (its id from an earlier submit) until it is done, failed or out of time. Never throws. */
@@ -350,7 +447,11 @@ export async function waitForJob<T extends FliToolsJobBase = FliToolsJobBase>(
       };
     }
     await sleep(options.pollMs ?? 1000);
-    const polled = await flitoolsCall(status, { id }, call);
+    const polled = await flitoolsCall(
+      status,
+      { id },
+      options.pollPrincipal === undefined ? call : { ...call, principal: options.pollPrincipal },
+    );
     if (polled.kind !== 'ok') return polled;
     view = polled.value as T;
     if (!FliToolsJobBase.safeParse(view).success) {
@@ -367,7 +468,7 @@ export async function waitForJob<T extends FliToolsJobBase = FliToolsJobBase>(
 export function runJob<T extends FliToolsJobBase = FliToolsJobBase>(
   family: FliToolsJobFamily,
   params: Record<string, unknown>,
-  options: WaitForJobOptions,
+  options: SubmitAndWaitOptions,
 ): Promise<FliToolsAnswer<T>> {
   const verbs = FLITOOLS_JOB_FAMILIES[family];
   // transcribe.run answers the transcript when it waits; the job path always asks for the queued job.

@@ -4,8 +4,9 @@ Releases before v0.26.0 are described in their tag's commit message (`git log --
 
 ## Unreleased (for v0.57.0)
 
-Saving a file safely, and never reading "unreadable" as "empty" (architecture survey AS-07 a). Additive: nothing
-renamed or removed; its one behaviour change is in `atomicWrite` / `atomicWriteSync` (below).
+Saving a file safely, and never reading "unreadable" as "empty" (architecture survey AS-07 a), and a FliTools client
+wide enough to be every app's one client (shared-drift move 1: FliChat, FliCut and FliHub each kept their own).
+Additive: nothing renamed or removed; an existing caller of the client sees the same answers, with more detail on them.
 
 Also two fixes from the 7 Dec 2026 audit (below, "Fixed"); a pin move alone changes nothing for a caller that
 worked before.
@@ -19,6 +20,14 @@ worked before.
   (`code: 'unusable-file'`, `path`, `reason`: `unreadable` / `not-json` / `schema`), whose message names the file and
   the way out: "fix or move <path>; nothing was written". `readJsonFile` keeps its never-throwing answer (absent
   `null`, unusable `invalid` with the path, else `valid`).
+- `FliToolsOptions`: `principal` (the whole `x-fli-principal`, e.g. `app:flicut`; default still `agent:<app>`),
+  `headers` (more headers on every call, e.g. an app's `forwardHeaders()`), `fetch` (injected, for tests).
+- `unavailable` answers carry `cause` (`not-running`, `timeout`, `no-answer`, `not-json`, `no-door`) and `detail` (the
+  transport's own error text); a 404 at `/api/rpc` is `no-door`. A `refused` answer for an HTTP error with no JSON-RPC
+  error carries `httpStatus`. New type `FliToolsUnavailableCause`.
+- `waitForJob` / `submitAndWait` / `runJob`: `pollPrincipal` (the principal for the status polls, an app's own timer).
+- `submitAndWait` / `runJob` take `SubmitAndWaitOptions`: `resubmitIfForgotten` (FliTools restarted and answers
+  `job-not-found`: submit once more) and `onSubmit` (each submit's job).
 
 ### Changed
 
@@ -27,6 +36,9 @@ worked before.
   rename replaced the link itself with a plain file). The temp file sits beside the real file and is still removed on
   every failure. Callers inside fli-core (words, series, groups, identity, resources, brand settings, YouTube mirror …)
   get both for free.
+- `submitAndWait`: a submit answered `done` without its `result` (a job reused from FliTools' cache) is read again from
+  the status verb instead of being returned empty.
+- The local door (it carries a token) never follows a redirect.
 
 ### Fixed
 
