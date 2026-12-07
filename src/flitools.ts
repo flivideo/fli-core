@@ -45,10 +45,11 @@ export type TranscriptFound = z.infer<typeof TranscriptFound>;
 
 /**
  * Why FliTools could not be asked: `not-running` (no live door: no control file, a stale one, or unreadable),
- * `timeout` (no answer within `timeoutMs`), `no-answer` (connection refused, reset, or an answer that is not JSON),
- * `no-door` (a 404 at /api/rpc: something answers there, but not a FliTools JSON-RPC door).
+ * `timeout` (no answer within `timeoutMs`), `no-answer` (connection refused or reset), `not-json` (it answered, but
+ * not with JSON), `no-door` (a 404 at /api/rpc: something answers there, but not a FliTools JSON-RPC door).
  */
-export type FliToolsUnavailableCause = 'not-running' | 'timeout' | 'no-answer' | 'no-door';
+export type FliToolsUnavailableCause =
+  'not-running' | 'timeout' | 'no-answer' | 'not-json' | 'no-door';
 
 export type FliToolsAnswer<T> =
   | { kind: 'ok'; value: T }
@@ -113,7 +114,10 @@ const trimmed = (url: string) => url.trim().replace(/\/+$/, '');
 /** Find FliTools: the shared URL when one is set, else the local control file. Never throws. */
 export async function flitoolsEndpoint(
   options: Pick<FliToolsOptions, 'url' | 'controlFile' | 'home'>,
-): Promise<{ kind: 'ok'; endpoint: FliToolsEndpoint } | { kind: 'unavailable'; reason: string }> {
+): Promise<
+  | { kind: 'ok'; endpoint: FliToolsEndpoint }
+  | { kind: 'unavailable'; reason: string; cause: FliToolsUnavailableCause }
+> {
   if (options.url !== undefined && options.url.trim() !== '') {
     return { kind: 'ok', endpoint: { base: trimmed(options.url), token: null, remote: true } };
   }
@@ -175,7 +179,6 @@ export async function flitoolsCall(
         cause: 'no-door',
       };
     }
-    body = (await res.json()) as typeof body;
   } catch (error) {
     const why = error instanceof Error ? error.message : String(error);
     const timedOut = error instanceof Error && error.name === 'TimeoutError';
@@ -185,6 +188,25 @@ export async function flitoolsCall(
         ? `The shared FliTools at ${base} did not answer: ${why}`
         : `FliTools did not answer on ${base.replace('http://127.0.0.1:', 'port ')}: ${why}`,
       cause: timedOut ? 'timeout' : 'no-answer',
+      detail: why,
+    };
+  }
+  try {
+    body = (await res.json()) as typeof body;
+  } catch (error) {
+    const why = error instanceof Error ? error.message : String(error);
+    if (error instanceof Error && error.name === 'TimeoutError') {
+      return {
+        kind: 'unavailable',
+        reason: `${where} stopped answering: ${why}`,
+        cause: 'timeout',
+        detail: why,
+      };
+    }
+    return {
+      kind: 'unavailable',
+      reason: `${where} answered ${res.status}, not JSON.`,
+      cause: 'not-json',
       detail: why,
     };
   }
@@ -305,6 +327,16 @@ export interface WaitForJobOptions extends FliToolsOptions {
   now?: () => number;
 }
 
+export interface SubmitAndWaitOptions extends WaitForJobOptions {
+  /**
+   * FliTools keeps most job queues in memory: after it restarts, a status poll is refused `job-not-found`. Set, the
+   * job is submitted once more (a finished result answers at once from FliTools' cache); a second loss is the refusal.
+   */
+  resubmitIfForgotten?: boolean;
+  /** Called with each submit's answer (the first, and a resubmit): which FliTools job this is. */
+  onSubmit?: (job: FliToolsJobBase) => void;
+}
+
 /**
  * Submit a job and wait for it: call `submit`, poll `status` with the job's id until it is done. Never throws.
  * `ok` → the finished job. `refused` → FliTools said no (its own failureMode), or the job `failed`
@@ -315,19 +347,28 @@ export async function submitAndWait<T extends FliToolsJobBase = FliToolsJobBase>
   submit: string,
   params: Record<string, unknown>,
   status: string,
-  options: WaitForJobOptions,
+  options: SubmitAndWaitOptions,
 ): Promise<FliToolsAnswer<T>> {
-  const started = await flitoolsCall(submit, params, options);
-  if (started.kind !== 'ok') return started;
-  const first = FliToolsJobBase.safeParse(started.value);
-  if (!first.success) {
-    return {
-      kind: 'refused',
-      failureMode: 'internal',
-      message: `FliTools answered ${submit} outside its contract: ${first.error.message}`,
-    };
+  for (let attempt = 0; ; attempt++) {
+    const started = await flitoolsCall(submit, params, options);
+    if (started.kind !== 'ok') return started;
+    const first = FliToolsJobBase.safeParse(started.value);
+    if (!first.success) {
+      return {
+        kind: 'refused',
+        failureMode: 'internal',
+        message: `FliTools answered ${submit} outside its contract: ${first.error.message}`,
+      };
+    }
+    options.onSubmit?.(first.data);
+    // A job reused from FliTools' cache comes back done at once, as the job view without its result (transcribe.run
+    // wait:false): read it from the status verb, or a good result reads as an empty one.
+    const view = started.value as T & { result?: unknown };
+    const trusted = view.status === 'done' && view.result === undefined ? undefined : view;
+    const answer = await waitForJob<T>(status, first.data.id, options, trusted);
+    const forgotten = answer.kind === 'refused' && answer.failureMode === 'job-not-found';
+    if (!forgotten || !options.resubmitIfForgotten || attempt > 0) return answer;
   }
-  return waitForJob<T>(status, first.data.id, options, started.value as T);
 }
 
 /** Poll an existing job (its id from an earlier submit) until it is done, failed or out of time. Never throws. */
@@ -370,7 +411,9 @@ export async function waitForJob<T extends FliToolsJobBase = FliToolsJobBase>(
     const polled = await flitoolsCall(
       status,
       { id },
-      options.pollPrincipal === undefined ? options : { ...options, principal: options.pollPrincipal },
+      options.pollPrincipal === undefined
+        ? options
+        : { ...options, principal: options.pollPrincipal },
     );
     if (polled.kind !== 'ok') return polled;
     view = polled.value as T;
@@ -388,7 +431,7 @@ export async function waitForJob<T extends FliToolsJobBase = FliToolsJobBase>(
 export function runJob<T extends FliToolsJobBase = FliToolsJobBase>(
   family: FliToolsJobFamily,
   params: Record<string, unknown>,
-  options: WaitForJobOptions,
+  options: SubmitAndWaitOptions,
 ): Promise<FliToolsAnswer<T>> {
   const verbs = FLITOOLS_JOB_FAMILIES[family];
   // transcribe.run answers the transcript when it waits; the job path always asks for the queued job.

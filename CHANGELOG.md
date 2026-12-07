@@ -2,6 +2,28 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## Unreleased
+
+The FliTools client is now wide enough to be every app's one client (shared-drift move 1: FliChat, FliCut and FliHub
+each kept their own). Additive: an existing caller sees the same answers, with more detail on them.
+
+### Added
+
+- `FliToolsOptions`: `principal` (the whole `x-fli-principal`, e.g. `app:flicut`; default still `agent:<app>`),
+  `headers` (more headers on every call, e.g. an app's `forwardHeaders()`), `fetch` (injected, for tests).
+- `unavailable` answers carry `cause` (`not-running`, `timeout`, `no-answer`, `not-json`, `no-door`) and `detail` (the
+  transport's own error text); a 404 at `/api/rpc` is `no-door`. A `refused` answer for an HTTP error with no JSON-RPC
+  error carries `httpStatus`. New type `FliToolsUnavailableCause`.
+- `waitForJob` / `submitAndWait` / `runJob`: `pollPrincipal` (the principal for the status polls, an app's own timer).
+- `submitAndWait` / `runJob` take `SubmitAndWaitOptions`: `resubmitIfForgotten` (FliTools restarted and answers
+  `job-not-found`: submit once more) and `onSubmit` (each submit's job).
+
+### Changed
+
+- `submitAndWait`: a submit answered `done` without its `result` (a job reused from FliTools' cache) is read again from
+  the status verb instead of being returned empty.
+- The local door (it carries a token) never follows a redirect.
+
 ## v0.56.0 — 2026-12-07
 
 Six schemas are now also on the browser-safe entry. Additive: nothing renamed or removed; a pin move alone changes
