@@ -2,6 +2,24 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## Unreleased
+
+Two fixes from the 7 Dec 2026 audit. A pin move alone changes nothing for a caller that worked before.
+
+### Fixed
+
+- **A whole-file write keeps keys this version does not know** (AUD-01). `BrandSettings` and `WordsFile` are loose at
+  the top level, so `updateBrandSettings` / `writeBrandSettings` and every `fli.words.json` write keep a top-level key
+  a newer fli-core added. Apps pin different versions and write these files whole; before this, the next new block
+  would have been stripped the way `speech` was before v0.55.0. Nested blocks are unchanged.
+- **The FliTools client's two timeouts are separate** (AUD-02). `requestTimeoutMs` (new) limits ONE HTTP call, default
+  10 s; `waitMs` (new) is the whole wait. `transcribe()` that waits (the default) now gets its whole wait budget
+  (`waitMs`, default 45 min) instead of being cut off at 10 s while the job ran on. `waitForJob` / `submitAndWait` /
+  `runJob` take `waitMs` as the job deadline, and each submit and poll is limited by `requestTimeoutMs`, so one stuck
+  poll ends in 10 s, not 45 minutes.
+- `timeoutMs` keeps its old meaning for old callers: one call's limit on `flitoolsCall` / `transcribe`, the job
+  deadline on `waitForJob` and friends (and no longer also each poll's limit). Marked deprecated.
+
 ## v0.56.0 — 2026-12-07
 
 Six schemas are now also on the browser-safe entry. Additive: nothing renamed or removed; a pin move alone changes

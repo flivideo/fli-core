@@ -60,6 +60,16 @@ export interface FliToolsOptions {
   /** FliTools' control file. Default `<home>/Library/Application Support/flitools/control.json`. */
   controlFile?: string;
   home?: string;
+  /**
+   * How long ONE HTTP call to FliTools may take before it is given up as `unavailable`. Default 10 s, except a
+   * `transcribe()` that waits for its transcript, which gets its whole wait budget (`waitMs`).
+   */
+  requestTimeoutMs?: number;
+  /**
+   * @deprecated The old name, kept so existing callers mean what they meant: on `flitoolsCall` / `transcribe` it is
+   * `requestTimeoutMs`; on `waitForJob` / `submitAndWait` / `runJob` it is `waitMs`, the whole-job deadline (and no
+   * longer also the limit on each poll).
+   */
   timeoutMs?: number;
   /** The ids of the call being served (`observer.called`), so FliTools' event carries the trace and original caller. */
   ids?: ToolEventIds;
@@ -71,6 +81,8 @@ export interface TranscribeOptions extends FliToolsOptions {
   project?: string;
   /** Default true: answer with the transcript. false: answer with the queued job. */
   wait?: boolean;
+  /** When waiting (the default), how long the call may run before it is given up. Default 45 minutes. */
+  waitMs?: number;
   language?: string;
   vocabulary?: string[];
 }
@@ -107,6 +119,11 @@ export async function flitoolsEndpoint(
   };
 }
 
+/** The default limit on one HTTP call to FliTools. */
+const REQUEST_TIMEOUT_MS = 10_000;
+/** The default whole-wait budget: `waitForJob`'s deadline, and a waiting `transcribe()` call. One long file takes minutes. */
+const WAIT_TIMEOUT_MS = 45 * 60_000;
+
 /** Call one FliTools verb over its JSON-RPC door (this machine's, or the shared one at `options.url`). */
 export async function flitoolsCall(
   method: string,
@@ -130,7 +147,9 @@ export async function flitoolsCall(
         ...(options.ids ? callHeaders(options.ids, options.onBehalfOf) : {}),
       },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-      signal: AbortSignal.timeout(options.timeoutMs ?? 10_000),
+      signal: AbortSignal.timeout(
+        options.requestTimeoutMs ?? options.timeoutMs ?? REQUEST_TIMEOUT_MS,
+      ),
     });
     body = (await res.json()) as typeof body;
   } catch (error) {
@@ -171,7 +190,13 @@ export async function transcribe(
   recording: string,
   options: TranscribeOptions,
 ): Promise<FliToolsAnswer<unknown>> {
-  const { app, project, wait, language, vocabulary } = options;
+  const { app, project, wait, language, vocabulary, waitMs, ...rest } = options;
+  // FliTools holds a waiting call open until the transcript exists, so a waiting call gets the whole wait budget, not
+  // the 10 s of an ordinary call (AUD-02). An explicit requestTimeoutMs (or the old timeoutMs) still wins.
+  const requestTimeoutMs =
+    options.requestTimeoutMs ??
+    options.timeoutMs ??
+    (wait === false ? REQUEST_TIMEOUT_MS : (waitMs ?? WAIT_TIMEOUT_MS));
   return flitoolsCall(
     'transcribe.run',
     {
@@ -182,7 +207,7 @@ export async function transcribe(
       ...(language === undefined ? {} : { language }),
       ...(vocabulary === undefined ? {} : { vocabulary }),
     },
-    options,
+    { ...rest, app, requestTimeoutMs },
   );
 }
 
@@ -240,13 +265,26 @@ export type FliToolsJobFamily = keyof typeof FLITOOLS_JOB_FAMILIES;
 export interface WaitForJobOptions extends FliToolsOptions {
   /** Poll gap. Default 1000. */
   pollMs?: number;
-  /** Give up after this long and say so plainly. Default 45 minutes (one job at a time; a long file takes minutes). */
+  /**
+   * The whole-job deadline: give up after this long and say so plainly. Default 45 minutes (one job at a time; a long
+   * file takes minutes). Each submit and poll is still limited by `requestTimeoutMs` (default 10 s).
+   */
+  waitMs?: number;
+  /** @deprecated The old name for `waitMs` here. */
   timeoutMs?: number;
   /** Called on every poll with the job as FliTools reports it. */
   onProgress?: (job: FliToolsJobBase) => void;
   /** Injected so a test needs no real wait. */
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
+}
+
+/** The options for one submit or poll: `timeoutMs` here is the whole-job deadline, never the limit on one call. */
+function perCall(options: WaitForJobOptions): FliToolsOptions {
+  const call: WaitForJobOptions = { ...options };
+  delete call.timeoutMs;
+  delete call.waitMs;
+  return call;
 }
 
 /**
@@ -261,7 +299,7 @@ export async function submitAndWait<T extends FliToolsJobBase = FliToolsJobBase>
   status: string,
   options: WaitForJobOptions,
 ): Promise<FliToolsAnswer<T>> {
-  const started = await flitoolsCall(submit, params, options);
+  const started = await flitoolsCall(submit, params, perCall(options));
   if (started.kind !== 'ok') return started;
   const first = FliToolsJobBase.safeParse(started.value);
   if (!first.success) {
@@ -283,7 +321,8 @@ export async function waitForJob<T extends FliToolsJobBase = FliToolsJobBase>(
 ): Promise<FliToolsAnswer<T>> {
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const now = options.now ?? Date.now;
-  const timeoutMs = options.timeoutMs ?? 45 * 60_000;
+  const timeoutMs = options.waitMs ?? options.timeoutMs ?? WAIT_TIMEOUT_MS;
+  const call = perCall(options);
   const deadline = now() + timeoutMs;
   let view: T | undefined = firstView;
   for (;;) {
@@ -311,7 +350,7 @@ export async function waitForJob<T extends FliToolsJobBase = FliToolsJobBase>(
       };
     }
     await sleep(options.pollMs ?? 1000);
-    const polled = await flitoolsCall(status, { id }, options);
+    const polled = await flitoolsCall(status, { id }, call);
     if (polled.kind !== 'ok') return polled;
     view = polled.value as T;
     if (!FliToolsJobBase.safeParse(view).success) {
