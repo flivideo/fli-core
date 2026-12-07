@@ -810,6 +810,21 @@ export {
   writeColourPlan,
   type ColourProbeRunner,
 } from './colour-probe.js';
+export {
+  COLOUR_RECIPE_NOT_APPLIED,
+  ColourRecipeError,
+  flitoolsColourDoor,
+  type AppliedColourRecipe,
+  type ColourDoor,
+  type ColourDoorOptions,
+  type ColourDoorPlan,
+  type ColourDoorPlanOf,
+  type ColourDoorRpc,
+  type ColourDoorVerdict,
+  type ColourMatchedFrame,
+  type ColourRunner,
+  type ColourVerifyAsk,
+} from './colour-door.js';
 
 // ── Events: every call recorded, ids only (v0.48.0). The pure half; the emitter is in the main entry. ──
 

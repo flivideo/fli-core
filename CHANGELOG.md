@@ -4,8 +4,8 @@ Releases before v0.26.0 are described in their tag's commit message (`git log --
 
 ## Unreleased (for v0.57.0)
 
-Saving a file safely, and never reading "unreadable" as "empty" (architecture survey AS-07 a). Additive: nothing
-renamed or removed; its one behaviour change is in `atomicWrite` / `atomicWriteSync` (below).
+Saving a file safely, and never reading "unreadable" as "empty" (architecture survey AS-07 a), and one FliTools colour
+door (shared-drift move 2). Additive: nothing renamed or removed; its one behaviour change is in `atomicWrite` / `atomicWriteSync` (below).
 
 Also two fixes from the 7 Dec 2026 audit (below, "Fixed"); a pin move alone changes nothing for a caller that
 worked before.
@@ -19,6 +19,11 @@ worked before.
   (`code: 'unusable-file'`, `path`, `reason`: `unreadable` / `not-json` / `schema`), whose message names the file and
   the way out: "fix or move <path>; nothing was written". `readJsonFile` keeps its never-throwing answer (absent
   `null`, unusable `invalid` with the path, else `valid`).
+- `flitoolsColourDoor(options)` (shared-drift move 2): the ONE door to FliTools' `video.colourplan` /
+  `video.verify`, with the fallback and the pixel gates (`colourPlan`, `verifyVideo`, `matchedPixels`). It replaces
+  three app copies (FliCast, FliCut, FliEdit). Where they differed, each difference is an option: `offReason` and
+  `rpc` (FliCast), `graphicFilter: false` and `recipeDigest` (FliCut). Also `ColourRecipeError`,
+  `COLOUR_RECIPE_NOT_APPLIED` and the door's types. Node entry only.
 
 ### Changed
 
