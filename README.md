@@ -29,6 +29,8 @@ Pin a tag. Never use a `file:` path.
 ```
 
 The package builds itself on install (`prepare` runs `tsc`), so the git dependency ships `dist/` without committing it.
+From a tagged release an app can pin the ready-built tarball instead, which builds nothing on install: see
+[Releasing](#releasing).
 **Needs:** Node (see `engines` in `package.json`).
 
 ## Entry points
@@ -313,6 +315,37 @@ tests until that list is changed on purpose in the same commit.
 
 Tests never touch a live estate: every fixture is built in a temp directory and every test file runs with `HOME` pointed
 at an empty one.
+
+## Releasing
+
+A tag makes a ready-built package (a tarball, `.tgz`), so an app's install unpacks `dist/` and builds nothing. No npm
+registry is used; the repo is public, so the file downloads with no key.
+
+1. Bump `version` in `package.json`, add the CHANGELOG entry, merge to main.
+2. Tag that commit `v<version>` (it must match `package.json`, or the run fails) and push the tag.
+3. `.github/workflows/release.yml` runs on GitHub's runners: typecheck, lint, test, then
+   `node scripts/pack-release.mjs`, and attaches `flivideo-core-<version>.tgz` to that tag's GitHub Release.
+4. An app pins the release URL, one app per change:
+
+```json
+{
+  "dependencies": {
+    "@flivideo/core": "https://github.com/flivideo/fli-core/releases/download/vX/flivideo-core-X.tgz"
+  }
+}
+```
+
+With a real version, e.g. `v0.55.0` → `.../releases/download/v0.55.0/flivideo-core-0.55.0.tgz`.
+
+The tarball is `npm pack` minus the `prepare` script. A git pin (`github:flivideo/fli-core#vX`) still needs it to build
+on install, so the repo keeps it. In a tarball npm 11 lists it as an install script: blocked by default, but if an app
+ever allowed it, the install would delete `dist/` and then fail (an app has no `tsc`). Git pins keep working; apps move
+to the URL one at a time.
+
+Run the workflow by hand (Actions → release → Run workflow) for a dry run: same gate and pack, the tarball kept as a run
+artifact, no Release touched.
+
+Nothing in CI says an app is behind: the M2 baseline prints each app's pin.
 
 ## Suite
 
