@@ -18,6 +18,10 @@ describe('isolate-home guard: tests cannot touch the live estate (F11)', () => {
     expect(realHome).toBeTruthy();
   });
 
+  it('inherits no git variable (inside a pre-push hook GIT_DIR points at the real repository)', () => {
+    expect(Object.keys(process.env).filter((key) => key.startsWith('GIT_'))).toEqual([]);
+  });
+
   it('listProjects on the real estate is refused by the guard (every collection unscanned)', async () => {
     const listing = await listProjects(path.join(estate, 'v-appydave'));
     for (const collection of [listing.members, listing.otherFolders, listing.archived]) {
