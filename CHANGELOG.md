@@ -19,6 +19,25 @@ worked before.
   (`code: 'unusable-file'`, `path`, `reason`: `unreadable` / `not-json` / `schema`), whose message names the file and
   the way out: "fix or move <path>; nothing was written". `readJsonFile` keeps its never-throwing answer (absent
   `null`, unusable `invalid` with the path, else `valid`).
+- **`@flivideo/core/notes`** (new browser entry, shared-drift move 3): fli-notes capture, the ⌘⇧ hold-and-click
+  gesture and the `data-note-target` parse, from FliStudio's `noteGesture.ts` and FliCut's `note-gesture.ts` +
+  `notes-target.ts` (built twice to one spec on 1 Nov 2026). Pure reducer `stepNoteGesture` + `clickAction`, FliCut's
+  DOM-free `installNoteGesture`, `parseNoteTarget` / `noteTargetOf` / `describeNoteTarget` / `noteTargetDetail` /
+  `noteEditId`, and two DOM helpers (`noteTargetElement`, `noteWhereOf`). Where the two apps differed, each way is an
+  option (defaults are FliStudio's):
+  - `spoil`: another key spoils the hold while BOTH keys are down, clean again when either goes up (FliStudio,
+    `both`), or while EITHER is down, clean only when both are up (FliCut, `either`; ⌘C then ⇧ does not arm).
+  - `modifierKeyReadsFlags`: a ⌘/⇧ key event also reads the other key's flag (FliStudio) or not (FliCut).
+  - `blurEndsSticky`: blur / a hidden page ends the ✎ sticky mode (FliStudio) or keeps it (FliCut, whose app ends it on
+    a hidden page itself).
+  - `pickEndsSticky`: sticky ends at the pick (FliCut) or stays until the box saves (FliStudio).
+  - Target: `trim` the attributes (FliCut); `idless` gives an id to `player` / `edit` / `app` (FliCut), otherwise
+    such a target is not one (FliStudio); `label: 'as-written'` (FliStudio: attribute as written, then `aria-label`,
+    then 80 of the words, empty → "type id") or `'tidy'` (FliCut: collapsed, cut to 79 + "…", empty stays empty).
+  - `noteTargetElement`: `own` selector (FliStudio `[data-note-ui]`, FliCut `[data-note-capture-ui]`); `mustParse`
+    (FliStudio only counts an element whose target parses; FliCut takes any element with the attribute).
+    One rule was made the same: with sticky on AND ⌘⇧ held but spoiled, a click on empty space now passes (FliCut);
+    FliStudio swallowed it.
 
 ### Changed
 

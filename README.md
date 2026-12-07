@@ -40,6 +40,7 @@ From a tagged release an app can pin the ready-built tarball instead, which buil
 | `@flivideo/core`                       | The whole library. Reads the disk, so it will not bundle for a browser                                             |
 | `@flivideo/core/contracts`             | Browser-safe: the agent-drivable layer and the pure naming parsers, no `node:*` in its graph                       |
 | `@flivideo/core/selection`             | Browser: select is not click, copy on select, the highlight as a pointer (needs a DOM)                             |
+| `@flivideo/core/notes`                 | Browser: fli-notes capture, the ⌘⇧ hold-and-click gesture and the `data-note-target` parse (pure; DOM optional)    |
 | `@flivideo/core/ui` · `./ui/speed.css` | Shared React UI (the speed control); the only entry that imports `react`                                           |
 | `@flivideo/core/serve`                 | Reading who called through Tailscale Serve                                                                         |
 | `@flivideo/core/testing`               | The event, one-source and MCP test kits an app runs in its own tests                                               |

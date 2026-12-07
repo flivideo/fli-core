@@ -259,6 +259,22 @@ One feature for every app's window; start it once, no screen is wired.
 | `selectionPointer(selected, page)` (`/selection`) | The highlight as Point and tell's `open` (nearest `data-note-target`, else the page) and `position` (`unit: 'selection'`, characters, a label with the words) |
 | `readSelectionSetting(home?)`, `writeSelectionSetting(setting, home?)`, `selectionSettingPath(home?)`, `SelectionSetting` | The per-person setting in `~/.config/flivideo/selection.json`; no file = copy on select on |
 
+## Notes capture (Unreleased, for v0.57.0)
+
+fli-notes v2's ⌘⇧ hold-and-click gesture and the `data-note-target` convention, from FliStudio and FliCut (both built
+it on 1 Nov 2026). `@flivideo/core/notes`, browser-safe. The note box itself stays in each app. Where the two apps
+differ, an option says which way; the defaults are FliStudio's.
+
+| Export | What it does |
+| --- | --- |
+| `stepNoteGesture(state, event, options?)`, `NOTE_GESTURE_IDLE`, `isNoteGestureArmed`, `isNoteGestureHeld` | The gesture as a pure reducer: `keydown`/`keyup`/`move`/`blur`/`hidden`/`sticky`/`pick`. Returns the same object when nothing changed. Options: `spoil` (`both` / `either`), `modifierKeyReadsFlags`, `blurEndsSticky`, `pickEndsSticky` |
+| `clickAction(state, { type, onTarget, own?, button? })` | `pass` / `swallow` / `pick` for one event of a click (`NOTE_SWALLOWED_EVENTS`): held swallows everything, sticky only a target, own UI never |
+| `installNoteGesture(host, { targetOf, isOwn?, onHover, onPick, onArmed?, …options })` | The gesture on a window-like host (capture phase, DOM-free); returns `dispose`, `setSticky`, `isArmed`, `state` |
+| `parseNoteTarget(raw, options?)`, `noteTargetOf(el, options?)` | `entityType:entityId` (first colon splits) and the full target (`field`, `region`, `label`, `words` ≤ 500). Options: `trim`, `idless` (an id for a target with none), `label` (`as-written` / `tidy`), `ariaLabel` |
+| `noteEditId(dir, fallback)` | FliCut's id for an id-less target: the open edit's file name |
+| `describeNoteTarget(t, { names?, quoted? })`, `noteTargetDetail(t)` | `word “hi”` / `cut · 0.42 s removed`; the heading tail ` · field · region` without what the label already says |
+| `noteTargetElement(node, { own?, mustParse?, … })`, `noteWhereOf(el)` (DOM) | The nearest target element (never inside own UI); `data-note-project` / `data-note-video` from it or an ancestor |
+
 ## Point and tell
 
 A person marks a moment in an app, says what's wrong and sends it to a live Claude conversation they choose. The message is saved on a
