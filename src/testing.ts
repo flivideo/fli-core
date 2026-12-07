@@ -517,3 +517,4 @@ export async function assertMcpDrives(options: McpDriveOptions): Promise<void> {
 }
 
 export * from './sample-project.js';
+export { assertLifecycle, type LifecycleDoor, type LifecycleOptions } from './lifecycle-kit.js';
