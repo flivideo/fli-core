@@ -14,8 +14,10 @@ nothing.
   `resource-shape.ts`, `youtube-shape.ts` and `brand-youtube-shape.ts`, which import no `node:*`, like
   `selection-shape.ts`). Why: an app extension's contracts load in a browser and may use only this entry, so a contract
   that answers with a resource or a mirrored YouTube record could not be written there.
-- `VIDEO_FOLDER_PATTERN` moved into `project-folder.ts` (browser-safe) so `resource-shape.ts` can use it; the node entry
-  still exports it from the same name.
+### Internal
+
+- `VIDEO_FOLDER_PATTERN` moved into `project-folder.ts` so `resource-shape.ts` can use it. Still exported from the node
+  entry only, under the same name.
 
 ## v0.55.0 — 2026-12-05
 
