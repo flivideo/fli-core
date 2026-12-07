@@ -8,7 +8,6 @@ name: release
 on:
   push:
     tags: ['v*']
-    branches: ['release-package'] # TEMP c03 proof run, removed in the next commit
   workflow_dispatch:
 
 permissions:
