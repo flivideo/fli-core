@@ -299,6 +299,18 @@ reads nor enforces them.
 npm install && npm test && npm run typecheck && npm run lint && npm run build
 ```
 
+Turn on the pre-push gate once per clone (it runs typecheck, lint and test; CI runs the same three on every push and
+pull request):
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The hook is never installed from `prepare`: a failure there would break every app's install of fli-core.
+
+`test/export-surface.json` lists every name each entry point exports. Removing, renaming or adding an export fails the
+tests until that list is changed on purpose in the same commit.
+
 Tests never touch a live estate: every fixture is built in a temp directory and every test file runs with `HOME` pointed
 at an empty one.
 
