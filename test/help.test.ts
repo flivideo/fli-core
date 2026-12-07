@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { HELP_SCREENS, HelpScreen, HelpScreenId, searchHelp, speedTip, tip } from '../src/index.js';
 
 describe('help', () => {
-  it('every sheet has groups and the ? row (a strip needs none)', () => {
+  it('every sheet has groups and the ? row (a strip needs none; FliCast binds no ? key)', () => {
     for (const id of HelpScreenId.options) {
       const s = HELP_SCREENS[id];
       expect(HelpScreen.parse(s)).toEqual(s);
       expect(s.groups.length).toBeGreaterThan(0);
-      if (!s.strip) expect(s.groups.flatMap((g) => g.rows.map((r) => r.keys))).toContain('?');
+      if (!s.strip && id !== 'flicast-editor')
+        expect(s.groups.flatMap((g) => g.rows.map((r) => r.keys))).toContain('?');
     }
   });
   it('a row with keyList has keys = those keys joined by spaces', () => {

@@ -58,7 +58,10 @@ const keyRow = (keyList: string[], what: string): HelpRow => ({
 const SPEED = row('J K L', 'Slower · back to 1x · faster (0.25x … 4x, half steps)');
 const HELP_KEY = row('?', 'This sheet (again, or Esc, to close)');
 
-/** The keys, by screen and job. The `?` row is on every screen but a strip. */
+/**
+ * The keys, by screen and job. The `?` row is on every screen but a strip and FliCast's: FliCast opens its sheet from
+ * a Shortcuts button and binds no `?` key (yet), so its screen does not claim one.
+ */
 export const HELP_SCREENS: Record<HelpScreenId, HelpScreen> = {
   viewer: {
     title: 'Viewer',
@@ -369,7 +372,7 @@ export const HELP_SCREENS: Record<HelpScreenId, HelpScreen> = {
     ],
   },
   // FliCast's editor sheet (ShortcutsPanel.tsx). Playback is TRANSPORT_MENU's rows in menu order (FliCast's own test
-  // keeps the two equal); a row with no keys is a note. Moved here 8 Dec 2026.
+  // keeps the two equal); a row with no keys is a note. No `?` row: FliCast binds no `?` key. Moved here 8 Dec 2026.
   'flicast-editor': {
     title: 'Keyboard shortcuts',
     groups: [
@@ -406,7 +409,6 @@ export const HELP_SCREENS: Record<HelpScreenId, HelpScreen> = {
           keyRow(['⌘', ','], 'Settings…'),
         ],
       },
-      { group: 'Help', rows: [HELP_KEY] },
     ],
   },
 };
