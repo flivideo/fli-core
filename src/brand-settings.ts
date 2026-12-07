@@ -84,7 +84,12 @@ export const BrandSpeech = z.looseObject({
 });
 export type BrandSpeech = z.infer<typeof BrandSpeech>;
 
-export const BrandSettings = z.object({
+/**
+ * Loose at the top level (AUD-01): apps pin different fli-core versions and write this file whole, so a block a newer
+ * version added must survive a read-modify-write by an older one. Without it the next new block is stripped the way
+ * `speech` was before v0.55.0.
+ */
+export const BrandSettings = z.looseObject({
   schema: z.literal(1),
   brand: z.string().min(1),
   colour: z

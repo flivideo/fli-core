@@ -56,7 +56,8 @@ export type WordKind = z.infer<typeof WordKind>;
 export const WordOff = z.object({ kind: WordKind, text: Text, changed: Stamp });
 export type WordOff = z.infer<typeof WordOff>;
 
-export const WordsFile = z.object({
+/** Loose at the top level (AUD-01): a key a newer fli-core added survives a whole-file write by an older one. */
+export const WordsFile = z.looseObject({
   schema: z.literal(1),
   names: z.array(WordName).default([]),
   rules: z.array(WordRule).default([]),
