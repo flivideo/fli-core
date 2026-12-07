@@ -16,6 +16,7 @@
 - **Today:** built twice on 1 Nov "to the same spec": FliStudio `client/src/components/NoteCapture.tsx` (323) + `noteGesture.ts` (160); FliCut `src/renderer/src/NoteCapture.tsx` (287) + `note-gesture.ts` + `notes-target.ts` (60) + `TellBox.tsx`.
 - **Should:** a new browser entry like `./selection`: the gesture state machine (hold-and-click) and the `data-note-target` parse/describe, both pure. The React note box can follow into `./ui`.
 - **Then:** FliCut item, and FliStudio's (flivideo-orch files that one with its next real FliStudio commit).
+- **Status (8 Dec):** `@flivideo/core/notes` merged to main (Unreleased, after v0.57.0); FliStudio and FliCut moved on their own `drift-notes-capture` branches, each waits for the next fli-core release and its pin.
 
 ### 4. Help / key tables: finish the follow-on (S each)
 - **Today:** `HELP_SCREENS` (`src/help.ts`, 4 Nov) is read only by FliStudio. FliCut `src/renderer/src/Help.tsx` (115, own data) and FliCast `src/renderer/src/ShortcutsPanel.tsx` + `shortcuts.ts` keep their own. `help.ts` itself says switching FliCut over is "a follow-on"; it was never filed.

@@ -27,6 +27,10 @@
       "types": "./dist/selection.d.ts",
       "import": "./dist/selection.js"
     },
+    "./notes": {
+      "types": "./dist/note-capture.d.ts",
+      "import": "./dist/note-capture.js"
+    },
     "./serve": {
       "types": "./dist/serve.d.ts",
       "import": "./dist/serve.js"
