@@ -25,6 +25,18 @@ Releases before v0.26.0 are described in their tag's commit message (`git log --
     (FliStudio only counts an element whose target parses; FliCut takes any element with the attribute).
     One rule was made the same: with sticky on AND ⌘⇧ held but spoiled, a click on empty space now passes (FliCut);
     FliStudio swallowed it.
+- Help screens for FliCut and FliCast in `HELP_SCREENS` (shared-drift move 4): `flicut` (the cheat sheet),
+  `flicut-strip-review` / `-watch` / `-removed` / `-loupe` / `-word` (the key strip per moment) and `flicast-editor`
+  (the shortcuts panel). `HelpRow` gains an optional `keyList` (the keys one by one, for apps that draw each as a key
+  cap; `keys` is then those joined by spaces; a row with empty `keys` is a note) and `HelpScreen` an optional `strip`
+  (a one-moment strip needs no `?` row). The existing screens are unchanged.
+- A default filler list per language (shared-drift move 5), in `src/fillers.ts`, browser-safe, on both entries and
+  re-exported from `words.ts`: `DEFAULT_FILLERS`, `FillerLang` (`en` `de` `fr` `es` `th`), `defaultFillers(lang)` (`en-AU`
+  reads `en`; unknown → English), `fillerBare(word)` and `isDefaultFiller(word, lang, { stretched })`. English is the
+  union of the five lists the apps kept (FliCut's two, FliTools' two, Overlay Pilot's): `um uh er erm ah hmm mm umm uhh
+  ahh uhm eh hm mhm`; the other languages are FliCut's as they were. `fillerBare` keeps combining marks, so the Thai
+  list matches (FliCut's own copy stripped them and never matched Thai). The word store's per-project `fillers` are
+  unchanged; an app adds them to (or takes `never` words from) this default itself.
 
 ## v0.57.0 — 2026-12-08
 

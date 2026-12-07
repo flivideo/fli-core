@@ -22,11 +22,13 @@
 - **Today:** `HELP_SCREENS` (`src/help.ts`, 4 Nov) is read only by FliStudio. FliCut `src/renderer/src/Help.tsx` (115, own data) and FliCast `src/renderer/src/ShortcutsPanel.tsx` + `shortcuts.ts` keep their own. `help.ts` itself says switching FliCut over is "a follow-on"; it was never filed.
 - **Should:** check `HELP_SCREENS` covers FliCut's and FliCast's keys; add what is missing.
 - **Then:** FliCut and FliCast items move onto it.
+- **Merged to main (8 Dec 2026, Unreleased, after v0.57.0):** FliCut and FliCast `drift-help-fillers` branches wait for the next fli-core release and its pin.
 
 ### 5. Default filler-word list per language (S)
 - **Today:** five lists that already differ (`hmm`, `umm`, `mhm`): FliCut `src/shared/transcript.ts:48` and `src/shared/retakes.ts:38`; FliTools `src/listen/service.ts:191` and `src/transcribe/captions.ts:32`; Overlay Pilot `modules/overlay-pilot/server/plan.ts:119`. The word store (`words.ts`) has per-language fillers per project but no exported default.
 - **Should:** export a default list per language from `words.ts`. Check the cause first (shared too narrow, likely).
 - **Then:** FliCut (FC-60 `take.fillers` builds on its own list today), FliTools, Overlay Pilot move onto it.
+- **Merged to main (8 Dec 2026, Unreleased, after v0.57.0):** `src/fillers.ts`; FliCut, FliTools and FliStudio `drift-help-fillers` branches wait for the next fli-core release and its pin.
 
 
 ## From the codebase audit (7 Dec 2026)
