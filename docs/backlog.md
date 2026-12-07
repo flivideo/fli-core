@@ -34,7 +34,7 @@ Read-only audit of origin/main `7e4bae4` (architecture, code quality, tests, doc
 
 ### AUD-01 [HIGH] a whole-file write by an app on an older fli-core strips keys a newer one added
 - **Where:** `src/brand-settings.ts:87` (`BrandSettings = z.object`), `src/words.ts:59` (`WordsFile = z.object`); `writeBrandSettings` / `writeWordsFile` write the parsed (stripped) value back. 153 `z.object` vs 18 `z.looseObject` in `src/`.
-- **What is wrong:** v0.55.0's `speech` fix kept that one block; the next new block (`publish`, `youtube`, `studioDefaults`, `research` came the same way) is stripped again by any app that reads and writes the file on an older pin. The apps pin six different versions today (0.49 to 0.55).
+- **What is wrong:** v0.55.0's `speech` fix kept that one block; the next new block (`publish`, `youtube`, `studioDefaults`, `research` came the same way) is stripped again by any app that reads and writes the file on an older pin. The apps pin five different versions on their origin/main today (0.51.0 to 0.56.0).
 - **Test:** `test/settings.test.ts`: a `fli.brand.json` (and a `fli.words.json`) with an extra top-level `future: {x: 1}` → read → write the value back → the key is still in the file. Fix: `z.looseObject` at the top of every file several apps write whole.
 
 ### AUD-02 [HIGH] `transcribe()` with no `wait` gives up after 10 s while the job runs on; `timeoutMs` means two things
