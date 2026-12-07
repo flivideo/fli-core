@@ -706,6 +706,7 @@ export {
   SystemStatus,
   appScriptArgs,
 } from './lifecycle.js';
+export { BusyAnswer, readBusy, type BusyReading } from './busy-shape.js';
 
 export {
   FORWARD_SPEEDS,
