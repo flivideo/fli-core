@@ -30,9 +30,13 @@ export function defaultFillers(lang = 'en'): readonly string[] {
   return DEFAULT_FILLERS[code.success ? code.data : 'en'];
 }
 
-/** A word as the filler lists hold it: lower case, letters and digits only ("[UH]," → "uh", "Um." → "um"). */
+/**
+ * A word as the filler lists hold it: lower case, letters, their marks and digits only ("[UH]," → "uh", "Um." → "um").
+ * Marks stay (\p{M}): Thai vowels and tones are marks, so dropping them (as FliCut's own copy did) turned "อืม" into
+ * "อม" and the Thai list never matched.
+ */
 export function fillerBare(word: string): string {
-  return word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  return word.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
 }
 
 export interface DefaultFillerOptions {
@@ -44,7 +48,11 @@ export interface DefaultFillerOptions {
 }
 
 /** True when the word is one of the language's default fillers. */
-export function isDefaultFiller(word: string, lang = 'en', options: DefaultFillerOptions = {}): boolean {
+export function isDefaultFiller(
+  word: string,
+  lang = 'en',
+  options: DefaultFillerOptions = {},
+): boolean {
   const list = defaultFillers(lang);
   const bare = fillerBare(word);
   if (!bare) return false;
