@@ -318,13 +318,8 @@ describe('public surface (spec §4)', () => {
 
   it('does not leak internals', () => {
     const exported = Object.keys(core);
-    for (const internal of [
-      'atomicWrite',
-      'readJsonFile',
-      'parseOrThrow',
-      'issuesOf',
-      'errorCode',
-    ]) {
+    // `atomicWrite` and `readJsonFile` were internal until AS-07 (Unreleased, for v0.57.0) made them public on purpose.
+    for (const internal of ['parseOrThrow', 'issuesOf', 'errorCode']) {
       expect(exported).not.toContain(internal);
     }
   });

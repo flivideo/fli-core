@@ -2,9 +2,31 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
-## Unreleased
+## Unreleased (for v0.57.0)
 
-Two fixes from the 7 Dec 2026 audit. A pin move alone changes nothing for a caller that worked before.
+Saving a file safely, and never reading "unreadable" as "empty" (architecture survey AS-07 a). Additive: nothing
+renamed or removed; its one behaviour change is in `atomicWrite` / `atomicWriteSync` (below).
+
+Also two fixes from the 7 Dec 2026 audit (below, "Fixed"); a pin move alone changes nothing for a caller that
+worked before.
+
+### Added
+
+- The node entry exports `atomicWrite`, `atomicWriteSync` and `readJsonFile` (in `src/fs-utils.ts` since early
+  releases, used inside fli-core only), plus `readJsonOrDefault(file, schema, fallback)`, `UnusableFileError` and
+  `unusableFileMessage`. The rule: **only a missing file (ENOENT) means "use the default"**. A file that is there but
+  cannot be read, is not JSON or is not the expected shape makes `readJsonOrDefault` throw `UnusableFileError`
+  (`code: 'unusable-file'`, `path`, `reason`: `unreadable` / `not-json` / `schema`), whose message names the file and
+  the way out: "fix or move <path>; nothing was written". `readJsonFile` keeps its never-throwing answer (absent
+  `null`, unusable `invalid` with the path, else `valid`).
+
+### Changed
+
+- `atomicWrite` / `atomicWriteSync` keep the target's permissions (an owner-only file stays owner-only; before, the
+  replaced file took the process's default mode) and write THROUGH a symlink to the file it points at (before, the
+  rename replaced the link itself with a plain file). The temp file sits beside the real file and is still removed on
+  every failure. Callers inside fli-core (words, series, groups, identity, resources, brand settings, YouTube mirror …)
+  get both for free.
 
 ### Fixed
 
