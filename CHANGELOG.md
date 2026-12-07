@@ -2,7 +2,7 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
-## Unreleased (for v0.56.0)
+## v0.56.0 — 2026-12-07
 
 Six schemas are now also on the browser-safe entry. Additive: nothing renamed or removed; a pin move alone changes
 nothing.
@@ -14,6 +14,10 @@ nothing.
   `resource-shape.ts`, `youtube-shape.ts` and `brand-youtube-shape.ts`, which import no `node:*`, like
   `selection-shape.ts`). Why: an app extension's contracts load in a browser and may use only this entry, so a contract
   that answers with a resource or a mirrored YouTube record could not be written there.
+
+### Release
+
+- First version delivered as a ready-built tarball attached to the tag's GitHub Release (`flivideo-core-0.56.0.tgz`, built by `release.yml`; no `prepare` in the tarball). Apps may pin `https://github.com/flivideo/fli-core/releases/download/v0.56.0/flivideo-core-0.56.0.tgz` instead of the git tag (see README §Releasing).
 
 ### Internal
 
