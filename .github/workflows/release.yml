@@ -1,0 +1,62 @@
+name: release
+
+# A `v*` tag builds the package once, on GitHub's runners, and attaches it to that tag's Release as
+# flivideo-core-<version>.tgz. Apps pin that URL, so their install unpacks a built package and runs no build.
+# Run by hand (workflow_dispatch) it is a dry run: same gate and pack, tarball kept as an Actions artifact only.
+# No npm registry publish.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          want="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$want" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version ($want)"
+            exit 1
+          fi
+      - name: Pack
+        id: pack
+        run: |
+          npm run build
+          path="$(node scripts/pack-release.mjs "$RUNNER_TEMP/pack" | tail -n 1)"
+          tar -tzf "$path" | grep -q '^package/dist/index.js$'
+          sha256sum "$path"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$path")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pack.outputs.name }}
+          path: ${{ steps.pack.outputs.path }}
+          if-no-files-found: error
+      - name: Attach to the tag's Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FILE: ${{ steps.pack.outputs.path }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$FILE" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$FILE" --verify-tag --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md."
+          fi
