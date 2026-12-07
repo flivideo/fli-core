@@ -238,6 +238,17 @@ A whole video an app made is named after **how it was made**, never "final" (R11
 | `brandSettingsVersion(file)`                                                   | sha256 (hex) of the file's bytes, for optimistic concurrency: hand back the version you loaded; a different one means the file changed elsewhere. Absent → `null`                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `takeLock(lock, waitMs, staleMs)`                                              | The suite's lock file (`wx` create, waits, breaks a stale lock), now exported                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
+## Safe save (Unreleased, for v0.57.0)
+
+Only a missing file means "empty"; anything else refuses (architecture survey AS-07).
+
+| Export | What |
+| --- | --- |
+| `atomicWrite(target, content)`, `atomicWriteSync` | Temp file beside the real file, then rename. Keeps the file's mode, writes through a symlink (the link stays a link), removes the temp on every failure |
+| `readJsonFile(file, schema)` | Never throws: absent → `null`, unusable → `{ kind: 'invalid', path, reason, message }`, else `{ kind: 'valid', path, value }` |
+| `readJsonOrDefault(file, schema, fallback)` | Absent → `fallback()`; unusable → throws `UnusableFileError`; else the value. For every read that is followed by a write |
+| `UnusableFileError`, `unusableFileMessage(invalid)` | `code: 'unusable-file'`, `path`, `reason`, `detail`; the message names the file and says "fix or move <path>; nothing was written" |
+
 ## Selection (v0.54.0)
 
 One feature for every app's window; start it once, no screen is wired.

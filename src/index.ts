@@ -450,7 +450,16 @@ export {
   type GitignoreOptions,
 } from './gitignore.js';
 
-export { cloneFile, takeLock } from './fs-utils.js';
+export {
+  atomicWrite,
+  atomicWriteSync,
+  cloneFile,
+  readJsonFile,
+  readJsonOrDefault,
+  takeLock,
+  unusableFileMessage,
+  UnusableFileError,
+} from './fs-utils.js';
 
 // Point and tell: the message saved on a note and the door for typing into a live conversation.
 // Browser-safe half also in ./contracts. How an app adopts it: docs/point-and-tell.md.
