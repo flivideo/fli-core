@@ -2,7 +2,7 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
-## Unreleased (for v0.57.0)
+## v0.57.0 — 2026-12-08
 
 Saving a file safely, and never reading "unreadable" as "empty" (architecture survey AS-07 a), a FliTools client
 wide enough to be every app's one client (shared-drift move 1: FliChat, FliCut and FliHub each kept their own), and
@@ -29,6 +29,10 @@ worked before.
 - `waitForJob` / `submitAndWait` / `runJob`: `pollPrincipal` (the principal for the status polls, an app's own timer).
 - `submitAndWait` / `runJob` take `SubmitAndWaitOptions`: `resubmitIfForgotten` (FliTools restarted and answers
   `job-not-found`: submit once more) and `onSubmit` (each submit's job).
+- The shared busy answer (C04 step 1): `BusyAnswer` (an app's `system.status` reply carries
+  `{ busy: [{ what, since? }] }` beside its own keys) and `readBusy(reply)`, on the node and browser-safe entries. A
+  reply with no `busy` list, or a malformed one, reads `unknown` (can't say), never `idle`.
+  `assertLifecycle(door, { expect })` on `./testing`: the check an app runs against its own door.
 - `flitoolsColourDoor(options)` (shared-drift move 2): the ONE door to FliTools' `video.colourplan` /
   `video.verify`, with the fallback and the pixel gates (`colourPlan`, `verifyVideo`, `matchedPixels`). It replaces
   three app copies (FliCast, FliCut, FliEdit). Where they differed, each difference is an option: `offReason` and
