@@ -667,8 +667,9 @@ describe('an app that is down answers "not running", never a crash', () => {
     mode = 'garbage';
     const garbage = await run(['flicut', 'system', 'status']);
     server.close();
-    expect([FLI_EXIT.appError, FLI_EXIT.notRunning]).toContain(lost.code);
-    expect(lost.err).not.toBe('');
+    // The call was sent before the socket went: it may have run, so never "not running" (exit 3 invites a retry).
+    expect(lost.code).toBe(FLI_EXIT.appError);
+    expect(lost.err).toContain('may still be running or have run');
     expect(garbage.code).toBe(FLI_EXIT.appError);
     expect(garbage.err).toContain('unexpected answer');
   });

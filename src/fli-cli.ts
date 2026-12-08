@@ -837,7 +837,9 @@ export async function runFli(argv: readonly string[], options: FliOptions = {}):
       timeoutMs,
     );
   } catch (error) {
-    if (refused(error)) {
+    // Only a refused connection proves nothing was sent. A reset can come after the app read the call (it may have
+    // run), so it is an app error with the "ask its status" advice, never "not running", which invites a retry.
+    if ((error as { cause?: { code?: string } }).cause?.code === 'ECONNREFUSED') {
       err(`fli: ${app} stopped answering at ${base}`);
       return FLI_EXIT.notRunning;
     }
