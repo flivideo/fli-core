@@ -31,6 +31,11 @@
 - **Merged to main (8 Dec 2026, Unreleased, after v0.57.0):** `src/fillers.ts`; FliCut, FliTools and FliStudio `drift-help-fillers` branches wait for the next fli-core release and its pin.
 
 
+### 6. A shared fake FliTools for app tests (S)
+- **Today:** each app that calls FliTools fakes it in its own tests. When the apps moved from the REST routes (`POST /api/transcribe`, `GET /api/jobs/<id>`) to the JSON-RPC client in `src/flitools.ts`, a fake that only spoke REST failed every call until it was updated by hand (FliCut, 8 Dec: its unit-test fake was updated, its window e2e fake was not).
+- **Should:** export `fakeFlitools()` from a new `@flivideo/core/testing` entry: a local HTTP server that answers `transcribe.run` / `transcribe.job` over `/api/rpc` and the REST routes, records each request (`verb`, params, headers), and takes the transcript per path plus a running-poll count. Start from FliCut's `test/fake-flitools.ts`. Not in the main entry, so no app ships it.
+- **Then:** FliCut's unit tests and e2e harness import it; other FliTools callers move their fakes onto it.
+
 ## From the codebase audit (7 Dec 2026)
 
 Read-only audit of origin/main `7e4bae4` (architecture, code quality, tests, doc drift). Nothing was run: every item is from reading the code. Ids are `AUD-nn`; each has a test that fails today and passes once fixed.
