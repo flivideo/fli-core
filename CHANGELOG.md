@@ -2,11 +2,15 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
-## Unreleased
+## v0.58.0 — 2026-12-08
+
+The hub client (FliStudio as the hub for "where I am" and Tell), one fli-notes capture gesture (shared-drift move 3),
+help screens for FliCut and FliCast and a default filler list per language (shared-drift moves 4 + 5). Additive:
+nothing renamed or removed.
 
 ### Added
 
-- **The hub client** (`src/studio-hub.ts`, main entry; needs a **minor** bump, v0.58.0): an app tells FliStudio where the
+- **The hub client** (`src/studio-hub.ts`, main entry): an app tells FliStudio where the
   person is in it and sends it a Point and tell message. `setPlace(place, { app })` calls FliStudio's `place.set`,
   `clearPlace({ app })` forgets the app's place, `sendTell({ brand, project, message, words?, to? }, { app })` calls
   `tell.send` (FliStudio saves the message as a note in the project's notes file first, then its chat thread hears it),
