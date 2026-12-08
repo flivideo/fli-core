@@ -6,6 +6,16 @@ Releases before v0.26.0 are described in their tag's commit message (`git log --
 
 ### Added
 
+- **The hub client** (`src/studio-hub.ts`, main entry; needs a **minor** bump, v0.58.0): an app tells FliStudio where the
+  person is in it and sends it a Point and tell message. `setPlace(place, { app })` calls FliStudio's `place.set`,
+  `clearPlace({ app })` forgets the app's place, `sendTell({ brand, project, message, words?, to? }, { app })` calls
+  `tell.send` (FliStudio saves the message as a note in the project's notes file first, then its chat thread hears it),
+  and `hubCall(method, params, options)` is the one JSON-RPC call under them. FliStudio is found through its control
+  file and called as `agent:<app>` with that file's token; every answer is `ok`, `refused` (with the failure mode) or
+  `unavailable` (`not-running`, `timeout`, `no-answer`, `not-json`, `no-door`), never a throw. Default limit 3 s per
+  call. Types `HubPlace`, `HubTell`, `HubPlaceResult`, `HubTellResult`, `HubAnswer`, `HubOptions`,
+  `HubUnavailableCause`. Needs a FliStudio with `place.set` / `tell.send`; an older one answers `refused`
+  (`method-not-found`).
 - **`@flivideo/core/notes`** (new browser entry, shared-drift move 3): fli-notes capture, the ⌘⇧ hold-and-click
   gesture and the `data-note-target` parse, from FliStudio's `noteGesture.ts` and FliCut's `note-gesture.ts` +
   `notes-target.ts` (built twice to one spec on 1 Nov 2026). Pure reducer `stepNoteGesture` + `clickAction`, FliCut's

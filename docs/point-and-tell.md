@@ -43,6 +43,17 @@ your window's IPC or equivalent, and add a test that fails if another path reach
 
 Show the last few messages with `readConversationTail(id, 3)` if it helps.
 
+## Telling FliStudio's chat instead (the hub, v0.58.0)
+
+To send the moment to FliStudio's chat rather than a terminal conversation, call `sendTell({ brand, project, message,
+words }, { app })`. FliStudio saves it as a note in the project's notes file itself (step 2 is then FliStudio's, not
+yours) and the project's chat thread hears it at its next turn: the words, the time and the note. `to` picks the
+project's thread (default), the brand's, the studio's, or `none` (only kept). With FliStudio not running the answer is
+`unavailable` (`not-running`) and nothing was saved: keep your own copy (step 2) if the moment must not be lost.
+
+Say where the person is as they move with `setPlace({ brand, project, open, position, words }, { app })`, and
+`clearPlace({ app })` when your app closes or has nothing open. Both are quiet when FliStudio is not running.
+
 ## Refusals
 
 | Reason | Meaning |
