@@ -714,6 +714,21 @@ export {
   type TranscribeOptions,
 } from './flitools.js';
 
+// The hub client (v0.58.0): an app tells FliStudio where the person is in it, and sends it a Point and tell message.
+export {
+  clearPlace,
+  hubCall,
+  sendTell,
+  setPlace,
+  type HubAnswer,
+  type HubOptions,
+  type HubPlace,
+  type HubPlaceResult,
+  type HubTell,
+  type HubTellResult,
+  type HubUnavailableCause,
+} from './studio-hub.js';
+
 export {
   AppScriptOpen,
   LIFECYCLE_CAPABILITIES,
