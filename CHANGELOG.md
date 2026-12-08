@@ -2,7 +2,10 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
-## Unreleased
+## v0.59.0 — 2026-12-09
+
+One `fli` command line for every Fli app, read from the running app's own manifest (step 1: the engine; app
+shortcuts come later). Additive: nothing renamed or removed.
 
 ### Added
 
