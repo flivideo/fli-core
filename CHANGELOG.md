@@ -2,6 +2,24 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## Unreleased
+
+### Added
+
+- **`fli`, one command line for every Fli app** (bin beside `fli-skill`; `src/fli-cli.ts`, not an import). `fli apps`
+  lists the apps that are running, from the control files they already publish
+  (`~/Library/Application Support/<app>/control.json`; no list of apps anywhere). `fli <app> help [family [verb]]`
+  prints the app's verbs, flags and fences, read from the running app's manifest at that moment (`rpc.discover`, else
+  the `openrpc.json` served beside its door). `fli <app> <family> <verb> --key value` (or `--json '{…}'`) is one
+  JSON-RPC call to the route the manifest names, under `--as agent:<name>` / `FLI_PRINCIPAL` / `cli`, so the app's
+  seam keeps its fences and records it. Flags are typed from each parameter's JSON Schema (numbers, booleans, enums,
+  lists, objects, `null`); an unknown, missing or mistyped flag stops before anything is sent. Fences before sending:
+  a person-only verb (★), an on-word verb without `--on-word`, and any writing verb under `--read-only`; a person's
+  name and `app:<name>` are refused as callers. A `forbidden` answer prints the MCP adapter's stop line. `<app>` may
+  drop `fli` (`fli cut` = `fli flicut`). Exit 0 ok, 1 refused/failed, 2 usage, 3 not running (no control file, its
+  pid gone, or nothing answers on its port). `--json` prints `{ ok, value }` or `{ ok: false, error }`. Environment:
+  `FLI_APPS_ROOT`, `<APP>_HOME`, `FLI_TIMEOUT_MS`.
+
 ## v0.58.0 — 2026-12-08
 
 The hub client (FliStudio as the hub for "where I am" and Tell), one fli-notes capture gesture (shared-drift move 3),

@@ -102,6 +102,31 @@ address the control file's `url` (its `port` when it writes no `url`)
 never starts the app. A `forbidden` answer carries a stop instruction (`MCP_STOP_PERSON_ONLY`, or
 `MCP_STOP_ON_WORD` for an agent-on-word verb) in its text and in `structuredContent` (`stop: true`). Environment: `FLI_MCP_LOG`, `FLI_PRINCIPAL`, `FLI_MCP_INTERACTION=none` (no forced prompt).
 
+## The `fli` command (one CLI for every app)
+
+```bash
+fli apps                                   # which Fli apps are running (from their control files)
+fli cut help                               # FliCut's verbs, by family, from the running app
+fli studio help overlay                    # one family; `help overlay plan` for one verb's flags
+fli tools system status --read-only        # call a verb; --json for { ok, value }
+fli cast zoom add --start 2000 --level 1.8 --as agent:me
+fli hub asset list --json '{"project":"a01-demo"}'
+```
+
+- **Apps are found** by the control files they publish (`~/Library/Application Support/<app>/control.json`;
+  `FLI_APPS_ROOT` moves the folder, `<APP>_HOME` moves one app's, as the apps read it). `<app>` may drop `fli`.
+- **Verbs, flags, types and help** come from the running app's manifest on every call (`rpc.discover`, else the
+  `openrpc.json` beside its door). Nothing is generated, so nothing goes stale.
+- **The call** is one JSON-RPC `POST` to the route in the manifest's `servers[0].url`, with the control file's token and
+  the caller in `x-fli-principal`: `--as agent:<name>`, else `FLI_PRINCIPAL`, else `cli`. A person's name and
+  `app:<name>` are refused: the app's own screen is where a person acts.
+- **Fences, before anything is sent**: a person-only verb (★ in help), an on-word verb (✋) without `--on-word '{…}'`,
+  and with `--read-only` any verb that writes. A `forbidden` answer from the app prints the stop line.
+- **Exit codes**: 0 ok · 1 the app refused or failed · 2 usage (unknown verb or flag, wrong type, missing flag) ·
+  3 not running (no control file, its pid gone, or nothing answers).
+- A verb whose manifest lists no parameters takes any flag untyped and says so on stderr (FliHub's manifest leaves
+  many out).
+
 ## Served-skills parts (v0.52.0)
 
 Each is opt-in and one import; an app that does nothing behaves as before.
