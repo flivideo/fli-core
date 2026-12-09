@@ -10,7 +10,7 @@ import { WholeVideoApp, parseVideoFile } from './video-file.js';
  *
  *   1. By kind, confirmed by the app's decision file at the project top:
  *      `cut` / `audio` + `fli.cut.<video>.json` → flicut · `edit` + `fli.edit.<video>.json` → fliedit ·
- *      `cast` + `fli.cast.<video>.json` → flicast · `overlay` → flistudio (an Overlay Pilot render).
+ *      `cast` + `fli.cast.<video>.json` → flicast · `overlay` → flistudio (an overlay render: Overlay Pilot's, or a HyperFrames script's; the name says neither).
  *      The kind without its decision file → a placed file.
  *   2. A `legacy` `-final` (R11): exactly one of `fli.edit` / `fli.cast` for the video → that app; both → no owner,
  *      "two candidates".
@@ -23,7 +23,7 @@ import { WholeVideoApp, parseVideoFile } from './video-file.js';
 
 export const WholeVideoOwner = z.object({
   app: WholeVideoApp.nullable(),
-  /** Said to a person: `FliCut export`, `Overlay Pilot render`, `placed file`, `two candidates: fliedit, flicast`… */
+  /** Said to a person: `FliCut export`, `overlay render`, `placed file`, `two candidates: fliedit, flicast`… */
   source: z.string(),
 });
 export type WholeVideoOwner = z.infer<typeof WholeVideoOwner>;
@@ -66,7 +66,7 @@ export async function wholeVideoOwner(
   file: string,
 ): Promise<WholeVideoOwner> {
   const parsed = parseVideoFile(path.basename(file), video);
-  if (parsed.kind === 'overlay') return { app: 'flistudio', source: 'Overlay Pilot render' };
+  if (parsed.kind === 'overlay') return { app: 'flistudio', source: 'overlay render' };
   const maker = BY_KIND[parsed.kind];
   if (maker) {
     return (await hasDecision(projectDir, video, maker))

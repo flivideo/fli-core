@@ -228,6 +228,13 @@ export function clock(seconds: number): string {
 /** The caption length matches the video's when they differ by no more than this. */
 export const CAPTION_LENGTH_TOLERANCE_SEC = 2;
 
+/**
+ * Captions may stop this long BEFORE the video ends: a silent end card or a trailing hold is not speech, so the last cue
+ * ending early is not "stale" (E01, 9 Dec: cue end 4:11 against a 4:13 video said stale). Captions running PAST the
+ * video are still judged by CAPTION_LENGTH_TOLERANCE_SEC.
+ */
+export const CAPTION_TRAILING_HOLD_SEC = 30;
+
 /** The newest live (`chosen`, then `published`) resource of a kind; a chosen one is the newer decision. */
 function liveOf(resources: Resource[], kind: string): Resource | null {
   const of = resources.filter((r) => r.kind === kind && LIVE.has(r.status));
@@ -435,7 +442,9 @@ function audioRow(f: PublishFacts, final: PublishExport | null): PublishRow {
 
 function captionsRow(f: PublishFacts, final: PublishExport | null): PublishRow {
   const chosen = liveOf(f.resources, 'captions');
-  if (chosen?.path && final && chosen.path === final.srt?.file) {
+  // A captions file somebody chose for this video counts, whatever it is called (E01: `<video>-cut.srt` chosen for the
+  // overlay render): the choice is the decision, not a same-name guess.
+  if (chosen?.path && final) {
     return choiceRow(
       'captions',
       chosen,
@@ -473,8 +482,9 @@ function captionsRow(f: PublishFacts, final: PublishExport | null): PublishRow {
     return row('captions', 'stale', 'Written before this export of the video.', more);
   }
   if (srt.durationSec !== null && final.durationSec !== null) {
-    const gap = Math.abs(srt.durationSec - final.durationSec);
-    if (gap > CAPTION_LENGTH_TOLERANCE_SEC) {
+    const early = final.durationSec - srt.durationSec; // > 0: the captions stop before the video does
+    const late = srt.durationSec - final.durationSec;
+    if (late > CAPTION_LENGTH_TOLERANCE_SEC || early > CAPTION_TRAILING_HOLD_SEC) {
       return row(
         'captions',
         'stale',
@@ -485,7 +495,9 @@ function captionsRow(f: PublishFacts, final: PublishExport | null): PublishRow {
     return row(
       'captions',
       'inferred',
-      `From the same export, same length (${clock(final.durationSec)}).`,
+      early > CAPTION_LENGTH_TOLERANCE_SEC
+        ? `From the same export. The last caption ends at ${clock(srt.durationSec)}; the video runs to ${clock(final.durationSec)} (a silent end).`
+        : `From the same export, same length (${clock(final.durationSec)}).`,
       more,
     );
   }
@@ -719,9 +731,14 @@ export function publishedVideos(resources: Resource[]): PublishedVideo[] {
   const out: PublishedVideo[] = [];
   for (const r of resources) {
     if (r.kind !== 'video' || r.status !== 'published') continue;
-    const publishedAt =
-      typeof r.meta?.publishedAt === 'string' ? r.meta.publishedAt : r.changed.at;
-    const base = { resourceId: r.id, video: r.video, path: r.path ?? null, publishedAt, by: r.changed.by };
+    const publishedAt = typeof r.meta?.publishedAt === 'string' ? r.meta.publishedAt : r.changed.at;
+    const base = {
+      resourceId: r.id,
+      video: r.video,
+      path: r.path ?? null,
+      publishedAt,
+      by: r.changed.by,
+    };
     if (typeof r.meta?.youtubeId === 'string') {
       const youtubeId = r.meta.youtubeId;
       out.push({
@@ -842,9 +859,12 @@ export function markPublished(
     publishMeta = { youtubeId: id, url: youtubeUrl(id) };
   } else {
     const url = youtubeId.url.trim();
-    if (!/^https?:\/\/\S+$/.test(url)) throw new Error(`"${youtubeId.url}" is not an http(s) link.`);
+    if (!/^https?:\/\/\S+$/.test(url))
+      throw new Error(`"${youtubeId.url}" is not an http(s) link.`);
     if (!PUBLISH_PLATFORMS.includes(youtubeId.platform))
-      throw new Error(`"${youtubeId.platform}" is not a platform (${PUBLISH_PLATFORMS.join(', ')}).`);
+      throw new Error(
+        `"${youtubeId.platform}" is not a platform (${PUBLISH_PLATFORMS.join(', ')}).`,
+      );
     publishMeta = { publishedUrl: url, platform: youtubeId.platform };
   }
   const mine = file.resources.filter((r) => r.video === video);

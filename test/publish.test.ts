@@ -316,7 +316,7 @@ describe('rule 1 — a choice wins, and a person’s choice is told apart from a
     expect(file.resources.map((r) => r.status)).toEqual(['candidate', 'chosen']);
   });
 
-  it('accepted audio and captions are choices; captions of another export are ignored', () => {
+  it('accepted audio and captions are choices (captions of any name, for this video)', () => {
     const withSrt = exp({
       ...a100,
       srt: {
@@ -342,8 +342,9 @@ describe('rule 1 — a choice wins, and a person’s choice is told apart from a
     const f = facts({ exports: [withSrt], resources: file.resources });
     expect(rowOf(f, 'audio')).toMatchObject({ state: 'set', value: 'Gentle noise removal' });
     expect(rowOf(f, 'captions')).toMatchObject({ state: 'suggested', by: 'agent:tuber' });
+    // A choice for this video counts even when the video has no .srt beside it (9 Dec, E01).
     expect(rowOf(facts({ resources: file.resources }), 'captions')).toMatchObject({
-      state: 'missing',
+      state: 'suggested',
     });
   });
 
@@ -381,6 +382,39 @@ describe('rule 3 — captions come from the same export, with the same length', 
         'captions',
       ),
     ).toMatchObject({ state: 'stale' });
+  });
+  it('a silent end: captions that stop up to 30 s before the video are fine, past it or far short are stale', () => {
+    const r = rowOf(facts({ exports: [{ ...a100, srt: srt({ durationSec: 341 }) }] }), 'captions');
+    expect(r).toMatchObject({ state: 'inferred' });
+    expect(r.why).toContain('silent end');
+    expect(
+      rowOf(facts({ exports: [{ ...a100, srt: srt({ durationSec: 350 }) }] }), 'captions'),
+    ).toMatchObject({ state: 'stale' });
+    expect(
+      rowOf(facts({ exports: [{ ...a100, srt: srt({ durationSec: 300 }) }] }), 'captions'),
+    ).toMatchObject({ state: 'stale' });
+  });
+  it('captions somebody chose count even when they are not the video’s same-name .srt', () => {
+    const file = promoteFile(
+      EMPTY_RESOURCES,
+      { kind: 'captions', video: V, path: `videos/${V}/${V}-cut.srt` },
+      registry,
+      'agent:chat',
+      NOW,
+    ).file;
+    const r = rowOf(
+      facts({ exports: [{ ...a100, srt: srt() }], resources: file.resources }),
+      'captions',
+    );
+    expect(r).toMatchObject({
+      state: 'suggested',
+      by: 'agent:chat',
+      file: `videos/${V}/${V}-cut.srt`,
+    });
+    // With no .srt beside the video at all, the choice still stands.
+    expect(rowOf(facts({ exports: [a100], resources: file.resources }), 'captions')).toMatchObject({
+      state: 'suggested',
+    });
   });
   it('an unmeasurable length is still inferred, and says so', () => {
     expect(
@@ -733,29 +767,53 @@ describe('-edit and -cast exports (v0.26.0)', () => {
 
 describe('platform-URL publishing (v0.29.0)', () => {
   const promoted = () =>
-    promoteFile(EMPTY_RESOURCES, { kind: 'video', video: V, path: cut.file }, registry, 'human:ui', NOW).file;
+    promoteFile(
+      EMPTY_RESOURCES,
+      { kind: 'video', video: V, path: cut.file },
+      registry,
+      'human:ui',
+      NOW,
+    ).file;
 
   it('records a Skool link with no YouTube id, and reads it back', () => {
-    const out = markPublished(promoted(), V, { url: 'https://www.skool.com/x/y', platform: 'skool' }, 'human:ui', NOW);
+    const out = markPublished(
+      promoted(),
+      V,
+      { url: 'https://www.skool.com/x/y', platform: 'skool' },
+      'human:ui',
+      NOW,
+    );
     expect(out.video.meta).toEqual({
       publishedUrl: 'https://www.skool.com/x/y',
       platform: 'skool',
       publishedAt: NOW.toISOString(),
     });
-    const p = publishedVideos(out.file.resources)[0] ?? expect.fail("no published video");
+    const p = publishedVideos(out.file.resources)[0] ?? expect.fail('no published video');
     expect(p.platform).toBe('skool');
     expect(p.url).toBe('https://www.skool.com/x/y');
     expect(p.youtubeId).toBeUndefined();
   });
   it('rejects a non-URL and an unknown platform', () => {
-    expect(() => markPublished(promoted(), V, { url: 'nope', platform: 'skool' }, 'human:ui', NOW)).toThrow(/http/);
     expect(() =>
-      markPublished(promoted(), V, { url: 'https://a.b/c', platform: 'vimeo' as never }, 'human:ui', NOW),
+      markPublished(promoted(), V, { url: 'nope', platform: 'skool' }, 'human:ui', NOW),
+    ).toThrow(/http/);
+    expect(() =>
+      markPublished(
+        promoted(),
+        V,
+        { url: 'https://a.b/c', platform: 'vimeo' as never },
+        'human:ui',
+        NOW,
+      ),
     ).toThrow(/platform/);
   });
   it('youtubeId-only resources keep working and report platform youtube', () => {
     const out = markPublished(promoted(), V, 'dQw4w9WgXcQ', 'human:ui', NOW);
-    const p = publishedVideos(out.file.resources)[0] ?? expect.fail("no published video");
-    expect(p).toMatchObject({ platform: 'youtube', youtubeId: 'dQw4w9WgXcQ', url: 'https://youtu.be/dQw4w9WgXcQ' });
+    const p = publishedVideos(out.file.resources)[0] ?? expect.fail('no published video');
+    expect(p).toMatchObject({
+      platform: 'youtube',
+      youtubeId: 'dQw4w9WgXcQ',
+      url: 'https://youtu.be/dQw4w9WgXcQ',
+    });
   });
 });

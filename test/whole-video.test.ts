@@ -33,12 +33,12 @@ describe('wholeVideoOwner — rule 1: by kind, confirmed by the decision file', 
     },
   );
 
-  it('an overlay is an Overlay Pilot render, made by FliStudio', async () => {
+  it('an overlay is an overlay render, never claimed for Overlay Pilot (a HyperFrames script makes them too)', async () => {
     const file = `${V}-overlay-v5-frame.mp4`;
     const dir = await project(file);
     expect(await wholeVideoOwner(dir, V, file)).toEqual({
       app: 'flistudio',
-      source: 'Overlay Pilot render',
+      source: 'overlay render',
     });
   });
 
