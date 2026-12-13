@@ -79,6 +79,11 @@ export const SkillConfig = z.strictObject({
    */
   gaps: z.boolean().optional(),
   /**
+   * Only these verb families get a reference file and a row in the first skill's verb table (default: all). Use it
+   * with `skills` to share a big app out over several served skills, each inside the size limits.
+   */
+  families: z.array(z.string().min(1)).min(1).optional(),
+  /**
    * More served skills from the same app (one adapter, `createMcpServer({ extraSkills })`). Each is a folder of its own
    * (relative to the app's root) holding a `SKILL.md` named for it, with the same generated stop rule and a verb
    * reference for the `families` it covers (all families when absent). Built, checked and stamped with the first.
@@ -239,17 +244,62 @@ function families(doc: OpenRpcDocument, only?: readonly string[]): [string, Mani
   return [...found].sort(([a], [b]) => byName(a, b));
 }
 
-/** The verb reference, one file per family: path inside the skill folder → text. */
+/** A family's reference file stays under this; a bigger family is split into parts (the limit is 100 KB a file). */
+const PART_LIMIT = 80 * 1024;
+
+const referenceText = (title: string, sections: string[]): string =>
+  `${[GENERATED_MARK, title, '', sections.join('\n\n')].join('\n')}\n`;
+
+/**
+ * The verb reference, one file per family: path inside the skill folder → text. A family too big for one file becomes an
+ * index (`reference/<family>.md`, listing its verbs by part) and `reference/<family>-part-N.md` files, each under 80 KB.
+ */
 export function renderVerbReference(
   doc: OpenRpcDocument,
   only?: readonly string[],
 ): Record<string, string> {
-  return Object.fromEntries(
-    families(doc, only).map(([family, methods]) => [
-      `reference/${family}.md`,
-      `${[GENERATED_MARK, `# The ${family} verbs`, '', methods.map(verbSection).join('\n\n')].join('\n')}\n`,
-    ]),
-  );
+  const out: Record<string, string> = {};
+  for (const [family, methods] of families(doc, only)) {
+    const title = `# The ${family} verbs`;
+    const sections = methods.map(verbSection);
+    if (Buffer.byteLength(referenceText(title, sections)) <= PART_LIMIT) {
+      out[`reference/${family}.md`] = referenceText(title, sections);
+      continue;
+    }
+    const parts: { from: number; to: number; sections: string[] }[] = [];
+    let size = 0;
+    sections.forEach((section, i) => {
+      const bytes = Buffer.byteLength(section) + 2;
+      const last = parts[parts.length - 1];
+      if (!last || size + bytes > PART_LIMIT) {
+        parts.push({ from: i, to: i, sections: [section] });
+        size = bytes;
+      } else {
+        last.to = i;
+        last.sections.push(section);
+        size += bytes;
+      }
+    });
+    parts.forEach((part, n) => {
+      out[`reference/${family}-part-${n + 1}.md`] = referenceText(
+        `# The ${family} verbs, part ${n + 1} of ${parts.length}`,
+        part.sections,
+      );
+    });
+    out[`reference/${family}.md`] = referenceText(title, [
+      `${methods.length} verbs, split over ${parts.length} files to keep each one small. Read only the part that holds the verb.`,
+      [
+        '| Part | Verbs |',
+        '|---|---|',
+        ...parts.map(
+          (p, n) =>
+            `| [reference/${family}-part-${n + 1}.md](${family}-part-${n + 1}.md) | \`${methods[p.from]?.name}\` to \`${methods[p.to]?.name}\` (${p.sections.length}) |`,
+        ),
+      ].join('\n'),
+      ['Verbs:', ...methods.map((m) => `- \`${m.name}\``)].join('\n'),
+    ]);
+  }
+  return out;
 }
 
 function verbsBlock(doc: OpenRpcDocument, only?: readonly string[]): string {
@@ -835,6 +885,7 @@ export function loadSkillProject(root: string): SkillOptions {
     manifestFile: path.resolve(root, config.manifest),
     ...(config.manifestCommand ? { manifestCommand: config.manifestCommand } : {}),
     ...(config.gaps ? { gaps: true } : {}),
+    ...(config.families ? { families: config.families } : {}),
     manifest,
     dir,
     ...(config.handSkills.length > 0 ? { handSkills: config.handSkills } : {}),

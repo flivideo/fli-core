@@ -2,6 +2,15 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## Unreleased
+
+### Added
+
+- **`fli-skill` serves a big manifest.** A family whose reference would pass 80 KB splits into `reference/<family>.md`
+  (an index) and `reference/<family>-part-N.md` files, so no file nears the 100 KB limit. `skill.config.json` takes a
+  top-level `families` list for the first skill (as `skills[].families` already did), so a large app (FliStudio, 548 verbs)
+  shares its verbs over several served skills inside the 400 KB total.
+
 ## v0.60.0 — 2026-12-09
 
 Publish readiness, from David's E01 publish (9 Dec). Behaviour change only; no renames.
