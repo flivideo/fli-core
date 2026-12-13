@@ -1,5 +1,7 @@
 # fli-core: notes for agents
 
+_True at c0d175c (13 Dec 2026)._
+
 fli-core (`@flivideo/core`) is a library. It starts no server and owns no port. Checked by `test/claude-md.test.ts`:
 every port and repo path in this file is real.
 
@@ -22,3 +24,5 @@ npm run build        # dist/ (also runs on install, from prepare)
 ```
 
 Read `README.md` §"What is in it" before adding anything: the entry points are listed there.
+
+@docs/AGENT-NOTES.md
