@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Suite roll-up: reads each Fli app's api/openrpc.json and writes ONE generated table (Markdown + JSON).
-//   node scripts/suite-rollup.mjs [--root DIR] [--out DIR] [--name flivideo-suite-rollup] [--no-live] [--self-check APP]
+//   node scripts/suite-rollup.mjs [--usage-root DIR] [--usage-label TEXT] [--live-note TEXT] [--root DIR] [--out DIR] [--name flivideo-suite-rollup] [--no-live] [--self-check APP]
 // --root  folder holding the app repos (default: the parent of this repo)
 // --out   where the .md and .json go (default: ./out; the suite's copy lives in brains/video-as-code)
 // Read-only on the apps. Verb names and counts only: nothing private is read or written.
@@ -93,8 +93,8 @@ function parseApps(out) {
   return apps;
 }
 
-export function build({ root, usageRoot, bridge, live = true, now = new Date() }) {
-  const live_ = live ? liveCatalogue(bridge) : { answered: false, note: 'skipped (--no-live)', apps: {} };
+export function build({ root, usageRoot, usageLabel = null, liveNote = null, bridge, live = true, now = new Date() }) {
+  const live_ = liveNote ? { answered: false, note: liveNote, apps: {} } : live ? liveCatalogue(bridge) : { answered: false, note: 'skipped (--no-live)', apps: {} };
   const apps = [];
   for (const app of APPS) {
     const repo = path.join(root, app);
@@ -126,7 +126,7 @@ export function build({ root, usageRoot, bridge, live = true, now = new Date() }
       app, present: true, methods: methods.length, families: fams, generated, commit,
       live: live_.apps[app] ?? null,
       doorStandard: doorStandard(repo),
-      usage: usage ? { file: '~/Library/Application Support/' + app + '/usage.json', since: usage.since } : null,
+      usage: usage ? { file: usageLabel ?? usage.file.replace(os.homedir(), '~'), since: usage.since } : null,
       methodList: methods,
     });
   }
@@ -148,12 +148,12 @@ export function toMarkdown(r) {
     L.push(`| ${a.app} | ${a.present ? a.methods : 'no file'} | ${a.generated ? a.generated.slice(0, 10) + ' (' + a.commit + ')' : 'unknown'} | ${live} | ${a.doorStandard.status}${a.doorStandard.reportListsNotDone ? ' (report lists not-done items)' : ''} | ${a.doorStandard.evidence.join(', ') || 'no report or test file found'} |`);
   }
   L.push(`| **Suite** | **${r.total}** | | | | |`, '');
-  L.push('**Live catalogue:** ' + (r.liveCatalogue.answered ? 'answered. ' : 'did NOT answer. ') + `Bridge said: ${r.liveCatalogue.note.replace(/\.$/, '')}. A missing live count means no answer, not zero.`, '');
+  L.push('**Live catalogue:** ' + (r.liveCatalogue.answered ? 'answered. ' : 'no answer: ') + `${r.liveCatalogue.note.replace(/\.$/, '')}. A missing live count means no answer, not zero.`, '');
   L.push('**Door standard** is read from files only (nothing was run): adopted = `docs/door-standard-report.md` and a `door-standard` test file; partial = one of the two; none = neither found.', '');
   L.push('## Per app and verb family', '', '| App | Family | Methods | Last used (latest in family) | Never seen |', '|---|---|---:|---|---:|');
   for (const a of r.apps) for (const f of a.families) L.push(`| ${a.app} | ${f.family} | ${f.methods} | ${f.lastUsed ?? 'never-seen'} | ${f.neverSeen ?? 'unknown'} |`);
-  L.push('', '## Usage sources', '', `Read on host \`${r.host}\`: only usage files that exist on THIS machine are read. An app that runs on another machine has no source here (unknown), and a source here counts only that machine's calls.`, '', '| App | Source | Counting since |', '|---|---|---|');
-  for (const a of r.apps) L.push(`| ${a.app} | ${a.usage ? a.usage.file : 'none on this Mac (unknown)'} | ${a.usage?.since ?? 'unknown'} |`);
+  L.push('', '## Usage sources', '', `Read on host \`${r.host}\` from the usage root given to the script (label shown per app). An app with no usage file there is unknown, never zero, and a source counts only the machine it was taken from.`, '', '| App | Source | Counting since |', '|---|---|---|');
+  for (const a of r.apps) L.push(`| ${a.app} | ${a.usage ? a.usage.file : 'no usage file in the source (unknown)'} | ${a.usage?.since ?? 'unknown'} |`);
   L.push('', 'Source is each app\'s `usage.json` (fli-core `usage/1`: per-verb count and first/last time). It counts from "Counting since", so a command absent in a short window is not "never used". Per-method last-used dates are in the JSON beside this file.', '');
   L.push(`## Never-seen candidates: ${r.neverSeenCandidates.length}`, '', 'Candidates only, from the apps that have a usage source. Nothing is deprecated or deleted by this list; any removal is David\'s call.', '');
   if (r.neverSeenCandidates.length <= 60) for (const c of r.neverSeenCandidates) L.push(`- ${c}`);
@@ -170,7 +170,7 @@ function main() {
   const name = opt('--name', 'flivideo-suite-rollup');
   const usageRoot = opt('--usage-root', path.join(os.homedir(), 'Library/Application Support'));
   const bridge = opt('--bridge', path.join(os.homedir(), 'dev/ad/brains/openrig/rigs/exec/flivideo/research/code-mode/bridge/fli'));
-  const r = build({ root, usageRoot, bridge, live: !argv.includes('--no-live') });
+  const r = build({ root, usageRoot, usageLabel: opt('--usage-label', null), liveNote: opt('--live-note', null), bridge, live: !argv.includes('--no-live') });
   mkdirSync(out, { recursive: true });
   writeFileSync(path.join(out, name + '.md'), toMarkdown(r));
   writeFileSync(path.join(out, name + '.json'), JSON.stringify({ '//': `generated by ${r.script}, do not edit`, ...r }, null, 2) + '\n');
