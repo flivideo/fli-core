@@ -2,7 +2,7 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
-## Unreleased
+## v0.61.0 — 2026-12-15
 
 ### Added
 
