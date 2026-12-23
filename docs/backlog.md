@@ -36,6 +36,12 @@
 - **Should:** export `fakeFlitools()` from a new `@flivideo/core/testing` entry: a local HTTP server that answers `transcribe.run` / `transcribe.job` over `/api/rpc` and the REST routes, records each request (`verb`, params, headers), and takes the transcript per path plus a running-poll count. Start from FliCut's `test/fake-flitools.ts`. Not in the main entry, so no app ships it.
 - **Then:** FliCut's unit tests and e2e harness import it; other FliTools callers move their fakes onto it.
 
+### 7. `takeLock`: two waiting processes can both take one stale lock (S)
+- **Today:** when a process dies holding a lock file, two others waiting can each judge it stale: A removes it and takes the lock, then B removes A’s fresh lock and takes it too. Both then write. Reproduced 23 Dec 2026 with two processes meeting one stale lock: both got it 57 times in 2,000; 0 in 2,000 when no stale lock was there. Needs a crashed writer and two waiters in the same instant, so it is rare.
+- **Should:** taking over a stale lock is atomic: only the process that removed that exact stale lock may take it, and it checks the lock is still its own before writing.
+- **Done when:** the same two-process race gives 0 double takes in 2,000, and that test is red with today’s code.
+- **Who uses it:** the word store, notes, brand settings, YouTube state and `locked-change` here; FliStudio’s resources list (PR 47) and B-roll Pilot.
+
 ## From the codebase audit (7 Dec 2026)
 
 Read-only audit of origin/main `7e4bae4` (architecture, code quality, tests, doc drift). Nothing was run: every item is from reading the code. Ids are `AUD-nn`; each has a test that fails today and passes once fixed.
