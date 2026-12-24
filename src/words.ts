@@ -20,15 +20,8 @@ import { Stamp, stampOf } from './stamp.js';
  * of rules either way. Corrections made in an edit stay in the edit — nothing here ever rewrites a transcript.
  */
 
-/** The suite's default fillers per language (fillers.ts, browser-safe): the base the word store's `fillers` add to. */
-export {
-  DEFAULT_FILLERS,
-  FillerLang,
-  defaultFillers,
-  fillerBare,
-  isDefaultFiller,
-  type DefaultFillerOptions,
-} from './fillers.js';
+/** The filler lists, one per use (fillers.ts, browser-safe). The word store's `fillers` are the person's own, on top. */
+export { FILLER_LISTS, FillerLang, FillerUse, fillerBare, type FillerList } from './fillers.js';
 
 export const WORDS_FILE = 'fli.words.json';
 

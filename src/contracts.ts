@@ -231,14 +231,7 @@ export {
   tip,
 } from './help.js';
 
-export {
-  DEFAULT_FILLERS,
-  FillerLang,
-  defaultFillers,
-  fillerBare,
-  isDefaultFiller,
-  type DefaultFillerOptions,
-} from './fillers.js';
+export { FILLER_LISTS, FillerLang, FillerUse, fillerBare, type FillerList } from './fillers.js';
 
 /**
  * The zod this package is built with (v4). Declare capability inputs and outputs with it when the app itself is on
