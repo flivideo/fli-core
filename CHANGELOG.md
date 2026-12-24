@@ -2,6 +2,13 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.62.1 — 2026-12-24
+
+### Added
+
+- **`FILLER_LISTS['flitools-transcript-word']`**: the list behind FliTools' `wordKind`, with its words and matching rule
+  (lower case, only a to z kept). No app's result changes; no new export name.
+
 ## v0.62.0 — 2026-12-24
 
 Shared pieces FliTools, FliStudio and FliCut need before they drop their own copies. No app's result changes.
