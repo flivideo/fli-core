@@ -2,6 +2,25 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.62.0 — 2026-12-24
+
+Shared pieces FliTools, FliStudio and FliCut need before they drop their own copies. No app's result changes.
+
+### Changed (breaking: three names removed)
+
+- **One filler list per use.** `FILLER_LISTS` holds `flicut-cut`, `flicut-retake-start`, `flitools-near-time`,
+  `flitools-captions` and `overlay-title-start`, each with that app's words and matching rule:
+  `FILLER_LISTS[use].matches(word, lang)`. `FillerUse` and `FillerList` are new. `DEFAULT_FILLERS`, `defaultFillers`,
+  `isDefaultFiller` and `DefaultFillerOptions` are gone (no app imported them): they joined five lists into one.
+  `FillerLang` and `fillerBare` stay.
+- **FliCut's help screens** are generated from FliCut's current `Help.tsx` (`scripts/gen-flicut-help.mjs`): "Tell", not
+  "Tell Claude", and no DEBUG spot key.
+
+### Added
+
+- **`spoiledEmptyClick`** (`NoteGestureOptions`; `clickAction` takes the options as a third argument): `pass` (default,
+  FliCut) or `swallow` (FliStudio).
+
 ## v0.61.0 — 2026-12-15
 
 ### Added
