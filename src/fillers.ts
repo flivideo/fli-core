@@ -1,65 +1,107 @@
-// The suite's default filler words, per language: the sounds a speaker makes while thinking ("um", "uh"), never real
-// words. Browser-safe (no imports), so a renderer can use it through `@flivideo/core/contracts`; `words.ts` re-exports
-// it beside the word store, whose per-project `fillers` add to or turn off these defaults.
+// The filler sounds each Fli app treats as filler, one named list per use. A list is not "the suite's fillers": each
+// holds exactly the words and the matching rule that one piece of app code used on 24 Dec 2026, so moving the app onto
+// it changes no result. There is deliberately no joined list: a wider list changes a cut or a caption, so widening one
+// is a choice made for that one use. Browser-safe (no node imports), so a renderer can use it through
+// `@flivideo/core/contracts`; `words.ts` re-exports it beside the word store.
 //
-// Built 6 Dec 2026 (shared-drift move 5) as the UNION of the five lists the apps kept themselves:
-//   FliCut   src/shared/transcript.ts (FILLER_WORDS, all five languages) and src/shared/retakes.ts (CONNECTORS)
-//   FliTools src/listen/service.ts (FILLER) and src/transcribe/captions.ts (FILLER_WORD)
-//   FliStudio Overlay Pilot modules/overlay-pilot/server/plan.ts (FILLERS: spoken openers, of which um/uh are fillers)
-// Conservative on purpose: a false filler is a wrong cut. Openers such as "so" or "like" are real words and stay in the
-// apps that need them; they are not fillers.
+// Connecting words and openers ("and", "so", "like") are real words and stay in the apps that need them.
 
 import { z } from 'zod';
 
-/** The languages with a default filler list. Thai is in because FliCut already kept one. */
+/** The languages a list can name. */
 export const FillerLang = z.enum(['en', 'de', 'fr', 'es', 'th']);
 export type FillerLang = z.infer<typeof FillerLang>;
 
-/** Default filler words by language code (two letters). English first. */
-export const DEFAULT_FILLERS: Readonly<Record<FillerLang, readonly string[]>> = {
-  en: ['um', 'uh', 'er', 'erm', 'ah', 'hmm', 'mm', 'umm', 'uhh', 'ahh', 'uhm', 'eh', 'hm', 'mhm'],
-  de: ['äh', 'ähm', 'hm', 'öhm'],
-  fr: ['euh', 'hum', 'ben'],
-  es: ['eh', 'em', 'este', 'mmm'],
-  th: ['เอ่อ', 'อืม'],
+/** Which list: the app and what it does with the words. */
+export const FillerUse = z.enum([
+  'flicut-cut',
+  'flicut-retake-start',
+  'flitools-near-time',
+  'flitools-captions',
+  'overlay-title-start',
+]);
+export type FillerUse = z.infer<typeof FillerUse>;
+
+export type FillerList = {
+  /** The words by language. A language the list does not name gets `en`. */
+  readonly words: Readonly<
+    Partial<Record<FillerLang, readonly string[]>> & { en: readonly string[] }
+  >;
+  /** This list's own matching rule, applied to the word as the transcript (or the app) holds it. */
+  readonly matches: (word: string, lang?: string) => boolean;
 };
 
-/** The default fillers for a language (`en-AU` reads `en`). An unknown language gets English. */
-export function defaultFillers(lang = 'en'): readonly string[] {
-  const code = FillerLang.safeParse(lang.slice(0, 2).toLowerCase());
-  return DEFAULT_FILLERS[code.success ? code.data : 'en'];
+type Words = FillerList['words'];
+type Rule = (words: readonly string[]) => (word: string) => boolean;
+
+function list(words: Words, rule: Rule): FillerList {
+  const tests = new Map(Object.entries(words).map(([lang, w]) => [lang, rule(w)]));
+  const english = rule(words.en);
+  return {
+    words,
+    matches: (word, lang = 'en') => (tests.get(lang.slice(0, 2).toLowerCase()) ?? english)(word),
+  };
 }
 
+/** Listed once the word is tidied by `tidy`. */
+const listedAs =
+  (tidy: (word: string) => string): Rule =>
+  (words) =>
+  (word) =>
+    words.includes(tidy(word));
+
+/** FliCut's cut (`src/shared/transcript.ts`, `isFiller`). It drops marks, so the Thai words never match. */
+const CUT: Rule = listedAs((w) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''));
+
+/** FliCut's retake start (`src/shared/retakes.ts`, `norm`): an apostrophe stays. */
+const RETAKE: Rule = listedAs((w) => w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, ''));
+
+/** Overlay Pilot's title start (`modules/overlay-pilot/server/plan.ts`, `bare`): strips first, then lower-cases. */
+const TITLE: Rule = listedAs((w) => w.replace(/[^\p{L}\p{N}']/gu, '').toLowerCase());
+
+/** FliTools near a time (`src/listen/service.ts`): square brackets and one trailing "." or "," are allowed. */
+const NEAR_TIME: Rule = (words) => {
+  const re = new RegExp(`^\\[?(${words.join('|')})\\]?[.,]?$`, 'i');
+  return (word) => re.test(word);
+};
+
 /**
- * A word as the filler lists hold it: lower case, letters, their marks and digits only ("[UH]," → "uh", "Um." → "um").
- * Marks stay (\p{M}): Thai vowels and tones are marks, so dropping them (as FliCut's own copy did) turned "อืม" into
- * "อม" and the Thai list never matched.
+ * FliTools captions (`src/transcribe/captions.ts`, `FILLER_WORD`): surrounding space and trailing , . ! ? are allowed,
+ * and the last letter of `stretched` sounds may run on ("ummm"). Bracketed marks are events, not words in this list;
+ * the captions code drops those itself.
+ */
+const captions =
+  (stretched: readonly string[]): Rule =>
+  (words) => {
+    const sounds = words.map((w) => (stretched.includes(w) ? `${w}+` : w));
+    const re = new RegExp(`^(${sounds.join('|')})[,.!?]*$`, 'i');
+    return (word) => re.test(word.trim());
+  };
+
+export const FILLER_LISTS: Readonly<Record<FillerUse, FillerList>> = {
+  'flicut-cut': list(
+    {
+      en: ['um', 'uh', 'er', 'erm', 'ah', 'hmm', 'mm', 'umm', 'uhh', 'ahh'],
+      de: ['äh', 'ähm', 'hm', 'öhm'],
+      fr: ['euh', 'hum', 'ben'],
+      es: ['eh', 'em', 'este', 'mmm'],
+      th: ['เอ่อ', 'อืม'],
+    },
+    CUT,
+  ),
+  'flicut-retake-start': list({ en: ['um', 'uh', 'uhm', 'er', 'ah'] }, RETAKE),
+  'flitools-near-time': list({ en: ['uh', 'um', 'ah', 'er', 'hmm'] }, NEAR_TIME),
+  'flitools-captions': list(
+    { en: ['um', 'uh', 'uhm', 'erm', 'er', 'ah', 'eh', 'hmm', 'hm', 'mm', 'mhm'] },
+    captions(['um', 'uh', 'mm']),
+  ),
+  'overlay-title-start': list({ en: ['um', 'uh'] }, TITLE),
+};
+
+/**
+ * A word as the word store's filler entries hold it: lower case, letters, their marks and digits only ("[UH]," → "uh",
+ * "Um." → "um"). Marks stay (\p{M}): Thai vowels and tones are marks. The lists above each have their own rule.
  */
 export function fillerBare(word: string): string {
   return word.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
-}
-
-export interface DefaultFillerOptions {
-  /**
-   * Also count a stretched sound: a trailing run of one letter squeezed to one or two ("ummm" → "um" / "umm",
-   * "mmmm" → "mm"). Off by default: FliCut cuts on these, so it matches only the words as listed.
-   */
-  stretched?: boolean;
-}
-
-/** True when the word is one of the language's default fillers. */
-export function isDefaultFiller(
-  word: string,
-  lang = 'en',
-  options: DefaultFillerOptions = {},
-): boolean {
-  const list = defaultFillers(lang);
-  const bare = fillerBare(word);
-  if (!bare) return false;
-  if (list.includes(bare)) return true;
-  if (!options.stretched) return false;
-  const run = /(\p{L})\1+$/u.exec(bare);
-  if (!run) return false;
-  const stem = bare.slice(0, run.index);
-  return list.includes(stem + run[1]) || list.includes(stem + run[1] + run[1]);
 }

@@ -344,12 +344,11 @@ export {
   addWord,
   addWordAt,
   changeWordsFile,
-  DEFAULT_FILLERS,
+  FILLER_LISTS,
   FillerLang,
-  defaultFillers,
+  FillerUse,
   fillerBare,
   fillersOf,
-  isDefaultFiller,
   mergeWords,
   readWords,
   readWordsFile,
@@ -361,7 +360,7 @@ export {
   wordsFilePaths,
   writeWordsFile,
   type ChangeWordsOptions,
-  type DefaultFillerOptions,
+  type FillerList,
   type ReadWordsOptions,
 } from './words.js';
 
