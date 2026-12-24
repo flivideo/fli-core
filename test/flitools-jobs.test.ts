@@ -148,6 +148,7 @@ describe('the one job-waiting helper', () => {
     );
     expect(out).toEqual({
       kind: 'refused',
+      http: expect.objectContaining({ status: 200 }),
       failureMode: 'file-not-found',
       message: 'no such file',
     });

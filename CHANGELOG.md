@@ -2,6 +2,20 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.62.2 — 2026-12-25
+
+`flitoolsCall` hands back the answer as it came. No app's screen changes.
+
+### Added
+
+- **`http`** on `refused` and `unavailable` answers, optional: `{ status, body }` from the reply, with no `body` when it
+  wasn't JSON. A 404 that can't be read also has the reason in `detail`.
+
+### Changed
+
+- A 404 whose body never ends is answered `no-door` only after the time limit, not as soon as the headers arrive.
+- A reply body of `null` answers `unavailable` (`not-json`) instead of throwing.
+
 ## v0.62.1 — 2026-12-24
 
 ### Added

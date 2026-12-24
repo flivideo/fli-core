@@ -46,10 +46,16 @@ export type TranscriptFound = z.infer<typeof TranscriptFound>;
 /**
  * Why FliTools could not be asked: `not-running` (no live door: no control file, a stale one, or unreadable),
  * `timeout` (no answer within `requestTimeoutMs`), `no-answer` (connection refused or reset), `not-json` (it answered, but
- * not with JSON), `no-door` (a 404 at /api/rpc: something answers there, but not a FliTools JSON-RPC door).
+ * not with JSON, or with a bare `null`), `no-door` (a 404 at /api/rpc: something answers there, but not a FliTools JSON-RPC door).
  */
 export type FliToolsUnavailableCause =
   'not-running' | 'timeout' | 'no-answer' | 'not-json' | 'no-door';
+
+/**
+ * The HTTP reply a `refused` or `unavailable` answer was made from: its status, and its body when that parsed as JSON.
+ * Absent when no reply arrived. A caller words its own sentence from it.
+ */
+type FliToolsHttpReply = { status: number; body?: unknown };
 
 export type FliToolsAnswer<T> =
   | { kind: 'ok'; value: T }
@@ -60,13 +66,18 @@ export type FliToolsAnswer<T> =
       details?: unknown;
       /** Set when FliTools answered an HTTP error status with no JSON-RPC error in the body. */
       httpStatus?: number;
+      http?: FliToolsHttpReply;
     }
   | {
       kind: 'unavailable';
       reason: string;
       cause?: FliToolsUnavailableCause;
-      /** The transport's own error text (`fetch failed`, `ECONNREFUSED …`), for a caller writing its own line. */
+      /**
+       * The transport's own error text (`fetch failed`, `ECONNREFUSED …`), or the parser's when the body could not be
+       * read, for a caller writing its own line.
+       */
       detail?: string;
+      http?: FliToolsHttpReply;
     };
 
 export interface FliToolsOptions {
@@ -191,13 +202,6 @@ export async function flitoolsCall(
         options.requestTimeoutMs ?? options.timeoutMs ?? REQUEST_TIMEOUT_MS,
       ),
     });
-    if (res.status === 404) {
-      return {
-        kind: 'unavailable',
-        reason: `${where} has no /api/rpc.`,
-        cause: 'no-door',
-      };
-    }
   } catch (error) {
     const why = error instanceof Error ? error.message : String(error);
     const timedOut = error instanceof Error && error.name === 'TimeoutError';
@@ -210,16 +214,27 @@ export async function flitoolsCall(
       detail: why,
     };
   }
+  // The body is read whatever the status, under the same time limit as the request. A 404 is `no-door` whatever the
+  // body turns out to be.
+  const noDoor = res.status === 404;
+  const noDoorAnswer = {
+    kind: 'unavailable',
+    reason: `${where} has no /api/rpc.`,
+    cause: 'no-door',
+  } as const;
   try {
     body = (await res.json()) as typeof body;
   } catch (error) {
     const why = error instanceof Error ? error.message : String(error);
+    const http = { status: res.status };
+    if (noDoor) return { ...noDoorAnswer, detail: why, http };
     if (error instanceof Error && error.name === 'TimeoutError') {
       return {
         kind: 'unavailable',
         reason: `${where} stopped answering: ${why}`,
         cause: 'timeout',
         detail: why,
+        http,
       };
     }
     return {
@@ -227,6 +242,17 @@ export async function flitoolsCall(
       reason: `${where} answered ${res.status}, not JSON.`,
       cause: 'not-json',
       detail: why,
+      http,
+    };
+  }
+  const http = { status: res.status, body };
+  if (noDoor) return { ...noDoorAnswer, http };
+  if (body === null) {
+    return {
+      kind: 'unavailable',
+      reason: `${where} answered ${res.status} with nothing in it.`,
+      cause: 'not-json',
+      http,
     };
   }
   if (body.error) {
@@ -236,6 +262,7 @@ export async function flitoolsCall(
       failureMode: data?.failureMode ?? 'internal',
       message: body.error.message ?? 'FliTools refused.',
       ...(data?.details === undefined ? {} : { details: data.details }),
+      http,
     };
   }
   if (!res.ok) {
@@ -244,6 +271,7 @@ export async function flitoolsCall(
       failureMode: 'internal',
       message: `FliTools answered ${res.status}.`,
       httpStatus: res.status,
+      http,
     };
   }
   return { kind: 'ok', value: body.result };

@@ -143,6 +143,7 @@ describe('the FliTools client', () => {
     }));
     expect(await transcriptFor('/x', { app: 'flistudio', home })).toEqual({
       kind: 'refused',
+      http: expect.objectContaining({ status: 200 }),
       failureMode: 'file-not-found',
       message: 'No file.',
       details: { path: '/x' },
