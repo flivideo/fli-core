@@ -110,6 +110,7 @@ describe('the widened FliTools client', () => {
     const { f } = fakeFetch(() => rpc({}, 500));
     expect(await flitoolsCall('x.y', {}, { app: 'flichat', url: URL_, fetch: f })).toEqual({
       kind: 'refused',
+      http: expect.objectContaining({ status: 500 }),
       failureMode: 'internal',
       message: 'FliTools answered 500.',
       httpStatus: 500,
