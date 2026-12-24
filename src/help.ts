@@ -5,6 +5,7 @@
 // read their own screens from here since 8 Dec 2026 (shared-drift move 4).
 
 import { z } from 'zod';
+import { FLICUT_CHEAT, FLICUT_STRIPS } from './help-flicut.js';
 
 /** A screen that has a help sheet. Add one here, then give it groups in HELP_SCREENS. */
 export const HelpScreenId = z.enum([
@@ -57,6 +58,29 @@ const keyRow = (keyList: string[], what: string): HelpRow => ({
 
 const SPEED = row('J K L', 'Slower · back to 1x · faster (0.25x … 4x, half steps)');
 const HELP_KEY = row('?', 'This sheet (again, or Esc, to close)');
+
+/** FliCut's sheet and key strips, from the table `scripts/gen-flicut-help.mjs` writes out of FliCut's Help.tsx. */
+function flicutScreens() {
+  const strip = ({ title, rows }: (typeof FLICUT_STRIPS)['review']): HelpScreen => ({
+    title,
+    strip: true,
+    groups: [{ group: title, rows: rows.map(([keys, what]) => keyRow(keys, what)) }],
+  });
+  return {
+    flicut: {
+      title: 'FliCut',
+      groups: FLICUT_CHEAT.map(([group, rows]) => ({
+        group,
+        rows: rows.map(([keys, what]) => row(keys, what)),
+      })),
+    },
+    'flicut-strip-review': strip(FLICUT_STRIPS.review),
+    'flicut-strip-watch': strip(FLICUT_STRIPS.watch),
+    'flicut-strip-removed': strip(FLICUT_STRIPS.removed),
+    'flicut-strip-loupe': strip(FLICUT_STRIPS.loupe),
+    'flicut-strip-word': strip(FLICUT_STRIPS.word),
+  };
+}
 
 /**
  * The keys, by screen and job. The `?` row is on every screen but a strip and FliCast's: FliCast opens its sheet from
@@ -145,232 +169,8 @@ export const HELP_SCREENS: Record<HelpScreenId, HelpScreen> = {
       },
       { group: 'Help', rows: [HELP_KEY] },
     ],
-  }, // FliCut's cheat sheet (src/renderer/src/Help.tsx, the model this file started from). Moved here 8 Dec 2026.
-  flicut: {
-    title: 'FliCut',
-    groups: [
-      {
-        group: 'Watch and move',
-        rows: [
-          row('Space', 'Play / pause'),
-          row('J K L', 'Slower · back to 1× · faster — all forwards (0.25× … 4×, half steps)'),
-          row('⇧J', 'Play backwards'),
-          row('K + J / L', 'One frame'),
-          row('P', 'Play around the selected cut (2 s before, 1 s after)'),
-          row('← →', 'Playhead one frame'),
-          row('⇧← ⇧→', 'Playhead one second'),
-          row('⌥← ⌥→', 'Previous / next cut'),
-          row(
-            '⌘G',
-            'Go to a time — 5:45, 5:45.2, 345, 1:02:03 (the cut’s timecode) — or a word from the script, 1 s before it',
-          ),
-          row('0', 'Normal speed'),
-        ],
-      },
-      {
-        group: 'Cut any stretch',
-        rows: [
-          row('[ ]', 'Mark where a range starts / ends at the playhead (outside Fine-tune)'),
-          row('⇧-drag the timeline', 'Mark a range'),
-          row('Delete · X', 'Cut the range exactly (one undo; ⏎ to fine-tune)'),
-          row('P', 'Hear the range first'),
-          row('N ⇧N', 'Next / previous 🔇 sound the words don’t show'),
-          row('Esc', 'Drop the range'),
-        ],
-      },
-      {
-        group: 'Modes',
-        rows: [
-          row('1', 'Watch finished — the cut as the viewer sees it'),
-          row('2', 'Review cuts — removed material as chips'),
-          row('3', 'Hear removed — only what was cut'),
-        ],
-      },
-      {
-        group: 'Review cuts',
-        rows: [
-          row('click a cut', 'Select it (and go there)'),
-          row('click a cut · ⏎', '🔍 Fine-tune it (frames, sound, edges)'),
-          row('⌥⇧← ⌥⇧→', 'Previous / next cut that may chop a word, or missed its word'),
-          row('click a word', '✂ Cut / Uncut it, or ✎ Edit it'),
-          row('U', 'Cut / uncut the clicked word (or selection)'),
-          row('select words', '✂ Cut / Uncut'),
-          row('double-click a pause', 'Type how much of it to keep'),
-        ],
-      },
-      {
-        group: '🔍 Fine-tune cut',
-        rows: [
-          row('[ ] \\', 'Pick the out · in · both edges'),
-          row(', .', 'Move the edge one frame'),
-          row('⇧, ⇧.', 'Move it five frames'),
-          row('drag the waveform', '12 px per frame; hold ⌥ for 40'),
-          row('W', 'Snap to the nearest word'),
-          row('E', 'Snap to the silence (fixes a chopped word)'),
-          row('S', 'Snap to the sound (a cut that missed its word)'),
-          row('Space', 'Play 2 s before and 1 s after (again: stop)'),
-          row('timecode ⏎', 'Put the edge at a typed frame'),
-          row('Esc', 'Close fine-tune'),
-        ],
-      },
-      {
-        group: 'Timeline',
-        rows: [
-          row('⌘-scroll · pinch', 'Zoom around the pointer'),
-          row('scroll', 'Pan'),
-          row('click the top lane', 'Go anywhere in the cut'),
-          row('drag a cut’s tab', 'Move that edge (12 px per frame)'),
-          row('I', 'Set where this recording starts (exactly here)'),
-          row('O', 'Set where this recording ends (exactly here)'),
-          row('Z', 'Zoom to frames'),
-          row('F', 'Fit the whole edit again'),
-        ],
-      },
-      {
-        group: 'Takes and words',
-        rows: [
-          row('↺ takes 1 2 3', 'Keep that take; the others go'),
-          row('double-click a word', 'Fix a misheard word (this cut only)'),
-          row('apply all', 'Use the word store’s fixes'),
-        ],
-      },
-      {
-        group: 'Undo',
-        rows: [
-          row('⌘Z', 'Undo'),
-          row('⇧⌘Z', 'Redo'),
-          row('history', 'Go back to any point (also undoable)'),
-        ],
-      },
-      {
-        group: 'Tell Claude',
-        rows: [
-          row(
-            'M',
-            'Tell Claude about this moment — one key, even while it plays. The time is when you pressed it. Type what’s wrong, pick the conversation, Enter sends',
-          ),
-          row(
-            '⌘⇧D',
-            'DEBUG spot — mark the playhead ±2 s (works while playing; the marked range if there is one). Copied to the clipboard and kept for Claude Code; say what’s wrong in chat',
-          ),
-          row(
-            'select words · ⚑ Debug',
-            'Mark exactly those words (⌘⇧D with the bubble up does the same)',
-          ),
-          row(
-            'hold ⌘⇧ · click',
-            'Leave a note on anything that outlines (a word, a cut, a recording, the preview) — the click does nothing else. Switch on “This is an ask” for something to do. Let go and the window is as it was. ✎ in the header does the same without holding',
-          ),
-        ],
-      },
-      {
-        group: 'Help',
-        rows: [
-          row('?', 'This sheet — pin it beside the editor'),
-          row('hover', 'Any control says what it does and its key'),
-        ],
-      },
-    ],
   },
-  'flicut-strip-review': {
-    title: 'Review cuts',
-    strip: true,
-    groups: [
-      {
-        group: 'Review cuts',
-        rows: [
-          keyRow(['M'], 'tell Claude'),
-          keyRow(['Space'], 'play / pause'),
-          keyRow(['click a cut'], '🔍 fine-tune it'),
-          keyRow(['click a word', 'U'], 'cut / uncut it'),
-          keyRow(['P'], 'play around it'),
-          keyRow([',', '.'], 'move its OUT edge'),
-          keyRow(['⌥←', '⌥→'], 'cuts'),
-          keyRow(['⌥⇧←', '⌥⇧→'], 'next cut that may chop a word'),
-          keyRow(['←', '→'], '1 frame'),
-          keyRow(['I', 'O'], 'set where this recording starts / ends'),
-          keyRow(['[', ']'], 'mark a range'),
-          keyRow(['Delete'], 'cut it'),
-          keyRow(['⇧-drag'], 'range on the timeline'),
-          keyRow(['N'], 'next unheard speech'),
-          keyRow(['F'], 'fit timeline'),
-          keyRow(['⌘G'], 'go to a time'),
-          keyRow(['⌘⇧D'], 'DEBUG spot'),
-          keyRow(['Esc'], 'back / deselect'),
-          keyRow(['?'], 'all keys'),
-        ],
-      },
-    ],
-  },
-  'flicut-strip-watch': {
-    title: 'Watch finished',
-    strip: true,
-    groups: [
-      {
-        group: 'Watch finished',
-        rows: [
-          keyRow(['M'], 'tell Claude'),
-          keyRow(['Space'], 'play / pause'),
-          keyRow(['J', 'K', 'L'], 'slower · 1× · faster'),
-          keyRow(['←', '→'], '1 frame'),
-          keyRow(['⌘G'], 'go to a time'),
-          keyRow(['⌘⇧D'], 'DEBUG spot'),
-          keyRow(['2'], 'back to Review cuts'),
-          keyRow(['?'], 'all keys'),
-        ],
-      },
-    ],
-  },
-  'flicut-strip-removed': {
-    title: 'Hear removed',
-    strip: true,
-    groups: [
-      {
-        group: 'Hear removed',
-        rows: [
-          keyRow(['M'], 'tell Claude'),
-          keyRow(['Space'], 'play what was cut'),
-          keyRow(['click'], 'a highlight, then keep it'),
-          keyRow(['2'], 'back to Review cuts'),
-          keyRow(['?'], 'all keys'),
-        ],
-      },
-    ],
-  },
-  'flicut-strip-loupe': {
-    title: '🔍 Fine-tune cut',
-    strip: true,
-    groups: [
-      {
-        group: '🔍 Fine-tune cut',
-        rows: [
-          keyRow(['[', ']', '\\'], 'out · in · both edges'),
-          keyRow([',', '.'], '±1 frame'),
-          keyRow(['⇧'], '±5'),
-          keyRow(['drag'], '12 px/frame, ⌥ 40'),
-          keyRow(['W'], 'snap to word'),
-          keyRow(['E'], 'snap to silence'),
-          keyRow(['S'], 'snap to the sound'),
-          keyRow(['Space'], 'play around (again: stop)'),
-          keyRow(['Esc'], 'close'),
-        ],
-      },
-    ],
-  },
-  'flicut-strip-word': {
-    title: 'Fixing a word',
-    strip: true,
-    groups: [
-      {
-        group: 'Fixing a word',
-        rows: [
-          keyRow(['⏎'], 'save the fix'),
-          keyRow(['Esc'], 'cancel'),
-          keyRow([], 'empty hides the word · this cut only'),
-        ],
-      },
-    ],
-  },
+  ...flicutScreens(),
   // FliCast's editor sheet (ShortcutsPanel.tsx). Playback is TRANSPORT_MENU's rows in menu order (FliCast's own test
   // keeps the two equal); a row with no keys is a note. No `?` row: FliCast binds no `?` key. Moved here 8 Dec 2026.
   'flicast-editor': {
