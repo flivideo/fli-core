@@ -20,6 +20,9 @@ describe('filler lists', () => {
       'flitools-captions': {
         en: ['um', 'uh', 'uhm', 'erm', 'er', 'ah', 'eh', 'hmm', 'hm', 'mm', 'mhm'],
       },
+      'flitools-transcript-word': {
+        en: ['um', 'umm', 'uh', 'uhh', 'uhm', 'er', 'erm', 'ah', 'eh', 'hmm', 'hm', 'mm', 'mhm'],
+      },
       'overlay-title-start': { en: ['um', 'uh'] },
     });
   });
@@ -60,6 +63,12 @@ describe('filler lists', () => {
       expect(is('flitools-captions', w), w).toBe(true);
     for (const w of ['ahh', 'hmmm', 'errr', '[um]', '...um'])
       expect(is('flitools-captions', w), w).toBe(false);
+  });
+  it('FliTools word kind: everything but a to z is dropped', () => {
+    for (const w of ['[Um],', ' uh-', "e'r", 'mm2', 'hmmä'])
+      expect(is('flitools-transcript-word', w), w).toBe(true);
+    for (const w of ['ummm', 'ahh', 'äh', 'อืม'])
+      expect(is('flitools-transcript-word', w), w).toBe(false);
   });
   it('fillerBare strips case and punctuation, keeps marks', () => {
     expect(fillerBare('[UH],')).toBe('uh');

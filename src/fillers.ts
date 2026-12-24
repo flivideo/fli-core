@@ -18,6 +18,7 @@ export const FillerUse = z.enum([
   'flicut-retake-start',
   'flitools-near-time',
   'flitools-captions',
+  'flitools-transcript-word',
   'overlay-title-start',
 ]);
 export type FillerUse = z.infer<typeof FillerUse>;
@@ -59,6 +60,9 @@ const RETAKE: Rule = listedAs((w) => w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu
 /** Overlay Pilot's title start (`modules/overlay-pilot/server/plan.ts`, `bare`): strips first, then lower-cases. */
 const TITLE: Rule = listedAs((w) => w.replace(/[^\p{L}\p{N}']/gu, '').toLowerCase());
 
+/** FliTools' word kind (`src/transcribe/transcript.ts`, `wordKind`): only the letters a to z are kept. */
+const WORD_KIND: Rule = listedAs((w) => w.toLowerCase().replace(/[^a-z]/g, ''));
+
 /** FliTools near a time (`src/listen/service.ts`): square brackets and one trailing "." or "," are allowed. */
 const NEAR_TIME: Rule = (words) => {
   const re = new RegExp(`^\\[?(${words.join('|')})\\]?[.,]?$`, 'i');
@@ -94,6 +98,10 @@ export const FILLER_LISTS: Readonly<Record<FillerUse, FillerList>> = {
   'flitools-captions': list(
     { en: ['um', 'uh', 'uhm', 'erm', 'er', 'ah', 'eh', 'hmm', 'hm', 'mm', 'mhm'] },
     captions(['um', 'uh', 'mm']),
+  ),
+  'flitools-transcript-word': list(
+    { en: ['um', 'umm', 'uh', 'uhh', 'uhm', 'er', 'erm', 'ah', 'eh', 'hmm', 'hm', 'mm', 'mhm'] },
+    WORD_KIND,
   ),
   'overlay-title-start': list({ en: ['um', 'uh'] }, TITLE),
 };
