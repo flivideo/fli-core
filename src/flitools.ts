@@ -46,7 +46,7 @@ export type TranscriptFound = z.infer<typeof TranscriptFound>;
 /**
  * Why FliTools could not be asked: `not-running` (no live door: no control file, a stale one, or unreadable),
  * `timeout` (no answer within `requestTimeoutMs`), `no-answer` (connection refused or reset), `not-json` (it answered, but
- * not with JSON), `no-door` (a 404 at /api/rpc: something answers there, but not a FliTools JSON-RPC door).
+ * not with JSON, or with a bare `null`), `no-door` (a 404 at /api/rpc: something answers there, but not a FliTools JSON-RPC door).
  */
 export type FliToolsUnavailableCause =
   'not-running' | 'timeout' | 'no-answer' | 'not-json' | 'no-door';
@@ -247,6 +247,14 @@ export async function flitoolsCall(
   }
   const http = { status: res.status, body };
   if (noDoor) return { ...noDoorAnswer, http };
+  if (body === null) {
+    return {
+      kind: 'unavailable',
+      reason: `${where} answered ${res.status} with nothing in it.`,
+      cause: 'not-json',
+      http,
+    };
+  }
   if (body.error) {
     const { data } = body.error;
     return {

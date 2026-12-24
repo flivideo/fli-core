@@ -106,6 +106,15 @@ describe('the answer as it came', () => {
     expect(out).not.toHaveProperty('http.body');
   });
 
+  it.each([200, 500])('a %i body of null is an answer, not a throw', async (s) => {
+    const out = await ask(send(s, 'null'));
+    expect(out).toMatchObject({ kind: 'unavailable', cause: 'not-json' });
+    expect((out as { reason: string }).reason).toMatch(
+      new RegExp(` answered ${s} with nothing in it\\.$`),
+    );
+    expect(out).toHaveProperty('http', { status: s, body: null });
+  });
+
   it('no answer has no `http`', async () => {
     const out = await ask((res) => res.socket?.destroy());
     expect(out).toMatchObject({ kind: 'unavailable', cause: 'no-answer' });
