@@ -22,14 +22,14 @@ export const FillerUse = z.enum([
 ]);
 export type FillerUse = z.infer<typeof FillerUse>;
 
-export interface FillerList {
+export type FillerList = {
   /** The words by language. A language the list does not name gets `en`. */
   readonly words: Readonly<
     Partial<Record<FillerLang, readonly string[]>> & { en: readonly string[] }
   >;
   /** This list's own matching rule, applied to the word as the transcript (or the app) holds it. */
   readonly matches: (word: string, lang?: string) => boolean;
-}
+};
 
 type Words = FillerList['words'];
 type Rule = (words: readonly string[]) => (word: string) => boolean;
