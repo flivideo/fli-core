@@ -575,3 +575,61 @@ describe('browser-safe', () => {
     expect(imports).toEqual(["import type { NoteTarget } from './note-record.js';"]);
   });
 });
+
+describe('spoiledEmptyClick: sticky, ⌘⇧ down, spoiled, a click on empty space', () => {
+  const state = run([{ type: 'sticky', on: true }, ...HOLD, down('z', true, true)], STUDIO);
+  const empty = { type: 'click', onTarget: false };
+
+  it('passes by default and is swallowed when asked, event by event', () => {
+    expect(state).toEqual({ meta: true, shift: true, spoiled: true, sticky: true });
+    for (const type of NOTE_SWALLOWED_EVENTS) {
+      expect(clickAction(state, { ...empty, type })).toBe('pass');
+      expect(clickAction(state, { ...empty, type }, { spoiledEmptyClick: 'pass' })).toBe('pass');
+      expect(clickAction(state, { ...empty, type }, { spoiledEmptyClick: 'swallow' })).toBe(
+        'swallow',
+      );
+    }
+  });
+
+  it('changes nothing else: a target, the app’s own UI, no sticky, no spoil, one key only', () => {
+    const swallow: NoteGestureOptions = { spoiledEmptyClick: 'swallow' };
+    expect(clickAction(state, { ...empty, onTarget: true }, swallow)).toBe('pick');
+    expect(clickAction(state, { ...empty, own: true }, swallow)).toBe('pass');
+    expect(clickAction({ ...state, sticky: false }, empty, swallow)).toBe('pass');
+    expect(clickAction({ ...state, spoiled: false, meta: false }, empty, swallow)).toBe('pass');
+    expect(clickAction({ ...state, shift: false }, empty, swallow)).toBe('pass');
+  });
+
+  it('reaches the window gesture through its options', () => {
+    for (const [spoiledEmptyClick, stopped] of [
+      ['pass', 0],
+      ['swallow', 1],
+    ] as const) {
+      const heard = new Map<string, (e: NoteGestureDomEvent) => void>();
+      let count = 0;
+      const gesture = installNoteGesture<string>(
+        {
+          addEventListener: (type, fn) => void heard.set(type, fn),
+          removeEventListener: (type) => void heard.delete(type),
+        },
+        { spoiledEmptyClick, targetOf: () => null, onHover: () => {}, onPick: () => {} },
+      );
+      const fire = (type: string, more: Partial<NoteGestureDomEvent> = {}) =>
+        heard.get(type)?.({
+          type,
+          target: null,
+          metaKey: true,
+          shiftKey: true,
+          preventDefault: () => void count++,
+          stopImmediatePropagation: () => {},
+          ...more,
+        });
+      gesture.setSticky(true);
+      fire('keydown', { key: 'Meta' });
+      fire('keydown', { key: 'z' });
+      fire('click');
+      expect(count, spoiledEmptyClick).toBe(stopped);
+      gesture.dispose();
+    }
+  });
+});

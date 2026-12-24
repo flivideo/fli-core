@@ -94,6 +94,11 @@ export interface NoteGestureOptions {
   blurEndsSticky?: boolean;
   /** A pick ends sticky mode. FliCut: yes, one note then back to normal. FliStudio: no, its box ends it on save. */
   pickEndsSticky?: boolean;
+  /**
+   * A click on empty space while sticky is on AND ⌘⇧ are down on a spoiled hold. FliStudio: `swallow` (holding the keys
+   * never clicks). FliCut: `pass` (the default).
+   */
+  spoiledEmptyClick?: 'pass' | 'swallow';
 }
 
 type Resolved = Required<NoteGestureOptions>;
@@ -102,6 +107,7 @@ const resolve = (o: NoteGestureOptions = {}): Resolved => ({
   modifierKeyReadsFlags: o.modifierKeyReadsFlags ?? true,
   blurEndsSticky: o.blurEndsSticky ?? true,
   pickEndsSticky: o.pickEndsSticky ?? false,
+  spoiledEmptyClick: o.spoiledEmptyClick ?? 'pass',
 });
 
 const flag = (v: boolean | undefined, was: boolean): boolean => (typeof v === 'boolean' ? v : was);
@@ -177,14 +183,19 @@ export type NoteClickAction = 'pass' | 'swallow' | 'pick';
  * - On the app's own note UI (`own`): always `pass`.
  * - Not armed: `pass`.
  * - Held: every event is swallowed, on a target or not; the `click` on a target (primary button) is the `pick`.
- * - Sticky but not held: only events over a target are swallowed, so the icon mode can never trap the page.
+ * - Sticky but not held: only events over a target are swallowed, so the icon mode can never trap the page. The one
+ *   choice (`spoiledEmptyClick`): sticky with ⌘⇧ down on a spoiled hold, off a target.
  */
 export function clickAction(
   s: NoteGestureState,
   click: { type: string; onTarget: boolean; own?: boolean; button?: number },
+  options?: NoteGestureOptions,
 ): NoteClickAction {
   if (click.own || !isNoteGestureArmed(s)) return 'pass';
-  if (!click.onTarget && !isNoteGestureHeld(s)) return 'pass';
+  if (!click.onTarget && !isNoteGestureHeld(s)) {
+    const spoiledHold = s.meta && s.shift && s.spoiled;
+    if (!spoiledHold || resolve(options).spoiledEmptyClick === 'pass') return 'pass';
+  }
   return click.type === 'click' && click.onTarget && (click.button ?? 0) === 0 ? 'pick' : 'swallow';
 }
 
@@ -266,12 +277,13 @@ export function installNoteGesture<T>(
     apply({ type: 'move', ...flags(e) });
     const own = options.isOwn?.(e.target) ?? false;
     const t = own ? null : options.targetOf(e.target);
-    const action = clickAction(state, {
+    const click = {
       type: e.type,
       onTarget: t !== null,
       own,
       ...(typeof e.button === 'number' ? { button: e.button } : {}),
-    });
+    };
+    const action = clickAction(state, click, options);
     if (action === 'pass') return;
     e.preventDefault();
     e.stopImmediatePropagation();
