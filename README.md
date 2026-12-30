@@ -120,6 +120,10 @@ fli hub asset list --json '{"project":"a01-demo"}'
 - **The call** is one JSON-RPC `POST` to the route in the manifest's `servers[0].url`, with the control file's token and
   the caller in `x-fli-principal`: `--as agent:<name>`, else `FLI_PRINCIPAL`, else `cli`. A person's name and
   `app:<name>` are refused: the app's own screen is where a person acts.
+- **One job, one number**: set `FLI_RUN` (letters, digits, `_ : . -`, at most 80) and every request `fli` makes carries
+  it as `x-fli-run`, so the job's calls can be read back together. Unset or empty, none is sent and none is made up. A
+  value that is not a run number is not sent: one line on stderr says so and the call still runs. Only the command reads
+  it: fli-core's client, imported by an app, never does.
 - **Fences, before anything is sent**: a person-only verb (★ in help), an on-word verb (✋) without `--on-word '{…}'`,
   and with `--read-only` any verb that writes. A `forbidden` answer from the app prints the stop line.
 - **Exit codes**: 0 ok · 1 the app refused or failed · 2 usage (unknown verb or flag, wrong type, missing flag) ·
