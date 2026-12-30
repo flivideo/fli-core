@@ -98,6 +98,11 @@ export interface FliToolsOptions {
    */
   requestTimeoutMs?: number;
   /**
+   * How long the answer's body may take once its headers are in, apart from the whole-call limit (which may be 45
+   * minutes for a waiting `transcribe()`). Default 10 s.
+   */
+  bodyTimeoutMs?: number;
+  /**
    * @deprecated The old name, kept so existing callers mean what they meant: on `flitoolsCall` / `transcribe` it is
    * `requestTimeoutMs`; on `waitForJob` / `submitAndWait` / `runJob` it is `waitMs`, the whole-job deadline (and no
    * longer also the limit on each poll).
@@ -165,6 +170,8 @@ export async function flitoolsEndpoint(
 
 /** The default limit on one HTTP call to FliTools. */
 const REQUEST_TIMEOUT_MS = 10_000;
+/** The default limit on reading one answer's body: FliTools sends its headers only when the answer is ready. */
+const BODY_TIMEOUT_MS = 10_000;
 /** The default whole-wait budget: `waitForJob`'s deadline, and a waiting `transcribe()` call. One long file takes minutes. */
 const WAIT_TIMEOUT_MS = 45 * 60_000;
 
@@ -185,6 +192,7 @@ export async function flitoolsCall(
     error?: { message?: string; data?: { failureMode?: string; details?: unknown } };
   };
   let res: Response;
+  const slowBody = new AbortController();
   try {
     res = await (options.fetch ?? fetch)(`${base}/api/rpc`, {
       method: 'POST',
@@ -198,9 +206,10 @@ export async function flitoolsCall(
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
       // The local door carries its token: never follow a redirect with it (a loopback FliTools never redirects).
       ...(token ? { redirect: 'error' as const } : {}),
-      signal: AbortSignal.timeout(
-        options.requestTimeoutMs ?? options.timeoutMs ?? REQUEST_TIMEOUT_MS,
-      ),
+      signal: AbortSignal.any([
+        AbortSignal.timeout(options.requestTimeoutMs ?? options.timeoutMs ?? REQUEST_TIMEOUT_MS),
+        slowBody.signal,
+      ]),
     });
   } catch (error) {
     const why = error instanceof Error ? error.message : String(error);
@@ -214,14 +223,18 @@ export async function flitoolsCall(
       detail: why,
     };
   }
-  // The body is read whatever the status, under the same time limit as the request. A 404 is `no-door` whatever the
-  // body turns out to be.
+  // The body is read whatever the status, under its own short limit as well as the call's. A 404 is `no-door` whatever
+  // the body turns out to be.
   const noDoor = res.status === 404;
   const noDoorAnswer = {
     kind: 'unavailable',
     reason: `${where} has no /api/rpc.`,
     cause: 'no-door',
   } as const;
+  const bodyTimer = setTimeout(
+    () => slowBody.abort(new DOMException('the body took too long', 'TimeoutError')),
+    options.bodyTimeoutMs ?? BODY_TIMEOUT_MS,
+  );
   try {
     body = (await res.json()) as typeof body;
   } catch (error) {
@@ -244,6 +257,8 @@ export async function flitoolsCall(
       detail: why,
       http,
     };
+  } finally {
+    clearTimeout(bodyTimer);
   }
   const http = { status: res.status, body };
   if (noDoor) return { ...noDoorAnswer, http };
