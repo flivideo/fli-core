@@ -23,8 +23,6 @@ export type OpenCalls = {
    * still there: false means the stop has written it.
    */
   start(write: (outcome: CallOutcome) => void): () => boolean;
-  /** Write this observer's open calls now. */
-  end(): void;
 };
 
 export function createOpenCalls(): OpenCalls {
@@ -45,6 +43,5 @@ export function createOpenCalls(): OpenCalls {
       holding.add(end);
       return () => take(call);
     },
-    end,
   };
 }

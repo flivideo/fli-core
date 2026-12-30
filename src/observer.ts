@@ -89,8 +89,9 @@ export type CallObserver = {
    * `run` gets the call's ids (for `callHeaders` when forwarding). `judge` reads the answer: return
    * `{ ok: false, error: 'forbidden' }` for a refusal the app returns rather than throws; with no `judge`, any answer
    * is ok, and `{ drop: true }` leaves no event. A throw is recorded `ok: false, error: 'internal'` and rethrown. A
-   * failed call is a `change`, sent at once. A call still open at a stop (`flush`, `flushEvents`, or a signal under
-   * `installFlushOnExit`) is recorded `ok: false, error: 'unanswered'` then, and not again. `input` is read when the
+   * failed call is a `change`, sent at once. A call still open at a stop (`flushEvents`, or a signal under
+   * `installFlushOnExit` when the app has no handler of its own) is recorded `ok: false, error: 'unanswered'` then, and
+   * not again. `input` is read when the
    * event is written, so an app may fill or clear it until then. Recording never costs the call: its answer, or its
    * throw, is the caller's own.
    */
@@ -119,8 +120,8 @@ export type CallObserver = {
    */
   failed(ids: ToolEventIds): void;
   /**
-   * Write the calls still open as unanswered, send the calls this observer holds, then what the shared publisher holds
-   * (≤ 500 ms). Call it before a process exits or a service closes its history.
+   * Send the calls this observer holds, then what the shared publisher holds (≤ 500 ms). Safe at any time: a call still
+   * open stays open. Before a process exits, call `flushEvents()`, which also writes the open calls.
    */
   flush(ms?: number): Promise<boolean>;
 };
@@ -353,7 +354,6 @@ export function createObserver(options: ObserverOptions): CallObserver {
       }
     },
     flush(ms) {
-      openCalls.end();
       rollUp.flush();
       return publisher ? publisher.flush(ms) : Promise.resolve(true);
     },

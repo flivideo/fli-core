@@ -339,6 +339,11 @@ export function sharedPublisher(): Publisher {
  */
 export function flushEvents(ms?: number): Promise<boolean> {
   endOpenCalls();
+  return sendHeld(ms);
+}
+
+/** `flushEvents` without ending anything: the held reads and the queue. */
+function sendHeld(ms?: number): Promise<boolean> {
   flushRollUps();
   return shared ? shared.flush(ms) : Promise.resolve(true);
 }
@@ -349,11 +354,12 @@ const FLUSHER = Symbol.for('flivideo.flushOnExit');
 let uninstallFlushOnExit: (() => void) | null = null;
 
 /**
- * For a server: on SIGTERM or SIGINT, write the calls still open as unanswered and send them, the held reads and the
- * queue (≤ 500 ms), so a restart loses nothing it can help. The open calls are written at the signal,
- * so one that answers while the app is still closing stays `unanswered`. When nothing else listens for the signal, the process then ends by it, as it would have. When the app has its
- * own listener, ending the process stays that listener's job, and it must `await flushEvents()` before it calls
- * `process.exit`. Calling it again changes nothing. Returns a way to remove it.
+ * For a server: on SIGTERM or SIGINT, send the held reads and the queue (≤ 500 ms), so a restart loses nothing it can
+ * help. When nothing else listens for the signal, the calls still open are written as unanswered first, and the process
+ * then ends by the signal, as it would have. When the app has its own listener, no open call is written (one may still
+ * answer while the app closes) and ending the process stays that listener's job: it must `await flushEvents()` before
+ * it calls `process.exit`, which writes what is still open. Calling it again changes nothing. Returns a way to remove
+ * it.
  */
 export function installFlushOnExit(): () => void {
   if (uninstallFlushOnExit) return uninstallFlushOnExit;
@@ -363,7 +369,7 @@ export function installFlushOnExit(): () => void {
       (): void => {
         // Counted now: a `once` listener of the app's is gone by the time the flush ends.
         const alone = process.listeners(signal).every((other) => FLUSHER in other);
-        const flushed = flushEvents();
+        const flushed = alone ? flushEvents() : sendHeld();
         if (!alone || ending) return;
         ending = true;
         void flushed.finally(() => {

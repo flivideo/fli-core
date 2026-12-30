@@ -77,11 +77,14 @@ describe('calls still open at a stop', () => {
     expect(events[0]?.ms).toBeGreaterThanOrEqual(0);
   });
 
-  it('observer.flush, an app’s own quit, writes its open calls too', async () => {
+  it('observer.flush only sends: a call open then still gets its own event', async () => {
     const { observer, events } = rig();
-    held(observer);
+    const call = held(observer);
     await observer.flush();
-    expect(ends(events)).toEqual([UNANSWERED]);
+    expect(events).toEqual([]);
+    await call.answer();
+    await observer.flush();
+    expect(ends(events)).toEqual([[true, undefined]]);
   });
 
   it('an answer or a throw after the stop adds nothing, and the caller still gets it', async () => {
@@ -144,14 +147,34 @@ describe('calls still open at a stop', () => {
       vi.restoreAllMocks();
     });
 
-    it('writes the open call before an app’s own handler runs', () => {
+    it('with no handler of the app’s, writes the open call at the signal', () => {
       const { observer, events } = rig();
-      let seen = -1;
-      process.on(signal, () => void (seen = events.length));
       remove = installFlushOnExit();
       held(observer);
       process.emit(signal, signal);
-      expect(seen).toBe(1);
+      expect(ends(events)).toEqual([UNANSWERED]);
+    });
+
+    it('with an app handler, a call that answers before its flushEvents is ok', async () => {
+      const { observer, events } = rig();
+      process.on(signal, () => {});
+      remove = installFlushOnExit();
+      const call = held(observer);
+      process.emit(signal, signal);
+      await call.answer();
+      await flushEvents();
+      expect(ends(events)).toEqual([[true, undefined]]);
+    });
+
+    it('with an app handler, a call that never answers is written by its flushEvents, once', async () => {
+      const { observer, events } = rig();
+      process.on(signal, () => {});
+      remove = installFlushOnExit();
+      held(observer);
+      process.emit(signal, signal);
+      expect(events).toEqual([]);
+      await flushEvents();
+      await flushEvents();
       expect(ends(events)).toEqual([UNANSWERED]);
     });
   });
