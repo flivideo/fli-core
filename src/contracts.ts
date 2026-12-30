@@ -192,6 +192,9 @@ export {
   type CallAnswer,
   type JsonRpcOptions,
   type OpenRpcOptions,
+  recordRefused,
+  tellRefused,
+  type RefusedRequest,
 } from './openrpc.js';
 
 export { renderApiPage, type ApiPageOptions } from './api-page.js';
