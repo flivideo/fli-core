@@ -248,17 +248,28 @@ export const JsonRpcRequest = z.object({
 });
 export type JsonRpcRequest = z.infer<typeof JsonRpcRequest>;
 
-/** A request a door refused before the seam: the name it asked for, and its by-name params (none when positional). */
-export type RefusedRequest = { method: string; params: Record<string, unknown> };
+/**
+ * A request a door refused before the seam: the name it asked for, its by-name params (none when positional), and the
+ * failure mode of the refusal.
+ */
+export type RefusedRequest = {
+  method: string;
+  params: Record<string, unknown>;
+  failureMode: string;
+};
 
 /** Tell of one refused request that names a method. A listener that throws changes nothing. */
-function tell(raw: unknown, refused: ((request: RefusedRequest) => void) | undefined): void {
+function tell(
+  raw: unknown,
+  failureMode: string,
+  refused: ((request: RefusedRequest) => void) | undefined,
+): void {
   if (!refused || typeof raw !== 'object' || raw === null) return;
   const { method, params } = raw as { method?: unknown; params?: unknown };
   if (typeof method !== 'string') return;
   try {
     const named = typeof params === 'object' && params !== null && !Array.isArray(params);
-    refused({ method, params: named ? (params as Record<string, unknown>) : {} });
+    refused({ method, params: named ? (params as Record<string, unknown>) : {}, failureMode });
   } catch {
     /* telling never costs an answer */
   }
@@ -266,10 +277,10 @@ function tell(raw: unknown, refused: ((request: RefusedRequest) => void) | undef
 
 /**
  * For a request, or a whole batch, that the app refuses for its caller before `answerJsonRpc` sees it (a batch claiming
- * a person with no token): each one that names a method is told, once.
+ * a person with no token): each one that names a method is told, once, as `forbidden`.
  */
 export function tellRefused(body: unknown, refused: (request: RefusedRequest) => void): void {
-  for (const one of Array.isArray(body) ? body : [body]) tell(one, refused);
+  for (const one of Array.isArray(body) ? body : [body]) tell(one, 'forbidden', refused);
 }
 
 /**
@@ -279,13 +290,19 @@ export function tellRefused(body: unknown, refused: (request: RefusedRequest) =>
  */
 export function recordRefused(
   observer: {
-    refused(name: string, input: unknown, principal: string, ids?: ToolEventIds): unknown;
+    refused(
+      name: string,
+      input: unknown,
+      principal: string,
+      ids?: ToolEventIds,
+      failureMode?: string,
+    ): unknown;
   },
   ids: ToolEventIds = {},
 ): (request: RefusedRequest) => void {
   const { trace, run } = ids;
-  return ({ method, params }) => {
-    observer.refused(method, params, 'agent:anonymous', { trace, run });
+  return ({ method, params, failureMode }) => {
+    observer.refused(method, params, 'agent:anonymous', { trace, run }, failureMode);
   };
 }
 
@@ -341,15 +358,15 @@ async function answerOne(
   options: JsonRpcOptions,
 ): Promise<unknown> {
   const request = JsonRpcRequest.safeParse(raw);
+  const invalidName = options.names?.invalidInput ?? 'invalid-input';
   if (!request.success) {
-    tell(raw, options.refused);
+    tell(raw, invalidName, options.refused);
     const id = typeof raw === 'object' && raw !== null ? (raw as { id?: unknown }).id : null;
     return invalidRequest(id);
   }
   const { method, params, id } = request.data;
-  const invalidName = options.names?.invalidInput ?? 'invalid-input';
   if (id === undefined && options.refuseNotifications) {
-    tell(raw, options.refused);
+    tell(raw, invalidName, options.refused);
     return {
       jsonrpc: '2.0',
       id: null,
@@ -362,7 +379,7 @@ async function answerOne(
   }
   let answer: CallAnswer;
   if (Array.isArray(params)) {
-    tell(raw, options.refused);
+    tell(raw, invalidName, options.refused);
     answer = {
       ok: false,
       error: { failureMode: invalidName, message: 'Params must be by name (an object).' },

@@ -54,7 +54,7 @@ const request = (method: unknown, params: unknown, id: unknown = 1) => ({
 });
 
 /** Everything an event of a refusal may say. */
-const said = (tool: string, params?: Record<string, unknown>) => ({
+const said = (tool: string, params?: Record<string, unknown>, error = 'invalid-input') => ({
   owner: 'toy',
   tool,
   t: expect.any(String),
@@ -63,7 +63,7 @@ const said = (tool: string, params?: Record<string, unknown>) => ({
   ids: { trace: 't-1', run: 'r-1' },
   kind: 'change',
   ok: false,
-  error: 'forbidden',
+  error,
 });
 
 describe('a request refused before the seam leaves one event', () => {
@@ -92,7 +92,16 @@ describe('a request refused before the seam leaves one event', () => {
       ],
       refused,
     );
-    expect(events).toEqual([said('clip.add', { id: 'c-1' }), said('clip.cut')]);
+    expect(events).toEqual([
+      said('clip.add', { id: 'c-1' }, 'forbidden'),
+      said('clip.cut', undefined, 'forbidden'),
+    ]);
+  });
+
+  it('carries the app’s own name for bad input, in kebab', async () => {
+    const { answer, events } = rig({ names: { invalidInput: 'badInput' } });
+    await answer(request('clip.add', []));
+    expect(events).toEqual([said('clip.add', undefined, 'bad-input')]);
   });
 
   it('says nothing for an unknown name, no name, or a call that runs', async () => {

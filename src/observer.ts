@@ -9,6 +9,7 @@ import {
   type EventMode,
   type ToolEventIds,
 } from './event-schema.js';
+import { kebabFailureMode } from './refusal.js';
 import { refsOf, resultOfAnswer } from './log-ref.js';
 import {
   indexAliases,
@@ -105,12 +106,14 @@ export type CallObserver = {
   ): Promise<T>;
   /**
    * Record a call a door refused before the seam: `called`, but never a read, so it is sent at once and on its own.
+   * `failureMode` is why the door refused, when it was not the caller (`invalid-input`); left out, `forbidden`.
    */
   refused(
     name: string,
     input: unknown,
     principal: string,
     ids?: ToolEventIds,
+    failureMode?: string,
   ): ToolEventIds & { trace: string };
   /**
    * A call recorded with `called` was then refused or failed. Pass the very object `called` returned. A call still
@@ -307,9 +310,12 @@ export function createObserver(options: ObserverOptions): CallObserver {
 
   return {
     called: (name, input, principal, ids) => record(name, input, principal, ids, false),
-    // A refusal never ran, so it has no duration: `ok: false, error: 'forbidden'` and no `ms`.
-    refused: (name, input, principal, ids) =>
-      record(name, input, principal, ids, true, { ok: false, error: 'forbidden' }),
+    // A refusal never ran, so it has no duration: `ok: false`, why, and no `ms`.
+    refused: (name, input, principal, ids, failureMode = 'forbidden') =>
+      record(name, input, principal, ids, true, {
+        ok: false,
+        error: kebabFailureMode(String(failureMode)),
+      }),
     async timed(name, input, principal, ids, run, judge) {
       const mine = checkedIds(ids);
       const started = performance.now();
