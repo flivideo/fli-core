@@ -290,10 +290,15 @@ export async function assertUnsafeInputsNeverAppear(
           ),
         );
         // A run id copied from a safe parameter into `ids.run` is that parameter, not a leak.
+        // `refs` (left out below) holds only result fields the manifest marks: an id echoed back there is meant.
         const ids = { ...event.ids };
         const params = (event.params ?? {}) as Record<string, unknown>;
         if (Object.entries(params).some(([p, v]) => safe.has(p) && v === ids.run)) delete ids.run;
-        if (JSON.stringify({ ...event, ids, params: allowed }).includes(UNSAFE_MARKER)) {
+        if (
+          JSON.stringify({ ...event, ids, refs: undefined, params: allowed }).includes(
+            UNSAFE_MARKER,
+          )
+        ) {
           problems.push(`${name}: an unmarked input, free text or a path appears in its event`);
         }
       }

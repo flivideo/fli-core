@@ -9,6 +9,7 @@ import {
   type EventMode,
   type ToolEventIds,
 } from './event-schema.js';
+import { refsOf, resultOfAnswer } from './log-ref.js';
 import {
   indexAliases,
   indexManifest,
@@ -57,7 +58,15 @@ export interface ObserverOptions {
 }
 
 /** How a call ended. `error` is a failure mode in kebab (`forbidden`), only read when `ok` is false. */
-export type CallOutcome = { ok: boolean; error?: string };
+export type CallOutcome = {
+  ok: boolean;
+  error?: string;
+  /**
+   * What the marked record ids (`logRef`) are read from, when that is not the answer itself or the `value` of its
+   * `{ ok: true, value }`. Nothing else of it is kept.
+   */
+  result?: unknown;
+};
 
 export type CallObserver = {
   /**
@@ -137,6 +146,14 @@ function safeParams(
     }
   }
   return Object.keys(params).length > 0 ? params : undefined;
+}
+
+function isDryRun(input: unknown): boolean {
+  try {
+    return (input as { dryRun?: unknown } | null | undefined)?.dryRun === true;
+  } catch {
+    return false;
+  }
 }
 
 const RUN_PARAMS = ['runId', 'run', 'jobId', 'job'] as const;
@@ -227,6 +244,11 @@ export function createObserver(options: ObserverOptions): CallObserver {
       const read = accepted && verb.read;
       const at = now();
       const mode = modeOf(tool, input);
+      // Only a call that did what was asked made or changed anything; a dry run changed nothing.
+      const refs =
+        accepted && verb.refs.length > 0 && outcome && !isDryRun(input)
+          ? refsOf(outcome.result, verb.refs)
+          : [];
       const event = ToolEvent.parse({
         owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
         tool,
@@ -237,6 +259,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         ids: { ...out },
         kind: read ? 'read' : 'change',
         ...(mode ? { mode } : {}),
+        ...(refs.length > 0 ? { refs } : {}),
         ...(outcome
           ? {
               ok: outcome.ok,
@@ -264,6 +287,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         out.agent ?? null,
         out.run ?? null,
         event.mode ?? null,
+        event.refs ?? null,
         inbound,
       ]);
       held.set(out, rollUp.add(key, event, at.getTime()));
@@ -304,7 +328,13 @@ export function createObserver(options: ObserverOptions): CallObserver {
       } catch {
         /* a judge that fails leaves the call ok: recording never costs a call */
       }
-      record(name, input, principal, ids, false, { ...outcome, ms }, mine.trace);
+      let result: unknown;
+      try {
+        result = outcome.result === undefined ? resultOfAnswer(answer) : outcome.result;
+      } catch {
+        /* an answer that cannot be read names no record */
+      }
+      record(name, input, principal, ids, false, { ...outcome, result, ms }, mine.trace);
       return answer;
     },
     failed(ids) {

@@ -6,6 +6,7 @@ import {
   type CapabilityMeta,
 } from './capability.js';
 import { JSONRPC_CODES, failureCode, type Refusal } from './failure-codes.js';
+import { X_LOG_REF } from './log-ref.js';
 import { X_LOG_SAFE } from './log-safe.js';
 
 /**
@@ -174,7 +175,10 @@ export function toOpenRpc(options: OpenRpcOptions): OpenRpcDocument {
       ],
       paramStructure: 'by-name',
       params: paramsOf(meta),
-      result: resultOf(options.result ?? 'envelope', meta.output),
+      result: {
+        ...resultOf(options.result ?? 'envelope', meta.output),
+        ...(meta.logRef ? { [X_LOG_REF]: meta.logRef } : {}),
+      },
       errors: modes
         .map((mode) => ({
           code: failureCode(options.codes, mode),

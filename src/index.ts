@@ -884,6 +884,8 @@ export {
   withUsualIds,
 } from './log-safe.js';
 
+export { X_LOG_REF, logRefProblem } from './log-ref.js';
+
 export {
   ON_BEHALF_HEADER,
   TRACE_HEADER,
