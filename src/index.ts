@@ -889,7 +889,7 @@ export {
 
 export { onAnswer, type AnsweringResponse } from './http-answer.js';
 
-export { X_LOG_REF, logRefProblem } from './log-ref.js';
+export { X_LOG_REF, logRefMarks, logRefProblem } from './log-ref.js';
 
 export {
   ON_BEHALF_HEADER,
