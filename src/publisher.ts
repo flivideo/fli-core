@@ -1,5 +1,6 @@
 import { controlFilePath, readControlFile } from './control-file.js';
 import type { ToolEvent } from './event-schema.js';
+import { endOpenCalls } from './open-calls.js';
 import { flushRollUps } from './rollup.js';
 
 /**
@@ -333,10 +334,16 @@ export function sharedPublisher(): Publisher {
 }
 
 /**
- * Before a short-lived process exits: send every observer's held reads, then flush the shared publisher. At most
- * 500 ms; never rejects.
+ * Before a process exits: write every observer's calls still open as unanswered, send their held reads, then flush the
+ * shared publisher. At most 500 ms; never rejects.
  */
 export function flushEvents(ms?: number): Promise<boolean> {
+  endOpenCalls();
+  return sendHeld(ms);
+}
+
+/** `flushEvents` without ending anything: the held reads and the queue. */
+function sendHeld(ms?: number): Promise<boolean> {
   flushRollUps();
   return shared ? shared.flush(ms) : Promise.resolve(true);
 }
@@ -348,9 +355,11 @@ let uninstallFlushOnExit: (() => void) | null = null;
 
 /**
  * For a server: on SIGTERM or SIGINT, send the held reads and the queue (≤ 500 ms), so a restart loses nothing it can
- * help. When nothing else listens for the signal, the process then ends by it, as it would have. When the app has its
- * own listener, ending the process stays that listener's job, and it must `await flushEvents()` before it calls
- * `process.exit`. Calling it again changes nothing. Returns a way to remove it.
+ * help. When nothing else listens for the signal, the calls still open are written as unanswered first, and the process
+ * then ends by the signal, as it would have. When the app has its own listener, no open call is written (one may still
+ * answer while the app closes) and ending the process stays that listener's job: it must `await flushEvents()` before
+ * it calls `process.exit`, which writes what is still open. Calling it again changes nothing. Returns a way to remove
+ * it.
  */
 export function installFlushOnExit(): () => void {
   if (uninstallFlushOnExit) return uninstallFlushOnExit;
@@ -360,7 +369,7 @@ export function installFlushOnExit(): () => void {
       (): void => {
         // Counted now: a `once` listener of the app's is gone by the time the flush ends.
         const alone = process.listeners(signal).every((other) => FLUSHER in other);
-        const flushed = flushEvents();
+        const flushed = alone ? flushEvents() : sendHeld();
         if (!alone || ending) return;
         ending = true;
         void flushed.finally(() => {

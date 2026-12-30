@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { MAX_FIELD_CHARS } from './event-schema.js';
 import type { ForbiddenDetails, Refusal } from './failure-codes.js';
+import { logRefProblem } from './log-ref.js';
 import { logSafeProblem } from './log-safe.js';
 
 /**
@@ -288,6 +289,11 @@ export type CapabilityContract<I extends z.ZodType = z.ZodType, O extends z.ZodT
    * nothing. A name that looks like a secret is refused.
    */
   logSafe?: readonly string[];
+  /**
+   * Result fields that hold the id of a record the call made or changed, each with its kind (`{ 'clips.clipId': 'clip' }`;
+   * `x-log-ref` in the manifest). Only these go into an event's `refs`. Never mark an id made from a person's name.
+   */
+  logRef?: Readonly<Record<string, string>>;
   /** Old names this verb still answers to (`x-aliases` in the manifest). Resolve them with `verbResolver`. */
   aliases?: readonly string[];
   /** The call options this verb's seam honours (`x-call-options` in the manifest). */
@@ -316,6 +322,8 @@ export function defineCapability<I extends z.ZodType, O extends z.ZodType>(
   }
   const unsafe = logSafeProblem(contract.input, contract.logSafe ?? []);
   if (unsafe) throw new Error(`${contract.description}: ${unsafe}`);
+  const badRef = logRefProblem(contract.output, contract.logRef ?? {});
+  if (badRef) throw new Error(`${contract.description}: ${badRef}`);
   for (const option of contract.options ?? []) CallOption.parse(option);
   return {
     ...contract,
@@ -490,6 +498,7 @@ export const CapabilityMeta = z.object({
   dataFiles: z.array(CapabilityDataFile).optional(),
   events: z.array(CapabilityEvent).optional(),
   logSafe: z.array(z.string()).optional(),
+  logRef: z.record(z.string(), z.string()).optional(),
   aliases: z.array(z.string()).optional(),
   options: z.array(CallOption).optional(),
   input: z.unknown(),
@@ -509,6 +518,8 @@ export function describeCapabilities(set: Record<string, CapabilityContract>): C
       // Checked again here: a contract written as a plain object never went through `defineCapability`.
       const unsafe = logSafeProblem(c.input, c.logSafe ?? []);
       if (unsafe) throw new Error(`${name}: ${unsafe}`);
+      const badRef = logRefProblem(c.output, c.logRef ?? {});
+      if (badRef) throw new Error(`${name}: ${badRef}`);
       return {
         name,
         family: familyOf(name),
@@ -537,6 +548,7 @@ export function describeCapabilities(set: Record<string, CapabilityContract>): C
           : {}),
         ...(c.events && c.events.length > 0 ? { events: c.events.map((e) => ({ ...e })) } : {}),
         ...(c.logSafe && c.logSafe.length > 0 ? { logSafe: [...c.logSafe] } : {}),
+        ...(c.logRef && Object.keys(c.logRef).length > 0 ? { logRef: { ...c.logRef } } : {}),
         ...(c.aliases && c.aliases.length > 0 ? { aliases: [...c.aliases] } : {}),
         ...(c.options && c.options.length > 0 ? { options: [...c.options] } : {}),
         input: z.toJSONSchema(c.input, { unrepresentable: 'any' }),

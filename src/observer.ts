@@ -1,11 +1,16 @@
 import { PrincipalName } from './capability.js';
 import {
   MAX_FIELD_CHARS,
+  RECORD_ID,
   ToolEvent,
+  eventMode,
   outcomeError,
   ownerId,
+  type EventMode,
   type ToolEventIds,
 } from './event-schema.js';
+import { kebabFailureMode } from './refusal.js';
+import { refsOf, resultOfAnswer } from './log-ref.js';
 import {
   indexAliases,
   indexManifest,
@@ -13,14 +18,16 @@ import {
   type ObserverManifest,
   type SafeCheck,
 } from './manifest-index.js';
+import { createOpenCalls } from './open-calls.js';
 import { sharedPublisher, type Publisher } from './publisher.js';
 import { ROLL_UP_MS, createRollUp } from './rollup.js';
-import { TRACE_ID, newTraceId } from './wire.js';
+import { RUN_ID, TRACE_ID, newTraceId } from './wire.js';
 
 /**
  * The one shared emitter (David, 29 Nov 2026: every call is recorded, reads, polls and refusals included). An app
- * calls `observer.called` first in its seam, before it parses or fences the input, and from each door refusal that
- * happens before the seam. It records what was called, when and by whom; never a result.
+ * runs each call inside `observer.timed` in its seam, and calls `observer.refused` from each door refusal that happens
+ * before the seam. It records what was called, when, by whom and how it ended; of a result, only the ids the manifest
+ * marks (`logRef`).
  *
  * Each event says whether it is a `read` or a `change`. Identical reads, and identical calls to idempotent queries
  * that only write a cache, are rolled up (`rollup.ts`); other changes, tasks, refusals and failures are sent one by
@@ -44,17 +51,33 @@ export interface ObserverOptions {
    */
   aliases?: Readonly<Record<string, string>>;
   now?: () => Date;
+  /**
+   * Whether the app's data is `real` or `demo`, fixed or asked per call. It is read when the event is written. Any other
+   * answer, or a throw, leaves the event without it.
+   */
+  mode?: EventMode | ((tool: string, input: unknown) => unknown);
   /** How long identical calls that may roll up are collected into one event. Default 60 s; `0` sends every call at once. */
   rollUpMs?: number;
 }
 
 /** How a call ended. `error` is a failure mode in kebab (`forbidden`), only read when `ok` is false. */
-export type CallOutcome = { ok: boolean; error?: string };
+export type CallOutcome = {
+  ok: boolean;
+  error?: string;
+  /**
+   * What the marked record ids (`logRef`) are read from, when that is not the answer itself or the `value` of its
+   * `{ ok: true, value }`. Nothing else of it is kept.
+   */
+  result?: unknown;
+  /** Leave no event: the app silences this call (a repeat in an outage, an entry it could not build). */
+  drop?: boolean;
+};
 
 export type CallObserver = {
   /**
    * Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not
-   * published. Returns the call's ids (a trace id made here when none was given), for `callHeaders` when forwarding.
+   * published. Returns the call's ids (a trace id made here when none was given), for `callHeaders` when forwarding;
+   * a run number is in them only when the caller's ids held one, never one read from an input.
    */
   called(
     name: string,
@@ -66,8 +89,12 @@ export type CallObserver = {
    * Run a call and record it with how it ended and how long it took (`ok`, `ms`, `error`), after it has answered.
    * `run` gets the call's ids (for `callHeaders` when forwarding). `judge` reads the answer: return
    * `{ ok: false, error: 'forbidden' }` for a refusal the app returns rather than throws; with no `judge`, any answer
-   * is ok. A throw is recorded `ok: false, error: 'internal'` and rethrown. A failed call is a `change`, sent at once.
-   * Recording never costs the call: its answer, or its throw, is the caller's own.
+   * is ok, and `{ drop: true }` leaves no event. A throw is recorded `ok: false, error: 'internal'` and rethrown. A
+   * failed call is a `change`, sent at once. A call still open at a stop (`flushEvents`, or a signal under
+   * `installFlushOnExit` when the app has no handler of its own) is recorded `ok: false, error: 'unanswered'` then, and
+   * not again. `input` is read when the
+   * event is written, so an app may fill or clear it until then. Recording never costs the call: its answer, or its
+   * throw, is the caller's own.
    */
   timed<T>(
     name: string,
@@ -79,12 +106,14 @@ export type CallObserver = {
   ): Promise<T>;
   /**
    * Record a call a door refused before the seam: `called`, but never a read, so it is sent at once and on its own.
+   * `failureMode` is why the door refused, when it was not the caller (`invalid-input`); left out, `forbidden`.
    */
   refused(
     name: string,
     input: unknown,
     principal: string,
     ids?: ToolEventIds,
+    failureMode?: string,
   ): ToolEventIds & { trace: string };
   /**
    * A call recorded with `called` was then refused or failed. Pass the very object `called` returned. A call still
@@ -94,18 +123,15 @@ export type CallObserver = {
    */
   failed(ids: ToolEventIds): void;
   /**
-   * Send the calls this observer holds, then what the shared publisher holds (≤ 500 ms). Call it before a process
-   * exits or a service closes its history.
+   * Send the calls this observer holds, then what the shared publisher holds (≤ 500 ms). Safe at any time: a call still
+   * open stays open. Before a process exits, call `flushEvents()`, which also writes the open calls.
    */
   flush(ms?: number): Promise<boolean>;
 };
 
-/** What a recorded string may look like: an id, so no spaces and no `/`. Free text or a path is never kept. */
-const PARAM_ID = /^[\w.:@-]{1,120}$/;
-
 /** Ids only: an id-shaped string, a number or a boolean, or a list of those. Never an object. */
 function isScalar(value: unknown): boolean {
-  if (typeof value === 'string') return PARAM_ID.test(value);
+  if (typeof value === 'string') return RECORD_ID.test(value);
   return typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value));
 }
 
@@ -134,10 +160,15 @@ function safeParams(
   return Object.keys(params).length > 0 ? params : undefined;
 }
 
-const RUN_PARAMS = ['runId', 'run', 'jobId', 'job'] as const;
+function isDryRun(input: unknown): boolean {
+  try {
+    return (input as { dryRun?: unknown } | null | undefined)?.dryRun === true;
+  } catch {
+    return false;
+  }
+}
 
-/** What a run id may look like in `ids.run`. */
-const RUN_ID = /^[A-Za-z0-9_:.-]{1,80}$/;
+const RUN_PARAMS = ['runId', 'run', 'jobId', 'job'] as const;
 
 const isRunId = (value: unknown): value is string =>
   typeof value === 'string' && RUN_ID.test(value);
@@ -184,6 +215,15 @@ export function createObserver(options: ObserverOptions): CallObserver {
     }
   };
   const rollUp = createRollUp(rollUpMs, send);
+  const openCalls = createOpenCalls();
+  const modeOf = (tool: string, input: unknown): EventMode | undefined => {
+    try {
+      const said = typeof options.mode === 'function' ? options.mode(tool, input) : options.mode;
+      return eventMode.safeParse(said).data;
+    } catch {
+      return undefined;
+    }
+  };
   /** For each read, and each call held: how to take it out, by the ids object its caller was given. */
   const held = new WeakMap<ToolEventIds, () => ToolEvent>();
 
@@ -208,11 +248,18 @@ export function createObserver(options: ObserverOptions): CallObserver {
       const verb = traits.get(tool);
       if (!safe || !verb) return out;
       const params = safeParams(input, safe);
+      // A job id read from an input names this app's own job: it is on the event, but not in the ids handed back, which
+      // `callHeaders` would send on as the run number.
       const run = out.run ?? RUN_PARAMS.map((p) => params?.[p]).find(isRunId);
-      if (run !== undefined) out.run = run;
       const accepted = !refused && outcome?.ok !== false && !verb.refuses(principal);
       const read = accepted && verb.read;
       const at = now();
+      const mode = modeOf(tool, input);
+      // Only a call that did what was asked made or changed anything; a dry run changed nothing.
+      const refs =
+        accepted && verb.refs.length > 0 && outcome && !isDryRun(input)
+          ? refsOf(outcome.result, verb.refs)
+          : [];
       const event = ToolEvent.parse({
         owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
         tool,
@@ -220,8 +267,10 @@ export function createObserver(options: ObserverOptions): CallObserver {
         principal: isPrincipalName(principal) ? principal : UNNAMED_PRINCIPAL,
         ...(params ? { params } : {}),
         // A copy: what the caller does with its ids later does not change a held event.
-        ids: { ...out },
+        ids: { ...out, ...(run === undefined ? {} : { run }) },
         kind: read ? 'read' : 'change',
+        ...(mode ? { mode } : {}),
+        ...(refs.length > 0 ? { refs } : {}),
         ...(outcome
           ? {
               ok: outcome.ok,
@@ -247,7 +296,9 @@ export function createObserver(options: ObserverOptions): CallObserver {
         event.params ?? null,
         out.user ?? null,
         out.agent ?? null,
-        out.run ?? null,
+        run ?? null,
+        event.mode ?? null,
+        event.refs ?? null,
         inbound,
       ]);
       held.set(out, rollUp.add(key, event, at.getTime()));
@@ -259,36 +310,43 @@ export function createObserver(options: ObserverOptions): CallObserver {
 
   return {
     called: (name, input, principal, ids) => record(name, input, principal, ids, false),
-    // A refusal never ran, so it has no duration: `ok: false, error: 'forbidden'` and no `ms`.
-    refused: (name, input, principal, ids) =>
-      record(name, input, principal, ids, true, { ok: false, error: 'forbidden' }),
+    // A refusal never ran, so it has no duration: `ok: false`, why, and no `ms`.
+    refused: (name, input, principal, ids, failureMode = 'forbidden') =>
+      record(name, input, principal, ids, true, {
+        ok: false,
+        error: kebabFailureMode(String(failureMode)),
+      }),
     async timed(name, input, principal, ids, run, judge) {
       const mine = checkedIds(ids);
       const started = performance.now();
+      const write = (outcome: CallOutcome, result?: unknown): void => {
+        const ms = performance.now() - started;
+        record(name, input, principal, ids, false, { ...outcome, result, ms }, mine.trace);
+      };
+      const close = openCalls.start(write);
       let answer: Awaited<ReturnType<typeof run>>;
       try {
         answer = await run(mine);
       } catch (error) {
-        const ms = performance.now() - started;
-        record(
-          name,
-          input,
-          principal,
-          ids,
-          false,
-          { ok: false, error: 'internal', ms },
-          mine.trace,
-        );
+        if (close()) write({ ok: false, error: 'internal' });
         throw error;
       }
-      const ms = performance.now() - started;
+      // Already written by a stop: never a second event.
+      if (!close()) return answer;
       let outcome: CallOutcome = { ok: true };
       try {
-        outcome = judge ? judge(answer) : outcome;
+        outcome = (judge ? judge(answer) : outcome) ?? outcome;
       } catch {
         /* a judge that fails leaves the call ok: recording never costs a call */
       }
-      record(name, input, principal, ids, false, { ...outcome, ms }, mine.trace);
+      let result: unknown;
+      try {
+        if (outcome.drop === true) return answer;
+        result = outcome.result === undefined ? resultOfAnswer(answer) : outcome.result;
+      } catch {
+        /* an answer that cannot be read names no record */
+      }
+      write(outcome, result);
       return answer;
     },
     failed(ids) {

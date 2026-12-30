@@ -659,6 +659,9 @@ export {
   type CallAnswer,
   type JsonRpcOptions,
   type OpenRpcOptions,
+  recordRefused,
+  tellRefused,
+  type RefusedRequest,
 } from './openrpc.js';
 
 export { renderApiPage, type ApiPageOptions } from './api-page.js';
@@ -869,6 +872,11 @@ export {
   type EventKind,
   type PublishEvent,
   type WireEvent,
+  eventMode,
+  eventRef,
+  MAX_REFS,
+  type EventMode,
+  type EventRef,
 } from './event-schema.js';
 
 export {
@@ -879,6 +887,10 @@ export {
   withUsualIds,
 } from './log-safe.js';
 
+export { onAnswer, type AnsweringResponse } from './http-answer.js';
+
+export { X_LOG_REF, logRefProblem } from './log-ref.js';
+
 export {
   ON_BEHALF_HEADER,
   TRACE_HEADER,
@@ -887,6 +899,8 @@ export {
   newTraceId,
   readCallIds,
   type WireHeaders,
+  RUN_HEADER,
+  sentCallIds,
 } from './wire.js';
 
 export { MAX_OPEN_WINDOWS, ROLL_UP_MS } from './rollup.js';

@@ -5,7 +5,9 @@ import {
   type CapabilityContract,
   type CapabilityMeta,
 } from './capability.js';
+import type { ToolEventIds } from './event-schema.js';
 import { JSONRPC_CODES, failureCode, type Refusal } from './failure-codes.js';
+import { X_LOG_REF } from './log-ref.js';
 import { X_LOG_SAFE } from './log-safe.js';
 
 /**
@@ -174,7 +176,10 @@ export function toOpenRpc(options: OpenRpcOptions): OpenRpcDocument {
       ],
       paramStructure: 'by-name',
       params: paramsOf(meta),
-      result: resultOf(options.result ?? 'envelope', meta.output),
+      result: {
+        ...resultOf(options.result ?? 'envelope', meta.output),
+        ...(meta.logRef ? { [X_LOG_REF]: meta.logRef } : {}),
+      },
       errors: modes
         .map((mode) => ({
           code: failureCode(options.codes, mode),
@@ -243,6 +248,64 @@ export const JsonRpcRequest = z.object({
 });
 export type JsonRpcRequest = z.infer<typeof JsonRpcRequest>;
 
+/**
+ * A request a door refused before the seam: the name it asked for, its by-name params (none when positional), and the
+ * failure mode of the refusal.
+ */
+export type RefusedRequest = {
+  method: string;
+  params: Record<string, unknown>;
+  failureMode: string;
+};
+
+/** Tell of one refused request that names a method. A listener that throws changes nothing. */
+function tell(
+  raw: unknown,
+  failureMode: string,
+  refused: ((request: RefusedRequest) => void) | undefined,
+): void {
+  if (!refused || typeof raw !== 'object' || raw === null) return;
+  const { method, params } = raw as { method?: unknown; params?: unknown };
+  if (typeof method !== 'string') return;
+  try {
+    const named = typeof params === 'object' && params !== null && !Array.isArray(params);
+    refused({ method, params: named ? (params as Record<string, unknown>) : {}, failureMode });
+  } catch {
+    /* telling never costs an answer */
+  }
+}
+
+/**
+ * For a request, or a whole batch, that the app refuses for its caller before `answerJsonRpc` sees it (a batch claiming
+ * a person with no token): each one that names a method is told, once, as `forbidden`.
+ */
+export function tellRefused(body: unknown, refused: (request: RefusedRequest) => void): void {
+  for (const one of Array.isArray(body) ? body : [body]) tell(one, 'forbidden', refused);
+}
+
+/**
+ * The one way a door's refusal is recorded: through `observer.refused`, as `agent:anonymous`, so only a known verb is
+ * published, with its marked params and no message. Of `ids` only the trace and run number are kept: a refused caller's
+ * claim of who they are is not. Give it to `answerJsonRpc` as `refused`, or to `tellRefused`.
+ */
+export function recordRefused(
+  observer: {
+    refused(
+      name: string,
+      input: unknown,
+      principal: string,
+      ids?: ToolEventIds,
+      failureMode?: string,
+    ): unknown;
+  },
+  ids: ToolEventIds = {},
+): (request: RefusedRequest) => void {
+  const { trace, run } = ids;
+  return ({ method, params, failureMode }) => {
+    observer.refused(method, params, 'agent:anonymous', { trace, run }, failureMode);
+  };
+}
+
 /** What an app's seam answers: the value, or a named refusal. */
 export type CallAnswer = { ok: true; value: unknown } | { ok: false; error: Refusal };
 
@@ -256,6 +319,11 @@ export interface JsonRpcOptions {
    * refusal — or its success — is never heard. Off by default: the spec behaviour stays the default.
    */
   refuseNotifications?: boolean;
+  /**
+   * Told of each request refused here for its shape (no `id` when those are refused, a bad envelope, positional params),
+   * so the app records it: `recordRefused(observer, ids)`. Never told of a call that reached the seam.
+   */
+  refused?: (request: RefusedRequest) => void;
 }
 
 /**
@@ -290,13 +358,15 @@ async function answerOne(
   options: JsonRpcOptions,
 ): Promise<unknown> {
   const request = JsonRpcRequest.safeParse(raw);
+  const invalidName = options.names?.invalidInput ?? 'invalid-input';
   if (!request.success) {
+    tell(raw, invalidName, options.refused);
     const id = typeof raw === 'object' && raw !== null ? (raw as { id?: unknown }).id : null;
     return invalidRequest(id);
   }
   const { method, params, id } = request.data;
-  const invalidName = options.names?.invalidInput ?? 'invalid-input';
   if (id === undefined && options.refuseNotifications) {
+    tell(raw, invalidName, options.refused);
     return {
       jsonrpc: '2.0',
       id: null,
@@ -309,6 +379,7 @@ async function answerOne(
   }
   let answer: CallAnswer;
   if (Array.isArray(params)) {
+    tell(raw, invalidName, options.refused);
     answer = {
       ok: false,
       error: { failureMode: invalidName, message: 'Params must be by name (an object).' },

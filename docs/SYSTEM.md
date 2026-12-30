@@ -41,7 +41,8 @@ it starts no server and owns no port, and it has no `api/openrpc.json` of its ow
   OpenRPC generation, the served API page, the `describe/1` document an app answers at `/describe` and draws at `/map`.
   Each verb is typed once; the manifest is generated from it.
 - **Observation**: every call to an app's verbs is recorded as a `tool-event/1` event sent to this machine's event
-  service (in FliTools). Only ids are logged as safe input.
+  service (in FliTools). Only ids are logged as safe input, and of a result only the ids marked `logRef`. An event can
+  also carry `mode`, `refs` and the job's run number (`x-fli-run`); a call still open at a stop is `unanswered`.
 - **Shared clients and data**: the FliTools client (find the door, call a verb, run a long job to its end), per-project
   stores (words, resources, publish rules, groups, renders, notes, brand settings), selection and notes behaviour for
   every window, a shared UI part.

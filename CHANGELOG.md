@@ -2,6 +2,58 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.63.0 — 2026-12-31
+
+A fuller trail: which job a call belongs to, whether its data is real, which records it touched, and no call lost at a
+stop. Everything is an optional field or a new name. A reader on an older release strips the new event fields.
+
+### Added
+
+- `tool-event/1`: optional `mode` (`real` or `demo`) and `refs` (up to 20 `{ kind, id }`). `createObserver({ mode })`.
+- `logRef` on a capability contract (`x-log-ref` on a method's `result` in the OpenRPC file): the only result fields
+  copied into `refs`.
+- `x-fli-run` (`RUN_HEADER`): read into `ids.run` by `readCallIds`, sent on by `callHeaders` and so by `flitoolsCall`.
+- `sentCallIds(headers)`, and `traceMade` on `readCallIds` when it made the trace.
+- `observer.timed`: a judge may answer `{ drop: true }` (no event) or `{ result }` (where marked ids are read from).
+- `onAnswer(res, report, judge?)`: an HTTP answer is ok only when it finished.
+- `recordRefused`, `tellRefused`, and `answerJsonRpc`'s `refused` option.
+- `flitoolsCall`: `bodyTimeoutMs`, default 10 s.
+
+### Changed
+
+- A call still open at `flushEvents()` is now one event, `ok: false`, `error: unanswered`. So is one open at a signal
+  under `installFlushOnExit()` when the app has no listener of its own. It used to leave none. `observer.flush()` still
+  only sends.
+- With a listener of the app's own, the signal hook writes no open call: the app's `await flushEvents()` does.
+- `observer.refused` takes an optional fifth argument, the failure mode (default `forbidden`).
+- `observer.called` / `refused` no longer hand back a run number they read from an input (the event still has it), so
+  `callHeaders` cannot send an app's job id on as the run number.
+- `readCallIds` with no good trace sent now has one more key, `traceMade`.
+- A FliTools answer whose body takes over 10 s after its headers is now `unavailable`; a 404 that never ends is
+  `no-door` in seconds.
+
+### What an app does when it moves, and what it can drop
+
+1. **Mode:** an app with demo data passes `mode`. Nothing else is needed, and no app must.
+2. **Run number:** nothing, when it forwards with `callHeaders` / `flitoolsCall` and the ids `timed` gave it. A client
+   of its own sends `callHeaders(ids)`. A browser app with a CORS header list adds `x-fli-run`.
+3. **Records:** mark result ids with `logRef` and regenerate the OpenRPC file. An app with its own generator writes
+   `x-log-ref` on the method's `result`. Never mark an id made from a person's name. A judge that hands `timed` something
+   other than the result also returns `result`.
+4. **Stop:** a server keeps `installFlushOnExit()`; an app with its own signal handler or quit path calls
+   `await flushEvents()` there. **Exit paths that use only `observer.flush()` must move to `flushEvents()`**, or their
+   open calls leave no event. **A quit, restart or relaunch verb must answer before it flushes**, or it records itself
+   `unanswered`.
+5. **Trace:** replace the app's own "was a trace sent" helper with `sentCallIds`. Keep `readCallIds` for a batch of more
+   than one call. A door that made its own trace for one press keeps it.
+6. **HTTP seam:** an app that writes its own answers replaces its own end-or-close watcher with `onAnswer`, and updates
+   any test that expected a cut answer to be `ok: true`.
+7. **FliTools calls:** nothing. Set `bodyTimeoutMs` only for a body that really takes longer.
+8. **Silenced calls:** an app that must leave no event answers `drop` from its judge, and can stop working round it.
+9. **Door refusals:** pass `refused: recordRefused(observer, ids)` to `answerJsonRpc` and use `tellRefused` for a batch
+   refused for its caller; drop the app's own copies, or each refusal is recorded twice. An app that wraps
+   `observer.refused` passes its fifth argument on, or every refusal reads `forbidden`.
+
 ## v0.62.2 — 2026-12-25
 
 `flitoolsCall` hands back the answer as it came. No app's screen changes.

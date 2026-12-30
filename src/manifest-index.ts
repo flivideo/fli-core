@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { aliasesOf, authorize, principalKind, type CapabilityContract } from './capability.js';
+import { X_LOG_REF, logRefMarks } from './log-ref.js';
 import { X_LOG_SAFE, inputFields, looksSecret } from './log-safe.js';
 
 /**
@@ -100,6 +101,8 @@ export type VerbTraits = {
    * cache (`reversible-write`, `external-side-effect`) and that is not fenced to a person in any way.
    */
   rollsUp: boolean;
+  /** The result fields marked as record ids, each with its kind (`log-ref.ts`). */
+  refs: ReadonlyArray<readonly [string, string]>;
   /** Whether the manifest's own fence refuses this caller before any input is read. */
   refuses(principal: string): boolean;
 };
@@ -112,6 +115,10 @@ const Traits = z.looseObject({
   'x-principals': z.array(z.string()).optional().catch(undefined),
   'x-human-only': z.unknown().optional(),
   'x-permission': z.unknown().optional(),
+  result: z
+    .looseObject({ [X_LOG_REF]: z.unknown().optional() })
+    .optional()
+    .catch(undefined),
 });
 
 const isRead = (sideEffects: unknown, kind: unknown): boolean =>
@@ -146,6 +153,7 @@ export function indexTraits(manifest: ObserverManifest): ReadonlyMap<string, Ver
       const allowed = method['x-principals'];
       index.set(method.name, {
         read: isRead(method['x-side-effects'], method['x-kind']),
+        refs: logRefMarks(method.result?.[X_LOG_REF]),
         rollsUp: rollsUp({
           sideEffects: method['x-side-effects'],
           kind: method['x-kind'],
@@ -167,6 +175,7 @@ export function indexTraits(manifest: ObserverManifest): ReadonlyMap<string, Ver
     for (const [name, contract] of Object.entries(manifest)) {
       index.set(name, {
         read: isRead(contract.sideEffects, contract.kind),
+        refs: logRefMarks(contract.logRef),
         rollsUp: rollsUp(contract),
         refuses(principal) {
           if (principalKind(principal) === null) return true;
