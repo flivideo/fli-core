@@ -2,6 +2,17 @@
 
 Releases before v0.26.0 are described in their tag's commit message (`git log --oneline`).
 
+## v0.64.0 — 2026-12-31
+
+One job, one run number from the `fli` command. Additive: nothing renamed or removed.
+
+### Added
+
+- `fli` reads `FLI_RUN` and sends it as `x-fli-run` on every request it makes to an app (the manifest read and the
+  call). Unset or empty sends none. A value that is not a run number is not sent: one line on stderr says so and the
+  call runs as before. Only the command reads it; `flitoolsCall` and the other library clients do not.
+- `logRefMarks(marks)` on `.` and `./contracts`: the `x-log-ref` marks that may be used.
+
 ## v0.63.0 — 2026-12-31
 
 A fuller trail: which job a call belongs to, whether its data is real, which records it touched, and no call lost at a
