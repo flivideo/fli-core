@@ -180,17 +180,19 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   worked; `assertFailureIsChange` (below) checks it.
 - **A JSON-RPC door:** pass `refused: recordRefused(observer, ids)` to `answerJsonRpc`, and give a batch refused for its
   caller to `tellRefused(body, recordRefused(observer, ids))`. Each request that names a known verb is then one event:
-  `agent:anonymous`, marked params only.
+  `agent:anonymous`, marked params only, with the failure the door answered (`invalid-input`, or the app's name for
+  it) or `forbidden` for a caller refusal.
 - **An HTTP answer the app writes itself:** inside `timed`, let `run` wait on `onAnswer(res, resolve)` and judge with
   `(outcome) => outcome`. An answer closed before `res.end`, after its headers, is `ok: false`, `internal`.
 - **A call with no event:** a judge that answers `{ ok: true, drop: true }`.
 - **Flush on stop:** a server calls `installFlushOnExit()` once at start-up. On SIGTERM or SIGINT (a `launchd` or
-  `my-app` restart, Ctrl-C) it writes the calls still open (`ok: false`, `error: unanswered`, the `ms` so far), sends
-  them, the held reads and the queue (≤ 500 ms), then lets the process end by that signal.
-  An app with its own listener for either signal keeps ending the process itself, and must `await flushEvents()` there
-  before `process.exit`. An app's own quit (Electron's `before-quit`) does the same: `await flushEvents()`, after
-  the quit call has answered. A call open at the signal stays `unanswered` even if it answers while the app is still
-  closing. SIGKILL and a direct `process.exit` cannot be caught.
+  `my-app` restart, Ctrl-C) it sends the held reads and the queue (≤ 500 ms). When the app has no listener of its own
+  for the signal, the calls still open are written first (`ok: false`, `error: unanswered`, the `ms` so far) and the
+  process then ends by that signal. An app with its own listener keeps ending the process itself: no open call is
+  written at the signal, and it must `await flushEvents()` before `process.exit`, which writes what is still open. An
+  app's own quit (Electron's `before-quit`) does the same. `observer.flush()` only sends what is held and is safe at any
+  time: it is not enough on the way out. A quit, restart or relaunch verb answers before the flush, or it is recorded
+  `unanswered`. SIGKILL and a direct `process.exit` cannot be caught.
 - **Real or demo:** `mode` on the observer (`'real'`, `'demo'`, or asked per call with the verb and its input). Said by
   the app about its own data; left out, the events say neither.
 - **Which record:** mark a result field with `logRef: { 'clips.clipId': 'clip' }` (a field or dotted path, and the

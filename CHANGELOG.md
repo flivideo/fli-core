@@ -21,8 +21,11 @@ stop. Everything is an optional field or a new name. A reader on an older releas
 
 ### Changed
 
-- A call still open at `flushEvents()`, `observer.flush()` or a signal under `installFlushOnExit()` is now one event,
-  `ok: false`, `error: unanswered`. It used to leave none.
+- A call still open at `flushEvents()` is now one event, `ok: false`, `error: unanswered`. So is one open at a signal
+  under `installFlushOnExit()` when the app has no listener of its own. It used to leave none. `observer.flush()` still
+  only sends.
+- With a listener of the app's own, the signal hook writes no open call: the app's `await flushEvents()` does.
+- `observer.refused` takes an optional fifth argument, the failure mode (default `forbidden`).
 - `observer.called` / `refused` no longer hand back a run number they read from an input (the event still has it), so
   `callHeaders` cannot send an app's job id on as the run number.
 - `readCallIds` with no good trace sent now has one more key, `traceMade`.
@@ -38,8 +41,9 @@ stop. Everything is an optional field or a new name. A reader on an older releas
    `x-log-ref` on the method's `result`. Never mark an id made from a person's name. A judge that hands `timed` something
    other than the result also returns `result`.
 4. **Stop:** a server keeps `installFlushOnExit()`; an app with its own signal handler or quit path calls
-   `await flushEvents()` (or `observer.flush()`) there. A quit or relaunch verb answers before it flushes, or records
-   itself `unanswered`.
+   `await flushEvents()` there. **Exit paths that use only `observer.flush()` must move to `flushEvents()`**, or their
+   open calls leave no event. **A quit, restart or relaunch verb must answer before it flushes**, or it records itself
+   `unanswered`.
 5. **Trace:** replace the app's own "was a trace sent" helper with `sentCallIds`. Keep `readCallIds` for a batch of more
    than one call. A door that made its own trace for one press keeps it.
 6. **HTTP seam:** an app that writes its own answers replaces its own end-or-close watcher with `onAnswer`, and updates
@@ -47,7 +51,8 @@ stop. Everything is an optional field or a new name. A reader on an older releas
 7. **FliTools calls:** nothing. Set `bodyTimeoutMs` only for a body that really takes longer.
 8. **Silenced calls:** an app that must leave no event answers `drop` from its judge, and can stop working round it.
 9. **Door refusals:** pass `refused: recordRefused(observer, ids)` to `answerJsonRpc` and use `tellRefused` for a batch
-   refused for its caller; drop the app's own copies, or each refusal is recorded twice.
+   refused for its caller; drop the app's own copies, or each refusal is recorded twice. An app that wraps
+   `observer.refused` passes its fifth argument on, or every refusal reads `forbidden`.
 
 ## v0.62.2 — 2026-12-25
 

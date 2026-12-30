@@ -30,7 +30,9 @@ function markProblem(path: string, kind: unknown): string | null {
 function isLoose(schema: unknown): boolean {
   let node = schema as { def?: { catchall?: unknown; innerType?: unknown; out?: unknown } };
   for (let depth = 0; depth < 8 && node?.def; depth++) {
-    if (node.def.catchall !== undefined) return true;
+    const rest = node.def.catchall as { def?: { type?: string } } | undefined;
+    // A strict object's catchall is `never`: it keeps nothing.
+    if (rest !== undefined) return rest.def?.type !== 'never';
     node = (node.def.innerType ?? node.def.out) as typeof node;
   }
   return false;

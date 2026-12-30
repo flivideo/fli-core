@@ -120,5 +120,12 @@ describe('x-log-ref: the records a call made or changed', () => {
     expect(() => verb({ logRef: { apiKey: 'key' } })).toThrow(/secret/);
     expect(() => verb({ logRef: { id: 'Not A Kind' } })).toThrow(/kind/);
     expect(() => verb({ logRef: { idd: 'project' } })).toThrow(/not a field/);
+    const output = z.strictObject({ id: z.string() });
+    expect(() => verb({ output, logRef: { idd: 'project' } })).toThrow(/not a field/);
+    expect(() => verb({ output: output.optional(), logRef: { idd: 'project' } })).toThrow(
+      /not a field/,
+    );
+    const loose = z.looseObject({ id: z.string() });
+    expect(() => verb({ output: loose, logRef: { idd: 'project' } })).not.toThrow();
   });
 });
