@@ -1,9 +1,12 @@
 import { PrincipalName } from './capability.js';
 import {
   MAX_FIELD_CHARS,
+  RECORD_ID,
   ToolEvent,
+  eventMode,
   outcomeError,
   ownerId,
+  type EventMode,
   type ToolEventIds,
 } from './event-schema.js';
 import {
@@ -44,6 +47,11 @@ export interface ObserverOptions {
    */
   aliases?: Readonly<Record<string, string>>;
   now?: () => Date;
+  /**
+   * Whether the app's data is `real` or `demo`, fixed or asked per call. It is read when the event is written. Any other
+   * answer, or a throw, leaves the event without it.
+   */
+  mode?: EventMode | ((tool: string, input: unknown) => unknown);
   /** How long identical calls that may roll up are collected into one event. Default 60 s; `0` sends every call at once. */
   rollUpMs?: number;
 }
@@ -100,12 +108,9 @@ export type CallObserver = {
   flush(ms?: number): Promise<boolean>;
 };
 
-/** What a recorded string may look like: an id, so no spaces and no `/`. Free text or a path is never kept. */
-const PARAM_ID = /^[\w.:@-]{1,120}$/;
-
 /** Ids only: an id-shaped string, a number or a boolean, or a list of those. Never an object. */
 function isScalar(value: unknown): boolean {
-  if (typeof value === 'string') return PARAM_ID.test(value);
+  if (typeof value === 'string') return RECORD_ID.test(value);
   return typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value));
 }
 
@@ -184,6 +189,14 @@ export function createObserver(options: ObserverOptions): CallObserver {
     }
   };
   const rollUp = createRollUp(rollUpMs, send);
+  const modeOf = (tool: string, input: unknown): EventMode | undefined => {
+    try {
+      const said = typeof options.mode === 'function' ? options.mode(tool, input) : options.mode;
+      return eventMode.safeParse(said).data;
+    } catch {
+      return undefined;
+    }
+  };
   /** For each read, and each call held: how to take it out, by the ids object its caller was given. */
   const held = new WeakMap<ToolEventIds, () => ToolEvent>();
 
@@ -213,6 +226,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
       const accepted = !refused && outcome?.ok !== false && !verb.refuses(principal);
       const read = accepted && verb.read;
       const at = now();
+      const mode = modeOf(tool, input);
       const event = ToolEvent.parse({
         owner: typeof owner === 'string' ? owner : ownerId.parse(owner(tool)),
         tool,
@@ -222,6 +236,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         // A copy: what the caller does with its ids later does not change a held event.
         ids: { ...out },
         kind: read ? 'read' : 'change',
+        ...(mode ? { mode } : {}),
         ...(outcome
           ? {
               ok: outcome.ok,
@@ -248,6 +263,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         out.user ?? null,
         out.agent ?? null,
         out.run ?? null,
+        event.mode ?? null,
         inbound,
       ]);
       held.set(out, rollUp.add(key, event, at.getTime()));

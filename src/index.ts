@@ -869,6 +869,11 @@ export {
   type EventKind,
   type PublishEvent,
   type WireEvent,
+  eventMode,
+  eventRef,
+  MAX_REFS,
+  type EventMode,
+  type EventRef,
 } from './event-schema.js';
 
 export {

@@ -1,7 +1,8 @@
 /**
  * `tool-event/1` and `owner-announce/1`, copied from Tool Trail (`shared/src/schemas/toolEvent.ts` and `announce.ts`,
  * 29 Nov 2026). The shape is Tool Trail's contract: add optional fields only; a breaking change is `/2`.
- * Added since, all optional: `kind`, `count`, `first`, `last` (v0.49.0); `ok`, `ms`, `error` (the outcome, v0.52.0). A reader that does not know them strips them.
+ * Added since, all optional: `kind`, `count`, `first`, `last` (v0.49.0); `ok`, `ms`, `error` (the outcome, v0.52.0); `mode`,
+ * `refs` (v0.63.0). A reader that does not know them strips them.
  * `ids.user` / `ids.agent` carry the original caller of a forwarded call, `ids.trace` one chain of calls.
  */
 import { z } from 'zod';
@@ -34,6 +35,24 @@ export type EventKind = z.infer<typeof eventKind>;
 /** How a call ended, in kebab (`forbidden`, `invalid-input`, `internal`): a name, never a message. */
 export const outcomeError = z.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
 
+/** Whether the data a call ran on is real or a demo, as the app says of its own data. */
+export const eventMode = z.enum(['real', 'demo']);
+export type EventMode = z.infer<typeof eventMode>;
+
+/** What a recorded id may look like: no spaces and no `/`, so free text or a path is never one. */
+export const RECORD_ID = /^[\w.:@-]{1,120}$/;
+/** What a record's kind may look like (`clip`, `render-job`). */
+export const RECORD_KIND = /^[a-z][a-z0-9-]{0,39}$/;
+/** The most records one event names. */
+export const MAX_REFS = 20;
+
+/** One record a call made or changed. */
+export const eventRef = z.object({
+  kind: z.string().regex(RECORD_KIND),
+  id: z.string().regex(RECORD_ID),
+});
+export type EventRef = z.infer<typeof eventRef>;
+
 /**
  * An event as it comes off the wire. Unknown keys (`result` …) are stripped.
  * `params` is NOT filtered here: only the safety filter decides what survives of it.
@@ -61,6 +80,10 @@ export const wireEventSchema = z.object({
   ms: z.int().nonnegative().max(86_400_000).optional().catch(undefined),
   /** Why `ok` is false: the failure mode, in kebab. Never a message, so it can hold no content. */
   error: outcomeError.optional().catch(undefined),
+  /** Real data or a demo. Absent: not said. */
+  mode: eventMode.optional().catch(undefined),
+  /** The records the call made or changed. */
+  refs: z.array(eventRef).max(MAX_REFS).optional().catch(undefined),
 });
 
 export type WireEvent = z.infer<typeof wireEventSchema>;
