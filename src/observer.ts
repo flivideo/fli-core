@@ -17,6 +17,7 @@ import {
   type ObserverManifest,
   type SafeCheck,
 } from './manifest-index.js';
+import { createOpenCalls } from './open-calls.js';
 import { sharedPublisher, type Publisher } from './publisher.js';
 import { ROLL_UP_MS, createRollUp } from './rollup.js';
 import { RUN_ID, TRACE_ID, newTraceId } from './wire.js';
@@ -66,6 +67,8 @@ export type CallOutcome = {
    * `{ ok: true, value }`. Nothing else of it is kept.
    */
   result?: unknown;
+  /** Leave no event: the app silences this call (a repeat in an outage, an entry it could not build). */
+  drop?: boolean;
 };
 
 export type CallObserver = {
@@ -83,8 +86,11 @@ export type CallObserver = {
    * Run a call and record it with how it ended and how long it took (`ok`, `ms`, `error`), after it has answered.
    * `run` gets the call's ids (for `callHeaders` when forwarding). `judge` reads the answer: return
    * `{ ok: false, error: 'forbidden' }` for a refusal the app returns rather than throws; with no `judge`, any answer
-   * is ok. A throw is recorded `ok: false, error: 'internal'` and rethrown. A failed call is a `change`, sent at once.
-   * Recording never costs the call: its answer, or its throw, is the caller's own.
+   * is ok, and `{ drop: true }` leaves no event. A throw is recorded `ok: false, error: 'internal'` and rethrown. A
+   * failed call is a `change`, sent at once. A call still open at a stop (`flush`, `flushEvents`, or a signal under
+   * `installFlushOnExit`) is recorded `ok: false, error: 'unanswered'` then, and not again. `input` is read when the
+   * event is written, so an app may fill or clear it until then. Recording never costs the call: its answer, or its
+   * throw, is the caller's own.
    */
   timed<T>(
     name: string,
@@ -111,8 +117,8 @@ export type CallObserver = {
    */
   failed(ids: ToolEventIds): void;
   /**
-   * Send the calls this observer holds, then what the shared publisher holds (≤ 500 ms). Call it before a process
-   * exits or a service closes its history.
+   * Write the calls still open as unanswered, send the calls this observer holds, then what the shared publisher holds
+   * (≤ 500 ms). Call it before a process exits or a service closes its history.
    */
   flush(ms?: number): Promise<boolean>;
 };
@@ -203,6 +209,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
     }
   };
   const rollUp = createRollUp(rollUpMs, send);
+  const openCalls = createOpenCalls();
   const modeOf = (tool: string, input: unknown): EventMode | undefined => {
     try {
       const said = typeof options.mode === 'function' ? options.mode(tool, input) : options.mode;
@@ -303,36 +310,34 @@ export function createObserver(options: ObserverOptions): CallObserver {
     async timed(name, input, principal, ids, run, judge) {
       const mine = checkedIds(ids);
       const started = performance.now();
+      const write = (outcome: CallOutcome, result?: unknown): void => {
+        const ms = performance.now() - started;
+        record(name, input, principal, ids, false, { ...outcome, result, ms }, mine.trace);
+      };
+      const close = openCalls.start(write);
       let answer: Awaited<ReturnType<typeof run>>;
       try {
         answer = await run(mine);
       } catch (error) {
-        const ms = performance.now() - started;
-        record(
-          name,
-          input,
-          principal,
-          ids,
-          false,
-          { ok: false, error: 'internal', ms },
-          mine.trace,
-        );
+        if (close()) write({ ok: false, error: 'internal' });
         throw error;
       }
-      const ms = performance.now() - started;
+      // Already written by a stop: never a second event.
+      if (!close()) return answer;
       let outcome: CallOutcome = { ok: true };
       try {
-        outcome = judge ? judge(answer) : outcome;
+        outcome = (judge ? judge(answer) : outcome) ?? outcome;
       } catch {
         /* a judge that fails leaves the call ok: recording never costs a call */
       }
       let result: unknown;
       try {
+        if (outcome.drop === true) return answer;
         result = outcome.result === undefined ? resultOfAnswer(answer) : outcome.result;
       } catch {
         /* an answer that cannot be read names no record */
       }
-      record(name, input, principal, ids, false, { ...outcome, result, ms }, mine.trace);
+      write(outcome, result);
       return answer;
     },
     failed(ids) {
@@ -346,6 +351,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
       }
     },
     flush(ms) {
+      openCalls.end();
       rollUp.flush();
       return publisher ? publisher.flush(ms) : Promise.resolve(true);
     },
