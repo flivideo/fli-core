@@ -19,7 +19,7 @@ import {
 } from './manifest-index.js';
 import { sharedPublisher, type Publisher } from './publisher.js';
 import { ROLL_UP_MS, createRollUp } from './rollup.js';
-import { TRACE_ID, newTraceId } from './wire.js';
+import { RUN_ID, TRACE_ID, newTraceId } from './wire.js';
 
 /**
  * The one shared emitter (David, 29 Nov 2026: every call is recorded, reads, polls and refusals included). An app
@@ -158,9 +158,6 @@ function isDryRun(input: unknown): boolean {
 
 const RUN_PARAMS = ['runId', 'run', 'jobId', 'job'] as const;
 
-/** What a run id may look like in `ids.run`. */
-const RUN_ID = /^[A-Za-z0-9_:.-]{1,80}$/;
-
 const isRunId = (value: unknown): value is string =>
   typeof value === 'string' && RUN_ID.test(value);
 
@@ -238,8 +235,9 @@ export function createObserver(options: ObserverOptions): CallObserver {
       const verb = traits.get(tool);
       if (!safe || !verb) return out;
       const params = safeParams(input, safe);
+      // A job id read from an input names this app's own job: it is on the event, but not in the ids handed back, which
+      // `callHeaders` would send on as the run number.
       const run = out.run ?? RUN_PARAMS.map((p) => params?.[p]).find(isRunId);
-      if (run !== undefined) out.run = run;
       const accepted = !refused && outcome?.ok !== false && !verb.refuses(principal);
       const read = accepted && verb.read;
       const at = now();
@@ -256,7 +254,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         principal: isPrincipalName(principal) ? principal : UNNAMED_PRINCIPAL,
         ...(params ? { params } : {}),
         // A copy: what the caller does with its ids later does not change a held event.
-        ids: { ...out },
+        ids: { ...out, ...(run === undefined ? {} : { run }) },
         kind: read ? 'read' : 'change',
         ...(mode ? { mode } : {}),
         ...(refs.length > 0 ? { refs } : {}),
@@ -285,7 +283,7 @@ export function createObserver(options: ObserverOptions): CallObserver {
         event.params ?? null,
         out.user ?? null,
         out.agent ?? null,
-        out.run ?? null,
+        run ?? null,
         event.mode ?? null,
         event.refs ?? null,
         inbound,

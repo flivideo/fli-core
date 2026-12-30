@@ -309,6 +309,7 @@ export {
   newTraceId,
   readCallIds,
   type WireHeaders,
+  RUN_HEADER,
 } from './wire.js';
 
 // ── The door standard (v0.51.0): who is calling, refusals before the seam, rpc.discover, long jobs. ──
