@@ -5,7 +5,7 @@ import { PRINCIPAL_HEADER, principalKind } from './capability.js';
 import { readControlFile, type ControlFile, type ControlFileRead } from './control-file.js';
 import { errorMessage } from './fs-utils.js';
 import { MCP_STOP_ON_WORD, MCP_STOP_PERSON_ONLY } from './mcp-server.js';
-import { callHeaders, newTraceId } from './wire.js';
+import { callHeaders, newTraceId, RUN_ID } from './wire.js';
 
 /**
  * `fli`: one command line for every Fli app. `fli <app> <family> <verb> --key value` calls a verb on a running app's
@@ -28,7 +28,7 @@ export const FLI_CALL_TIMEOUT_MS = 120_000;
 const DISCOVER_TIMEOUT_MS = 10_000;
 
 export type FliOptions = {
-  /** Default `process.env`. Reads HOME, FLI_PRINCIPAL, FLI_APPS_ROOT, FLI_TIMEOUT_MS and `<APP>_HOME`. */
+  /** Default `process.env`. Reads HOME, FLI_PRINCIPAL, FLI_RUN, FLI_APPS_ROOT, FLI_TIMEOUT_MS and `<APP>_HOME`. */
   env?: Readonly<Record<string, string | undefined>>;
   out?: (line: string) => void;
   err?: (line: string) => void;
@@ -46,7 +46,8 @@ Options: --as agent:<name> (or FLI_PRINCIPAL; default cli) · --read-only (refus
          --control <control.json> · --json (print the answer as JSON)
 Exit: 0 ok · 1 the app refused or failed · 2 usage · 3 the app is not running.
 Environment: FLI_APPS_ROOT (where control files are; default ~/Library/Application Support), <APP>_HOME (one app's
-folder, as the apps themselves read it), FLI_TIMEOUT_MS.`;
+folder, as the apps themselves read it), FLI_TIMEOUT_MS, FLI_RUN (one job's run number, sent with every request so
+its calls can be read back together; letters, digits, _ : . - and at most 80).`;
 
 // ── argv ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -483,7 +484,11 @@ const refused = (error: unknown): boolean => {
   return code === 'ECONNREFUSED' || code === 'ECONNRESET' || code === 'EHOSTUNREACH';
 };
 
-type Door = { control: ControlFile; principal: string; fetch: typeof fetch };
+type Door = { control: ControlFile; principal: string; fetch: typeof fetch; run?: string };
+
+/** The headers that tie a request to its job: the shared ones when there is a run number, else none. */
+const jobHeaders = (door: Door): Record<string, string> =>
+  door.run === undefined ? {} : callHeaders({ trace: newTraceId(), run: door.run });
 
 async function post(door: Door, route: string, method: string, params: Json, timeoutMs: number) {
   const response = await door.fetch(new URL(route, baseOf(door.control)).href, {
@@ -492,7 +497,7 @@ async function post(door: Door, route: string, method: string, params: Json, tim
       authorization: `Bearer ${door.control.token}`,
       'content-type': 'application/json',
       [PRINCIPAL_HEADER]: door.principal,
-      ...callHeaders({ trace: newTraceId() }),
+      ...callHeaders({ trace: newTraceId(), ...(door.run ? { run: door.run } : {}) }),
     },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
     signal: AbortSignal.timeout(timeoutMs),
@@ -530,6 +535,7 @@ export async function discover(door: Door): Promise<FliManifest> {
         headers: {
           authorization: `Bearer ${door.control.token}`,
           [PRINCIPAL_HEADER]: door.principal,
+          ...jobHeaders(door),
         },
         signal: AbortSignal.timeout(DISCOVER_TIMEOUT_MS),
       });
@@ -746,7 +752,18 @@ export async function runFli(argv: readonly string[], options: FliOptions = {}):
     err(`fli: ${app} is not running: ${why} (${read.path})`);
     return FLI_EXIT.notRunning;
   }
-  const door: Door = { control: read.control, principal, fetch: doFetch };
+  // Only the command reads FLI_RUN: a library client that did would put a server's every call in one job.
+  const run = env['FLI_RUN'] || undefined;
+  const runOk = run !== undefined && RUN_ID.test(run);
+  if (run !== undefined && !runOk) {
+    err('fli: FLI_RUN is not a run number (letters, digits, _ : . -, at most 80): none is sent');
+  }
+  const door: Door = {
+    control: read.control,
+    principal,
+    fetch: doFetch,
+    ...(runOk ? { run } : {}),
+  };
   const base = baseOf(read.control);
 
   let manifest: FliManifest;
