@@ -156,30 +156,46 @@ function.
 
 Every call to an app's verbs is recorded (what, when, who), reads, polls and refusals included. The record is a
 `tool-event/1` event, sent to **this Mac's** event service (in FliTools). Inputs are recorded only when marked safe,
-and only ids should be marked: history is kept forever.
+and only ids should be marked: history is kept forever. Of a result, only the ids marked `logRef` are kept.
 
 ```ts
-import { announce, createObserver, markUsualIds, readCallIds, callHeaders } from '@flivideo/core';
+import { announce, createObserver, markUsualIds, sentCallIds, callHeaders } from '@flivideo/core';
 
 export const CAPS = markUsualIds(defineCapabilities({ … })); // or `logSafe: ['brand', 'jobId']` on one contract
-const observer = createObserver({ owner: 'flicut', manifest: CAPS });
+const observer = createObserver({ owner: 'flicut', manifest: CAPS, mode: () => 'real' }); // `mode` is optional
 
-async function call(name, input, principal, headers = {}) {
-  const ids = observer.called(name, input, principal, readCallIds(headers)); // FIRST line of the seam
-  // … fence, parse, handle. Forwarding to another app: fetch(url, { headers: callHeaders(ids, principal) })
+function call(name, input, principal, headers = {}) {
+  return observer.timed(name, input, principal, sentCallIds(headers), async (ids) => {
+    // … fence, parse, handle. Forwarding to another app: fetch(url, { headers: callHeaders(ids, principal) })
+  });
 }
 
 void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the door is listening
 ```
 
-- **Where to call it:** `called` first in the seam; `refused` (same arguments) from every refusal answered before the
-  seam. Never from `answerJsonRpc` (screens, REST and CLIs skip it). A name that is not in the manifest is not
-  published. If a recorded call is then refused or throws, call `observer.failed(ids)` with the object `called` returned.
-  Without that, a failed read is counted among the reads that worked; `assertFailureIsChange` (below) checks it.
+- **Where to call it:** `timed` around the handler in the seam; `refused` from every refusal answered before the seam.
+  Not from inside `answerJsonRpc`'s `call` (screens, REST and CLIs skip it). A name that is not in the manifest is not
+  published. An app still on `called` records on arrival: if that call is then refused or throws, it calls
+  `observer.failed(ids)` with the object `called` returned. Without that, a failed read is counted among the reads that
+  worked; `assertFailureIsChange` (below) checks it.
+- **A JSON-RPC door:** pass `refused: recordRefused(observer, ids)` to `answerJsonRpc`, and give a batch refused for its
+  caller to `tellRefused(body, recordRefused(observer, ids))`. Each request that names a known verb is then one event:
+  `agent:anonymous`, marked params only.
+- **An HTTP answer the app writes itself:** inside `timed`, let `run` wait on `onAnswer(res, resolve)` and judge with
+  `(outcome) => outcome`. An answer closed before `res.end`, after its headers, is `ok: false`, `internal`.
+- **A call with no event:** a judge that answers `{ ok: true, drop: true }`.
 - **Flush on stop:** a server calls `installFlushOnExit()` once at start-up. On SIGTERM or SIGINT (a `launchd` or
-  `my-app` restart, Ctrl-C) it sends the held reads and the queue (≤ 500 ms), then lets the process end by that signal.
+  `my-app` restart, Ctrl-C) it writes the calls still open (`ok: false`, `error: unanswered`, the `ms` so far), sends
+  them, the held reads and the queue (≤ 500 ms), then lets the process end by that signal.
   An app with its own listener for either signal keeps ending the process itself, and must `await flushEvents()` there
-  before `process.exit`. SIGKILL and a direct `process.exit` cannot be caught.
+  before `process.exit`. An app's own quit (Electron's `before-quit`) does the same: `await flushEvents()`, after
+  the quit call has answered. A call open at the signal stays `unanswered` even if it answers while the app is still
+  closing. SIGKILL and a direct `process.exit` cannot be caught.
+- **Real or demo:** `mode` on the observer (`'real'`, `'demo'`, or asked per call with the verb and its input). Said by
+  the app about its own data; left out, the events say neither.
+- **Which record:** mark a result field with `logRef: { 'clips.clipId': 'clip' }` (a field or dotted path, and the
+  kind of record; `x-log-ref` on the method's `result` in the manifest). `timed` copies those ids into `refs`, at most
+  20, from a successful call that was not a dry run. Never mark an id made from a person's name.
 - **Read or change:** each event has `kind`. `read` means the manifest says `read-only` (`x-side-effects`), the verb is
   not a task, and the call was not refused or failed. Everything else is `change`. The observer itself sees a caller
   the manifest's fence refuses (not a principal, a kind not allowed, a human-only verb); a refusal that depends on the
@@ -188,7 +204,7 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   `reversible-write` or `external-side-effect` (a preview that writes a cache; the event stays a `change`), are rolled
   up. Declare a query idempotent in one of those classes only if its effect is no worse than a cache write. Never
   rolled up: `destructive` verbs, commands, tasks, and (outside reads) any verb with a person-only rule of any form.
-  Calls with the same owner, verb, principal, safe params, `ids.user`, `ids.agent`, `ids.run` and
+  Calls with the same owner, verb, principal, safe params, `ids.user`, `ids.agent`, `ids.run`, `mode`, `refs` and
   passed-in `ids.trace` within 60 s become one event: the first call's (its `t` and trace id) with `count`, `first` and
   `last`; one call alone has none of those three. Other inputs do not keep reads apart. A trace id the observer made
   does not either, and the later calls' ones are not kept; reads forwarded under different traces stay separate. It is
@@ -205,11 +221,17 @@ void announce('flicut', 'http://127.0.0.1:7121/api/openrpc.json'); // once the d
   schema. A string must match `^[\w.:@-]{1,120}$` (no spaces, no `/`), so free text or a path in a marked field is not kept: that field
   is dropped (a list with one such string, whole), never the event. A whole list is at most 2,000 as JSON. Objects never. A name that looks secret (`token`, `key`, `secret`, `password`, …)
   cannot be marked. `markUsualIds` marks `brand`, `project`, `code`, `video`, `edit`, `job`, `run`, `runId`, `id`:
-  leave out any verb where one of those holds text. A marked `runId`, `run`, `jobId` or `job` is copied to `ids.run`.
+  leave out any verb where one of those holds text. With no run number sent, a marked `runId`, `run`, `jobId` or `job`
+  is copied to the event's `ids.run`.
 - **Who and which chain:** the principal is recorded only when it is a principal name (`human[:surface]`,
   `agent:<name>[@<rig>]`, `app:<name>`, `cli`) of at most 200 characters, else as `agent:anonymous`. An `ids.trace` that is not a
   trace id is replaced with a new one. `ids.user` and `ids.agent` must be principal names, and `ids.run` at most 80
   of letters, digits, `-`, `_`, `:` and `.`; one that fails is dropped, and the call is still recorded.
+- **One run number per job:** whoever starts a job makes it and sends `x-fli-run`; `readCallIds` reads it into
+  `ids.run` and `callHeaders` (so `flitoolsCall`) sends it on with the trace. Nobody makes one up.
+- **Polls with no trace:** `sentCallIds(headers)` gives only what the caller sent, so identical polls roll up.
+  `readCallIds` makes a trace when none came and says so (`traceMade`); a batch door passes that on whole, to tie the
+  batch's calls together.
 - **No anonymous callers from our own apps:** every screen and background poller sends its name in
   `x-fli-principal`, from `principalFor('ui')` (`human:ui`) or `principalFor('poller', 'flihub')`
   (`app:flihub-ui`). `app:` names are fenced as agents. The app being called must be on v0.49.0 or later first.

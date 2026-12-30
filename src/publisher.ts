@@ -350,7 +350,8 @@ let uninstallFlushOnExit: (() => void) | null = null;
 
 /**
  * For a server: on SIGTERM or SIGINT, write the calls still open as unanswered and send them, the held reads and the
- * queue (≤ 500 ms), so a restart loses nothing it can help. When nothing else listens for the signal, the process then ends by it, as it would have. When the app has its
+ * queue (≤ 500 ms), so a restart loses nothing it can help. The open calls are written at the signal,
+ * so one that answers while the app is still closing stays `unanswered`. When nothing else listens for the signal, the process then ends by it, as it would have. When the app has its
  * own listener, ending the process stays that listener's job, and it must `await flushEvents()` before it calls
  * `process.exit`. Calling it again changes nothing. Returns a way to remove it.
  */

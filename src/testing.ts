@@ -255,8 +255,8 @@ export const UNSAFE_MARKER = 'fli-unsafe-marker-7f3a';
 
 /**
  * Put a marker string in every input of every verb: it may appear in an event only as the value of a parameter the
- * manifest marks safe. A marker with a space in it (free text) or shaped like a path may not appear at all, marked
- * or not.
+ * manifest marks safe (or as a record id in a result field marked `logRef`). A marker with a space in it (free text) or
+ * shaped like a path may not appear at all, marked or not.
  * `params` lists each verb's parameter names (an OpenRPC document supplies its own).
  */
 export async function assertUnsafeInputsNeverAppear(

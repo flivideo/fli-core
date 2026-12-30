@@ -24,8 +24,9 @@ import { RUN_ID, TRACE_ID, newTraceId } from './wire.js';
 
 /**
  * The one shared emitter (David, 29 Nov 2026: every call is recorded, reads, polls and refusals included). An app
- * calls `observer.called` first in its seam, before it parses or fences the input, and from each door refusal that
- * happens before the seam. It records what was called, when and by whom; never a result.
+ * runs each call inside `observer.timed` in its seam, and calls `observer.refused` from each door refusal that happens
+ * before the seam. It records what was called, when, by whom and how it ended; of a result, only the ids the manifest
+ * marks (`logRef`).
  *
  * Each event says whether it is a `read` or a `change`. Identical reads, and identical calls to idempotent queries
  * that only write a cache, are rolled up (`rollup.ts`); other changes, tasks, refusals and failures are sent one by
@@ -74,7 +75,8 @@ export type CallOutcome = {
 export type CallObserver = {
   /**
    * Record one call as it arrives. Synchronous; never throws, never waits. A name that is not in the manifest is not
-   * published. Returns the call's ids (a trace id made here when none was given), for `callHeaders` when forwarding.
+   * published. Returns the call's ids (a trace id made here when none was given), for `callHeaders` when forwarding;
+   * a run number is in them only when the caller's ids held one, never one read from an input.
    */
   called(
     name: string,

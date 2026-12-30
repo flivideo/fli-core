@@ -108,7 +108,7 @@ export interface FliToolsOptions {
    * longer also the limit on each poll).
    */
   timeoutMs?: number;
-  /** The ids of the call being served (`observer.called`), so FliTools' event carries the trace and original caller. */
+  /** The ids of the call being served (from `observer.timed`), so FliTools' event carries the trace, run number and original caller. */
   ids?: ToolEventIds;
   /** Who made that call (its principal), when `ids` names no earlier caller. */
   onBehalfOf?: string;
