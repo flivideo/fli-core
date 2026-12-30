@@ -310,6 +310,7 @@ export {
   readCallIds,
   type WireHeaders,
   RUN_HEADER,
+  sentCallIds,
 } from './wire.js';
 
 // ── The door standard (v0.51.0): who is calling, refusals before the seam, rpc.discover, long jobs. ──

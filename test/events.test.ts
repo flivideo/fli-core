@@ -398,7 +398,7 @@ describe('wire headers', () => {
     expect(readCallIds(headers)).toEqual({ trace: 't1', agent: 'agent:a@rig' });
     expect(readCallIds({ 'X-Fli-Trace': ['t2'] }).trace).toBe('t2');
     const bad = readCallIds({ [TRACE_HEADER]: 'free text here', [ON_BEHALF_HEADER]: 'David said' });
-    expect(Object.keys(bad)).toEqual(['trace']);
+    expect(Object.keys(bad)).toEqual(['trace', 'traceMade']);
     expect(bad.trace).not.toContain(' ');
     expect(Object.keys(callHeaders({ trace: 'a b' }))).toEqual([TRACE_HEADER]);
   });

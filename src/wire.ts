@@ -50,18 +50,34 @@ export function idsOfCaller(principal: string): Pick<ToolEventIds, 'user' | 'age
 }
 
 /**
- * What a door reads from a request: the trace id (a new one when none or a bad one was sent), the original caller, and
- * the run number when a good one was sent. Pass the result to `observer.timed`.
+ * What a door reads from a request: the trace id (a new one when none or a bad one was sent, and then `traceMade` says
+ * so), the original caller, and the run number when a good one was sent.
+ *
+ * For one call, give the observer `sentCallIds` instead. A JSON-RPC batch of more than one call passes this on whole:
+ * the trace made here is what ties its calls together.
  */
-export function readCallIds(headers: WireHeaders): ToolEventIds & { trace: string } {
+export function readCallIds(
+  headers: WireHeaders,
+): ToolEventIds & { trace: string; traceMade?: true } {
   const trace = headerOf(headers, TRACE_HEADER);
   const behalf = headerOf(headers, ON_BEHALF_HEADER);
   const run = headerOf(headers, RUN_HEADER);
+  const sent = trace !== undefined && TRACE_ID.test(trace);
   return {
-    trace: trace !== undefined && TRACE_ID.test(trace) ? trace : newTraceId(),
+    trace: sent ? trace : newTraceId(),
+    ...(sent ? {} : { traceMade: true as const }),
     ...(behalf === undefined ? {} : idsOfCaller(behalf)),
     ...(run !== undefined && RUN_ID.test(run) ? { run } : {}),
   };
+}
+
+/**
+ * `readCallIds` with only what the caller sent: a trace made at the door is left out, so identical polls with no trace
+ * roll up into one event (the observer makes each event's trace itself). Pass the result to `observer.timed`.
+ */
+export function sentCallIds(headers: WireHeaders): ToolEventIds {
+  const { trace, traceMade, ...rest } = readCallIds(headers);
+  return traceMade ? rest : { trace, ...rest };
 }
 
 /**

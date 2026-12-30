@@ -895,6 +895,7 @@ export {
   readCallIds,
   type WireHeaders,
   RUN_HEADER,
+  sentCallIds,
 } from './wire.js';
 
 export { MAX_OPEN_WINDOWS, ROLL_UP_MS } from './rollup.js';
